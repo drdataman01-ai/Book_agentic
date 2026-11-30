@@ -1,0 +1,20 @@
+% ----------------------------------------------------------------------
+% Question-and-answer callout used from Chapter 1 onward.
+% Move this definition into ../common/callouts.tex when convenient; the
+% \ifcsname guard makes it safe to keep both copies during the move.
+%
+% Usage:
+%   \begin{youmightask}{The reader's question?}
+%     The answer, in a few complete sentences.
+%   \end{youmightask}
+% ----------------------------------------------------------------------
+\ifcsname youmightask\endcsname\else
+\newtcolorbox{youmightask}[1]{%
+  colback=coSlate!5, colframe=coSlate!85!black,
+  boxrule=0.6pt, arc=2pt, left=7pt, right=7pt, top=5pt, bottom=5pt,
+  fonttitle=\sffamily\bfseries\small,
+  title={You might ask},
+  before upper={{\sffamily\bfseries\color{coSlate!85!black}Q.}\ \textbf{#1}\par\smallskip
+                {\sffamily\bfseries\color{coSlate!85!black}A.}\ }%
+}
+\fi
