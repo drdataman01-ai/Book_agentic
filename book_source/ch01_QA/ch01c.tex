@@ -16,7 +16,7 @@ This section is a tour, not a manual. Its goal is that you recognize each part o
 ADK changes quickly; the Python package has followed a roughly two-week release cycle. Version 2.0, released for general availability in May 2026, added a graph-based workflow runtime and changed parts of the agent and event APIs. The code in this book targets the ADK 2.x line. Every case in the companion repository pins exact versions of ADK, the MCP SDK and the model; when a listing in the printed book and the repository disagree, the repository is correct.
 \end{versionnote}
 
-\subsection{Project layout and the development loop}
+\subsection{What does an ADK project look like?}
 
 An ADK project is a folder containing a Python package whose \texttt{agent.py} module defines a variable named \texttt{root\_agent}. For the lab at the end of this chapter, the layout is:
 
@@ -32,7 +32,7 @@ pricing_server/
 
 Three commands make up the development loop. \texttt{adk run quote\_desk} starts a conversation in the terminal. \texttt{adk web} starts a local browser interface that shows each event the agent produces---every model call, tool call and tool result---which is the fastest way to see why an agent did what it did. \texttt{adk api\_server} exposes the agent as a local HTTP API, which is how you test it from other programs before deploying.
 
-\subsection{Agents and function tools}
+\subsection{How do we give an agent a tool?}
 
 Listing~\ref{lst:agent} defines a minimal agent with one tool. In ADK a tool can be an ordinary Python function. ADK reads the function's name, the types of its inputs and its docstring, and builds from them the tool description that the model sees in every prompt (Section~\ref{sec:block-agent}). The docstring is therefore part of the design, not decoration, because it is the only way the model learns when and how to use the tool.
 
@@ -73,7 +73,7 @@ root_agent = Agent(
 )
 \end{lstlisting}
 
-\paragraph{Designing the docstring.} The model never sees the body of \texttt{check\_discount}; it sees only the name, the type hints and the docstring. A tool docstring should therefore record three decisions, for a reader who cannot read the code:
+\paragraph{What makes a good docstring?} The model never sees the body of \texttt{check\_discount}; it sees only the name, the type hints and the docstring. A tool docstring should therefore record three decisions, for a reader who cannot read the code:
 \begin{enumerate}[itemsep=1pt]
   \item \emph{What the tool does, and when to use it.} The first line: ``Check a requested discount against Harbor's pricing policy.''
   \item \emph{What each argument means, including its units and format.} The \texttt{Args} section says the discount is a fraction and gives an example.
@@ -110,7 +110,7 @@ Change \texttt{DISCOUNT\_CAP} to \texttt{0.12} and ask the agent about a 14\% di
 
 Notice also that the model identifier comes from an environment variable. Model names change several times a year, and older models are retired on published schedules. Hard-coding a model name into agent code is a maintenance bug waiting to happen.
 
-\subsection{Connecting to an MCP server}
+\subsection{How does the agent connect to an MCP server?}
 
 In a real design, the pricing lookups would not live inside the agent's code. They belong to the team that owns pricing, behind an MCP server, as in Figure~\ref{fig:mcp-arch}. Listing~\ref{lst:server} is a tiny server written with the official MCP Python SDK (version 2, in which the server class is \texttt{MCPServer}; version 1 called it \texttt{FastMCP}); Listing~\ref{lst:mcpagent} connects the agent to it.
 
@@ -189,7 +189,12 @@ root_agent = Agent(
 
 The \texttt{tool\_filter} argument deserves attention. An MCP server may expose many tools; the agent should see only those its job requires. Least privilege starts here, at the boundary, and Chapter~\ref{ch:case-kyc} builds on it. When the pricing server moves from a local process to a remote service, only the connection parameters change, to \texttt{StreamableHTTPConnectionParams} with the server's URL and credentials. The agent's design does not.
 
-\subsection{Workflows, sessions and the rest}
+\begin{quickcheck}
+Next month the pricing team adds a third tool to the server, \texttt{update\_list\_price}, for its own use. Can Harbor's quote agent call it?
+\answer{No. The server announces the new tool during discovery, but the agent's \texttt{tool\_filter} lists only \texttt{get\_item\_pricing} and \texttt{check\_margin}, so the model never sees the new tool's description and cannot ask for it. A quote agent has no business changing list prices, and least privilege keeps it that way without anyone having to remember.}
+\end{quickcheck}
+
+\subsection{What else does ADK offer?}
 
 The remaining parts of ADK appear as the cases need them. A brief preview:
 \begin{description}[leftmargin=1em,itemsep=2pt]
@@ -242,7 +247,7 @@ The table uses some cloud vocabulary that is worth explaining once. A \textbf{ma
 The remaining rows are about how the pieces cooperate and stay safe. \textbf{Pub/Sub} delivers messages between programs, so that one program can announce ``an invoice has arrived'' and others can react, and a \textbf{scheduler} starts jobs at set times, such as every night. \textbf{IAM}, short for identity and access management, decides who and what may do what. A \textbf{service account} is an account used by a program rather than a person, and a \textbf{secret} is a password or key that is kept in a locked store rather than in the code. Logs record what happened, \textbf{traces} follow one request through every step, and monitoring raises an alert when something goes wrong. Finally, Cloud Build turns code into a package that can be deployed, and Artifact Registry stores those packages.
 
 
-\subsection{Three places to run an agent}
+\subsection{Where can an agent run?}
 
 The first deployment decision in every case is where the agent runs. ADK supports three main targets, and the choice is a trade-off like any other (Table~\ref{tab:targets}). ADK's command line deploys to the first two directly: \texttt{adk deploy agent\_engine} for Agent Runtime (the command keeps the old name) and \texttt{adk deploy cloud\_run} for Cloud Run.
 
@@ -268,11 +273,15 @@ GKE & Full control; fits companies that already run Kubernetes; custom networkin
 Three phrases in the table may need explaining. A service that \textbf{scales to zero} runs nothing, and charges nothing, while nobody is using it. \textbf{Operations work} is the ongoing effort of keeping a system running, including updates, security patches, capacity planning and on-call support. A \textbf{session} is the record of one ongoing conversation, which some targets store for you and others leave to your team.
 
 
-\subsection{Cost control from day one}
+\subsection{How do we keep the cloud bill under control?}
 
 \begin{watchout}[Watch out: cloud bills do not stop on their own]
 Cloud resources keep charging until someone turns them off, and agent workloads add a new kind of cost: model usage that grows with every conversation and every tool loop. Before deploying anything, set three controls. First, put a billing budget with e-mail alerts on the project. Second, put a hard limit in the agent on the number of model calls and tool calls per request. Third, keep a cleanup script that deletes every resource the lab created. Each case in the repository includes the cleanup script, and Appendix~A explains the other two.
 \end{watchout}
+
+\begin{youmightask}{Will the labs cost me money?}
+They should cost you little or nothing if you follow the three controls above. Each reader works in a Google Cloud free trial account of their own, so that one person's mistake never lands on anyone else's bill. Check the trial's current terms when you sign up, because Google changes them from time to time. This chapter's lab runs entirely on your own computer, apart from the model calls, and the labs that do use cloud services include a local path you can follow if a cloud step fails, so that you can still finish.
+\end{youmightask}
 
 % ----------------------------------------------------------------------
 \section{What Does It Take to Reach Production?}
@@ -285,6 +294,11 @@ A demo proves that something \emph{can} work. Production proves that it \emph{ke
 \end{keyidea}
 
 The book does not teach all ten stages at full depth in every chapter; that would make each case three times as long and repeat itself. Instead, each case goes deep on one stage, its \textbf{technical focus}, and briefly applies the stages already taught. By the capstone you will have practiced every stage in depth once and in summary many times.
+
+\begin{quickcheck}
+Look at Figure~\ref{fig:lifecycle}. Which stages had Team A reached on the Friday afternoon, and which stage did they skip?
+\answer{Team A had reached the local build (stage~2) and had connected tools (stage~3), although not through MCP servers owned by the teams behind each system. They skipped stage~1, design, which is where the finance director's questions would have been answered. Everything from evaluation onward was still ahead of them, which is why nobody knew how often the agent was wrong.}
+\end{quickcheck}
 
 \begin{figure}[htbp]
 \centering
@@ -323,17 +337,21 @@ The book does not teach all ten stages at full depth in every chapter; that woul
 \section{How Should You Read This Book?}
 \label{sec:how-to-use}
 
-\paragraph{Two tracks.} The \textbf{design track}---the business brief, design tables, trade-offs and business case---needs no programming. The \textbf{build track} adds the ADK implementation and Google Cloud deployment. MBA and executive-education readers can follow the design track alone and treat the build sections as demonstrations. Computer science, data science and information systems readers should do both.
+\paragraph{Do I need to be a programmer?} The \textbf{design track}---the business brief, design tables, trade-offs and business case---needs no programming. The \textbf{build track} adds the ADK implementation and Google Cloud deployment. MBA and executive-education readers can follow the design track alone and treat the build sections as demonstrations. Computer science, data science and information systems readers should do both.
 
-\paragraph{One template.} Chapters~\ref{ch:case-policy} to~\ref{ch:case-loan} share the same nine sections: business brief and current process; stakeholders, KPIs and value hypothesis\index{value hypothesis}; alternative designs; trade-offs; build; deploy; evaluate; business case and rollout; and a changed-requirement exercise. Once you have worked through one case you will know where to find everything in the next.
+\paragraph{How is each case organized?} Chapters~\ref{ch:case-policy} to~\ref{ch:case-loan} share the same nine sections: business brief and current process; stakeholders, KPIs and value hypothesis\index{value hypothesis}; alternative designs; trade-offs; build; deploy; evaluate; business case and rollout; and a changed-requirement exercise. Once you have worked through one case you will know where to find everything in the next.
 
-\paragraph{From critique to blank page.} The cases grow harder in a deliberate way. In Part~II (Chapters~\ref{ch:case-policy}--\ref{ch:case-incident}) each case starts from a published Google ADK sample, pinned to a fixed version. Your first alternative design is the sample as it stands; your job is to critique it and redesign it for a specific business. Critiquing a working design is easier than inventing one, and it teaches you to read other people's designs with a sharp eye. In Part~III (Chapters~\ref{ch:case-fraud}--\ref{ch:case-loan}) you design from a blank page. The capstone in Part~IV joins several designs across departments.
+\paragraph{How do the cases get harder?} The cases grow harder in a deliberate way. In Part~II (Chapters~\ref{ch:case-policy}--\ref{ch:case-incident}) each case starts from a published Google ADK sample, pinned to a fixed version. Your first alternative design is the sample as it stands; your job is to critique it and redesign it for a specific business. Critiquing a working design is easier than inventing one, and it teaches you to read other people's designs with a sharp eye. In Part~III (Chapters~\ref{ch:case-fraud}--\ref{ch:case-loan}) you design from a blank page. The capstone in Part~IV joins several designs across departments.
 
-\paragraph{The companion repository.} All code lives in the companion GitHub repository, with each case's dependencies pinned, setup and cleanup scripts, and sample data. The printed listings are excerpts chosen to show design decisions; the repository has the complete, tested code and is updated as ADK and Google Cloud change.
+\begin{youmightask}{Do I have to read the chapters in order?}
+Read Chapters~1 to~3 first and in order, because they are the foundations that every case relies on. After that, the cases share one template, so you can choose among them to suit your interests or your course. We do recommend working through at least one Part~II case before a Part~III case, because critiquing a working design is the best preparation for designing one from a blank page.
+\end{youmightask}
 
-\paragraph{If you are new to the field.} You do not need any background in AI or information systems. Technical and business terms are explained in the text where they first matter, each case opens with a box that describes its industry and process in everyday language, and Appendix~\ref{app:glossary} collects every explanation in one plain-language glossary. If you are not a programmer, read the explanation around each code listing and the comments inside it, which appear in grey italics and describe in plain language what each part does.
+\paragraph{Where is the code?} All code lives in the companion GitHub repository, with each case's dependencies pinned, setup and cleanup scripts, and sample data. The printed listings are excerpts chosen to show design decisions; the repository has the complete, tested code and is updated as ADK and Google Cloud change.
 
-\paragraph{The boxes.} The book uses colored boxes so that you can tell at a glance what kind of help you are looking at. Table~\ref{tab:boxes} lists them.
+\paragraph{What if I am new to the field?} You do not need any background in AI or information systems. Technical and business terms are explained in the text where they first matter, each case opens with a box that describes its industry and process in everyday language, and Appendix~\ref{app:glossary} collects every explanation in one plain-language glossary. If you are not a programmer, read the explanation around each code listing and the comments inside it, which appear in grey italics and describe in plain language what each part does.
+
+\paragraph{What do the boxes mean?} The book uses colored boxes so that you can tell at a glance what kind of help you are looking at. Table~\ref{tab:boxes} lists them.
 
 \begingroup
 \small
@@ -351,6 +369,7 @@ The book does not teach all ten stages at full depth in every chapter; that woul
 \cotag{coSlate}{Before you start} & At the start of each case, a plain description of the business process and its vocabulary. \\
 \cotag{coAmber}{Key idea} & The one idea to remember from a section. \\
 \cotag{coTeal}{Quick check} & A short question with its answer, to test your understanding. \\
+\cotag{coSlate}{You might ask} & A question that readers often raise at this point, answered in a few sentences. \\
 \cotag{coRed}{Watch out} & A common mistake or trap. \\
 \cotag{coPurple}{In practice} & A story or habit from real projects. \\
 \cotag{coGreen}{Try it} & A small activity you can do right away. \\
@@ -358,9 +377,9 @@ The book does not teach all ten stages at full depth in every chapter; that woul
 \end{xltabular}
 \endgroup
 
-\paragraph{The colors in the figures.} Diagrams of designs use the same colors throughout. \colorbox{agentfill}{Blue} marks a step that uses a language model, \colorbox{codefill}{grey} marks ordinary code, \colorbox{mcpfill}{green} marks an MCP server or tool, \colorbox{ragfill}{amber} marks document search (RAG), and \colorbox{humanfill}{pink} with a double border marks a person.
+\paragraph{What do the colors in the figures mean?} Diagrams of designs use the same colors throughout. \colorbox{agentfill}{Blue} marks a step that uses a language model, \colorbox{codefill}{grey} marks ordinary code, \colorbox{mcpfill}{green} marks an MCP server or tool, \colorbox{ragfill}{amber} marks document search (RAG), and \colorbox{humanfill}{pink} with a double border marks a person.
 
-\paragraph{The business words.} Every case asks whether its solution is worth building and ends with a memo to the executive who would pay for it. Table~\ref{tab:business-words} explains the business words that appear most often; Chapter~\ref{ch:business} teaches how to use them.
+\paragraph{What do the business words mean?} Every case asks whether its solution is worth building and ends with a memo to the executive who would pay for it. Table~\ref{tab:business-words} explains the business words that appear most often; Chapter~\ref{ch:business} teaches how to use them.
 
 \begingroup
 \small
@@ -392,21 +411,52 @@ Production\index{production} & The live environment where real users and real mo
 \endgroup
 
 % ----------------------------------------------------------------------
-\section*{Chapter Summary}
+\section*{Myth or Fact? The Answers}
+\addcontentsline{toc}{section}{Myth or Fact? The Answers}
+
+At the start of the chapter you marked eight statements as myths or facts in Table~\ref{tab:myth-quiz}. Table~\ref{tab:myth-answers} gives the answers and points to the section where each one is explained. If you changed your mind about two or more of them, the chapter has done its job.
+
+\begingroup
+\small
+\begin{xltabular}{\textwidth}{@{}c>{\centering\arraybackslash}p{1.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.6cm}@{}}
+\caption{Myth or fact? The answers, with the reason for each.}\label{tab:myth-answers}\\
+\toprule
+\rowcolor{coHead} \# & Answer & Why & Where \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{coHead} \# & Answer & Why & Where \\
+\midrule
+\endhead
+1 & \cellcolor{coRedBg}Myth & Team A's demo drew the applause, but Team B won the funding because it came with answers about rules, knowledge, cost and errors. & Section~\ref{sec:two-demos} \\
+2 & \cellcolor{coRedBg}Myth & A model follows instructions by probability, so it follows a rule most of the time but not every time. Rules that must hold belong in code. & Sections~\ref{sec:llm}, \ref{sec:block-code} \\
+3 & \cellcolor{coRedBg}Myth & RAG leaves the model unchanged. It searches the documents and places the relevant passages in an ordinary prompt. & Section~\ref{sec:block-rag} \\
+4 & \cellcolor{coRedBg}Myth & The model only asks for a tool call. The framework runs the tool and hands the result back to the model. & Section~\ref{sec:block-agent} \\
+5 & \cellcolor{coGreenBg}Fact & An MCP server is an ordinary program that offers a system's capabilities in a standard form, often with nothing more than a query behind each tool. & Section~\ref{sec:block-mcp} \\
+6 & \cellcolor{coRedBg}Myth & Each step should get the least autonomy that meets its quality target, because more autonomy is harder to test and costs more to run. & Section~\ref{sec:autonomy} \\
+7 & \cellcolor{coGreenBg}Fact & Harbor's quote system is mostly a fixed workflow, with one model call, rules in code and an agent kept for the requests that need investigation. & Section~\ref{sec:autonomy} \\
+8 & \cellcolor{coRedBg}Myth & The model costs a few cents per quote. The people's minutes, the share of quotes sent to managers and the cost of errors decide the business case. & Section~\ref{sec:decompose} \\
+\bottomrule
+\end{xltabular}
+\endgroup
+
+\section*{Chapter Summary: The Questions, Answered}
 \addcontentsline{toc}{section}{Chapter Summary}
 
-\begin{itemize}[itemsep=2pt]
-  \item Building an agent has become cheap. Designing a solution, which means deciding what the system should do, choosing a block for each part, comparing alternatives and tying the result to business outcomes, has not. The distance between the two is the \textbf{design gap}.
-  \item Closing the gap takes five skills: decomposition, boundaries, trade-offs, production and business justification. Every case produces four deliverables: a design table, a trade-off table, a working deployment and a one-page memo.
-  \item A company runs on information systems. Facts live in systems of record such as the ERP and the CRM, programs reach them through APIs, and most business work is finding information, applying rules to it and recording the result.
-  \item A language model turns a prompt into text. On its own it does not know the company, cannot act, has no standard way to reach company systems, and cannot guarantee rules or arithmetic. RAG, agents with tools, MCP and plain code fill these four gaps.
-  \item RAG indexes documents ahead of time as chunks with embeddings, finds the passages closest in meaning to each question, and places them in the prompt so that the model can answer from them and cite them.
-  \item An agent is a model in a loop. At each turn it either requests a tool call, which the framework runs and returns, or gives a final answer. Step and cost limits bound the loop.
-  \item MCP wraps each company system once in a server owned by the system's team. Clients inside any host can discover the server's tools and call them, and only the server touches the system.
-  \item Autonomy is a spectrum from rules to multi-agent systems. Choose the least autonomy that meets each step's quality target, and make the higher level earn its place.
-  \item Rules belong in code, numbers on binding documents come from code, and policy text is retrieved and cited.
-  \item ADK provides agents, tools, MCP integration, workflows, sessions, callbacks and evaluation; Google Cloud provides models, runtimes, knowledge services, security and monitoring. Model names and service names change, so pin versions and read them from configuration.
-\end{itemize}
+The chapter opened with eight questions. Here are their answers in brief, followed by two lessons that run through all of them.
+
+\begin{description}[style=nextline, leftmargin=0pt, itemsep=6pt]
+  \item[Why did a smaller, plainer demo win funding over a flashier one?] Because Team B had designed a solution, while Team A had built an agent. Building has become cheap, but designing has not, and the distance between the two is the \textbf{design gap}. Closing it takes five skills, which are decomposition, boundaries, trade-offs, production and business justification. Every case in the book produces four deliverables: a design table, a trade-off table, a working deployment and a one-page memo.
+  \item[What systems does a company run on, and how do programs talk to one another?] A company runs on information systems. Its facts live in systems of record such as the ERP and the CRM, and programs reach them by sending requests to their APIs. Most business work consists of finding information, applying rules to it and recording the result.
+  \item[What can a language model do on its own, and what can it not do without help?] A language model turns a prompt into text, which lets it read, summarize, follow instructions and write. On its own it does not know the company, cannot act, has no standard way to reach company systems and cannot guarantee rules or arithmetic. RAG, agents with tools, MCP and plain code fill these four gaps.
+  \item[How do RAG, agents and MCP work, and how does each of them fail?] RAG indexes documents ahead of time as chunks with embeddings. When a question arrives, it finds the passages closest in meaning and places them in the prompt, so that the model can answer from them and cite them. It fails when the search misses the right passage or the index is out of date. An agent is a model in a loop. At each turn the model either requests a tool call, which the framework runs, or gives a final answer, and step and cost limits keep the loop from running forever. Agents fail by choosing the wrong tool, making unsupported claims, looping, drifting or overreaching. MCP wraps each company system once in a server owned by the system's team, and clients inside any host can discover and call the server's tools. Its costs are one more service to run, and its main risk is a server from an untrusted source whose tool descriptions carry hidden instructions.
+  \item[How much should we let the model decide?] Autonomy is a spectrum that runs from rules only to multi-agent systems. Choose the least autonomy that meets each step's quality target, and make the higher level earn its place.
+  \item[How do I break a business process into steps and choose a building block for each one?] Write the current process down step by step, decide whether each step needs judgment, knowledge, an action, a fixed rule or a person, and assign the block that supplies it. At Harbor, the model writes the words, code supplies every number and enforces every rule, retrieval explains and cites the policy, and people make the decisions that belong to them.
+  \item[How do I run a first agent with ADK that calls a tool on an MCP server?] Define a \texttt{root\_agent} with a model, an instruction and its tools, connect it to the MCP server through an \texttt{McpToolset} whose tool filter admits only the tools the job requires, and watch every model call and tool call in \texttt{adk web}. The docstring of each tool is part of the design, because it is all the model ever sees of the tool.
+  \item[Which Google Cloud services will we use, and where in the book does each one appear?] Table~\ref{tab:gcp} lists them by need: models, runtimes such as Agent Runtime and Cloud Run, knowledge services, security and monitoring, each with the chapter that first uses it. Set a budget, step limits and a cleanup script before deploying anything.
+\end{description}
+
+Two lessons run through all eight answers. The first is that rules belong in code, numbers on binding documents come from code, and policy text is retrieved and cited. The second is that model names and service names change several times a year, so a good design pins its versions and reads them from configuration.
 
 \section*{Key Terms}
 \addcontentsline{toc}{section}{Key Terms}

@@ -125,16 +125,7 @@ Outcome & \cellcolor{coRedBg}Not funded & \cellcolor{coGreenBg}Funded \\
 \end{xltabular}
 \endgroup
 
-\begin{quickcheck}
-Go back to the finance director's three questions. Which part of Team B's presentation answered each one?
-\answer{The first question, about the 18\% request, was answered by the diagram, which showed that the discount cap is enforced by code and that a manager approves anything above 15\%. The second, about where the policy comes from, was answered by the document search step, because every quote cites the policy version it followed and a policy change is a configuration update rather than an edit to a prompt. The third, about cost and errors, was answered by the one-page plan, which gave a cost per quote and a pilot that would measure mistakes against the current process.}
-\end{quickcheck}
-
 Team A's engineers were at least as skilled as Team B's. Their agent was impressive, and with a few more weeks it might have worked well. The difference was that Team B had \emph{designed a solution}. They had decided what the system should do and what it should not do, they had chosen a component for each part of the work on purpose, they had compared their choice with an alternative, and they had tied the whole thing to a business result that someone could check. Team A had \emph{built an agent} and hoped that the business case would follow.
-
-\begin{youmightask}{Wasn't Team A just unlucky? With two more weeks, their agent might have worked perfectly.}
-Two more weeks of building would have produced a better demo, but it would not have answered the finance director's questions, because those questions are not about whether the agent works on Friday afternoon. They ask who enforces the rule, where the knowledge comes from, what each quote costs and how anyone will know when a quote is wrong. Those are design questions, and more building time does not answer them. A team has to decide the answers on purpose and then build to them.
-\end{youmightask}
 
 This book is about doing what Team B did, again and again, for real business problems. If some of the words in the story, such as \textbf{agent}, \textbf{RAG}, \textbf{MCP} or \textbf{tool}, are new to you, that is expected. This chapter explains each of them from the beginning.
 
@@ -150,7 +141,7 @@ Building an agent answers the question ``Can we?'' Designing a solution answers 
 Think of a tool that became easy to use during your career, such as spreadsheets, website builders or online surveys. When it became easy, did the hard part of the work disappear, or did it simply move somewhere else?
 \end{thinkabout}
 
-\subsection{If building is getting cheap, why is designing not?}
+\subsection{Building is getting cheap; designing is not}
 
 A few years ago, it took real engineering effort to make a language model call a function, search a collection of documents, or keep working on a task until it was finished. Today a student can do all three in an afternoon. Open-source frameworks such as Google's Agent Development Kit, LangGraph, the OpenAI Agents SDK and the Claude Agent SDK handle most of the plumbing. Vendors publish sample agents for customer service, data analysis and document processing that can be deployed with a single command, and coding assistants write much of the remaining code.
 
@@ -168,11 +159,7 @@ A \textbf{framework} of this kind is a ready-made software kit that handles the 
 
 These are design questions, and courses and tutorials rarely teach them. Most teaching material covers RAG as a pipeline, agents as a loop and MCP as a protocol, each on its own. Vendor samples rarely answer the design questions either. A sample shows \emph{one} working design, and it seldom says what the alternatives were, why this one was chosen, or whether it would pay off for your business. That is not a criticism of the samples, whose job is to show how a framework works. Your job, as a designer, is different.
 
-\begin{youmightask}{If coding assistants can write most of the code, why should I learn to build at all?}
-You need to know what is easy and what is hard to build, what a tool call costs and how an agent fails, or your designs will promise things the software cannot deliver. This book therefore asks you to build every design you make. The building is quicker than it used to be, which leaves more of your time for the decisions that the coding assistant cannot make for you.
-\end{youmightask}
-
-\subsection{Which skills close the design gap?}
+\subsection{Five design skills}
 
 We will call the distance between being able to build an agent and being able to design a solution the \keyterm{design gap}\index{design gap|textbf}. Closing the gap takes five skills, and every case in this book exercises all five. Each skill answers one plain question, as Figure~\ref{fig:five-skills} shows.
 
@@ -228,11 +215,6 @@ We will call the distance between being able to build an agent and being able to
 
 Several terms in this list will come back in every case, so it is worth saying now what they mean. \textbf{Least privilege} is the rule that each part of a system gets only the access it needs for its job, and nothing more. An \textbf{approval gate} is a step at which the system stops and waits until a person approves. \textbf{Deployment} puts a system into real use, and \textbf{monitoring} and \textbf{observability} let the team see what the running system is doing and why. A \textbf{KPI}, or key performance indicator, is a number that the business already watches, such as the hours a customer waits for a quote. \textbf{Unit economics} describes what it costs, and what it saves, to handle one unit of work, such as one quote. \textbf{Go/no-go criteria} are conditions, agreed in advance, that decide whether a trial continues or stops. Finally, errors are \textbf{asymmetric} when a mistake in one direction costs far more than a mistake in the other, as when missing a fraud costs more than questioning a good customer.
 
-\begin{quickcheck}
-In the Friday demo, the finance director asked, ``What stops the agent from approving 18\% when the policy caps discounts at 15\%?'' Which of the five skills does that question test?
-\answer{It tests \textbf{decomposition}, because it asks whether the discount check is a fixed rule that belongs in code, and \textbf{boundaries}, because it asks where a person must step in. Team A had treated the check as a judgment for the model, which is why they had no good answer.}
-\end{quickcheck}
-
 
 \subsection{What exactly is a design?}
 
@@ -282,10 +264,6 @@ The first is the \keyterm{ERP}\index{enterprise resource planning (ERP)|textbf},
 
 Each fact a company keeps should have one official home, called its \keyterm{system of record}\index{system of record|textbf}. If two screens show different prices for the same valve, the price in the system of record is the correct one. A well-designed AI solution reads facts from the system of record and writes its changes back there; it never keeps its own private copy of the truth.
 
-\begin{youmightask}{Wouldn't it be faster for the AI to keep its own copy of the price list?}
-It would be faster for a week or so, and then it would be wrong. Prices change, stock moves every hour and contracts are renewed, and a private copy starts going out of date the moment it is made. Worse, nobody would know which copy to believe when the two disagreed. Reading from the system of record costs a fraction of a second, while quoting last month's price to a customer can cost the deal or the margin.
-\end{youmightask}
-
 The work that flows through these systems is organized into business processes. A \keyterm{business process}\index{business process|textbf} is the sequence of steps that people and systems follow to get a piece of work done, such as answering a quote request, paying a supplier or opening a bank account. Every case in this book redesigns one business process.
 
 Figure~\ref{fig:harbor-systems} shows the people and systems behind Delta Water's request as Harbor handles it today, before any AI is involved. The information needed to answer the customer is spread across several places. The price and stock are in the ERP, the customer's contract and the quote itself are in the CRM, and the discount policy is a document in a shared folder. Much of the slow, manual work at the pricing desk is simply people moving information from one of these places to another, and applying the company's rules along the way.
@@ -319,7 +297,7 @@ Figure~\ref{fig:harbor-systems} shows the people and systems behind Delta Water'
 \label{fig:harbor-systems}
 \end{figure}
 
-\subsection{How do programs talk to one another?}
+\subsection{How programs talk to one another}
 
 If software is going to help the pricing desk, it must be able to ask the ERP for a price and ask the CRM to create a quote. Programs do this by sending each other messages in an agreed format, as Figure~\ref{fig:api} shows. You do not need to know how to write these messages, but a few words come up again and again in this book.
 
@@ -346,11 +324,6 @@ Requests and responses are usually written in \keyterm{JSON}\index{JSON|textbf},
 Most of the servers in this book run in \keyterm{the cloud}\index{cloud|textbf}, which simply means computers in someone else's data center that a company rents by the hour or by the request. This book's labs run on Google Cloud. To \keyterm{deploy}\index{deploy|textbf} a program is to install it on such a server, so that other people and programs can use it rather than only running it on your own laptop.
 
 Two more ideas keep these connections safe. Every program that connects to a company system does so under an account, just as a person does, and the account's \keyterm{permissions}\index{permissions|textbf} decide what it may read and what it may change. A basic rule of good design, called \textbf{least privilege}, says that every account should have only the permissions it needs for its job. Finally, a \keyterm{log}\index{log|textbf} is a running record, kept by a system, of what happened and when: who asked for what, what was changed and what went wrong. Logs are how a company later checks what its software actually did.
-
-\begin{quickcheck}
-In the restaurant comparison, what plays the part of the menu, the waiter and the kitchen when Harbor's quote assistant asks the ERP for the price of part \texttt{BV-316-3}?
-\answer{The ERP's API is the menu, because it lists the requests the ERP will accept. The connection that carries the request and brings back the JSON response is the waiter. The ERP itself, with its database of prices and stock, is the kitchen, which the quote assistant never enters.}
-\end{quickcheck}
 
 \begin{keyidea}
 Most business work is about finding the right information in the right system, applying the company's rules to it, and recording the result. An AI solution helps only if it fits into this picture of systems, rules and people.
@@ -382,12 +355,6 @@ A hallucination does not look like an error. It looks exactly like a correct ans
 Second, the model \emph{cannot act}. It produces text and nothing else. It cannot look up the stock level in Harbor's inventory system, and it cannot create a quote in the CRM. At most, it can write a sentence saying that someone should.
 
 Third, the model \emph{cannot guarantee a rule or a calculation}. If its instructions say that discounts above 15\% need a manager, it will usually respect that, but ``usually'' is not good enough for a rule that protects the company's margin. Arithmetic on a legally binding quote has the same problem.
-
-How did your guesses from the start of this section compare? Most readers expect the chatbot to read the request well, and it does: it will usually pick out the customer, the valve, the quantity and the 18\% without trouble. The surprises are the other three. The chatbot will happily state a contract price it has never seen, it cannot check the stock, and it may agree to the 18\% discount if the request is worded persuasively.
-
-\begin{youmightask}{Won't the next, bigger model simply fix these problems?}
-Newer models hallucinate less and follow instructions better, and they will keep improving. None of that changes the three facts above. A model that has never seen Harbor's contracts still cannot know Delta Water's price, a model that only writes text still cannot create a quote in the CRM, and a model that works by probability can still break a rule on the thousandth try. Good designs therefore improve when a better model arrives, but they do not depend on one arriving.
-\end{youmightask}
 
 Each of these gaps has a standard remedy, and together the remedies make up the building blocks of this book (Figure~\ref{fig:llm-gaps}). Missing knowledge is supplied by \textbf{retrieval-augmented generation}, which searches the company's documents and places the relevant passages in the prompt. The inability to act is solved by giving the model \textbf{tools} it can ask to use, inside a loop that lets it take one step after another; a model working this way is called an \textbf{agent}. The many company systems an agent must reach are connected through a common standard, the \textbf{Model Context Protocol}. Rules and calculations are taken away from the model altogether and given to \textbf{plain code}, which is exact. Section~\ref{sec:blocks} explains each remedy in turn.
 
@@ -507,10 +474,6 @@ Two observations follow from the table.
 
 First, \emph{a real solution mixes levels}. Harbor's quote system, as Team B designed it, is mostly a fixed workflow. Inside that workflow there is a single model call to read the request, there are plain rules for the discount cap and the minimum margin, and a tool-using agent is reserved for the small share of requests that need some investigation. Asking whether the whole system is an agent is less useful than asking the question about each step.
 
-\begin{youmightask}{Isn't a fixed workflow just old-fashioned automation with a model bolted on?}
-In a sense it is, and that is a compliment. Old-fashioned automation is predictable, cheap and easy to test, and those are exactly the qualities a business wants from most of its steps. What the model adds is the ability to handle the one or two steps that automation could never do, such as reading a rambling e-mail. A design that keeps the predictable parts predictable and uses the model only where judgment is needed gets the best of both.
-\end{youmightask}
-
 Second, \emph{autonomy should be earned}. We will use the following principle in every case.
 
 \begin{quickcheck}
@@ -523,8 +486,3 @@ For each step in a process, choose the lowest level of autonomy that meets the s
 \end{principle}
 
 The principle is not a prejudice against agents. Some steps genuinely need one. The inputs may vary too much to list every path in advance, the number of steps may not be known until the work is under way, or a fixed workflow that handled every case might cost more to build and maintain than an agent that works out each case for itself. Chapter~\ref{ch:business} shows how to put numbers on that comparison. \textbf{The principle simply places the burden of proof on the higher level, because the higher level is harder to test, harder to audit and usually more expensive to run.}
-
-\begin{quickcheck}
-Apply the principle to two steps at Harbor. Step one checks every requested discount against the 15\% cap. Step two works out why a customer's contract price disagrees with the list price, which may take three lookups or ten. What is the least sufficient level for each step?
-\answer{The discount check is Level~0, rules only, because the rule can be written down exactly and a model would add nothing but risk. The investigation is Level~4, a tool-using agent, because nobody can say in advance which lookups it will need or how many. You can name the requirement that a fixed workflow fails to meet, which is exactly what the principle asks before you move a step up.}
-\end{quickcheck}
