@@ -10,27 +10,27 @@
 ]
 % the one agent, with everything in its prompt
 \node[box, fill=agentfill, text width=3.0cm, minimum height=16mm, very thick] (agent) at (0,0)
-  {\textbf{One agent}\\{\scriptsize long prompt: instructions, discount policy text, ``never more than 15\% without a manager''}};
+  {\textbf{One agent}\\{\scriptsize long prompt: instructions, refund policy text, ``never credit more than \$250 without a supervisor''}};
 
 % fourteen tools in two rows (eight named in the story, six more)
-\foreach \x/\name [count=\i] in {-4/Product search, -2/Price lookup, 0/Inventory, 2/Customer lookup, 4/Contract lookup} {
+\foreach \x/\name [count=\i] in {-4/Customer lookup, -2/Account balance, 0/Transaction search, 2/Card holds, 4/Fee history} {
   \node[tool] (u\i) at (\x,2.5) {\name};
   \draw[spoke] (agent) -- (u\i);
 }
-\foreach \x/\name [count=\i] in {-3/Margin calculator, -1/CRM updater, 1/E-mail sender, 3/{6 more tools}} {
+\foreach \x/\name [count=\i] in {-3/{\textbf{Issue credit}\\moves money}, -1/Reverse fee, 1/Send message, 3/{6 more tools}} {
   \node[tool] (d\i) at (\x,-2.5) {\name};
   \draw[spoke] (agent) -- (d\i);
 }
 
 % input and output
-\node[box, fill=white, text width=1.8cm] (rep) at (-5.7,0) {Sales rep\\(chat)};
-\node[box, fill=white, text width=1.8cm] (out) at (5.7,0) {Price and drafted e-mail};
-\draw[arr] (rep) -- (agent);
+\node[box, fill=white, text width=1.8cm] (cust) at (-5.7,0) {Customer\\(app chat)};
+\node[box, fill=white, text width=1.8cm] (out) at (5.7,0) {Credit posted and apology sent};
+\draw[arr] (cust) -- (agent);
 \draw[arr] (agent) -- (out);
 
-\node[font=\scriptsize\itshape, text=black!60, align=center] at (0,-3.5)
-  {the model chooses any tool, in any order, any number of times};
+\node[font=\scriptsize\itshape, text=black!60, align=center] at (0,-3.55)
+  {the model chooses any tool, in any order, any number of times, and nothing outside the prompt limits the credit};
 \end{tikzpicture}
-\caption{Team A's design, reconstructed from their demo; Team A brought no diagram of their own. One agent with a long prompt chooses among fourteen tools. Shading follows Figure~\ref{fig:quote-sketch}: blue for the language model and green for tools that reach Harbor's systems. Compare the two figures box by box.}
+\caption{Team A's design, reconstructed from their demo; Team A brought no diagram of their own. One agent with a long prompt chooses among fourteen tools, one of which moves money into a customer's account. The \$250 limit exists only as a sentence in the prompt. Shading follows Figure~\ref{fig:refund-sketch}: blue for the language model and green for tools that reach the bank's systems. Compare the two figures box by box.}
 \label{fig:team-a}
 \end{figure}
