@@ -15,11 +15,8 @@ By the end of this chapter you will be able to answer these questions:
   \item Two agents could both move money. Why did the smaller, plainer one win funding?
   \item What systems does a company run on, and how do programs talk to one another?
   \item What can a language model do on its own, and what can it not do without help?
-  \item How do RAG, agents and MCP work, and how does each of them fail?
-  \item How much should we let the model decide, and which actions may it take on its own?
-  \item How do I break a business process into steps and choose a building block for each one?
-  \item How do I run a first agent with Google's Agent Development Kit (ADK) that calls tools on an MCP server, including a tool that changes a system of record?
-  \item Which Google Cloud services will we use, and where in the book does each one appear?
+  \item How much should we let the model decide?
+  \item What does it take to reach production, and how is this book organized?
 \end{enumerate}
 \end{chapterquestions}
 
@@ -33,7 +30,7 @@ The head of customer operations asked two internal teams to show her what AI cou
 
 \paragraph{Team A} built an agent. They wrote a long set of instructions for a large language model that described the bank's refund policy, and they connected the model to fourteen tools. These included customer lookup, account balances, transaction search, card holds, fee history, a fee-reversal tool, a messaging tool and, most importantly, a credit tool that puts money into a customer's account. In the demo, a team member played a customer and typed into the app, ``You charged me twice at the Bayside Inn, \$412 each time, and then you hit me with a \$35 overdraft fee. Fix it.'' Within a minute the agent had found the customer, searched her card transactions, found two entries of \$412, credited \$447 to her account and sent her a friendly apology. No person had touched the case. The room applauded.
 
-A \textbf{large language model} is the technology behind chatbots such as Gemini, ChatGPT and Claude, and each \textbf{tool} was a small program that the model could ask the software to run for it. If other words in this story are new to you, that is expected, because this chapter explains each of them from the beginning.
+A \textbf{large language model} is the technology behind chatbots such as Gemini, ChatGPT and Claude, and each \textbf{tool} was a small program that the model could ask the software to run for it. If other words in this story are new to you, that is expected, because this chapter and the next explain each of them from the beginning.
 
 Then the chief risk officer asked three questions.
 \begin{enumerate}
@@ -394,7 +391,7 @@ How did your guesses compare? The chatbot will usually read the message well, pi
 Newer models hallucinate less and follow instructions better, but a model that has never seen this account still cannot know that the second \$412 entry is a hold, a model that only writes text still cannot post a credit, and a model that works by probability can still break the \$250 rule on the thousandth try. Good designs improve when a better model arrives, but they do not depend on one arriving.
 \end{youmightask}
 
-Each of these gaps has a standard remedy, and together the remedies make up the building blocks of this book (Figure~\ref{fig:llm-gaps}). \textbf{Retrieval-augmented generation} supplies missing knowledge, \textbf{tools} used inside a loop let the model act (a model working this way is an \textbf{agent}), the \textbf{Model Context Protocol} connects agents to the company's many systems, and \textbf{plain code} takes over rules and calculations. Section~\ref{sec:blocks} explains each in turn.
+Each of these gaps has a standard remedy, and together the remedies make up the building blocks of this book (Figure~\ref{fig:llm-gaps}). \textbf{Retrieval-augmented generation} supplies missing knowledge, \textbf{tools} used inside a loop let the model act (a model working this way is an \textbf{agent}), the \textbf{Model Context Protocol} connects agents to the company's many systems, and \textbf{plain code} takes over rules and calculations. Chapter~\ref{ch:blocks} explains each in turn.
 
 \begin{figure}[htbp]
 \centering

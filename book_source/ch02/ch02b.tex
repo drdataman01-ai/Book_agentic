@@ -84,7 +84,7 @@ You rarely draft a design from nothing. A \keyterm{design pattern}\index{design 
 
 % ---------------- retrieve-then-answer
 \begin{patterncard}{Retrieve-then-answer}\index{retrieve-then-answer|textbf}
-\textbf{Intent.} Answer from the company's own documents rather than the model's memory, and cite the source. This is the RAG\index{retrieval-augmented generation (RAG)} building block of Chapter~\ref{ch:foundations} used as a pattern.\par\smallskip
+\textbf{Intent.} Answer from the company's own documents rather than the model's memory, and cite the source. This is the RAG\index{retrieval-augmented generation (RAG)} building block of Chapter~\ref{ch:blocks} used as a pattern.\par\smallskip
 \textbf{How it works.} Code searches an index of company documents, an agent answers using only the passages found and cites each one, and a guardrail stops any answer that contains a claim without a citation.\par\smallskip
 \textbf{Use when} answers depend on private or changing text that users must be able to check. \textbf{Avoid when} the answer is a single database field, which should be looked up instead. \textbf{Cost} is one search and one model call per question. \textbf{Typical failures} are an answer from an outdated document, an answer with no supporting passage, and leaked documents that the user may not see. \textbf{In this book:} Chapter~\ref{ch:case-policy}, and the knowledge parts of Chapters~\ref{ch:case-incident} and~\ref{ch:case-loan}.
 \end{patterncard}
@@ -99,7 +99,7 @@ You rarely draft a design from nothing. A \keyterm{design pattern}\index{design 
 Five more patterns appear in the chapters that first need them: the \textbf{router} in Chapter~\ref{ch:case-support}, the \textbf{planner--executor} and the \textbf{event-triggered agent} in Chapter~\ref{ch:case-incident}, \textbf{reflection} in Chapter~\ref{ch:case-fraud}, and the \textbf{multi-agent handoff} in Chapter~\ref{ch:case-airline}.
 
 \begin{thinkabout}
-Before reading the three traps below, look back at Team A's design in Chapter~\ref{ch:foundations}. How many things in it would you call a trap? Which one worried the finance director most?
+Before reading the three traps below, look back at Team A's design in Chapter~\ref{ch:foundations}. How many things in it would you call a trap? Which one worried the chief risk officer most?
 \end{thinkabout}
 
 An \keyterm{anti-pattern}\index{anti-pattern|textbf} is an arrangement that looks reasonable and fails in a predictable way. Three are common enough to name now.

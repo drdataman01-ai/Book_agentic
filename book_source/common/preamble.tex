@@ -10,7 +10,7 @@
 \makeatletter
 \@ifundefined{input@path}{\def\input@path{}}{}
 \g@addto@macro\input@path{{./}{common/}{../common/}%
-  {ch01/}{ch02/}{ch03/}{ch04/}{ch05/}{ch06/}{ch07/}%
+  {ch01/}{blocks/}{ch02/}{ch03/}{ch04/}{ch05/}{ch06/}{ch07/}%
   {ch08/}{ch09/}{ch10/}{ch11/}{ch12/}{ch13/}{appendix/}}
 \makeatother
 
@@ -25,7 +25,7 @@
 \usepackage{amssymb}% \checkmark
 \usepackage{textcomp}
 \usepackage{graphicx}
-\graphicspath{{./}{../}{ch01/}{ch02/}{ch03/}{ch04/}{ch05/}{ch06/}{ch07/}%
+\graphicspath{{./}{../}{ch01/}{blocks/}{ch02/}{ch03/}{ch04/}{ch05/}{ch06/}{ch07/}%
   {ch08/}{ch09/}{ch10/}{ch11/}{ch12/}{ch13/}}
 \usepackage[dvipsnames,table]{xcolor}
 \usepackage{array}
@@ -37,6 +37,13 @@
 % Let pages end short instead of stretching the space around tables and boxes
 % (the book class defaults to \flushbottom, which opens large gaps after long tables).
 \raggedbottom
+% On pages that hold only figures or tables, stack them at the top with normal
+% spacing, instead of spreading them out to fill the page.
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{18pt plus 4pt minus 2pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
 \usepackage{enumitem}
 \usepackage{multicol}
 \usepackage{pdfpages}

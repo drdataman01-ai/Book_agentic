@@ -8,7 +8,7 @@
 
 \subsection{Numbers from tools, words from models}
 
-The rule Harbor's quote design followed in Chapter~\ref{ch:foundations}---the model writes the words, code supplies the numbers---matters even more in a credit memo, which may contain several hundred figures. Section agents are instructed to obtain every figure from the calculation server and to write it as a reference, for example \texttt{\{calc:dscr\_fy2025\}}, which the rendering step replaces with the value and its source. The numbers-trace guardrail\index{guardrail} then checks the rendered memo: every number in the text must match a value returned by the calculation server for this deal, or appear verbatim in a cited document. A number that matches neither blocks the draft.
+The rule Team B's refund design followed in Chapter~\ref{ch:blocks}---the model writes the words, code supplies the numbers---matters even more in a credit memo, which may contain several hundred figures. Section agents are instructed to obtain every figure from the calculation server and to write it as a reference, for example \texttt{\{calc:dscr\_fy2025\}}, which the rendering step replaces with the value and its source. The numbers-trace guardrail\index{guardrail} then checks the rendered memo: every number in the text must match a value returned by the calculation server for this deal, or appear verbatim in a cited document. A number that matches neither blocks the draft.
 
 \begin{keyidea}
 The model writes the words; tools supply the numbers; a guardrail checks that every number came from a tool.
@@ -26,7 +26,7 @@ The critic agent checks the draft against a checklist derived from the credit po
 \section{Deploy: Where Should Each Part Run?}
 \label{sec:loan-deploy}
 
-The technical focus of this case is the deployment decision deferred since Chapter~\ref{ch:foundations}. Table~\ref{tab:loan-targets} compares the three targets on the criteria that matter for this workload.
+The technical focus of this case is the deployment decision deferred since Chapter~\ref{ch:blocks}. Table~\ref{tab:loan-targets} compares the three targets on the criteria that matter for this workload.
 
 \begingroup
 \small
@@ -153,8 +153,8 @@ The rollout follows the build in phases: spreading and calculation first (useful
   \item \textbf{(Build)} Implement the numbers-trace guardrail for a rendered memo and the calculation server's output, with tests for rounding and units.
 \end{enumerate}
 
-\section*{Lab 12: Decide Where It Runs}
-\addcontentsline{toc}{section}{Lab 12: Decide Where It Runs}
+\section*{Lab~\thechapter: Decide Where It Runs}
+\addcontentsline{toc}{section}{Lab~\thechapter: Decide Where It Runs}
 
 \paragraph{Goal.} Deploy the drafting workflow's agents to Agent Runtime and its calculation server to Cloud Run, measure what each costs to run, and replace the planning figures in the TCO model.
 

@@ -151,7 +151,7 @@ As the starting point for incident response, it leaves seven gaps:
   \item \emph{Writes are ungated.} The ticket tools that change status and priority are available to the model without confirmation. In tickets this is minor; in production systems, the same pattern would be dangerous.
   \item \emph{Internal details go to public search.} Web and Stack Overflow searches send whatever the model puts in the query---error messages, host names, stack traces---outside the company (\risk{Data leaves}).
   \item \emph{A personal, long-lived credential.} GitHub is reached with a personal access token from an environment variable, so the agent acts with one person's permissions.
-  \item \emph{A model pinned in code, now retired.} The agent's model name is a literal in \texttt{agent.py}: \texttt{gemini-2.5-flash}, which was scheduled to be withdrawn in October 2026. A sample that hard-codes its model stops working on someone else's schedule. Chapter~\ref{ch:foundations} gave the remedy: read the model name from configuration and regression-test every change.
+  \item \emph{A model pinned in code, now retired.} The agent's model name is a literal in \texttt{agent.py}: \texttt{gemini-2.5-flash}, which was scheduled to be withdrawn in October 2026. A sample that hard-codes its model stops working on someone else's schedule. Chapter~\ref{ch:blocks} gave the remedy: read the model name from configuration and regression-test every change.
   \item \emph{No notion of the agent's own health.} Nothing measures whether the assistant is up, fast or right.
 \end{enumerate}
 

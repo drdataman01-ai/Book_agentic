@@ -1,0 +1,30 @@
+% Standalone build of Chapter 2, The Building Blocks (run from the blocks/ folder).
+\documentclass[11pt,openany]{book}
+\input{../common/preamble}
+\input{../common/callouts}
+\input{../ch01/qa-callouts}
+\newcommand{\chtwocode}{../ch02/code/}
+\fakelabel{ch:foundations}{1}
+\fakelabel{ch:toolkit}{3}
+\fakelabel{ch:business}{4}
+\fakelabel{ch:case-policy}{5}
+\fakelabel{ch:case-support}{6}
+\fakelabel{ch:case-invoice}{7}
+\fakelabel{ch:case-incident}{8}
+\fakelabel{ch:case-fraud}{9}
+\fakelabel{ch:case-airline}{10}
+\fakelabel{ch:case-kyc}{11}
+\fakelabel{ch:case-forecast}{12}
+\fakelabel{ch:case-loan}{13}
+\fakelabel{ch:capstone}{14}
+\fakelabel{app:glossary}{E}
+% labels in Chapter 1 that Chapter 2 cites
+\fakelabel{sec:two-demos}{1.1}
+\fakelabel{fig:refund-sketch}{1.2}
+\fakelabel{tab:autonomy}{1.3}
+\begin{document}
+\setcounter{chapter}{1}
+\input{blocks}
+\bibliographystyle{plainnat}
+\bibliography{../common/refs}
+\end{document}

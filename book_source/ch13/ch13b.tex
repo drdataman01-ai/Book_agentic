@@ -162,7 +162,7 @@ Think of a new system you were once asked to use at work or school. What made yo
 \section{The Designer's Habits: What Should You Take Away?}
 \label{sec:cap-habits}
 
-Twelve chapters of cases come down to a few habits, which apply far beyond the tools of this book.
+Thirteen chapters of cases come down to a few habits, which apply far beyond the tools of this book.
 
 \begin{keyidea}[The designer's habits]
 \begin{itemize}[leftmargin=*,itemsep=2pt]
@@ -229,7 +229,7 @@ Run in production & A bad version is released; costs go unseen & Release gates, 
 
 \paragraph{Learning to act.} Before the assistant had tools, the model produced information. It received an input and returned an output, and software or a person decided whether to act on it. An agent reverses that arrangement. The model itself decides that it needs information from the ERP, chooses a tool, supplies the arguments, reads the result and decides what to do next. This reversal of control sounds like a small technical change, but it changes the question we must ask. We no longer ask only whether the model produced a good answer. We also ask whether the system took the right path to produce it.
 
-Two ideas follow, and they should be kept apart. The \keyterm{outcome}\index{outcome (evaluation)|textbf} is the final result, and we judge it by asking whether it was correct. The \keyterm{trajectory}\index{trajectory|textbf} is the path the system took to reach it: which tools it called, with which arguments, in what order, and whether it kept within the requester's permissions. A system can reach a correct outcome by a wrong, expensive or unsafe trajectory, as Path~B in Table~\ref{tab:two-paths} did. It can also follow a correct trajectory and still produce a poor answer. Outcome and trajectory therefore need separate evaluations, and a design review should ask for both.
+Two ideas follow, and they should be kept apart. The \keyterm{outcome}\index{outcome (evaluation)|textbf} is the final result, and we judge it by asking whether it was correct. The \keyterm{trajectory}\index{trajectory|textbf} is the path the system took to reach it: which tools it called, with which arguments, in what order, and whether it kept within the requester's permissions. A system can reach a correct outcome by a wrong, expensive or unsafe trajectory, for example by issuing the right credit after skipping the policy check, or by reading a figure it was not entitled to see. It can also follow a correct trajectory and still produce a poor answer. Outcome and trajectory therefore need separate evaluations, and a design review should ask for both.
 
 \begin{keyidea}
 Judge the answer, and judge the path. A right answer reached by a wrong path is still a failure.

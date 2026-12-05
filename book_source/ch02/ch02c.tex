@@ -252,7 +252,7 @@ trade-off table
 \addcontentsline{toc}{section}{Review Questions}
 
 \begin{enumerate}[itemsep=2pt]
-  \item In Table~\ref{tab:two-paths}, both paths produce the same credit. Name two ways in which Path~B could lead to a larger failure later.
+  \item Two versions of Harbor's returns assistant issue the same correct \$1{,}800 credit. The first checks the warranty in code and creates the credit through the ERP tool that the design table allows. The second skips the warranty check and writes the credit straight into the ERP database. Name two ways in which the second path could lead to a larger failure later, even though its answer was right.
   \item Why does the design method postpone the question ``what should the agent do?'' until step 3?
   \item Why does a design table list only the tools that a solution may use, rather than every tool that a server offers?
   \item Which of the eight checks does Team A's design from Chapter~\ref{ch:foundations} fail? Give one sentence for each.
@@ -269,33 +269,13 @@ trade-off table
 \begin{enumerate}[itemsep=2pt]
   \item \textbf{Complete the returns design.} Write the straight-through design as a full design table that includes the inspection and credit stages, and check the table against the eight checks.
   \item \textbf{Re-weight.} Suppose Harbor's auditors require every return authorization to have a named human approver. Is this a constraint or a change of weights? Redo the decision and update the decision record.
-  \item \textbf{Your own process.} Apply the seven-step method to the process you broke down in Chapter~\ref{ch:foundations}'s exercises. Write two alternative designs as design tables, and complete a trade-off table.
+  \item \textbf{Your own process.} Apply the seven-step method to the process you broke down in Chapter~\ref{ch:blocks}'s exercises. Write two alternative designs as design tables, and complete a trade-off table.
 \end{enumerate}
 
 \paragraph{Build track}
 \begin{enumerate}[resume, itemsep=2pt]
   \item \textbf{Sensitivity, extended.} Modify \texttt{ch02/tradeoff.py} so that it varies the \emph{scores} as well as the weights, for example by moving each score up or down by one with some probability. Does the straight-through design remain the choice?
 \end{enumerate}
-
-% ----------------------------------------------------------------------
-\section*{Lab 2: Measuring Two Designs}
-\addcontentsline{toc}{section}{Lab 2: Measuring Two Designs}
-
-\paragraph{Goal.} Replace three of the estimated scores in Table~\ref{tab:tradeoff}, for quality, cost and human workload, with measurements, by running the intake stage of the reviewed-workflow and straight-through designs on the same sample of returns.
-
-\paragraph{Time.} About 90 minutes.
-
-\paragraph{Steps.}
-\begin{enumerate}[itemsep=2pt]
-  \item Open \texttt{ch02/} in the companion repository and install the pinned requirements. The folder contains 200 synthetic return requests with their correct outcomes, a warranty table, and stand-in MCP servers for the ERP and shipping systems.
-  \item Run the provided router agent on all 200 requests with \texttt{python run\_router.py}, and record its accuracy and its confidence score for each request.
-  \item Write the safe-zone rule from the decision record as a plain Python function in \texttt{safe\_zone.py}, including the two changes from the failure walk-through. Write unit tests for it that do not involve the model.
-  \item Run \texttt{python simulate.py --design reviewed} and \texttt{--design straight}. The script assumes a representative takes 4 minutes per review and reports, for each design, the share of correct outcomes, the model cost per request, and representative minutes per 100 requests.
-  \item Choose the router-confidence threshold for the safe zone by trying values from 0.5 to 0.95 and plotting correct outcomes against the share of requests handled automatically.
-  \item Convert your measurements to 1--5 scores using Table~\ref{tab:criteria}, update \texttt{tradeoff.py}, and rerun it.
-\end{enumerate}
-
-\paragraph{Deliverable.} An updated trade-off table with the measured scores marked, the threshold plot, and a revised decision record. State whether the measurements changed the decision and, if so, which reversal trigger fired.
 
 % ----------------------------------------------------------------------
 \section*{Further Reading}
