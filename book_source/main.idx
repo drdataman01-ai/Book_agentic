@@ -1,0 +1,74 @@
+\indexentry{MCP|hyperindexformat{\see{Model Context Protocol (MCP)}}}{2}
+\indexentry{RAG|hyperindexformat{\see{retrieval-augmented generation (RAG)}}}{2}
+\indexentry{ADK|hyperindexformat{\see{Agent Development Kit (ADK)}}}{2}
+\indexentry{LLM|hyperindexformat{\see{large language model (LLM)}}}{2}
+\indexentry{A2A|hyperindexformat{\see{Agent2Agent (A2A)}}}{2}
+\indexentry{KPI|hyperindexformat{\see{key performance indicator (KPI)}}}{2}
+\indexentry{checkpoint, human|hyperindexformat{\see{human checkpoint}}}{2}
+\indexentry{design gap|hyperindexformat{\textbf}}{7}
+\indexentry{design table|hyperpage}{7}
+\indexentry{approval gate|hyperpage}{7}
+\indexentry{trade-off table|hyperpage}{8}
+\indexentry{unit economics|hyperpage}{8}
+\indexentry{one-page memo|hyperpage}{8}
+\indexentry{go/no-go criteria|hyperpage}{8}
+\indexentry{solution design|hyperindexformat{\textbf}}{8}
+\indexentry{information system|hyperindexformat{\textbf}}{9}
+\indexentry{database|hyperindexformat{\textbf}}{9}
+\indexentry{enterprise resource planning (ERP)|hyperindexformat{\textbf}}{9}
+\indexentry{core banking system|hyperindexformat{\textbf}}{9}
+\indexentry{customer relationship management (CRM)|hyperindexformat{\textbf}}{9}
+\indexentry{system of record|hyperindexformat{\textbf}}{9}
+\indexentry{business process|hyperindexformat{\textbf}}{9}
+\indexentry{server|hyperindexformat{\textbf}}{10}
+\indexentry{application programming interface (API)|hyperindexformat{\textbf}}{10}
+\indexentry{request and response|hyperpage}{10}
+\indexentry{JSON|hyperindexformat{\textbf}}{10}
+\indexentry{cloud|hyperindexformat{\textbf}}{10}
+\indexentry{deploy|hyperindexformat{\textbf}}{10}
+\indexentry{permissions|hyperindexformat{\textbf}}{11}
+\indexentry{log|hyperindexformat{\textbf}}{11}
+\indexentry{large language model (LLM)|hyperindexformat{\textbf}}{11}
+\indexentry{prompt|hyperindexformat{\textbf}}{11}
+\indexentry{context window|hyperindexformat{\textbf}}{11}
+\indexentry{token|hyperindexformat{\textbf}}{11}
+\indexentry{hallucination|hyperindexformat{\textbf}}{12}
+\indexentry{agent|hyperindexformat{\textbf}}{13}
+\indexentry{workflow|hyperindexformat{\textbf}}{13}
+\indexentry{autonomy spectrum|hyperindexformat{\textbf}}{13}
+\indexentry{least sufficient autonomy|hyperindexformat{\textbf}}{14}
+\indexentry{value hypothesis|hyperpage}{16}
+\indexentry{sponsor|hyperpage}{17}
+\indexentry{stakeholder|hyperpage}{18}
+\indexentry{key performance indicator (KPI)|hyperpage}{18}
+\indexentry{margin|hyperpage}{18}
+\indexentry{unit economics|hyperpage}{18}
+\indexentry{cost of an error|hyperpage}{18}
+\indexentry{false positive|hyperpage}{18}
+\indexentry{false negative|hyperpage}{18}
+\indexentry{latency|hyperpage}{18}
+\indexentry{pilot|hyperpage}{18}
+\indexentry{go/no-go criteria|hyperpage}{18}
+\indexentry{audit trail|hyperpage}{18}
+\indexentry{compliance|hyperpage}{18}
+\indexentry{production|hyperpage}{18}
+\indexentry{retrieval-augmented generation (RAG)|hyperindexformat{\textbf}}{22}
+\indexentry{chunk|hyperindexformat{\textbf}}{22}
+\indexentry{embedding|hyperindexformat{\textbf}}{22}
+\indexentry{vector index|hyperindexformat{\textbf}}{22}
+\indexentry{semantic search|hyperindexformat{\textbf}}{23}
+\indexentry{tool|hyperindexformat{\textbf}}{26}
+\indexentry{tool call|hyperindexformat{\textbf}}{26}
+\indexentry{agent loop|hyperindexformat{\textbf}}{26}
+\indexentry{Model Context Protocol (MCP)|hyperindexformat{\textbf}}{29}
+\indexentry{Model Context Protocol (MCP)!server|hyperindexformat{\textbf}}{29}
+\indexentry{Model Context Protocol (MCP)!client|hyperindexformat{\textbf}}{29}
+\indexentry{Model Context Protocol (MCP)!host|hyperindexformat{\textbf}}{29}
+\indexentry{Model Context Protocol (MCP)!tool, resource, prompt|hyperindexformat{\textbf}}{31}
+\indexentry{Agent2Agent (A2A)|hyperindexformat{\textbf}}{32}
+\indexentry{human checkpoint|hyperindexformat{\textbf}}{32}
+\indexentry{guardrail|hyperindexformat{\textbf}}{32}
+\indexentry{design method|hyperpage}{33}
+\indexentry{Agent Development Kit (ADK)|hyperindexformat{\textbf}}{36}
+\indexentry{Gemini Enterprise Agent Platform|hyperindexformat{\textbf}}{41}
+\indexent
