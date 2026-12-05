@@ -426,7 +426,7 @@ Prompt & A reusable message template with blanks to fill in & The user or the ap
 The worst MCP server offers a single tool called \texttt{run\_sql(query)} that can do anything, including move money, and then hopes the model uses it wisely. A good server offers a few tools shaped around business tasks, such as \texttt{get\_fees(account\_id)} and \texttt{issue\_credit(account\_id, amount, reference\_id, reason)}, each of which can do only one thing, and the tool that moves money carries its own limits.
 \end{watchout}
 
-A related protocol, \keyterm{Agent2Agent (A2A)}\index{Agent2Agent (A2A)|textbf}, addresses a different boundary: communication between agents that are built and run by different teams or companies. MCP connects an agent to tools and information, while A2A connects an agent to other agents. We use A2A in the capstone, Chapter~\ref{ch:capstone}.
+A related protocol, \keyterm{Agent2Agent (A2A)}\index{Agent2Agent (A2A)|textbf}, addresses a different boundary: communication between agents that are built and run by different teams or companies. MCP connects an agent to tools and information, while A2A connects an agent to other agents. Chapter~\ref{ch:capstone} uses A2A to connect agents owned by different departments.
 
 \subsection{Which block should I choose?}
 

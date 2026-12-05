@@ -147,7 +147,7 @@ In total there are 109 questions: 60 in the book and 49 for the companion and th
 5. Why does the decision split components across Agent Runtime and Cloud Run? — *In the book*
 6. Why is the usefulness rating done blind? — *In the book*
 
-## Chapter 14: Capstone: Cross-Department Operations
+## Chapter 14: Running Many Agents: Cross-Department Operations
 
 1. Why is allocation an A2A agent in Harbor's order desk while credit is an MCP tool? — *In the book*
 2. What does “identity travels; trust does not” mean in practice? — *Companion and instructor's guide*

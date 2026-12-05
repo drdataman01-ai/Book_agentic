@@ -336,7 +336,7 @@ CASES = {
   key="The model writes the words; tools supply the numbers; a guardrail checks that every number came from a tool.",
   side_title="Lab 13 · Decide where it runs", side_text="Deploy the agents to Agent Runtime and the calculation server to Cloud Run, and measure what each costs.",
   remember="Count the people who run a system, not just the servers it runs on."),
-14: dict(kicker="Chapter 14 · Capstone · Harbor, two years later", title="Capstone: Cross-Department Operations",
+14: dict(kicker="Chapter 14 · Operating at scale · Harbor, two years later", title="Running Many Agents: Cross-Department Operations",
   sub="Many agents, owned by different departments, must work together when Delta Water urgently needs 400 valves after a burst water main.",
   stats_heading="The choices",
   stats=[("Workflow", "when one team owns everything"), ("MCP tool", "when you need a function"), ("A2A agent", "when you need the owner's judgment"), ("Gates", "that fail closed on every release")],
@@ -350,7 +350,7 @@ CASES = {
     ("Adoption decides value", "Design with the people affected, say what happens to freed time, and measure adoption."),
     ("Judge the answer and the path", "A right answer reached by a wrong path is still a failure.")],
   key="Call a tool when you need a function. Ask an agent when you need the owning team's judgment. A missing result is a failed result.",
-  side_title="Capstone project", side_text="Design, build and defend a cross-department solution of your own with the full method.",
+  side_title="Capstone project · on the website", side_text="For courses, teams design, build and defend a cross-department solution of their own with the full method.",
   remember="Make every new power come with a boundary, every boundary come with a test, and every important claim come with evidence."),
 }
 
