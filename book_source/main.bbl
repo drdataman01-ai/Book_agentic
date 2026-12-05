@@ -1,9 +1,14 @@
-\begin{thebibliography}{17}
+\begin{thebibliography}{20}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[{Agent2Agent Project}(2026)]{a2a2026spec}
+{Agent2Agent Project}.
+\newblock Agent2agent ({A2A}) protocol specification, 2026.
+\newblock URL \url{https://a2a-protocol.org}.
 
 \bibitem[Ansari et~al.(2024)Ansari, Stella, Turkmen, et~al.]{ansari2024chronos}
 Abdul~Fatir Ansari, Lorenzo Stella, Caner Turkmen, et~al.
@@ -93,6 +98,17 @@ Michael Nygard.
 \newblock Cognitect blog, 2011.
 \newblock URL
   \url{https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions}.
+
+\bibitem[Parmenter(2019)]{parmenter2019kpi}
+David Parmenter.
+\newblock \emph{Key Performance Indicators: Developing, Implementing, and Using
+  Winning {KPIs}}.
+\newblock Wiley, 4th edition, 2019.
+
+\bibitem[Provost and Fawcett(2013)]{provost2013datascience}
+Foster Provost and Tom Fawcett.
+\newblock \emph{Data Science for Business}.
+\newblock O'Reilly Media, 2013.
 
 \bibitem[Schluntz and Zhang(2024)]{anthropic2024effective}
 Erik Schluntz and Barry Zhang.

@@ -93,3 +93,23 @@
   colback=white, boxrule=0.6pt, leftrule=3.5pt, title={#1}}
 % A term and its meaning, used inside beforeyoustart boxes.
 \newcommand{\pw}[1]{\par\smallskip\noindent\textbf{\sffamily\color{coSlate}#1}\enspace}
+
+% ----------------------------------------------------------------------
+% Question-and-answer callout ("You might ask"), used from Chapter 1 on.
+% Defined here so that every build has it, including builds that skip
+% Chapter 1. ch01/qa-callouts.tex keeps a guarded copy, which is harmless.
+% Usage:
+%   \begin{youmightask}{The reader's question?}
+%     The answer, in a few complete sentences.
+%   \end{youmightask}
+% ----------------------------------------------------------------------
+\ifcsname youmightask\endcsname\else
+\newtcolorbox{youmightask}[1]{%
+  colback=coSlate!5, colframe=coSlate!85!black,
+  boxrule=0.6pt, arc=2pt, left=7pt, right=7pt, top=5pt, bottom=5pt,
+  fonttitle=\sffamily\bfseries\small,
+  title={You might ask},
+  before upper={{\sffamily\bfseries\color{coSlate!85!black}Q.}\ \textbf{#1}\par\smallskip
+                {\sffamily\bfseries\color{coSlate!85!black}A.}\ }%
+}
+\fi

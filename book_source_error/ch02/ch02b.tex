@@ -1,0 +1,277 @@
+% ======================================================================
+% Chapter 2 -- Part B: ADK primer and Google Cloud primer
+% ======================================================================
+
+\section{How Do We Build an Agent with ADK?}
+\label{sec:adk}
+
+Every case in this book is built with Google's open-source \keyterm{Agent Development Kit (ADK)}\index{Agent Development Kit (ADK)|textbf}. ADK is a code-first framework: you define agents, tools and the flow between them in ordinary code, then run them locally, evaluate them, and deploy them. It is available for Python, TypeScript, Go, Java and Kotlin; this book uses Python. ADK is optimized for Google's Gemini models and Google Cloud but is not tied to them: through its LiteLLM integration an ADK agent can use models from other providers \citep{adkdocs}.
+
+If you are not a programmer, a Python \textbf{package} or \textbf{module} is simply a folder or a file of Python code, and a \textbf{terminal} is a window in which you type commands instead of clicking. You do not need to follow every line; read the explanation around each listing and the grey comments inside it. This section is a tour, not a manual, and Appendix~A covers installation and setup.
+
+\begin{versionnote}
+ADK changes quickly; the Python package has followed a roughly two-week release cycle. Version 2.0, released for general availability in May 2026, added a graph-based workflow runtime and changed parts of the agent and event APIs. The code in this book targets the ADK 2.x line. Every case in the companion repository pins exact versions of ADK, the MCP SDK and the model; when a listing in the printed book and the repository disagree, the repository is correct.
+\end{versionnote}
+
+\subsection{What does an ADK project look like?}
+
+An ADK project is a folder containing a Python package whose \texttt{agent.py} module defines a variable named \texttt{root\_agent}. For the refund agent in this chapter, the layout is:
+
+\begin{lstlisting}[language={},caption={Layout of the refund agent project.},label={lst:layout}]
+refund_desk/
+  __init__.py        # contains: from . import agent
+  agent.py           # defines root_agent
+  .env               # model and project settings (never committed)
+core_banking_server/
+  server.py          # a small MCP server over sample account data
+  data/fees.csv
+\end{lstlisting}
+
+Three commands make up the development loop. \texttt{adk run refund\_desk} starts a conversation in the terminal. \texttt{adk web} starts a local browser interface that shows each event the agent produces---every model call, tool call and tool result---which is the fastest way to see why an agent did what it did, and exactly when it took an action. \texttt{adk api\_server} exposes the agent as a local HTTP API, which is how you test it from other programs before deploying.
+
+\subsection{How do we give an agent a tool?}
+
+Listing~\ref{lst:agent} defines a minimal agent with one tool. In ADK a tool can be an ordinary Python function. ADK reads the function's name, the types of its inputs and its docstring, and builds from them the tool description that the model sees in every prompt (Section~\ref{sec:block-agent}).
+
+\begin{lstlisting}[language=Python,caption={A minimal ADK agent with one function tool (\texttt{refund\_desk/agent.py}, first version).},label={lst:agent}]
+import os
+from google.adk import Agent
+
+MODEL = os.getenv("REFUND_DESK_MODEL", "gemini-3.6-flash")
+CREDIT_LIMIT = 250.00  # policy, enforced in code -- not in the prompt
+
+def check_credit_policy(amount: float) -> dict:
+    """Check a proposed credit to a customer's account against Lakeshore's policy.
+
+    Args:
+        amount: The credit in US dollars, e.g. 35.00 for a $35 fee.
+
+    Returns:
+        A dict with 'allowed' (bool), 'needs_supervisor' (bool) and 'reason'.
+    """
+    if amount <= 0:
+        return {"allowed": False, "needs_supervisor": False,
+                "reason": "A credit must be a positive amount."}
+    if amount <= CREDIT_LIMIT:
+        return {"allowed": True, "needs_supervisor": False,
+                "reason": f"Within the ${CREDIT_LIMIT:,.0f} limit."}
+    return {"allowed": True, "needs_supervisor": True,
+            "reason": f"Above the ${CREDIT_LIMIT:,.0f} limit; supervisor approval required."}
+
+root_agent = Agent(
+    name="refund_desk",
+    model=MODEL,
+    instruction=(
+        "You help Lakeshore Bank customers with fee refunds. "
+        "Always call check_credit_policy before offering or issuing any credit. "
+        "Never state an amount that did not come from a tool."
+    ),
+    tools=[check_credit_policy],
+)
+\end{lstlisting}
+
+\paragraph{What makes a good docstring?} The model never sees the body of \texttt{check\_credit\_policy}; it sees only the name, the type hints and the docstring. The docstring is therefore part of the design, and it should record three decisions: what the tool does and when to use it, what each argument means including its units, and what each field of the result means. The docstring in Listing~\ref{lst:agent} records all three, in the Google style with \texttt{Args} and \texttt{Returns} sections that the book uses throughout. Compare a docstring that records none of them:
+\begin{lstlisting}[language=Python]
+# Weak: the model must guess the units and the meaning of the result.
+def check_credit_policy(a: float) -> dict:
+    """Checks credit."""
+\end{lstlisting}
+\begin{watchout}[Watch out: the \$3{,}500 overdraft fee]
+Many banking systems record amounts in cents, so a \$35 fee may appear in a tool result as \texttt{3500}. With the weak docstring, the model may pass that number straight through as \texttt{check\_credit\_policy(a=3500)}. The code treats it as a \$3{,}500 credit, reports that a supervisor must approve it, and nothing raises an error. The customer is told to wait days for a \$35 refund, a supervisor's queue fills with trivial cases, and nobody notices why. The single phrase ``in US dollars, e.g.\ 35.00'' prevents the mistake.
+\end{watchout}
+
+Notice where the limit lives. The instruction tells the model to call the tool, and the tool enforces the number. If the model ignores the instruction, the worst outcome is a missing check that an evaluation can catch, and the core banking server below refuses an oversized credit anyway.
+
+\begin{tryit}
+Change \texttt{CREDIT\_LIMIT} to \texttt{25.00} and ask the agent whether a \$35 fee can be refunded. The agent's answer changes, but you did not touch its instructions at all. That is what it means for a rule to live in code.
+\end{tryit}
+
+Notice also that the model identifier comes from an environment variable. Model names change several times a year, and older models are retired on published schedules. Hard-coding a model name into agent code is a maintenance bug waiting to happen.
+
+\subsection{How does the agent connect to an MCP server that can act?}
+
+In a real design, the account lookups and the credit itself would not live inside the agent's code. They belong to the team that owns core banking, behind an MCP server, as in Figure~\ref{fig:mcp-arch}. Listing~\ref{lst:server} is a tiny server written with the official MCP Python SDK (version 2, in which the server class is \texttt{MCPServer}; version 1 called it \texttt{FastMCP}); Listing~\ref{lst:mcpagent} connects the agent to it. One of the server's two tools only reads. The other, \texttt{issue\_credit}, changes the system of record, so it carries the protections described in Section~\ref{sec:block-agent}.
+
+\begin{lstlisting}[language=Python,caption={A small MCP server with one tool that reads and one that acts (\texttt{core\_banking\_server/server.py}).},label={lst:server}]
+import csv
+from pathlib import Path
+from mcp.server.mcpserver import MCPServer
+
+server = MCPServer("lakeshore-core-banking")
+FEES = list(csv.DictReader(
+    open(Path(__file__).parent / "data" / "fees.csv")))
+SERVER_LIMIT = 250.00  # the server's own limit, whatever the agent asks
+CREDITS = {}           # reference_id -> credit; a real server writes to the ledger
+
+@server.tool()
+def get_fees(account_id: str) -> dict:
+    """Return the fees charged to an account in the past 12 months."""
+    rows = [r for r in FEES if r["account_id"] == account_id]
+    return {"account_id": account_id,
+            "fees": [{"fee_id": r["fee_id"], "date": r["date"],
+                      "type": r["type"], "amount": float(r["amount"]),
+                      "reversed": r["reversed"] == "yes"} for r in rows]}
+
+@server.tool()
+def issue_credit(account_id: str, amount: float,
+                 reference_id: str, reason: str) -> dict:
+    """Credit a customer's account for a fee or a charge."""
+    if reference_id in CREDITS:            # never pay for the same item twice
+        return {"issued": False,
+                "reason": "A credit was already issued for this item.",
+                "existing": CREDITS[reference_id]}
+    if not 0 < amount <= SERVER_LIMIT:     # the limit, enforced at the source
+        return {"issued": False,
+                "reason": f"Amount must be above $0 and at most "
+                          f"${SERVER_LIMIT:,.0f}; send to a supervisor."}
+    credit = {"credit_id": f"CR-{30177 + len(CREDITS)}",
+              "account_id": account_id, "amount": round(amount, 2),
+              "reference_id": reference_id, "reason": reason}
+    CREDITS[reference_id] = credit         # a real server also writes a log
+    return {"issued": True, "credit": credit}
+
+if __name__ == "__main__":
+    server.run()  # stdio transport by default
+\end{lstlisting}
+
+Read \texttt{issue\_credit} slowly, because it is the first tool in the book that changes the world. Before it moves any money, it refuses a second credit for the same fee or charge, so a model that repeats itself cannot pay a customer twice, and it refuses any amount above its own limit, whatever the agent asks for. A tool that changes a system of record should never rely on its caller to have behaved.
+
+The docstring decisions apply unchanged on the server, where the \texttt{@server.tool()} decorator turns each function's name, type hints and docstring into the description that every client receives. The one-line docstring of \texttt{issue\_credit} leaves open the units of \texttt{amount}, what \texttt{reference\_id} must contain, and what the result means. For a tool that moves money, those gaps matter. A fuller version settles all three and also tells the model when the tool should be used:
+\begin{lstlisting}[language=Python]
+@server.tool()
+def issue_credit(account_id: str, amount: float,
+                 reference_id: str, reason: str) -> dict:
+    """Credit a customer's account for a fee or a charge.
+
+    Use this only after check_credit_policy reports that no supervisor
+    is needed. The server refuses any credit above $250 and any second
+    credit for the same item.
+
+    Args:
+        account_id: Lakeshore's account number, e.g. "A-20931".
+        amount: The credit in US dollars, e.g. 35.00.
+        reference_id: The fee_id or transaction ID being refunded,
+            e.g. "FEE-7731", taken from get_fees or get_card_transactions.
+        reason: A short reason recorded with the credit, e.g.
+            "courtesy overdraft reversal".
+
+    Returns:
+        A dict with 'issued' (True only if money moved) and either
+        'credit' (the credit record, with its credit_id) or 'reason'
+        (why nothing was issued).
+    """
+\end{lstlisting}
+
+\begin{lstlisting}[language=Python,caption={The agent using tools from the MCP server over stdio. \texttt{Agent}, \texttt{MODEL} and \texttt{check\_credit\_policy} are as in Listing~\ref{lst:agent}; \texttt{INSTRUCTION} holds the instruction text.},label={lst:mcpagent}]
+from google.adk.tools.mcp_tool import McpToolset
+from google.adk.tools.mcp_tool.mcp_session_manager import StdioConnectionParams
+from mcp import StdioServerParameters
+
+core_banking_tools = McpToolset(
+    connection_params=StdioConnectionParams(
+        server_params=StdioServerParameters(
+            command="python", args=["core_banking_server/server.py"]),
+    ),
+    tool_filter=["get_fees", "issue_credit"],
+)
+
+root_agent = Agent(
+    name="refund_desk",
+    model=MODEL,
+    instruction=INSTRUCTION,
+    tools=[check_credit_policy, core_banking_tools],
+)
+\end{lstlisting}
+
+The \texttt{tool\_filter} argument deserves attention. A real core banking server may expose tools that close accounts or move money between customers, and the refund agent should see only the two its job requires. Least privilege starts here, at the boundary. When the server moves to a remote service, only the connection parameters change, to \texttt{StreamableHTTPConnectionParams} with the server's URL and credentials.
+
+\begin{quickcheck}
+Next month the deposit operations team adds a third tool to the server, \texttt{close\_account}, for its own staff. Can Lakeshore's refund agent call it?
+\answer{No. The server announces the new tool, but the agent's \texttt{tool\_filter} lists only \texttt{get\_fees} and \texttt{issue\_credit}, so the model never sees the new tool's description and cannot ask for it.}
+\end{quickcheck}
+
+\subsection{What else does ADK offer?}
+
+The remaining parts of ADK appear as the cases need them. A brief preview:
+\begin{description}[leftmargin=1em,itemsep=2pt]
+  \item[Workflows.] ADK~2 can express a fixed flow as a graph whose nodes are agents, tools or plain functions, with edges for sequence, routing, fan-out and loops, and pauses for human input. This is how fixed and routed workflows (Levels~2 and~3 in Table~\ref{tab:autonomy}) are built without asking a model to decide the order of the steps. A sequential flow is as short as \texttt{Workflow(name="root\_agent", edges=[("START", extract, route, reply)])}. Chapter~\ref{ch:case-invoice} uses workflows with approval gates.
+  \item[Agents as tools and sub-agents.] An agent can call another agent as a tool, or delegate to sub-agents. These are the building blocks of the router, planner--executor and handoff patterns in Chapter~\ref{ch:toolkit}.
+  \item[Sessions, state and memory.] A \textbf{session} holds one conversation's events; \textbf{state} is a key--value store scoped to that session (or to a user or the whole app); \textbf{memory} holds information across sessions. Chapter~\ref{ch:case-airline} goes deep.
+  \item[Callbacks.] Functions that run before or after a model call, tool call or agent step. They are the natural home for guardrails, logging and cost limits, and for a check that stops an action tool from being called when it should not be.
+  \item[Evaluation.] ADK can replay saved conversations (\textbf{eval sets}) against an agent and score both the final response and the sequence of tool calls. For an agent that acts, the sequence matters as much as the answer: an eval can check that \texttt{issue\_credit} was called exactly once, and only after \texttt{check\_credit\_policy}. Chapter~\ref{ch:case-fraud} makes evaluation the technical focus.
+\end{description}
+
+% ----------------------------------------------------------------------
+\section{Where Will Our Agents Run?}
+\label{sec:gcp}
+
+A design is not finished until it runs somewhere real. The cases deploy on Google Cloud so that, from the first case to the last, you move from a local prototype to production on one consistent platform. The design sections stay independent of the platform; Appendix~B maps each concept to other frameworks and clouds.
+
+\begin{versionnote}
+In April 2026 Google consolidated Vertex AI into the \keyterm{Gemini Enterprise Agent Platform}\index{Gemini Enterprise Agent Platform|textbf} and renamed several services: Vertex AI Agent Engine became \textbf{Agent Runtime}, Vertex AI RAG Engine became \textbf{RAG Engine}, Vertex AI Search became \textbf{Agent Search}, and so on \citep{gcpnames2026}. Older tutorials, and some command-line flags, still use the previous names. This book uses the current names and gives the old one in parentheses the first time each appears.
+\end{versionnote}
+
+Table~\ref{tab:gcp} lists the services the cases use, grouped by the need they meet. You do not need to learn them now; return to the table when a case introduces one.
+
+\begingroup
+\small
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.2cm}@{}}
+\caption{Google Cloud services used in this book, by need.}\label{tab:gcp}\\
+\toprule
+Need & Services & First used \\
+\midrule
+\endfirsthead
+\toprule
+Need & Services & First used \\
+\midrule
+\endhead
+Models & Gemini models on Agent Platform; partner and open models through Model Garden & Ch.~\ref{ch:case-policy} \\
+Running agents & Agent Runtime (formerly Agent Engine), Cloud Run, Google Kubernetes Engine (GKE) & Ch.~\ref{ch:case-policy}, \ref{ch:case-loan} \\
+Sessions and memory & Agent Platform Sessions, Memory Bank & Ch.~\ref{ch:case-airline} \\
+Knowledge & RAG Engine, Agent Search (formerly Vertex AI Search), Vector Search, BigQuery, Cloud Storage & Ch.~\ref{ch:case-policy} \\
+Running MCP servers & Cloud Run (stateless HTTP services) & Ch.~\ref{ch:case-support} \\
+Events and schedules & Pub/Sub, Eventarc, Cloud Scheduler & Ch.~\ref{ch:case-incident} \\
+Security & IAM and service accounts, Secret Manager, VPC Service Controls & Ch.~\ref{ch:case-kyc} \\
+Observability & Cloud Logging, Cloud Trace, Cloud Monitoring & Ch.~\ref{ch:case-incident} \\
+Delivery & Cloud Build, Artifact Registry & Ch.~\ref{ch:capstone} \\
+\bottomrule
+\end{xltabular}
+\endgroup
+
+Each service is explained in plain language in the case that first uses it. Two words are worth knowing now. A \textbf{managed service} is one that the cloud provider runs and maintains for you, and a \textbf{container} packages a program with everything it needs so that it runs the same way on any computer.
+
+\subsection{Where can an agent run?}
+
+The first deployment decision in every case is where the agent runs. ADK supports three main targets, and the choice is a trade-off like any other (Table~\ref{tab:targets}). ADK's command line deploys to the first two directly: \texttt{adk deploy agent\_engine} for Agent Runtime (the command keeps the old name) and \texttt{adk deploy cloud\_run} for Cloud Run.
+
+\begingroup
+\small
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\caption{Choosing a deployment target. Chapter~\ref{ch:case-loan} returns to this choice with full cost figures.}\label{tab:targets}\\
+\toprule
+Target & Strengths & Costs and limits \\
+\midrule
+\endfirsthead
+\toprule
+Target & Strengths & Costs and limits \\
+\midrule
+\endhead
+Agent Runtime & Managed runtime built for agents; sessions and memory included; least operations work & Less control over the serving stack; pricing tied to the platform \\
+Cloud Run & Any container; scales to zero; familiar to most engineering teams; good for MCP servers too & You manage sessions storage, networking and some security yourself \\
+GKE & Full control; fits companies that already run Kubernetes; custom networking and hardware & Most operations work; rarely the right first choice for a pilot \\
+\bottomrule
+\end{xltabular}
+\endgroup
+
+A service that \textbf{scales to zero} runs nothing, and charges nothing, while nobody is using it. \textbf{Operations work} is the ongoing effort of keeping a system running, including updates, security patches and on-call support.
+
+\subsection{How do we keep the cloud bill under control?}
+
+\begin{watchout}[Watch out: cloud bills do not stop on their own]
+Cloud resources keep charging until someone turns them off, and agent workloads add a new kind of cost: model usage that grows with every conversation and every tool loop. Before deploying anything, set three controls. First, put a billing budget with e-mail alerts on the project. Second, put a hard limit in the agent on the number of model calls and tool calls per request. Third, keep a cleanup script that deletes every resource the lab created. Each case in the repository includes the cleanup script, and Appendix~A explains the other two. An agent that can move money needs one more control of the same kind: a daily cap on the total it may credit, enforced by the server, so that a fault cannot drain more than a known amount before someone notices.
+\end{watchout}
+
+\begin{youmightask}{Will the labs cost me money?}
+They should cost you little or nothing if you follow the three controls above. Each reader works in a Google Cloud free trial account of their own; check the trial's current terms when you sign up. The labs begin in Chapter~\ref{ch:case-policy}. Those that use cloud services include a local path you can follow if a cloud step fails, and agents that issue credits write them to sample data.
+\end{youmightask}
+
