@@ -574,3 +574,34 @@ Building trustworthy agentic AI is not mainly about giving AI more power. It is 
   \item Why is retiring an unsuccessful solution a sign of a healthy portfolio?
   \item Give two signs in data that people over-trust a system, and two that they under-trust it.
 \end{enumerate}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{enumerate}[itemsep=2pt]
+  \item \textbf{(Design)} Write the agent card for operations' allocation agent: its skills, the inputs each skill accepts, its task states, its deadline and the fallback the caller should use when the deadline passes.
+  \item \textbf{(Design)} Harbor's finance department wants its own pod for collections. Using Figure~\ref{fig:cap-pod}, staff the pod for a first pilot of four or five people, say which roles are combined, and add a row for the new pod's solution to Table~\ref{tab:cap-raci}.
+  \item \textbf{(Design)} Place each case of Chapters~\ref{ch:case-policy} to~\ref{ch:case-loan} in a risk tier of Table~\ref{tab:cap-tiers}, and explain the one placement you are least sure of.
+  \item \textbf{(Build)} Extend \texttt{release\_gate.py} so that the thresholds depend on the solution's risk tier: a Tier~3 solution gets stricter thresholds and a smaller tolerance for regressions than a Tier~1 solution. Write tests for each tier.
+  \item \textbf{(Build)} Write a test that the order-desk agent uses its fallback when the allocation agent does not answer before the deadline, and that its reply to the sales representative says that stock is still to be confirmed.
+\end{enumerate}
+
+\section*{Lab~\thechapter: Release the Order Desk Safely}
+\addcontentsline{toc}{section}{Lab~\thechapter: Release the Order Desk Safely}
+
+\paragraph{Goal.} Connect the order desk to an allocation agent owned by another team, show that the contract between them holds when the other agent is slow, and take a change to the order desk through the release gate, shadow and canary stages of Section~\ref{sec:cap-release}.
+
+\paragraph{Time.} About three hours.
+
+\paragraph{Steps.}
+\begin{enumerate}[itemsep=2pt]
+  \item In \texttt{ch14/}, install the pinned requirements and load the synthetic Harbor data: stock at three warehouses, Delta Water's emergency order, and the orders of other customers competing for the same valves.
+  \item Run the allocation agent locally as a separate service and expose it over A2A, with the agent card you wrote in the exercises. Run the credit check and the carrier lookup as MCP tools.
+  \item Run the order-desk agent with \code{adk web} and submit Delta's order. Record which calls go through A2A and which through MCP, and how long the allocation task takes.
+  \item Add a delay to the allocation agent so that it misses the order desk's deadline. Confirm that the order desk uses its fallback, tells the sales representative that stock is still to be confirmed, and does not promise the 400 valves.
+  \item Run \texttt{release\_gate.py} on the three candidate releases in the lab folder: a model upgrade, a prompt change and a release whose leakage results are missing. Record the decision for each and the reason the gate gives.
+  \item Take the release that passes through shadow mode on a replay of 200 past orders, then through a canary of 10\% of new orders. Compare its metrics with production at each stage, and roll it back once to show that cases in progress survive the rollback.
+  \item Deploy the allocation agent and the MCP servers to Cloud Run and repeat steps 3 and 4 against the deployed services. If a cloud step fails, complete the lab locally and say which step failed. Run the cleanup script.
+\end{enumerate}
+
+\paragraph{Deliverable.} A short release record for the order desk: the gate's decision on each candidate with its reasons, the shadow and canary results, the fallback test with the reply the sales representative received, and a one-paragraph answer to the question: which part of the contract between the order desk and the allocation agent mattered most, and why?

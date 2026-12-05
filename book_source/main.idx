@@ -172,70 +172,70 @@
 \indexentry{Agent Development Kit (ADK)|hyperpage}{153}
 \indexentry{error budget|hyperpage}{154}
 \indexentry{incident replay|hyperindexformat{\textbf}}{154}
-\indexentry{Model Context Protocol (MCP)|hyperpage}{160}
-\indexentry{design method|hyperpage}{162}
-\indexentry{agent loop|hyperpage}{163}
-\indexentry{design table|hyperpage}{163}
-\indexentry{Model Context Protocol (MCP)!server|hyperpage}{163}
-\indexentry{tool call|hyperpage}{163}
-\indexentry{guardrail|hyperpage}{163}
-\indexentry{faithfulness|hyperindexformat{\textbf}}{167}
-\indexentry{value case|hyperpage}{169}
-\indexentry{design table|hyperpage}{177}
-\indexentry{Agent Development Kit (ADK)|hyperpage}{180}
-\indexentry{memory!session state|hyperpage}{180}
-\indexentry{Gemini Enterprise Agent Platform|hyperpage}{180}
-\indexentry{design table|hyperpage}{191}
-\indexentry{Model Context Protocol (MCP)!server|hyperpage}{191}
-\indexentry{guardrail|hyperpage}{195}
-\indexentry{Model Context Protocol (MCP)!server|hyperpage}{201}
-\indexentry{design table|hyperpage}{203}
-\indexentry{tool call|hyperpage}{204}
-\indexentry{newsvendor rule|hyperindexformat{\textbf}}{205}
-\indexentry{decision record|hyperpage}{207}
-\indexentry{Model Context Protocol (MCP)|hyperpage}{208}
-\indexentry{guardrail|hyperpage}{208}
-\indexentry{backtest|hyperindexformat{\textbf}}{209}
-\indexentry{Agent Development Kit (ADK)|hyperpage}{215}
-\indexentry{design table|hyperpage}{215}
-\indexentry{Model Context Protocol (MCP)!server|hyperpage}{216}
-\indexentry{guardrail|hyperpage}{219}
-\indexentry{Agent2Agent (A2A)|hyperpage}{226}
-\indexentry{Model Context Protocol (MCP)|hyperpage}{226}
-\indexentry{Agent Development Kit (ADK)|hyperpage}{228}
-\indexentry{agent card|hyperindexformat{\textbf}}{228}
-\indexentry{agent registry|hyperindexformat{\textbf}}{230}
-\indexentry{Model Context Protocol (MCP)!server|hyperpage}{230}
-\indexentry{Gemini Enterprise Agent Platform|hyperpage}{230}
-\indexentry{guardrail|hyperpage}{231}
-\indexentry{tool call|hyperpage}{232}
-\indexentry{approval gate|hyperpage}{232}
-\indexentry{pod|hyperindexformat{\textbf}}{233}
-\indexentry{design table|hyperpage}{236}
-\indexentry{current-process map|hyperpage}{237}
-\indexentry{value case|hyperpage}{237}
-\indexentry{outcome (evaluation)|hyperindexformat{\textbf}}{239}
-\indexentry{trajectory|hyperindexformat{\textbf}}{239}
-\indexentry{confused deputy|hyperindexformat{\textbf}}{239}
-\indexentry{memory!session state|hyperindexformat{\textbf}}{239}
-\indexentry{memory!long-term memory|hyperindexformat{\textbf}}{239}
-\indexentry{memory!ingestion gate|hyperindexformat{\textbf}}{239}
-\indexentry{skill (agent)|hyperindexformat{\textbf}}{240}
-\indexentry{anti-pattern|hyperpage}{240}
-\indexentry{release gate|hyperindexformat{\textbf}}{240}
-\indexentry{error budget|hyperpage}{240}
-\indexentry{go/no-go criteria|hyperpage}{240}
-\indexentry{Agent Development Kit (ADK)|hyperpage}{243}
-\indexentry{Model Context Protocol (MCP)|hyperpage}{243}
-\indexentry{Gemini Enterprise Agent Platform|hyperpage}{245}
-\indexentry{Model Context Protocol (MCP)!server|hyperpage}{248}
-\indexentry{guardrail|hyperpage}{249}
-\indexentry{agent loop|hyperpage}{249}
-\indexentry{workflow|hyperpage}{249}
-\indexentry{tool call|hyperpage}{249}
-\indexentry{autonomy spectrum|hyperpage}{250}
-\indexentry{reversal trigger|hyperpage}{251}
-\indexentry{current-process map|hyperpage}{251}
-\indexentry{floor case|hyperpage}{251}
-\indexentry{go/no-go criteria|hyperpage}{251}
-\indexentry{stop rule|hyperpage}{252}
+\indexentry{Model Context Protocol (MCP)|hyperpage}{159}
+\indexentry{design method|hyperpage}{161}
+\indexentry{agent loop|hyperpage}{162}
+\indexentry{design table|hyperpage}{162}
+\indexentry{Model Context Protocol (MCP)!server|hyperpage}{162}
+\indexentry{tool call|hyperpage}{162}
+\indexentry{guardrail|hyperpage}{162}
+\indexentry{faithfulness|hyperindexformat{\textbf}}{166}
+\indexentry{value case|hyperpage}{168}
+\indexentry{design table|hyperpage}{176}
+\indexentry{Agent Development Kit (ADK)|hyperpage}{179}
+\indexentry{memory!session state|hyperpage}{179}
+\indexentry{Gemini Enterprise Agent Platform|hyperpage}{179}
+\indexentry{design table|hyperpage}{190}
+\indexentry{Model Context Protocol (MCP)!server|hyperpage}{190}
+\indexentry{guardrail|hyperpage}{194}
+\indexentry{Model Context Protocol (MCP)!server|hyperpage}{200}
+\indexentry{design table|hyperpage}{202}
+\indexentry{tool call|hyperpage}{203}
+\indexentry{newsvendor rule|hyperindexformat{\textbf}}{204}
+\indexentry{decision record|hyperpage}{206}
+\indexentry{Model Context Protocol (MCP)|hyperpage}{207}
+\indexentry{guardrail|hyperpage}{207}
+\indexentry{backtest|hyperindexformat{\textbf}}{208}
+\indexentry{Agent Development Kit (ADK)|hyperpage}{214}
+\indexentry{design table|hyperpage}{214}
+\indexentry{Model Context Protocol (MCP)!server|hyperpage}{215}
+\indexentry{guardrail|hyperpage}{218}
+\indexentry{Agent2Agent (A2A)|hyperpage}{224}
+\indexentry{Model Context Protocol (MCP)|hyperpage}{224}
+\indexentry{Agent Development Kit (ADK)|hyperpage}{226}
+\indexentry{agent card|hyperindexformat{\textbf}}{226}
+\indexentry{agent registry|hyperindexformat{\textbf}}{228}
+\indexentry{Model Context Protocol (MCP)!server|hyperpage}{228}
+\indexentry{Gemini Enterprise Agent Platform|hyperpage}{228}
+\indexentry{guardrail|hyperpage}{229}
+\indexentry{tool call|hyperpage}{230}
+\indexentry{approval gate|hyperpage}{230}
+\indexentry{pod|hyperindexformat{\textbf}}{231}
+\indexentry{design table|hyperpage}{234}
+\indexentry{current-process map|hyperpage}{235}
+\indexentry{value case|hyperpage}{235}
+\indexentry{outcome (evaluation)|hyperindexformat{\textbf}}{237}
+\indexentry{trajectory|hyperindexformat{\textbf}}{237}
+\indexentry{confused deputy|hyperindexformat{\textbf}}{237}
+\indexentry{memory!session state|hyperindexformat{\textbf}}{237}
+\indexentry{memory!long-term memory|hyperindexformat{\textbf}}{237}
+\indexentry{memory!ingestion gate|hyperindexformat{\textbf}}{237}
+\indexentry{skill (agent)|hyperindexformat{\textbf}}{238}
+\indexentry{anti-pattern|hyperpage}{238}
+\indexentry{release gate|hyperindexformat{\textbf}}{238}
+\indexentry{error budget|hyperpage}{238}
+\indexentry{go/no-go criteria|hyperpage}{238}
+\indexentry{Agent Development Kit (ADK)|hyperpage}{242}
+\indexentry{Model Context Protocol (MCP)|hyperpage}{242}
+\indexentry{Gemini Enterprise Agent Platform|hyperpage}{244}
+\indexentry{Model Context Protocol (MCP)!server|hyperpage}{247}
+\indexentry{guardrail|hyperpage}{248}
+\indexentry{agent loop|hyperpage}{248}
+\indexentry{workflow|hyperpage}{248}
+\indexentry{tool call|hyperpage}{248}
+\indexentry{autonomy spectrum|hyperpage}{249}
+\indexentry{reversal trigger|hyperpage}{250}
+\indexentry{current-process map|hyperpage}{250}
+\indexentry{floor case|hyperpage}{250}
+\indexentry{go/no-go criteria|hyperpage}{250}
+\indexentry{stop rule|hyperpage}{251}

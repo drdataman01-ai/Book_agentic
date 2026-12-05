@@ -1,4 +1,4 @@
-"""A release gate for agent changes (Chapter 13).
+"""A release gate for agent changes (Chapter 14).
 
 Compares a candidate's evaluation results with thresholds and with the
 version in production. Hard gates must pass; regressions beyond tolerance block.
