@@ -11,12 +11,12 @@
 \citation{lewis2020rag}
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.1.2}Retrieval-augmented generation (RAG): how do we give the model an open book?}{22}{subsection.2.1.2}\protected@file@percent }
 \newlabel{sec:block-rag}{{2.1.2}{22}{Retrieval-augmented generation (RAG): how do we give the model an open book?}{subsection.2.1.2}{}}
-\@writefile{toc}{\contentsline {paragraph}{What problem does RAG solve?}{22}{section*.30}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{How does RAG work?}{22}{section*.31}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{What problem does RAG solve?}{22}{section*.31}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{How does RAG work?}{22}{section*.32}\protected@file@percent }
 \@writefile{lof}{\contentsline {figure}{\numberline {2.1}{\ignorespaces How retrieval-augmented generation works. Documents are split, turned into embeddings and indexed ahead of time. When a question arrives, the closest passages that the user is allowed to read are placed in the prompt, and the model answers from them and cites them.}}{23}{figure.2.1}\protected@file@percent }
 \newlabel{fig:rag-pipeline}{{2.1}{23}{How retrieval-augmented generation works. Documents are split, turned into embeddings and indexed ahead of time. When a question arrives, the closest passages that the user is allowed to read are placed in the prompt, and the model answers from them and cites them}{figure.2.1}{}}
-\@writefile{toc}{\contentsline {paragraph}{What is an embedding?}{23}{section*.32}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{What does the model actually see?}{23}{section*.33}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{What is an embedding?}{23}{section*.33}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{What does the model actually see?}{23}{section*.34}\protected@file@percent }
 \@writefile{lof}{\contentsline {figure}{\numberline {2.2}{\ignorespaces Embeddings place texts with similar meanings near one another. The question lands beside the policy sentences about fee reversals, although it shares few words with them, so a search for the nearest points finds the right passage. Real embeddings have hundreds of dimensions; two are shown for illustration.}}{24}{figure.2.2}\protected@file@percent }
 \newlabel{fig:embedding}{{2.2}{24}{Embeddings place texts with similar meanings near one another. The question lands beside the policy sentences about fee reversals, although it shares few words with them, so a search for the nearest points finds the right passage. Real embeddings have hundreds of dimensions; two are shown for illustration}{figure.2.2}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {2.3}{\ignorespaces The prompt the model receives in Lakeshore's RAG component. The two passages were found by semantic search. The model's job is reduced to reading them and answering with a citation: \emph  {A courtesy reversal is limited to one per account in any twelve months [Fee Policy, \S  3.1, v2026-Q3].} Whether \emph  {this} customer has already had one is a fact about her account, which must come from a tool, not from the documents.}}{24}{figure.2.3}\protected@file@percent }
@@ -24,15 +24,15 @@
 \gdef \LT@vi {\LT@entry 
     {1}{153.95424pt}\LT@entry 
     {1}{315.80078pt}}
-\@writefile{toc}{\contentsline {paragraph}{When is RAG the right block?}{25}{section*.34}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{When is RAG the right block?}{25}{section*.35}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {2.1}{A checklist for designing a RAG component, with Lakeshore's answers.}}{25}{table.2.1}\protected@file@percent }
 \newlabel{tab:rag-checklist}{{2.1}{25}{A checklist for designing a RAG component, with Lakeshore's answers}{table.2.1}{}}
 \citation{yao2023react}
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.1.3}The agent: how can a model ask for actions?}{26}{subsection.2.1.3}\protected@file@percent }
 \newlabel{sec:block-agent}{{2.1.3}{26}{The agent: how can a model ask for actions?}{subsection.2.1.3}{}}
-\@writefile{toc}{\contentsline {paragraph}{How does a model ask for an action?}{26}{section*.35}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{What is the agent loop?}{26}{section*.36}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{What does an agent look like at work?}{26}{section*.37}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{How does a model ask for an action?}{26}{section*.36}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{What is the agent loop?}{26}{section*.37}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{What does an agent look like at work?}{26}{section*.38}\protected@file@percent }
 \gdef \LT@vii {\LT@entry 
     {3}{25.41669pt}\LT@entry 
     {3}{167.95413pt}\LT@entry 
@@ -46,21 +46,21 @@
     {1}{82.82234pt}\LT@entry 
     {1}{196.46634pt}\LT@entry 
     {1}{190.46634pt}}
-\@writefile{toc}{\contentsline {paragraph}{What is the difference between a tool that reads and a tool that acts?}{28}{section*.38}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{When is an agent the right block?}{28}{section*.39}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{How do agents fail?}{28}{section*.40}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{What is the difference between a tool that reads and a tool that acts?}{28}{section*.39}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{When is an agent the right block?}{28}{section*.40}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{How do agents fail?}{28}{section*.41}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {2.3}{Five ways an agent fails, and what a designer does about each.}}{28}{table.2.3}\protected@file@percent }
 \newlabel{tab:agent-failures}{{2.3}{28}{Five ways an agent fails, and what a designer does about each}{table.2.3}{}}
 \citation{mcp2026spec}
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.1.4}The Model Context Protocol (MCP): how can one plug fit every system?}{29}{subsection.2.1.4}\protected@file@percent }
 \newlabel{sec:block-mcp}{{2.1.4}{29}{The Model Context Protocol (MCP): how can one plug fit every system?}{subsection.2.1.4}{}}
-\@writefile{toc}{\contentsline {paragraph}{What problem does MCP solve?}{29}{section*.41}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{What are the host, the client and the server?}{29}{section*.42}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{What problem does MCP solve?}{29}{section*.42}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{What are the host, the client and the server?}{29}{section*.43}\protected@file@percent }
 \@writefile{lof}{\contentsline {figure}{\numberline {2.5}{\ignorespaces The problem MCP solves. Without a standard, every AI application needs its own connection to every company system. With MCP, each system is wrapped once by a server, each application contains a client, and any client can use any server.}}{30}{figure.2.5}\protected@file@percent }
 \newlabel{fig:mcp-nm}{{2.5}{30}{The problem MCP solves. Without a standard, every AI application needs its own connection to every company system. With MCP, each system is wrapped once by a server, each application contains a client, and any client can use any server}{figure.2.5}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {2.6}{\ignorespaces The parts of an MCP connection. The host is the application in which the model runs. It contains one client per server. Each server wraps one company system, is owned by the team that owns that system, and is the only way the model can reach it.}}{30}{figure.2.6}\protected@file@percent }
 \newlabel{fig:mcp-arch}{{2.6}{30}{The parts of an MCP connection. The host is the application in which the model runs. It contains one client per server. Each server wraps one company system, is owned by the team that owns that system, and is the only way the model can reach it}{figure.2.6}{}}
-\@writefile{toc}{\contentsline {paragraph}{Why is MCP better than hand-built connections?}{30}{section*.43}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Why is MCP better than hand-built connections?}{30}{section*.44}\protected@file@percent }
 \citation{greshake2023injection}
 \gdef \LT@ix {\LT@entry 
     {1}{60.06006pt}\LT@entry 
@@ -68,17 +68,17 @@
     {1}{97.35826pt}\LT@entry 
     {1}{153.16835pt}}
 \citation{mcp2026spec}
-\@writefile{toc}{\contentsline {paragraph}{Is an MCP server an agent?}{31}{section*.44}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{What can an MCP server offer?}{31}{section*.45}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Is an MCP server an agent?}{31}{section*.45}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{What can an MCP server offer?}{31}{section*.46}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {2.4}{The three kinds of capability an MCP server can offer.}}{31}{table.2.4}\protected@file@percent }
 \newlabel{tab:mcp-kinds}{{2.4}{31}{The three kinds of capability an MCP server can offer}{table.2.4}{}}
-\@writefile{toc}{\contentsline {paragraph}{Where does an MCP server run?}{31}{section*.46}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Where does an MCP server run?}{31}{section*.47}\protected@file@percent }
 \gdef \LT@x {\LT@entry 
     {1}{65.75095pt}\LT@entry 
     {1}{136.66803pt}\LT@entry 
     {1}{136.66803pt}\LT@entry 
     {1}{130.66803pt}}
-\@writefile{toc}{\contentsline {paragraph}{Why does MCP matter for design?}{32}{section*.47}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Why does MCP matter for design?}{32}{section*.48}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.1.5}Which block should I choose?}{32}{subsection.2.1.5}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {2.5}{The four building blocks of an agentic solution.}}{32}{table.2.5}\protected@file@percent }
 \newlabel{tab:blocks}{{2.5}{32}{The four building blocks of an agentic solution}{table.2.5}{}}
@@ -111,7 +111,7 @@
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.3.2}How do we give an agent a tool?}{37}{subsection.2.3.2}\protected@file@percent }
 \newlabel{lst:agent}{{2.2}{37}{A minimal ADK agent with one function tool (\texttt {refund\_desk/agent.py}, first version)}{lstlisting.2.2}{}}
 \@writefile{lol}{\contentsline {lstlisting}{\numberline {2.2}A minimal ADK agent with one function tool (\texttt  {refund\_desk/agent.py}, first version).}{37}{lstlisting.2.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{What makes a good docstring?}{38}{section*.48}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{What makes a good docstring?}{38}{section*.49}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.3.3}How does the agent connect to an MCP server that can act?}{38}{subsection.2.3.3}\protected@file@percent }
 \newlabel{lst:server}{{2.3}{38}{A small MCP server with one tool that reads and one that acts (\texttt {core\_banking\_server/server.py})}{lstlisting.2.3}{}}
 \@writefile{lol}{\contentsline {lstlisting}{\numberline {2.3}A small MCP server with one tool that reads and one that acts (\texttt  {core\_banking\_server/server.py}).}{38}{lstlisting.2.3}\protected@file@percent }
@@ -135,16 +135,16 @@
 \@writefile{lot}{\contentsline {table}{\numberline {2.9}{Choosing a deployment target. Chapter~\ref {ch:case-loan} returns to this choice with full cost figures.}}{42}{table.2.9}\protected@file@percent }
 \newlabel{tab:targets}{{2.9}{42}{Choosing a deployment target. Chapter~\ref {ch:case-loan} returns to this choice with full cost figures}{table.2.9}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.4.2}How do we keep the cloud bill under control?}{43}{subsection.2.4.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{Chapter Summary}{43}{section*.49}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{Chapter Summary}{43}{section*.50}\protected@file@percent }
 \citation{yao2023react}
-\@writefile{toc}{\contentsline {section}{Review Questions}{44}{section*.50}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{Exercises}{44}{section*.51}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Design track}{44}{section*.52}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Build track}{44}{section*.53}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{Review Questions}{44}{section*.51}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{Exercises}{44}{section*.52}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Design track}{44}{section*.53}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Build track}{44}{section*.54}\protected@file@percent }
 \citation{lewis2020rag}
 \citation{mcp2026spec}
 \citation{adkdocs}
-\@writefile{toc}{\contentsline {section}{Further Reading}{45}{section*.54}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{Further Reading}{45}{section*.55}\protected@file@percent }
 \@setckpt{ch02/ch02}{
 \setcounter{page}{46}
 \setcounter{equation}{0}
@@ -178,8 +178,8 @@
 \setcounter{tcblisting}{0}
 \setcounter{NAT@ctr}{0}
 \setcounter{section@level}{4}
-\setcounter{Item}{36}
+\setcounter{Item}{47}
 \setcounter{Hfootnote}{1}
-\setcounter{bookmark@seq@number}{40}
+\setcounter{bookmark@seq@number}{41}
 \setcounter{lstlisting}{4}
 }

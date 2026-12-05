@@ -6,7 +6,8 @@
 % Folder layout:
 %   main.tex, preface.tex
 %   common/    preamble.tex, sg-styles.tex, refs.bib
-%   ch01/ ... ch14/   each with chNN.tex, its parts, main-chNN.tex, code/
+%   ch01/ ... ch14/   each with chNN.tex, main-chNN.tex, code/
+%   author.tex        About the Author (front matter, after the copyright page)
 %   appendix/  appA.tex ... appC.tex
 % ======================================================================
 %\documentclass[11pt]{book}
@@ -17,35 +18,31 @@
 \author{Chris Kuo}
 \date{\textit{An Information Systems Approach}}
 
-\input{common/preamble}      % your existing line (or your \usepackage lines)
-\input{common/callouts}  
-
-
-
+\input{common/preamble}
+\input{common/callouts}
 
 \begin{document}
 
+% =========================
+% Front Matter (one \frontmatter only, placed before the cover: \frontmatter
+% starts a new page and restarts the page numbers, so placing it after
+% the cover adds a blank page and duplicate page anchors)
+% =========================
+\frontmatter
 
+% ----- Cover (unnumbered) -----
 \includepdf[
   pages=1,
   fitpaper=true,
   scale=1
 ]{../cover/cover.pdf}
 
-
-% =========================
-% Front Matter
-% =========================
-
-\frontmatter
-%\pagenumbering{arabic}
-
 % ----- Copyright -----
 % ----------------------------------------------------------------------
 % Copyright page (verso of the title page)
 % ----------------------------------------------------------------------
 \clearpage
-%\thispagestyle{empty}
+\thispagestyle{empty}
 \begingroup
 \footnotesize
 \setlength{\parindent}{0pt}
@@ -95,8 +92,10 @@ Published by The Innovation Press, Ann Arbor, Michigan\\
 \clearpage
 \normalsize
 
-\frontmatter
-%\maketitle
+% ----- About the Author -----
+\input{author}
+
+% ----- Contents and preface -----
 \tableofcontents
 \include{preface}
 
