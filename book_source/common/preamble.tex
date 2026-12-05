@@ -34,6 +34,9 @@
 \usepackage{longtable}
 \usepackage{xltabular}
 \setlength{\LTcapwidth}{\textwidth}% longtable captions as wide as the text
+% Let pages end short instead of stretching the space around tables and boxes
+% (the book class defaults to \flushbottom, which opens large gaps after long tables).
+\raggedbottom
 \usepackage{enumitem}
 \usepackage{multicol}
 \usepackage{pdfpages}

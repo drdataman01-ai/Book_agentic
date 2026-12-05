@@ -16,7 +16,8 @@
   sor/.style={box, fill=white, dashed, text width=2.6cm},
   arr/.style={-{Stealth[length=2mm]}, thick},
   biarr/.style={{Stealth[length=2mm]}-{Stealth[length=2mm]}, thick},
-  lab/.style={font=\scriptsize, fill=white, inner sep=1pt}
+  lab/.style={font=\scriptsize, fill=white, inner sep=1pt},
+  stepnum/.style={circle, fill=black!75, text=white, font=\scriptsize\bfseries, inner sep=0pt, minimum size=4.2mm}
 ]
 % inside the agent
 \node[agent] (llm) {LLM loop (agent)\\{\scriptsize reads the request, picks a tool, reads the result, acts when policy allows, repeats}};
@@ -43,7 +44,7 @@
 \node[sor, below=7mm of core] (coresor) {Core banking\\(system of record)};
 
 % arrows
-\draw[arr] (cust) -- (llm);
+\draw[arr] (cust) -- node[stepnum, above=1mm] {1} (llm);
 \draw[arr] (llm) -- (reply);
 \draw[biarr, dashed] (llm.north east) to[bend left=20] node[lab, above, pos=0.4] {exception} (sup.west);
 \draw[biarr] (llm.south -| pol) -- (pol);
@@ -56,6 +57,16 @@
 \node[lab, above right=0.5mm and 1mm of bus] {MCP};
 \draw[arr, dashed] (card) -- (cardsor);
 \draw[arr, dashed, very thick] (core) -- node[lab, right] {credit} (coresor);
+
+% step numbers match the rows of Table~\ref{tab:refund-decomp}
+\node[stepnum] at (card.north west) {3};
+\node[stepnum] at (core.north west) {3};
+\node[stepnum] at (llm.north west) {4};
+\node[stepnum] at (pol.north west) {5};
+\node[stepnum] at (kb.north west) {5};
+\node[stepnum] at (sup.north west) {6};
+\node[stepnum] at (core.north east) {7};
+\node[stepnum] at (reply.north west) {8};
 
 % legend: the four building blocks
 \begin{scope}[
@@ -81,6 +92,6 @@
   \end{scope}
 \end{scope}
 \end{tikzpicture}
-\caption{The four building blocks working together in Lakeshore's refund assistant. The agent investigates the request, decides which step comes next and, when the policy allows it, issues the credit itself. Plain code enforces the \$250 limit, and the core banking server enforces it again at the moment money moves. RAG supplies the policy text and its version, and MCP servers give access to the card platform and core banking. A supervisor approves any credit above the limit.}
+\caption{The four building blocks working together in Lakeshore's refund assistant. The agent investigates the request, decides which step comes next and, when the policy allows it, issues the credit itself. Plain code enforces the \$250 limit, and the core banking server enforces it again at the moment money moves. RAG supplies the policy text and its version, and MCP servers give access to the card platform and core banking. A supervisor approves any credit above the limit. The numbered circles refer to the steps in Table~\ref{tab:refund-decomp}: the agent reads the request (1), looks up fees and card entries (3), investigates (4), checks the policy (5), sends exceptions to a supervisor (6), issues the credit (7) and replies to the customer (8). Step~2, checking and routing the request, happens before the agent and is not shown.}
 \label{fig:integrated}
 \end{figure}

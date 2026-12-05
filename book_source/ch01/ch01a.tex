@@ -33,7 +33,7 @@ The head of customer operations asked two internal teams to show her what AI cou
 
 \paragraph{Team A} built an agent. They wrote a long set of instructions for a large language model that described the bank's refund policy, and they connected the model to fourteen tools. These included customer lookup, account balances, transaction search, card holds, fee history, a fee-reversal tool, a messaging tool and, most importantly, a credit tool that puts money into a customer's account. In the demo, a team member played a customer and typed into the app, ``You charged me twice at the Bayside Inn, \$412 each time, and then you hit me with a \$35 overdraft fee. Fix it.'' Within a minute the agent had found the customer, searched her card transactions, found two entries of \$412, credited \$447 to her account and sent her a friendly apology. No person had touched the case. The room applauded.
 
-If some of the words in this story are unfamiliar, here is what they mean. A \textbf{large language model} is the technology behind chatbots such as Gemini, ChatGPT and Claude, and Team A's \textbf{instructions}, or \textbf{prompt}, were the text that told the model what to do. Each of the fourteen \textbf{tools} was a small program that the model could ask the software to run for it, such as a transaction search. When the agent asked for the credit tool, real money moved into a real account. The bank keeps its accounts, balances and fees in its \textbf{core banking system}, and it keeps its customers' requests and complaints in a \textbf{CRM}, or customer relationship management system. Section~\ref{sec:company-systems} explains these systems, and Sections~\ref{sec:llm} and~\ref{sec:blocks} explain the model, tools, RAG and MCP, each with a picture.
+A \textbf{large language model} is the technology behind chatbots such as Gemini, ChatGPT and Claude, and each \textbf{tool} was a small program that the model could ask the software to run for it. If other words in this story are new to you, that is expected, because this chapter explains each of them from the beginning.
 
 Then the chief risk officer asked three questions.
 \begin{enumerate}
@@ -52,9 +52,9 @@ Then the risk officer pointed at the screen. The second \$412 entry was marked \
 Before you read what Team B did, pause on the risk officer's three questions and on the \$412 credit. If you had been on Team A, how would you have answered each question? Which of them would have been the hardest to answer with a demo alone, and why did nobody in the room catch the wrong credit?
 \end{thinkabout}
 
-\paragraph{Team B} also showed a working agent, and their agent also moved money on its own. Before the demo they put up a single diagram, a version of which appears in Figure~\ref{fig:refund-sketch}. The diagram showed which steps were handled by ordinary code (the \$250 limit, the one-courtesy-refund-a-year rule and the rule that only posted charges can be refunded), which steps searched the policy documents (so that every credit cited the policy version it followed), which steps used a language model (reading the customer's message, investigating a disputed card charge and writing the reply), and which steps reached the bank's systems through a small set of tools, one of which issued the credit. When a credit was within policy, the agent issued it and told the customer, and no person was involved. A supervisor approved every credit above \$250, and the server that carried out credits refused any larger amount, whatever the agent asked for.
+\paragraph{Team B} also showed a working agent, and their agent also moved money on its own. Before the demo they put up a single diagram, a version of which appears in Figure~\ref{fig:refund-sketch}. The diagram showed which steps were handled by ordinary code (the \$250 limit, the one-courtesy-refund-a-year rule and the rule that only posted charges can be refunded), which steps used a language model (reading the customer's message, investigating a disputed card charge and writing the reply), which step searched the policy documents (so that every reply cited the section and version of the policy it applied), and which steps reached the bank's systems through a small set of tools, one of which issued the credit. When a credit was within policy, the agent issued it and told the customer, and no person was involved. A supervisor approved every credit above \$250, and the server that carried out credits refused any larger amount, whatever the agent asked for.
 
-Team B then ran the same Bayside Inn request. Their agent looked up the two \$412 entries, noticed that one was pending, asked the card system what kind of entry it was, and learned that it was a check-in hold due to expire in five days. It concluded that there was no duplicate charge to refund. It then checked the fee history, found that the customer had not had a courtesy refund in the past year, confirmed with the policy check that a \$35 credit needed no supervisor, issued the credit and explained all of this to the customer in three sentences. Next to the diagram was a table that compared Team B's design with a single all-purpose agent like Team A's on cost, speed, risk of error and ease of audit. Below it was one page addressed to the head of customer operations. That page stated the target resolution time (under fifteen minutes for most requests), the cost per case, the expected effect on complaints and account closures, the main risks, and a four-week pilot with a daily cap on the total amount credited and clear conditions for continuing or stopping.
+Team B then ran the same Bayside Inn request. Their agent noticed that the second \$412 entry was pending, learned from the card system that it was a check-in hold due to expire in five days, and concluded that there was no duplicate charge to refund. It then confirmed that the customer had not had a courtesy refund in the past year, issued the \$35 credit and explained all of this to the customer in three sentences. Next to the diagram was a table that compared Team B's design with a single all-purpose agent like Team A's on cost, speed, risk of error and ease of audit. Below it was one page addressed to the head of customer operations. That page stated the target resolution time (under fifteen minutes for most requests), the cost per case, the expected effect on complaints and account closures, the main risks, and a four-week pilot with a daily cap on the total amount credited and clear conditions for continuing or stopping.
 
 \begin{figure}[htbp]
 \centering
@@ -73,21 +73,16 @@ Team B then ran the same Bayside Inn request. Their agent looked up the two \$41
   lab/.style={font=\scriptsize, fill=white, inner sep=1pt},
   stepnum/.style={circle, fill=black!75, text=white, font=\scriptsize\bfseries, inner sep=0pt, minimum size=4.2mm}
 ]
-% main flow
-\node[box, fill=white] (cust) {Customer\\(app chat)};
-\node[call, right=of cust] (extract) {Read the request\\{\scriptsize one model call}};
-\node[code, right=of extract] (route) {Check and route\\the request\\{\scriptsize plain code}};
-\node[human, right=of route] (spec) {Specialist team\\{\scriptsize fraud and complaints}};
-\node[agent, below=16mm of route] (invest) {\textbf{AGENT}\\Investigate the\\charge or fee};
-\node[mcp, right=of invest] (card) {Card MCP server\\{\tiny\ttfamily get\_card\_transactions}\\{\scriptsize\ttfamily get\_hold\_status}};
-\node[rag, left=of invest] (kb) {Fee \& dispute\\policy text\\{\scriptsize RAG}};
-\node[code, below=22mm of invest] (policy) {Check policy:\\\$250 limit and\\refund rules\\{\scriptsize plain code}};
-\node[human, left=of policy] (sup) {Supervisor\\approval};
-\node[sor, right=of policy] (cardsor) {Card platform\\(system of record)};
-\node[mcp, below=12mm of policy] (credit) {Core banking\\MCP server\\{\scriptsize\ttfamily issue\_credit}\\{\scriptsize refuses $>$\$250 and repeats}};
-\node[call, left=of credit] (reply) {Write the reply\\{\scriptsize one model call;}\\{\scriptsize amounts filled by code}};
-\node[box, fill=white, left=of reply] (done) {Customer gets\\the answer};
-\node[sor, right=of credit] (coresor) {Core banking\\(system of record)};
+% main flow: the top row runs left to right, the second row runs back right to left
+\node[call] (extract) {Read the customer's\\chat message\\{\scriptsize one model call}};
+\node[code, right=8mm of extract] (route) {Check and route\\the request\\{\scriptsize plain code}};
+\node[agent, right=18mm of route] (invest) {\textbf{AGENT}\\Investigate the\\charge or fee};
+\node[mcp, right=14mm of invest] (card) {Card MCP server\\{\tiny\ttfamily get\_card\_transactions}\\{\scriptsize\ttfamily get\_hold\_status}};
+\node[code, below=20mm of invest] (policy) {Check policy:\\\$250 limit and\\refund rules\\{\scriptsize plain code}};
+\node[human] (sup) at (card |- policy) {Supervisor\\approval};
+\node[mcp] (credit) at (route |- policy) {Core banking\\MCP server\\{\scriptsize\ttfamily issue\_credit}\\{\scriptsize refuses $>$\$250 and repeats}};
+\node[call] (reply) at (extract |- policy) {Reply to the customer\\{\scriptsize one model call;}\\{\scriptsize amounts filled by code}};
+\node[rag, below=8mm of reply] (kb) {Fee \& dispute\\policy text\\{\scriptsize RAG}};
 
 % the agent boundary: the model plus the tools it may choose among
 \node[font=\scriptsize\itshape, text=blue!55!black, anchor=north, align=center, inner sep=1pt]
@@ -99,21 +94,16 @@ Team B then ran the same Bayside Inn request. Their agent looked up the two \$41
 \end{scope}
 
 % arrows
-\draw[arr] (cust) -- (extract);
 \draw[arr] (extract) -- (route);
-\draw[arr] (route) -- (spec);
-\draw[arr] (route) -- node[lab, right] {fee or card charge} (agentzone.north -| route);
-\draw[arr] (route.north) to[bend right=35] node[lab, above] {missing information: ask the customer} (cust.north);
+\draw[arr] (route) -- node[lab, above, align=center] {fee or\\card charge} (route -| agentzone.west);
+\draw[arr] (route.north) to[bend right=45] node[lab, above] {missing information: ask the customer} (extract.north);
 \draw[biarr] (invest) -- node[lab, above, text=blue!55!black] {calls} (card);
-\draw[arr] (kb) -- node[lab, above, sloped, pos=0.3] {policy version} (policy);
 \draw[arr] (agentzone.south -| invest) -- node[lab, right, pos=0.45] {proposed credit} (policy);
-\draw[arr] (policy) -- node[lab, above] {exception} (sup);
-\draw[arr] (sup.south east) -- node[lab, sloped, above, pos=0.45] {approved} (credit.north west);
-\draw[arr] (policy) -- node[lab, right] {within policy} (credit);
+\draw[arr] (policy) -- node[lab, below] {exception} (sup);
+\draw[arr] (sup.south) to[out=-90, in=-90, looseness=0.55] node[lab, below] {approved} (credit.south);
+\draw[arr] (policy) -- node[lab, above, align=center] {within\\policy} (credit);
 \draw[arr] (credit) -- (reply);
-\draw[arr] (reply) -- (done);
-\draw[arr, dashed] (agentzone.south -| card) -- (cardsor);
-\draw[arr, dashed] (credit) -- (coresor);
+\draw[arr] (kb) -- node[lab, right, align=left] {policy section\\and version} (reply);
 
 % step numbers match the rows of Table~\ref{tab:refund-decomp}
 \node[stepnum] at (extract.north west) {1};
@@ -125,40 +115,36 @@ Team B then ran the same Bayside Inn request. Their agent looked up the two \$41
 \node[stepnum] at (credit.north west) {7};
 \node[stepnum] at (reply.north west) {8};
 
-% legend
+% legend: three columns, centered under the diagram
 \begin{scope}[
   sw/.style={draw, rounded corners=1pt, minimum width=6mm, minimum height=3.8mm, inner sep=0pt},
-  key/.style={font=\scriptsize, anchor=west, inner sep=1pt, align=left}
+  key/.style={font=\scriptsize, anchor=west, inner sep=1pt, align=left, text width=40mm}
 ]
-  \coordinate (leg) at ([yshift=-9mm]current bounding box.south west);
-  % row 1
-  \node[sw, fill=agentfill, draw=blue!55!black, line width=1.4pt, anchor=west] (a1) at ([xshift=4mm]leg) {};
-  \node[key, right=1.5mm of a1] (b1) {\textbf{Agent}: a model in a loop that\\chooses its own next tool};
-  \node[sw, fill=agentfill!55, right=6mm of b1] (a2) {};
+  \coordinate (leg) at ([yshift=-8mm]current bounding box.south);
+  \node[sw, fill=agentfill, draw=blue!55!black, line width=1.4pt] (a1) at ([xshift=-71mm]leg) {};
+  \node[key, right=1.5mm of a1] (b1) {\textbf{Agent}: a model in a loop\\that chooses its own next tool};
+  \node[sw, fill=agentfill!55] (a2) at ([xshift=-19mm]leg) {};
   \node[key, right=1.5mm of a2] (b2) {Single model call:\\one fixed step, no choices};
-  \node[sw, fill=codefill, right=6mm of b2] (a3) {};
+  \node[sw, fill=codefill] (a3) at ([xshift=32mm]leg) {};
   \node[key, right=1.5mm of a3] (b3) {Plain code:\\rules and amounts};
-  \node[sw, fill=mcpfill, right=6mm of b3] (a4) {};
+  \node[sw, fill=mcpfill] (a4) at ([xshift=-71mm, yshift=-8.5mm]leg) {};
   \node[key, right=1.5mm of a4] (b4) {MCP server:\\tools that read or act};
-  % row 2
-  \node[minimum width=6mm, minimum height=6mm, inner sep=0pt, below=6mm of a1] (a5) {};
+  \node[minimum width=6mm, minimum height=6mm, inner sep=0pt] (a5) at ([xshift=-19mm, yshift=-8.5mm]leg) {};
   \filldraw[fill=ragfill] ([xshift=0.5mm, yshift=-0.8mm]a5.north west) -- ++(0,-4.4mm)
     arc[start angle=180, end angle=360, x radius=2.5mm, y radius=0.8mm] -- ++(0,4.4mm)
     arc[start angle=0, end angle=180, x radius=2.5mm, y radius=0.8mm] -- cycle;
   \draw ([xshift=0.5mm, yshift=-0.8mm]a5.north west) arc[start angle=180, end angle=360, x radius=2.5mm, y radius=0.8mm];
-  \node[key, right=1.5mm of a5] (b5) {RAG: search of policy documents};
-  \node[sw, fill=humanfill, double, right=6mm of b5] (a6) {};
+  \node[key, right=1.5mm of a5] (b5) {RAG: search of\\policy documents};
+  \node[sw, fill=humanfill, double] (a6) at ([xshift=32mm, yshift=-8.5mm]leg) {};
   \node[key, right=1.5mm of a6] (b6) {Person};
-  \node[sw, fill=white, dashed, right=6mm of b6] (a7) {};
-  \node[key, right=1.5mm of a7] (b7) {System of record};
-  \node[stepnum, right=6mm of b7] (a8) {4};
-  \node[key, right=1.5mm of a8] (b8) {Step in Table~\ref{tab:refund-decomp}};
+  \node[stepnum] (a7) at ([xshift=-71mm, yshift=-16mm]leg) {4};
+  \node[key, right=1.5mm of a7] (b7) {Step in Table~\ref{tab:refund-decomp}};
   \begin{scope}[on background layer]
-    \node[draw, gray, rounded corners=2pt, inner sep=2mm, fit=(a1)(b4)(a5)(b8)] {};
+    \node[draw, gray, rounded corners=2pt, inner sep=2mm, fit=(a1)(b1)(b3)(a7)(b7)] {};
   \end{scope}
 \end{scope}
 \end{tikzpicture}
-\caption{A first, informal sketch of Team B's refund design. Only one step is an agent: step~4, drawn with a heavy border inside the shaded box, where the model decides for itself which card lookups to make and in what order. Steps~1 and~8 also use a language model, but each is a single call in a fixed place, so it makes no choices about what happens next. Everything else is plain code, a tool on an MCP server, a document search or a person, as the legend shows. The credit in step~7 is a real action that moves money, and it happens without a person whenever the policy allows it. The numbers match the rows of Table~\ref{tab:refund-decomp}, and Chapter~\ref{ch:toolkit} shows how to write a design like this down as a simple table.}
+\caption{A first, informal sketch of Team B's refund design. The numbered circles refer to the eight steps in Table~\ref{tab:refund-decomp}. Only one step is an agent: step~4, drawn with a heavy border inside the shaded box, where the model decides for itself which card lookups to make and in what order. Steps~1 and~8 also use a language model, but each is a single call in a fixed place, so it makes no choices about what happens next. Everything else is plain code, a tool on an MCP server, a document search or a person, as the legend shows. The credit in step~7 is a real action that moves money, and it happens without a person whenever the policy allows it. Chapter~\ref{ch:toolkit} shows how to write a design like this down as a simple table.}
 \label{fig:refund-sketch}
 \end{figure}
 
@@ -178,7 +164,7 @@ The head of customer operations funded Team B. Table~\ref{tab:two-teams} shows w
 \endhead
 What they built & One agent with fourteen tools, including a credit tool, and a long prompt & A routed workflow with one model step to read requests, an agent that investigates and issues credits within limits, rules in code, cited policy text, and supervisor approval for exceptions \\
 The \$250 approval limit & Written in the prompt, and broken during the demo & Enforced by tested code, and enforced again by the server that issues credits \\
-When the policy changes & Edit the prompt and hope & Update the configuration; every credit cites the policy version \\
+When the policy changes & Edit the prompt and hope & Update the configuration; every reply cites the policy section and version \\
 Cost per case & ``Probably a few cents'' & Estimated in advance \\
 How often it is wrong & Unknown; one wrong \$412 credit in the demo itself & To be measured against today's process \\
 What the sponsor received & An impressive demo & A diagram, a comparison and a one-page plan \\
@@ -188,18 +174,9 @@ Outcome & \cellcolor{coRedBg}Not funded & \cellcolor{coGreenBg}Funded \\
 \end{xltabular}
 \endgroup
 
-\begin{quickcheck}
-Go back to the chief risk officer's three questions. Which part of Team B's presentation answered each one?
-\answer{The first question, about the \$447 credit, was answered by the diagram, which showed that the \$250 limit is enforced by code, that the server which issues credits enforces it again, and that a supervisor approves anything above it. The second, about where the policy comes from, was answered by the document search step, because every credit cites the policy version it followed and a policy change is a configuration update rather than an edit to a prompt. The third, about cost and errors, was answered by the one-page plan, which gave a cost per case and a pilot that would measure wrong credits against the current process, with a daily cap on the total credited while the measurement ran.}
-\end{quickcheck}
+Team A's engineers were at least as skilled as Team B's, and both agents could act on the bank's systems without a person. The difference was that Team B had \emph{designed a solution}. They had decided which actions the agent could take on its own and fenced those actions with code, they had chosen a component for each part of the work on purpose, they had compared their choice with an alternative, and they had tied the whole thing to a business result that someone could check. Team A had \emph{built an agent} and hoped that the business case would follow.
 
-Team A's engineers were at least as skilled as Team B's. Their agent was impressive, and with a few more weeks it might have worked well. Both agents could reason over a customer's request, and both could act on the bank's systems without a person. The difference was that Team B had \emph{designed a solution}. They had decided what the system should do and what it should not do, they had decided which actions the agent could take on its own and fenced those actions with code, they had chosen a component for each part of the work on purpose, they had compared their choice with an alternative, and they had tied the whole thing to a business result that someone could check. Team A had \emph{built an agent} and hoped that the business case would follow.
-
-\begin{youmightask}{Wasn't Team A just unlucky? With two more weeks, their agent might have learned to spot the hotel hold.}
-Two more weeks of building might have taught the agent to check for holds, and it would have produced a better demo. It would not have answered the risk officer's questions, because those questions are not about whether the agent works on Friday afternoon. They ask who enforces the limit, where the knowledge comes from, what each case costs and how anyone will know when a credit is wrong. The hold itself makes the point. The next surprise will be a different one, such as a merchant refund that is already on its way, and only a design that fences the credit tool limits the damage that any surprise can do. Those are design questions, and more building time does not answer them. A team has to decide the answers on purpose and then build to them.
-\end{youmightask}
-
-This book is about doing what Team B did, again and again, for real business problems. If some of the words in the story, such as \textbf{agent}, \textbf{RAG}, \textbf{MCP} or \textbf{tool}, are new to you, that is expected. This chapter explains each of them from the beginning.
+This book is about doing what Team B did, again and again, for real business problems.
 
 \begin{keyidea}
 Building an agent answers the question ``Can we?'' Designing a solution answers three harder questions: ``Should we? How exactly? And is it worth it?'' When the agent can act on its own, a fourth question joins them: ``What may it do without asking?''
@@ -215,11 +192,9 @@ Think of a tool that became easy to use during your career, such as spreadsheets
 
 \subsection{If building is getting cheap, why is designing not?}
 
-A few years ago, it took real engineering effort to make a language model call a function, search a collection of documents, or keep working on a task until it was finished. Today a student can do all three in an afternoon. Open-source frameworks such as Google's Agent Development Kit, LangGraph, the OpenAI Agents SDK and the Claude Agent SDK handle most of the plumbing. Vendors publish sample agents for customer service, data analysis and document processing that can be deployed with a single command, and coding assistants write much of the remaining code.
+A few years ago, it took real engineering effort to make a language model call a function, search a collection of documents, or keep working on a task until it was finished. Today a student can do all three in an afternoon. Open-source \textbf{frameworks}, which are ready-made software kits that handle the routine plumbing of a program, do most of the work; examples include Google's Agent Development Kit, LangGraph, the OpenAI Agents SDK and the Claude Agent SDK. Vendors publish sample agents that can be deployed with a single command, and coding assistants write much of the remaining code.
 
-A \textbf{framework} of this kind is a ready-made software kit that handles the routine plumbing of a program, so that programmers only have to write the parts that are specific to their own problem. An \textbf{SDK}, or software development kit, is a similar kit that a company offers for its own platform. Most of these kits are \textbf{open source}, which means that their code is published and anyone may use and change it for free.
-
-\textbf{When building becomes cheap, the difficult part of the work moves somewhere else.} The hard question is no longer whether we can make the system issue a credit in the core banking system. Team A showed that it can be done in two weeks. The hard questions are about the business.
+\textbf{When building becomes cheap, the difficult part of the work moves somewhere else.} Team A showed in two weeks that a system can issue a credit in core banking. The hard questions are now about the business.
 \begin{itemize}
 \item Which parts of this process should a model decide at all, and which parts must never be left to a model?
 \item Where does the system's knowledge come from, who is allowed to see it, and how does it stay current?
@@ -228,10 +203,10 @@ A \textbf{framework} of this kind is a ready-made software kit that handles the 
 \item Once the system is running, how will we know whether it is working?
 \end{itemize}
 
-These are design questions, and courses and tutorials rarely teach them. Most teaching material covers RAG as a pipeline, agents as a loop and MCP as a protocol, each on its own. Vendor samples rarely answer the design questions either. A sample shows \emph{one} working design, and it seldom says what the alternatives were, why this one was chosen, or whether it would pay off for your business. That is not a criticism of the samples, whose job is to show how a framework works. Your job, as a designer, is different.
+These are design questions, and courses and tutorials rarely teach them. Most teaching material covers RAG as a pipeline, agents as a loop and MCP as a protocol, each on its own. Vendor samples show \emph{one} working design, and they seldom say what the alternatives were, why this one was chosen, or whether it would pay off for your business. That is not a criticism of the samples, whose job is to show how a framework works. Your job, as a designer, is different.
 
 \begin{youmightask}{If coding assistants can write most of the code, why should I learn to build at all?}
-You need to know what is easy and what is hard to build, what a tool call costs and how an agent fails, or your designs will promise things the software cannot deliver. This book therefore asks you to build every design you make. The building is quicker than it used to be, which leaves more of your time for the decisions that the coding assistant cannot make for you.
+If you do not know what is hard to build, what a tool call costs and how an agent fails, your designs will promise things the software cannot deliver. This book therefore asks you to build every design you make.
 \end{youmightask}
 
 \subsection{Which skills close the design gap?}
@@ -258,37 +233,14 @@ We will call the distance between being able to build an agent and being able to
 \end{figure}
 
 \begin{description}[leftmargin=1em,itemsep=3pt]
-  \item[Decomposition.] This skill breaks a business process into steps and decides, for each step, what kind of work it is. Some steps need \textbf{judgment}, which a model can supply. Some need \textbf{knowledge} from company documents, which document search can supply. Some need an \textbf{action} in a company system, which a tool can perform. The rest follow a \textbf{fixed rule}, which ordinary code handles best. Most poor designs go wrong right here. They hand a model a decision that a three-line \texttt{if} statement would make more reliably, or they hard-code a judgment that really needs a model. \emph{How the book builds it:}
-\begin{itemize}
-\item Section~\ref{sec:decompose} walks you through your first decomposition, of Lakeshore's refund process.
-\item Chapter~\ref{ch:business} shows how to map the current process before you break it apart.
-\item Chapter~\ref{ch:toolkit} turns the result into a design table\index{design table}. Every case then opens with a process map\index{current-process map} and asks you to assign a building block to each step, and the five cases in Part~III ask you to do it from a blank page.
-\end{itemize}
-  \item[Boundaries.] This skill decides where one component ends and the next begins, which agent owns which decision, which capabilities the model may use and which are kept away from it, which actions it may take on its own, and where a person must step in. \emph{How the book builds it:}
-\begin{itemize}
-\item You draw boundaries in three places throughout the book. The first is the MCP server, where you decide which tools each agent may see and what limits each tool enforces; Chapter~\ref{ch:case-support} is devoted to tool design, and Chapter~\ref{ch:case-kyc} applies least privilege under strict regulation.
-\item The second is the human checkpoint, which Chapter~\ref{ch:case-invoice} develops as an approval gate\index{approval gate}.
-\item The third is the line between agents, which the capstone in Chapter~\ref{ch:capstone} draws across departments and companies.
-\end{itemize}
-  \item[Trade-offs.] This skill compares two or more designs on the same fixed criteria, such as quality, cost, speed, security and the workload placed on people, and then writes down the decision and what would change it. \emph{How the book builds it:}
-\begin{itemize}
-\item Chapter~\ref{ch:toolkit} gives you the trade-off table\index{trade-off table} and the criteria it uses. In every case you compare at least two alternative designs.
-\item In Part~II the first alternative is always a published Google sample, which you critique before you redesign it. Each case ends with a changed-requirement exercise, in which a new regulation, more traffic or a smaller budget may reverse your decision, so that you practice recording what would change it.
-\end{itemize}
-  \item[Production.] This skill carries a design through testing, deployment, security, monitoring and daily operation. A design that cannot be tested or monitored is not finished. \emph{How the book builds it:}
-\begin{itemize}
-\item Every case ends in a working deployment, built with ADK and deployed on Google Cloud, so you practice this skill in every chapter.
-\item Each case also goes deep on one stage of the production lifecycle in Section~\ref{sec:lifecycle}: evaluation in Chapter~\ref{ch:case-fraud}, state and memory in Chapter~\ref{ch:case-airline}, security in Chapter~\ref{ch:case-kyc}, observability in Chapter~\ref{ch:case-incident}, and operations in Chapter~\ref{ch:capstone}.
-\end{itemize}
-  \item[Business justification.] This skill ties the design to the numbers the business already watches, to the cost of each transaction and each error, to the main risks and to a rollout plan, and then explains all of it to an executive on one page. \emph{How the book builds it:}
-\begin{itemize}
-\item Chapter~\ref{ch:business} teaches the tools: KPIs, unit economics\index{unit economics} such as the cost per resolved case, the cost of errors, and the one-page memo\index{one-page memo}.
-\item Every case then has its own business-case section and ends with a memo to the executive sponsor that includes a rollout plan and go/no-go\index{go/no-go criteria} criteria.
-\item Along the way, each case develops one business skill in depth, such as pricing asymmetric fraud errors in Chapter~\ref{ch:case-fraud}, weighing cost against latency in Chapter~\ref{ch:case-forecast}, and comparing deployment costs in Chapter~\ref{ch:case-loan}.
-\end{itemize}
+  \item[Decomposition.] This skill breaks a business process into steps and decides, for each step, whether it needs \textbf{judgment} (a model), \textbf{knowledge} from company documents (document search), an \textbf{action} in a company system (a tool) or a \textbf{fixed rule} (ordinary code). Most poor designs go wrong right here, because they hand a model a decision that a three-line \texttt{if} statement would make more reliably. Section~\ref{sec:decompose} walks you through a first decomposition, and Chapter~\ref{ch:toolkit} turns the result into a design table\index{design table}.
+  \item[Boundaries.] This skill decides where one component ends and the next begins, which capabilities the model may use, which actions it may take on its own, and where a person must step in. You draw boundaries at the MCP server (Chapter~\ref{ch:case-support}), at the human checkpoint or approval gate\index{approval gate} (Chapter~\ref{ch:case-invoice}), and between agents (Chapter~\ref{ch:capstone}).
+  \item[Trade-offs.] This skill compares two or more designs on the same criteria, such as quality, cost, speed, security and the workload placed on people, and then records the decision and what would change it. Chapter~\ref{ch:toolkit} introduces the trade-off table\index{trade-off table}, and every case ends with a changed requirement that may reverse your decision.
+  \item[Production.] This skill carries a design through testing, deployment, security, monitoring and daily operation. Every case ends in a working deployment, and each case goes deep on one stage of the lifecycle in Section~\ref{sec:lifecycle}.
+  \item[Business justification.] This skill ties the design to the numbers the business already watches, to the cost of each case and each error, and to a rollout plan, and then explains all of it to an executive on one page. Chapter~\ref{ch:business} teaches unit economics\index{unit economics} and the one-page memo\index{one-page memo}, and every case ends with a memo that includes go/no-go criteria\index{go/no-go criteria}.
 \end{description}
 
-Several terms in this list will come back in every case, so it is worth saying now what they mean. \textbf{Least privilege} is the rule that each part of a system gets only the access it needs for its job, and nothing more. An \textbf{approval gate} is a step at which the system stops and waits until a person approves. \textbf{Deployment} puts a system into real use, and \textbf{monitoring} and \textbf{observability} let the team see what the running system is doing and why. A \textbf{KPI}, or key performance indicator, is a number that the business already watches, such as the days a customer waits for a refund. \textbf{Unit economics} describes what it costs, and what it saves, to handle one unit of work, such as one refund request. \textbf{Go/no-go criteria} are conditions, agreed in advance, that decide whether a trial continues or stops. Finally, errors are \textbf{asymmetric} when a mistake in one direction costs far more than a mistake in the other, as when paying out a refund the customer was not owed costs more than taking an extra hour to check it.
+Business terms such as KPI, unit economics and go/no-go criteria are defined in Table~\ref{tab:business-words} at the end of the chapter.
 
 \begin{quickcheck}
 In the Friday demo, the chief risk officer asked, ``What stops the agent from crediting \$447 on its own, when the policy says that a supervisor must approve any credit above \$250?'' Which of the five skills does that question test?
@@ -343,11 +295,7 @@ The first kind is the company's main operational system. In most companies it is
 
 The second kind is the \keyterm{CRM}\index{customer relationship management (CRM)|textbf}, short for customer relationship management system. It holds everything the company knows about its customers, including contacts, past conversations, open requests and complaints. Salesforce is a well-known example. At Lakeshore, every refund request is recorded as a case in the CRM.
 
-Each fact a company keeps should have one official home, called its \keyterm{system of record}\index{system of record|textbf}. If two screens show different balances for the same account, the balance in the system of record is the correct one. A well-designed AI solution reads facts from the system of record and writes its changes back there; it never keeps its own private copy of the truth.
-
-\begin{youmightask}{Wouldn't it be faster for the AI to keep its own copy of each customer's balance and fee history?}
-It would be faster for an hour or so, and then it would be wrong. Card payments post all day, holds appear and expire, and fees are charged overnight, so a private copy starts going out of date the moment it is made. Worse, nobody would know which copy to believe when the two disagreed. Reading from the system of record costs a fraction of a second, while refunding a fee on the strength of yesterday's copy can pay a customer twice or refuse a refund that was owed.
-\end{youmightask}
+Each fact a company keeps should have one official home, called its \keyterm{system of record}\index{system of record|textbf}. If two screens show different balances for the same account, the balance in the system of record is the correct one. A well-designed AI solution reads facts from the system of record and writes its changes back there. It never keeps its own private copy of the truth, because card payments post all day, holds appear and expire, and a copy starts going out of date the moment it is made.
 
 The work that flows through these systems is organized into business processes. A \keyterm{business process}\index{business process|textbf} is the sequence of steps that people and systems follow to get a piece of work done, such as refunding a fee, paying a supplier or opening a bank account. Every case in this book redesigns one business process.
 
@@ -402,18 +350,13 @@ If software is going to help the servicing team, it must be able to ask the card
 \label{fig:api}
 \end{figure}
 
-A \keyterm{server}\index{server|textbf} is a program, usually running on a computer in a data center, that waits for requests and answers them; the word also refers to the computer it runs on. The menu of requests that a system will accept from other programs is called its \keyterm{API}\index{application programming interface (API)|textbf}, short for application programming interface. A restaurant is a good comparison. You do not walk into the kitchen. You order from the menu, the waiter carries your order to the kitchen, and your food comes back. The API is the menu, and the connection between the programs is the waiter. A program sends a \textbf{request}\index{request and response} to an API and receives a \textbf{response}, and this pair is the basic unit of conversation between programs. Some requests only read information, such as a balance. Others change it, such as a request to post a credit, and those are the requests a designer watches most closely.
+A \keyterm{server}\index{server|textbf} is a program, usually running on a computer in a data center, that waits for requests and answers them. The menu of requests that a system will accept from other programs is called its \keyterm{API}\index{application programming interface (API)|textbf}, short for application programming interface. In a restaurant you do not walk into the kitchen; you order from the menu. The API is the menu, and the system behind it is the kitchen. A program sends a \textbf{request}\index{request and response} to an API and receives a \textbf{response}, and this pair is the basic unit of conversation between programs. Some requests only read information, such as a balance. Others change it, such as a request to post a credit, and those are the requests a designer watches most closely.
 
-Requests and responses are usually written in \keyterm{JSON}\index{JSON|textbf}, a simple text format of labels and values such as \texttt{\{"account": "A-20931", "available\_balance": 1250.40\}}. JSON is meant to be readable by people as well as by programs, and you will see it in some of the book's examples.
+Requests and responses are usually written in \keyterm{JSON}\index{JSON|textbf}, a simple text format of labels and values such as \texttt{\{"account": "A-20931", "available\_balance": 1250.40\}}.
 
-Most of the servers in this book run in \keyterm{the cloud}\index{cloud|textbf}, which simply means computers in someone else's data center that a company rents by the hour or by the request. This book's labs run on Google Cloud. To \keyterm{deploy}\index{deploy|textbf} a program is to install it on such a server, so that other people and programs can use it rather than only running it on your own laptop.
+Most of the servers in this book run in \keyterm{the cloud}\index{cloud|textbf}, which means computers in someone else's data center that a company rents by the hour or by the request. To \keyterm{deploy}\index{deploy|textbf} a program is to install it on such a server so that other people and programs can use it.
 
-Two more ideas keep these connections safe. Every program that connects to a company system does so under an account, just as a person does, and the account's \keyterm{permissions}\index{permissions|textbf} decide what it may read and what it may change. A basic rule of good design, called \textbf{least privilege}, says that every account should have only the permissions it needs for its job. A program that answers balance questions, for example, has no business holding permission to post credits. Finally, a \keyterm{log}\index{log|textbf} is a running record, kept by a system, of what happened and when: who asked for what, what was changed and what went wrong. Logs are how a company later checks what its software actually did, and for a bank they are also what an auditor or a regulator asks to see.
-
-\begin{quickcheck}
-In the restaurant comparison, what plays the part of the menu, the waiter and the kitchen when Lakeshore's refund assistant asks the card platform about the two Bayside Inn entries?
-\answer{The card platform's API is the menu, because it lists the requests the platform will accept. The connection that carries the request and brings back the JSON response is the waiter. The card platform itself, with its database of card payments and holds, is the kitchen, which the refund assistant never enters.}
-\end{quickcheck}
+Two more ideas keep these connections safe. Every program that connects to a company system does so under an account, and the account's \keyterm{permissions}\index{permissions|textbf} decide what it may read and what it may change. The rule of \textbf{least privilege} says that every account should have only the permissions it needs for its job, so a program that answers balance questions has no business holding permission to post credits. A \keyterm{log}\index{log|textbf} is a running record of who asked for what, what was changed and what went wrong, and for a bank it is also what an auditor or a regulator asks to see.
 
 \begin{keyidea}
 Most business work is about finding the right information in the right system, applying the company's rules to it, and recording the result. An AI solution helps only if it fits into this picture of systems, rules and people.
@@ -431,7 +374,7 @@ Every technology in this book is built around a \keyterm{large language model}\i
 
 Two facts about how a model works matter for everything that follows. The first is that a model has \textbf{no memory} between requests. Each time a program sends it a prompt, the model starts fresh, and the only information it has, beyond what it learned during training, is the text in that prompt. The space available for the prompt is called the \keyterm{context window}\index{context window|textbf}. It is large, often hundreds of pages, but it is not unlimited, and every page placed in it costs time and money. The second fact is that a model's output is produced by probability, not by rules. A model that follows an instruction correctly ninety-nine times may still break it the hundredth time, especially if the input is unusual or written to mislead it.
 
-A few more words describe how programs use a model. Each request sent to a model, together with the response it returns, is called a \textbf{model call}, and each call costs a small amount of money and takes a second or more. Models read and write text in small pieces called \keyterm{tokens}\index{token|textbf}, each roughly three-quarters of a word, and model providers charge by the number of tokens that go in and come out, so a longer prompt costs more. Finally, the part of the prompt that tells the model its role and its rules is often called the \textbf{instruction} or the \textbf{system prompt}. The rest of the prompt carries the request and any information we add to it.
+Each request sent to a model, together with its response, is called a \textbf{model call}, and each call costs a small amount of money and takes a second or more. Providers charge by the number of \keyterm{tokens}\index{token|textbf} that go in and come out, where a token is roughly three-quarters of a word. The part of the prompt that tells the model its role and its rules is called the \textbf{instruction} or \textbf{system prompt}.
 
 These two facts explain why a language model on its own is not enough for business work. Imagine giving the Bayside Inn message to a model with no help at all. Three things would go wrong.
 
@@ -445,13 +388,13 @@ Second, the model \emph{cannot act}. It produces text and nothing else. It canno
 
 Third, the model \emph{cannot guarantee a rule or a calculation}. If its instructions say that credits above \$250 need a supervisor, it will usually respect that, but ``usually'' is not good enough for a rule that protects the bank's money. Arithmetic on the amount of a credit has the same problem.
 
-How did your guesses from the start of this section compare? Most readers expect the chatbot to read the message well, and it does: it will usually pick out the hotel, the two amounts, the fee and what the customer wants without trouble. The surprises are the other three. The chatbot cannot tell that one of the two entries is a hold, because it has never seen the account. It may promise a refund that it has no way to make, or even claim to have made one. And if the customer writes persuasively enough, it may agree that all \$447 should come back.
+How did your guesses compare? The chatbot will usually read the message well, picking out the hotel, the amounts, the fee and what the customer wants. But it cannot tell that one entry is a hold, it may claim to have made a refund it cannot make, and a persuasive customer may talk it into returning all \$447.
 
 \begin{youmightask}{Won't the next, bigger model simply fix these problems?}
-Newer models hallucinate less and follow instructions better, and they will keep improving. None of that changes the three facts above. A model that has never seen this customer's account still cannot know that the second \$412 entry is a hold, a model that only writes text still cannot post a credit to core banking, and a model that works by probability can still break the \$250 rule on the thousandth try. Good designs therefore improve when a better model arrives, but they do not depend on one arriving.
+Newer models hallucinate less and follow instructions better, but a model that has never seen this account still cannot know that the second \$412 entry is a hold, a model that only writes text still cannot post a credit, and a model that works by probability can still break the \$250 rule on the thousandth try. Good designs improve when a better model arrives, but they do not depend on one arriving.
 \end{youmightask}
 
-Each of these gaps has a standard remedy, and together the remedies make up the building blocks of this book (Figure~\ref{fig:llm-gaps}). Missing knowledge is supplied by \textbf{retrieval-augmented generation}, which searches the company's documents and places the relevant passages in the prompt. The inability to act is solved by giving the model \textbf{tools} it can ask to use, inside a loop that lets it take one step after another; a model working this way is called an \textbf{agent}. The many company systems an agent must reach are connected through a common standard, the \textbf{Model Context Protocol}. Rules and calculations are taken away from the model altogether and given to \textbf{plain code}, which is exact. Section~\ref{sec:blocks} explains each remedy in turn.
+Each of these gaps has a standard remedy, and together the remedies make up the building blocks of this book (Figure~\ref{fig:llm-gaps}). \textbf{Retrieval-augmented generation} supplies missing knowledge, \textbf{tools} used inside a loop let the model act (a model working this way is an \textbf{agent}), the \textbf{Model Context Protocol} connects agents to the company's many systems, and \textbf{plain code} takes over rules and calculations. Section~\ref{sec:blocks} explains each in turn.
 
 \begin{figure}[htbp]
 \centering
@@ -539,7 +482,7 @@ The word \textbf{agent} is used loosely. Marketing material calls nearly any sys
 An \keyterm{agent}\index{agent|textbf}, in this book, is a software component in which a language model chooses, while the program runs, which action to take next---which tool to use, with what inputs, or whether to stop---based on the goal it was given and the results of its earlier actions.
 \end{definition}
 
-A system can contain a language model without being an agent in this sense. A program that always searches for five documents and then asks a model to summarize them uses a model, but the programmer fixed the steps. Anthropic's engineering guidance draws the same line between \textbf{workflows}\index{workflow|textbf}, in which code guides the model along predefined paths, and \textbf{agents}, in which the model directs its own process and its use of tools, and it recommends starting with the simplest option that works. We take the same stance and turn it into a rule later in this section.
+A system can contain a language model without being an agent in this sense. A program that always searches for five documents and then asks a model to summarize them uses a model, but the programmer fixed the steps, so it is a \textbf{workflow}\index{workflow|textbf}. Anthropic's engineering guidance draws the same line between workflows and agents and recommends starting with the simplest option that works \citep{anthropic2024effective}.
 
 Between a program with no model at all and a group of cooperating agents lies a range of options.\index{autonomy spectrum|textbf} Table~\ref{tab:autonomy} lays out six of them, from the least autonomous to the most. The levels are not a ranking of quality. Each step up the table buys flexibility, and pays for it with higher cost, slower responses, less predictable behavior and harder testing.
 
@@ -570,21 +513,16 @@ Two observations follow from the table.
 First, \emph{a real solution mixes levels}. Lakeshore's refund system, as Team B designed it, is mostly a routed workflow. Inside that workflow there is a single model call to read the request, there are plain rules for the \$250 limit and the one-refund-a-year rule, and a tool-using agent is reserved for the requests whose path cannot be fixed in advance, such as a disputed card charge that might be a duplicate, a hold or a charge the merchant has already reversed. That agent may issue a credit on its own, but only within limits that code sets. Asking whether the whole system is an agent is less useful than asking the question about each step.
 
 \begin{youmightask}{Isn't a fixed workflow just old-fashioned automation with a model bolted on?}
-In a sense it is, and that is a compliment. Old-fashioned automation is predictable, cheap and easy to test, and those are exactly the qualities a business wants from most of its steps, above all the steps that move money. What the model adds is the ability to handle the one or two steps that automation could never do, such as reading an angry chat message or working out whether a charge is really a duplicate. A design that keeps the predictable parts predictable and uses the model only where judgment is needed gets the best of both.
+In a sense it is, and that is a compliment. Old-fashioned automation is predictable, cheap and easy to test, which is exactly what a business wants from most steps, above all the steps that move money. The model handles the one or two steps that automation never could, such as reading an angry chat message.
 \end{youmightask}
 
 Second, \emph{autonomy should be earned}. We will use the following principle in every case.
-
-\begin{quickcheck}
-A program always searches for five documents and then asks a model to summarize them. Is it an agent? Where does it sit in Table~\ref{tab:autonomy}?
-\answer{It is not an agent, because the programmer fixed the steps in advance and the model never chooses what to do next. It is a fixed workflow at Level~2, with one model step inside it.}
-\end{quickcheck}
 
 \begin{principle}[Least sufficient autonomy]\index{least sufficient autonomy|textbf}
 For each step in a process, choose the lowest level of autonomy that meets the step's quality target. Move a step to a higher level only when you can name the requirement that the lower level fails to meet, and only when you can test the higher level.
 \end{principle}
 
-The principle is not a prejudice against agents. Some steps genuinely need one. The inputs may vary too much to list every path in advance, the number of steps may not be known until the work is under way, or a fixed workflow that handled every case might cost more to build and maintain than an agent that works out each case for itself. Chapter~\ref{ch:business} shows how to put numbers on that comparison. \textbf{The principle simply places the burden of proof on the higher level, because the higher level is harder to test, harder to audit and usually more expensive to run.} When the step can change a system of record, as a credit does, the burden is heavier still, because a mistake is no longer a wrong answer that a person might catch but an action that has already happened.
+The principle is not a prejudice against agents. Some steps genuinely need one, because the inputs vary too much to list every path in advance or the number of steps is not known until the work is under way. \textbf{The principle simply places the burden of proof on the higher level, because the higher level is harder to test, harder to audit and usually more expensive to run.} When the step can change a system of record, as a credit does, the burden is heavier still, because a mistake is no longer a wrong answer that a person might catch but an action that has already happened.
 
 \begin{quickcheck}
 Apply the principle to two steps at Lakeshore. Step one checks every proposed credit against the \$250 limit. Step two works out whether a disputed card charge is a true duplicate, a hold or a charge the merchant has already reversed, which may take two lookups or six. What is the least sufficient level for each step?
