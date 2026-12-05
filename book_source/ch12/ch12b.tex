@@ -1,121 +1,91 @@
 % ======================================================================
-% Chapter 12 -- Part B: build, deploy (choosing the target), evaluate,
-% business case, end matter
+% Chapter 12 -- Part B: build, deploy, evaluate, business case, end matter
 % ======================================================================
 
 \section{Build: How Do We Make It?}
-\label{sec:loan-build}
+\label{sec:fc-build}
 
-\subsection{Numbers from tools, words from models}
+\subsection{The forecast server}
 
-The rule Team B's refund design followed in Chapter~\ref{ch:blocks}---the model writes the words, code supplies the numbers---matters even more in a credit memo, which may contain several hundred figures. Section agents are instructed to obtain every figure from the calculation server and to write it as a reference, for example \texttt{\{calc:dscr\_fy2025\}}, which the rendering step replaces with the value and its source. The numbers-trace guardrail\index{guardrail} then checks the rendered memo: every number in the text must match a value returned by the calculation server for this deal, or appear verbatim in a cited document. A number that matches neither blocks the draft.
+The forecast MCP server is owned by supply-chain analytics and exposes three read-only tools to the exception agent:
+\begin{itemize}[itemsep=1pt]
+  \item \texttt{get\_forecast(store, product, horizon\_days)} returns the stored quantile forecast from the nightly batch (the 10th to 90th percentiles by day), the model version and the time it was produced. It never runs a model.
+  \item \texttt{what\_if(store, product, promotion\_id)} reruns the model for one series with the promotion's discount and display as covariates, and returns the changed quantiles. It is the only tool that triggers inference, and the server counts its calls per night.
+  \item \texttt{similar\_items(store, product, k)} returns up to five products with similar sales patterns and their history around comparable events, which is how the agent reasons about new products with little history.
+\end{itemize}
+The nightly batch itself is not an agent or an MCP\index{Model Context Protocol (MCP)} tool; it is a scheduled job---a pipeline step in code---that reads the day's sales, runs the model over all series in large batches on accelerators, and writes the forecast store. Separating the batch from the serving tools is what keeps the agent's tools fast and its costs bounded.
 
-\begin{keyidea}
-The model writes the words; tools supply the numbers; a guardrail checks that every number came from a tool.
-\end{keyidea}
+\subsection{The exception agent}
 
-\subsection{Long-running work}
+The exception agent receives one flagged series at a time with its flag reason and the computed order. Its instruction asks for four things: what is different about this series tonight, what evidence supports an adjustment, a proposed order, and a one-sentence rationale a planner can check in ten seconds. It has ten tool calls per series and no write tools. Its proposal passes a bounds guardrail\index{guardrail} in code (the adjusted order must be within $\pm$40\% of the computed order and within shelf capacity) and lands in the planner's queue sorted by the money at stake: the difference in expected profit between the computed and the proposed order, estimated from the forecast quantiles.
 
-Generating a full draft takes ten to twenty minutes: dozens of retrievals, tens of calculations, six section agents and up to two critic rounds. Nobody waits for that in a chat window. The workflow is started when the analyst confirms the spread, runs in the background, records progress per section in the case, and notifies the analyst when the draft is ready. A failure in one section is retried or marked for the analyst; it does not discard the others. This long-running, resumable shape is one of the main inputs to the deployment decision below.
+\subsection{The order calculation}
 
-\subsection{Bounded reflection}
-
-The critic agent checks the draft against a checklist derived from the credit policy: does the financial section address each year presented, each covenant, the borrower's largest customers and suppliers; does the risk section pair each risk with a mitigant; is collateral described with its valuation date. It returns specific gaps, each tied to a checklist item, and section agents revise at most twice. The checklist is the critic's instruction and its evaluation rubric at once, which keeps the reflection loop from drifting into general polishing. Gaps remaining after two rounds are listed at the top of the draft for the analyst.
+The newsvendor rule (Equation~\eqref{eq:newsvendor}) is implemented in the replenishment system as a function of each product's price, cost and salvage value, read from the merchandising system nightly. For products with longer shelf life, the rule generalizes to multi-period inventory policies; the replenishment team uses its existing safety-stock logic for those and the newsvendor rule for items with a shelf life of three days or less.
 
 % ----------------------------------------------------------------------
-\section{Deploy: Where Should Each Part Run?}
-\label{sec:loan-deploy}
+\section{Deploy: How Do We Run It Safely?}
+\label{sec:fc-deploy}
 
-The technical focus of this case is the deployment decision deferred since Chapter~\ref{ch:blocks}. Table~\ref{tab:loan-targets} compares the three targets on the criteria that matter for this workload.
+\paragraph{Batch on accelerators, serving on Cloud Run.} The nightly batch runs as a scheduled job on accelerator-equipped compute sized to finish in under an hour; the forecast server and the agent run on Cloud Run. Model weights are pinned by version and stored in Artifact Registry, so that the batch uses exactly the validated model.
 
-\begingroup
-\small
-\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
-\caption{Deployment targets for Summit's memo workflow.}\label{tab:loan-targets}\\
-\toprule
-\rowcolor{coHead} Criterion & Agent Runtime & Cloud Run & GKE \\
-\midrule
-\endfirsthead
-\toprule
-\rowcolor{coHead} Criterion & Agent Runtime & Cloud Run & GKE \\
-\midrule
-\endhead
-Long-running, resumable runs & Built for long-running agents with managed sessions & Jobs suit batch steps; services need external state for long runs & Full control; team builds it \\
-Sessions and memory & Managed & Team provides a store & Team provides a store \\
-Network isolation and private access to core systems & Supported in the bank's perimeter (to verify with security) & Supported & Most flexible \\
-Operations effort & Lowest & Low & Highest \\
-Fit for MCP servers & Not its purpose & Natural fit & Possible \\
-Portability & Platform-specific runtime & Any container & Any container \\
-\bottomrule
-\end{xltabular}
-\endgroup
+\paragraph{The nightly timeline as an SLO.} Each stage has a deadline: sales data closed by 10:00~p.m., batch complete by 11:30~p.m., orders computed by midnight, exceptions investigated by 1:00~a.m., planner review by 3:00~a.m., submission by 4:00~a.m. Monitoring alerts on any stage that misses its deadline, and every stage has a fallback: if the batch fails, yesterday's forecasts shifted by one day are used; if the agent fails, exceptions go to planners unannotated; if planners do not act, computed orders are submitted.
 
-No single target is best for every component, and the decision reflects that:
-\begin{itemize}[itemsep=1pt]
-  \item The \textbf{agents}---planner, section agents, critic---run on \textbf{Agent Runtime}, whose managed sessions and support for long-running work fit the drafting workflow and minimize operations effort, the largest cost in Listing~\ref{lst:tco}.
-  \item The \textbf{MCP servers}---calculation, document retrieval---run on \textbf{Cloud Run}, owned by their teams, stateless, and portable.
-  \item The \textbf{spreading batch} runs as a \textbf{Cloud Run job} triggered when documents arrive.
-  \item \textbf{GKE} is not used. It would be the right choice if the bank already ran a large Kubernetes platform with a team to operate it, or needed hardware or networking that the managed services cannot provide.
-\end{itemize}
-
-Portability is addressed at the boundaries rather than by choosing the most portable runtime for everything: the agents' tools are MCP servers in containers, and the agents themselves are ADK code that can be redeployed to Cloud Run if needed. The bank accepts some platform dependence for the agents in exchange for lower operations cost, and keeps its business logic---the calculations, the templates, the policy checklist---in components it can move.
-
-\begin{principle}[Choose targets per component]
-Different components of one solution have different shapes. Choose each component's runtime by its shape---long-running agent, stateless tool, batch job---and keep business logic in the components that are easiest to move.
-\end{principle}
+\paragraph{Cost controls.} The batch has a fixed size; the variable costs are \texttt{what\_if} calls and agent model calls. Both are budgeted per night, and the agent stops investigating new series when the budget is reached, leaving the rest to planners unannotated.
 
 % ----------------------------------------------------------------------
 \section{Evaluate: How Do We Know It Works?}
-\label{sec:loan-evaluate}
+\label{sec:fc-evaluate}
 
-A credit memo is judged by the people who rely on it. The evaluation uses 50 recent approved deals: for each, the workflow design drafts a memo from the same documents the analyst had, and the result is compared with the memo actually approved.
-\begin{itemize}[itemsep=1pt]
-  \item \textbf{Number accuracy}: every figure in the draft checked against the approved memo's figures and the spreads. Threshold: 100\% traceable, zero wrong after the guardrail.
-  \item \textbf{Citation precision}: on a sample of 400 claims, the share whose citation supports the claim. Threshold: 98\%.
-  \item \textbf{Completeness}: the policy checklist applied to the draft by a credit officer. Threshold: at least 90\% of items addressed before the analyst edits.
-  \item \textbf{Usefulness}: three credit officers rate each draft section on a four-point scale (``usable as is'', ``minor edits'', ``major edits'', ``rewrite''), blind to whether they are reading a draft or the approved memo's section. The share of ``usable'' or ``minor'' is the main quality measure.
-  \item \emph{Time}: in the pilot, analyst hours per memo, measured from the case system.
-\end{itemize}
-\begin{quickcheck}
-Why are the credit officers not told whether they are reading a generated draft or the approved memo?
-\answer{Because knowing the source changes the rating. People are harsher on a machine's draft, or kinder to it, depending on what they expect; a blind rating measures the text.}
-\end{quickcheck}
+\subsection{A baseline must be beaten}
 
-The evaluation set is kept for regression: every change to a model, instruction, template or checklist reruns the 50 deals before release, and model risk management receives the results as part of its ongoing validation.
+\begin{watchout}[Watch out: benchmarks are not your products]
+Foundation models for time series are new and improving fast, and published benchmarks do not tell you how a model will do on your products.
+\end{watchout} Greenleaf therefore runs a \keyterm{backtest}\index{backtest|textbf}: for each of the last 52 weeks, it forecasts as if it were that week, using only data available then, and compares the forecasts with what actually sold. Three forecasters are compared: today's moving average, the statistical design's models, and the foundation-model design's foundation model.
+
+Metrics are chosen for the decision the forecast drives. Because orders use quantiles, the main metric is the \textbf{pinball loss} at each product's critical ratio, which measures the quality of exactly the quantile that will be ordered. Supporting metrics are a scaled error such as MASE for comparability across products, and, most directly, the \emph{simulated waste and availability} that would have resulted from ordering with each forecaster through the newsvendor rule. The decision rule, written before the backtest is run: the foundation model is adopted if it improves simulated profit on fresh items by at least 2\% over the statistical design's models, with no product category worse by more than 1\%.
+
+\subsection{Exceptions and the agent}
+
+The exception agent is evaluated on last year's flagged series: for each, would its proposed adjustment have improved the outcome compared with the computed order? The metric is the share of adjustments that moved the order in the right direction, weighted by money, and the profit gained or lost in total. Planners' approvals and edits during the pilot provide a second measure: an agent whose proposals are mostly edited is not saving much planner time.
+
+\subsection{Monitoring for drift}
+
+Forecast quality is monitored weekly by category with the same pinball loss, against the backtest's level, and with a simple check that each night's forecast distribution is not wildly different from the previous night's for the same series. A systematic error (\risk{Systematic error})---for example, a data feed that drops a store's sales---shows up first as a sudden shift in many series at once; the batch stage refuses to publish forecasts that move more than a set share of series beyond a threshold, and alerts the analytics team instead.
 
 % ----------------------------------------------------------------------
 \section{Business Case: Is It Worth It?}
-\label{sec:loan-business}
+\label{sec:fc-business}
 
-Two days saved on each of 1{,}400 new-loan memos, and about a day on each of 3{,}000 annual reviews, frees roughly 5{,}800 analyst days a year---more than half of the analyst team's capacity. Summit plans to use it to grow lending without growing the team and to shorten decision times from twelve days to five, which relationship managers expect to win deals they currently lose to faster lenders. Against a three-year TCO of about \$1.3 million, the case is strong even if only a fraction of the freed time is redeployed.
+Greenleaf's fresh sales are about \$310 million a year. Cutting waste from 6.8\% to 4.5\% of fresh sales removes about \$7 million a year of waste at retail value, roughly \$4.6 million at cost; raising availability from 92.5\% to 96\% recovers sales that, at fresh margins, are worth a few million dollars more. The ordering rule alone, applied to better forecasts, produces most of this; the exception agent's main contribution is planner time and better handling of promotions and holidays, where the largest single-day errors occur. Run costs, including the batch, the agent and engineering, are a few hundred thousand dollars a year.
 
-The rollout follows the build in phases: spreading and calculation first (useful on their own, and the gate for the build-or-buy condition); drafting for annual reviews next, where formats are stable and risk is lower; new-loan memos last.
+The pilot runs in 10 stores for eight weeks, with 10 matched stores as the comparison, and starts only after the backtest decision. Go if fresh waste falls by at least 1.5 percentage points with availability no lower than in the comparison stores, every nightly deadline is met, and planners accept at least 60\% of the agent's proposals with no or minor edits.
 
 \begin{tcolorbox}[colback=white, colframe=black!60, boxrule=0.6pt, arc=1pt, left=10pt, right=10pt, top=8pt, bottom=8pt, fontupper=\small]
-\textbf{To:} Chief Credit Officer \hfill \textbf{From:} Credit Memo Design Team\\
-\textbf{Re:} Credit decisions in five days, not twelve --- build in phases, with a vendor checkpoint
+\textbf{To:} Supply-Chain Director \hfill \textbf{From:} Forecasting Design Team\\
+\textbf{Re:} Less fresh waste and fuller shelves --- request to backtest and pilot
 
 \smallskip\hrule\smallskip
 
-\textbf{Recommendation.} Build the memo workflow in three phases; three-year cost about \$1.3 million.
+\textbf{Recommendation.} Approve a 52-week backtest of three forecasting methods, followed by an eight-week pilot in 10 stores using the winner.
 
-\textbf{The problem.} A new-loan memo takes three and a half analyst days, most of it re-keying statements and computing ratios. Decisions take twelve days; we lose deals to faster lenders.
+\textbf{The problem.} We throw away 6.8\% of fresh sales and are out of stock on fresh items 7.5\% of the time. Planners spend most of their day overriding orders.
 
-\textbf{What changes.} Statements are spread automatically and confirmed by the analyst. Ratios and covenant tests are computed by our own systems. A complete first draft of every section, with a source for every statement, is ready when the analyst begins. Analysts and credit officers make every rating and decision.
+\textbf{What changes.} Every product in every store gets a forecast of the range of likely demand each night. Orders are set by each product's economics: for items that spoil, slightly below expected demand. A system investigates the few products where something unusual is happening---promotions, holidays, weather, new lines---and proposes adjustments that planners approve.
 
-\textbf{Why build.} At our volume, building costs less over three years than the vendor platforms we reviewed, keeps borrower data and our credit logic in our control, and avoids per-memo fees that grow with volume. If the first phase overruns by more than 30\%, we will reopen the vendor option before continuing.
+\textbf{Value.} Reaching our waste target removes about \$4.6 million a year of waste at cost, with further gains from fewer empty shelves; nightly computing costs are small.
 
-\textbf{What we need.} Credit administration's ownership of templates and the policy checklist; model risk management's validation plan; three credit officers' time for the blind evaluation.
+\textbf{Safeguards.} Any adjustment is limited to 40\% of the calculated order. Every stage has a fallback, and orders always reach suppliers on time. The new forecasting model is used only if it beats our best simpler alternative on a year of our own data.
 \end{tcolorbox}
 
 % ----------------------------------------------------------------------
 \section{Changed Requirement: What If the World Changes?}
-\label{sec:loan-changed}
+\label{sec:fc-changed}
 
 \begin{enumerate}[itemsep=3pt]
-  \item \textbf{A vendor price cut.} The leading vendor halves its per-memo fee and offers on-premises model hosting. Rerun Listing~\ref{lst:tco}. Does the decision change, and what non-cost criteria still matter?
-  \item \textbf{Small-business loans.} Summit extends the system to loans under \$1 million, raising volume to 15{,}000 memos a year with shorter memos. What changes in the design, the deployment and the evaluation?
-  \item \textbf{A merger.} Summit merges with a bank that runs everything on GKE with a strong platform team. Does the deployment decision change?
+  \item \textbf{Intraday reordering.} Greenleaf adds a second, midday delivery for fresh items in its 20 busiest stores. Should forecasting move from batch to on-demand for those stores? Recompute the cost and latency budget.
+  \item \textbf{Ten times the series.} An acquisition takes Greenleaf to 400 stores and 12{,}000 products. Which costs scale linearly, which do not, and does the exception share need to change?
+  \item \textbf{No accelerators.} Accelerator capacity is unavailable in Greenleaf's region for three months. What do you do on the first night, and for the three months?
 \end{enumerate}
 
 % ----------------------------------------------------------------------
@@ -123,48 +93,55 @@ The rollout follows the build in phases: spreading and calculation first (useful
 \addcontentsline{toc}{section}{Chapter Summary}
 
 \begin{itemize}[itemsep=2pt]
-  \item Build versus buy is decided on total cost of ownership over the system's life, including operations staff and exit costs, and on control, data and flexibility.
-  \item People who operate a system usually dominate its cost; per-unit fees scale against growth; the build's estimate is its main risk.
-  \item In document generation, numbers come from tools, claims carry citations, and a guardrail checks both.
-  \item Reflection works best with an explicit checklist that is both the critic's instruction and its rubric, and a hard round limit.
-  \item Choose deployment targets per component by shape; keep business logic in portable components.
-  \item Evaluate professional documents blind, with the professionals who rely on them, and keep the set for regression.
+  \item Batch the predictable and reserve agents for the exceptional: forecasting every series costs about a dollar a night; reviewing every series with an agent would cost millions a year and miss the deadline.
+  \item Serve stored results through MCP tools; run inference on demand only for bounded what-if questions.
+  \item For perishables, order the quantile at the critical ratio, not the mean; this needs probabilistic forecasts.
+  \item A new forecasting model must beat a simple baseline on the company's own backtest, with the decision rule written in advance.
+  \item Treat a nightly pipeline's timeline as an SLO with a fallback at every stage.
 \end{itemize}
 
 \section*{Review Questions}
 \addcontentsline{toc}{section}{Review Questions}
 
 \begin{enumerate}[itemsep=2pt]
-  \item Why is GKE the most expensive build option in Listing~\ref{lst:tco}, and when would it not be?
-  \item At what volume does the vendor become the most expensive option, and why?
-  \item How does the numbers-trace guardrail work, and what does it block?
-  \item Why is the critic's checklist both its instruction and its rubric?
-  \item Why does the decision split components across Agent Runtime and Cloud Run?
-  \item Why is the usefulness rating done blind?
+  \item Why is the optimal order for the item in Listing~\ref{lst:replenish} below median demand?
+  \item Why does the newsvendor rule require a probabilistic forecast?
+  \item Why does \texttt{get\_forecast} read stored results while \texttt{what\_if} runs the model?
+  \item Explain why an agent reviewing every series is infeasible on both cost and latency.
+  \item What is pinball loss, and why is it the right main metric here?
+  \item What fallback applies at each stage of the nightly timeline?
 \end{enumerate}
 
 \section*{Exercises}
 \addcontentsline{toc}{section}{Exercises}
 
 \begin{enumerate}[itemsep=2pt]
-  \item \textbf{(Design)} Write the component cards for the planner and the critic.
-  \item \textbf{(Design)} Write the vendor design as a design table, including the bank's integrations with the vendor, and mark where each of the four risks sits.
-  \item \textbf{(Build)} Add uncertainty to \texttt{tco.py}: draw the build cost from a distribution skewed toward overruns and report the probability that the vendor is cheaper.
-  \item \textbf{(Build)} Implement the numbers-trace guardrail for a rendered memo and the calculation server's output, with tests for rounding and units.
+  \item \textbf{(Design)} Write the statistical design, with the exception agent added, as a design table, and compare it with the foundation-model design on the trade-off table.
+  \item \textbf{(Design)} Write the component card for the exception agent, including its budget behavior.
+  \item \textbf{(Build)} In \texttt{replenish.py}, vary the salvage value from \$0 to \$2.40 and plot the critical ratio and the profit gap between ordering the mean and the quantile.
+  \item \textbf{(Build)} Add a forecast that is biased 15\% high and show its effect on waste and profit under the newsvendor rule.
 \end{enumerate}
 
-\section*{Lab~\thechapter: Decide Where It Runs}
-\addcontentsline{toc}{section}{Lab~\thechapter: Decide Where It Runs}
+\section*{Lab~\thechapter: Beat the Baseline}
+\addcontentsline{toc}{section}{Lab~\thechapter: Beat the Baseline}
 
-\paragraph{Goal.} Deploy the drafting workflow's agents to Agent Runtime and its calculation server to Cloud Run, measure what each costs to run, and replace the planning figures in the TCO model.
+\paragraph{Goal.} Backtest a time-series foundation model against statistical baselines on synthetic grocery data, and serve the winner through an MCP server.
 
 \paragraph{Steps.}
 \begin{enumerate}[itemsep=2pt]
-  \item In \texttt{ch12/}, load the synthetic deal files and spreads for 10 deals.
-  \item Deploy the calculation server to Cloud Run and the agents with \code{adk deploy agent_engine}.
-  \item Generate drafts for the 10 deals. Record run time, model calls, tokens and cost per memo.
-  \item Run the numbers-trace guardrail and the checklist critic; report gaps.
-  \item Update \texttt{tco.py} with your measured per-memo cost and rerun.
+  \item In \texttt{ch12/}, load two years of synthetic daily sales for 2{,}000 store--product series, with promotions and holidays.
+  \item Run a rolling-origin backtest over the last 26 weeks for a moving average, a seasonal exponential-smoothing model and the pinned foundation model. Report pinball loss at each product's critical ratio and simulated profit.
+  \item Apply the decision rule written in Section~\ref{sec:fc-evaluate}.
+  \item Write the winning forecasts to a store and serve them through \texttt{get\_forecast}; implement \texttt{what\_if} for the foundation model.
+  \item Measure batch throughput on your hardware and replace the assumed numbers in \texttt{replenish.py}.
 \end{enumerate}
 
-\paragraph{Deliverable.} A one-page deployment decision record with your measurements and the updated TCO table.
+\paragraph{Deliverable.} The backtest table, the decision, and the corrected compute budget.
+
+\section*{Further Reading}
+\addcontentsline{toc}{section}{Further Reading}
+
+\begin{itemize}[itemsep=2pt]
+  \item \citet{silver2017inventory} covers the newsvendor problem and the multi-period policies used for longer-life products.
+  \item \citet{ansari2024chronos} and \citet{das2024timesfm} describe two influential time-series foundation models; read their evaluation sections with this chapter's backtest discipline in mind.
+\end{itemize}

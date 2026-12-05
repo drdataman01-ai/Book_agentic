@@ -1,178 +1,209 @@
 % ======================================================================
-% Chapter 4 -- Case: Company Policy and Knowledge Assistant
+% Chapter 4 -- The Business of AI Solutions
 % Designing Agentic AI Solutions, Chris Kuo
-% Part A: case at a glance; business brief; stakeholders, KPIs, value
+% Part A: process maps, stakeholders, KPIs
 % ======================================================================
 
-\chapter{Case: A Company Policy Assistant}
-\label{ch:case-policy}
-
-\begin{caseglance}
-\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{3.4cm}X@{}}
-Company & Alder \& Finch, an engineering consultancy with 3{,}200 employees in the United States, the United Kingdom and Germany \\
-Process & Employees' questions about company policy: leave, travel and expenses, remote work, benefits, equipment \\
-Starting point & Google ADK sample \texttt{rag-agent-search}, pinned at commit \texttt{ede41c7} (2 October 2026) \\
-Technical focus & First deployment; retrieval quality \\
-Business skill & Defining KPIs for a solution whose product is information \\
-Patterns & Retrieve-then-answer; approval gate (handoff to HR) \\
-Deliverables & Design tables for three designs, trade-off table, deployed assistant, evaluation report, memo
-\end{tabularx}
-\end{caseglance}
+\chapter{The Business of AI Solutions}
+\label{ch:business}
 
 \begin{chapterquestions}
-By the end of this case you will be able to answer these questions:
+By the end of this chapter you will be able to answer these questions:
 \begin{enumerate}[leftmargin=*,itemsep=2pt]
-  \item How well does a published Google RAG\index{retrieval-augmented generation (RAG)} sample hold up against the design method\index{design method} and the eight checks of Chapter~\ref{ch:toolkit}?
-  \item How do you define KPIs for a product whose output is information, without falling into the deflection trap?
-  \item How do you make retrieval permission-aware, current and cited, and what does each change cost?
-  \item How do you deploy an ADK\index{Agent Development Kit (ADK)} agent to Cloud Run for the first time, safely?
-  \item How do you measure retrieval separately from the answers it feeds?
+  \item Where do the time, the money and the mistakes in today's process actually go?
+  \item Who cares about this solution, and what does each of them need from it?
+  \item How will we know whether the solution worked?
+  \item What is the solution worth, and which assumption is the whole case resting on?
+  \item Which mistakes hurt most, and how much protection does each one deserve?
+  \item How do we try the solution safely, and how do we ask the sponsor for a yes?
 \end{enumerate}
 \end{chapterquestions}
 
-\begin{beforeyoustart}
-\textbf{The business.} Alder \& Finch is a large engineering firm. Like most companies, it has a human resources team (here called People Operations) that writes the rules employees live by: how much holiday they get, what they may claim as travel expenses, when they may work from home. These rules are written down as \emph{policy documents} on the company's internal website, the \emph{intranet}. When employees cannot find an answer, they open a \emph{ticket}, which is a request logged in a help-desk system, and wait for an HR specialist to reply.
+% ----------------------------------------------------------------------
+\section{What Did the Vice President Actually Read?}
+\label{sec:business-question}
 
-\textbf{Why it is harder than it sounds.} The right answer depends on who is asking. A rule may differ by country, because employment law differs, and by \emph{grade}, which is an employee's level in the company. Some documents are restricted to managers. Policies also change every month, so an answer based on last year's version is wrong.
+In Chapter~\ref{ch:foundations}, Harbor's vice president of sales chose Team~B's quote design over Team~A's. The technical reasons were real: rules in code, retrieval with citations, a manager approving exceptions. But the vice president did not read the code. What she read was one page that answered the four questions in Table~\ref{tab:four-questions}.
 
-\textbf{Words in this chapter.}
-\pw{Google sample.} A small example system that Google publishes to show how its tools work. Part~II starts each case from one, critiques it and redesigns it.
-\pw{Pinned at commit.} A \emph{commit} is one saved version of a project's code. Pinning to a commit means that we always use exactly that version, so the example does not change under us.
-\pw{Deflection.} The share of questions answered without reaching a person. It sounds like success, but it counts unanswered or wrongly answered questions too, which is the trap this chapter shows how to avoid.
-\pw{Permission-aware retrieval.} A RAG search that returns only the documents the person asking is allowed to read.
-\pw{Retrieval quality.} How often the search finds the right passage. It is measured separately from the quality of the final answers, because a good answer is impossible if the right passage was never found.
-\pw{Cloud Run.} A Google Cloud service that runs a program for us and adds or removes copies of it as traffic changes.
-\end{beforeyoustart}
+\begingroup
+\small
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}X@{}}
+\caption{The four questions every sponsor asks, and Team~B's answers.}\label{tab:four-questions}\\
+\toprule
+\rowcolor{coHead} The sponsor's question & Team B's answer \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{coHead} The sponsor's question & Team B's answer \\
+\midrule
+\endhead
+\cotag{coBlue}{1} What will change? & Quote turnaround falls from 26 hours to under 4. \\
+\cotag{coGreen}{2} What is that worth? & More deals won, analyst time freed, and fewer quotes below the margin floor. \\
+\cotag{coRed}{3} What could go wrong, and what would it cost? & A quote below the floor, or the wrong customer's terms applied. \\
+\cotag{coPurple}{4} How will we know, and how soon? & A four-week pilot with pass and fail conditions stated in advance. \\
+\bottomrule
+\end{xltabular}
+\endgroup
 
+Chapter~\ref{ch:toolkit} used KPIs and risks as given and scored designs on a five-point scale. This chapter supplies what that left out: where the KPIs come from, how to put money on them, how to price errors, and how to propose a rollout someone can say yes to. These are the skills that turn a technically sound design into a funded one. They are also design skills in their own right. A value case regularly changes the design, because it reveals which step carries the money and which risk deserves the most protection.
 
-This is the first case chapter. It follows the nine-section template introduced in Chapter~\ref{ch:foundations}, and the first alternative design is a Google sample exactly as published. Because it is the first case, it goes more slowly than later ones and explains some steps that later cases will take for granted.
+The chapter fits into the seven-step design method\index{design method} of Chapter~\ref{ch:toolkit} at four places. The process map and the KPIs give step~1 its goal and measures. The stakeholder roles sharpen step~2, the list of people and systems. The value case, unit economics and the cost of errors put money into step~5, the comparison of designs. And the pilot plan and the memo complete step~7, because they turn a recorded decision into an approved one. We return to Harbor's pricing desk throughout the chapter, so that every tool can be shown on a case you already know.
 
 % ----------------------------------------------------------------------
-\section{Business Brief: What Is Going Wrong Today?}
-\label{sec:policy-brief}
+\section{Where Does the Time Go Today?}
+\label{sec:process-map}
 
 \begin{thinkabout}
-Think about the last time you needed a company rule, such as how much leave you had left or whether a flight could be business class. Did you search the intranet, ask a colleague, or open a ticket? Your answer already describes the problem this case sets out to solve.
+Harbor's analysts spend about 35 minutes on a quote, yet customers wait 26 hours for it. If you could shrink only one thing, the analysts' 35 minutes or everything else, which would you choose? Hold that thought until you have seen the map.
 \end{thinkabout}
 
-\subsection{The company}
+Every claim a design makes is a claim of \emph{change}: faster, cheaper, fewer errors. Change from what? The \keyterm{current-process map}\index{current-process map|textbf} is the answer. It records how the work is done today---who does each step, how long it takes, how long it waits, what it costs, and where it goes wrong---so that the design's claims can be checked against a baseline rather than against a hope.
 
-Alder \& Finch designs bridges, water systems and industrial plants. Its 3{,}200 employees work from offices in the United States (about 2{,}000), the United Kingdom (700) and Germany (500), and many spend weeks at a time on client sites. The People Operations team---Alder \& Finch's name for human resources---maintains about 340 policy documents on the intranet. Roughly 25 of them change each month.
+\subsection{Steps, times and error points}
 
-Policies differ by country, as employment law requires. Annual leave, parental leave, sick pay and pension contributions are set separately for each country. Some policies also differ by grade: the travel policy, for example, allows business-class flights over six hours only from grade 7 upward. And some documents are restricted. The guidance on performance calibration and the disciplinary procedure, among others, are for people managers only.
+The simplest map is a table with one row for each step of the work, in the order the work flows. Each row says who performs the step, and three further columns turn an ordinary list of steps into a business tool:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Touch time}\index{touch time and wait time|textbf}: how long someone actually works on the step.
+  \item \textbf{Wait time}: how long the work sits before the step starts. In knowledge work, waiting usually dwarfs working.
+  \item \textbf{Error points}: where mistakes enter, with a rate if one can be measured.
+\end{itemize}
 
-\subsection{The pain}
-
-Employees find the intranet hard to search, so they ask. About 2{,}600 policy questions a month arrive at the People Operations service desk as tickets, and four HR generalists answer them. People Operations' director, who is the sponsor of this case, describes three problems.
-
-\begin{enumerate}[itemsep=1pt]
-  \item \textbf{Slow answers.} The median ticket waits 1.8 business days for an answer. Engineers on client sites, who often need an answer about travel or expenses before they can book, find this unworkable.
-  \item \textbf{Wrong answers.} An audit of 300 answered tickets found that 7\% were wrong or incomplete. Most errors came from applying another country's version of a policy, or an outdated one.
-  \item \textbf{Expensive answers.} The generalists spend most of their week on repetitive questions, leaving little time for work only they can do, such as supporting managers through difficult cases.
-\end{enumerate}
-
-\subsection{The current process}
-
-Table~\ref{tab:policy-map} maps the process today. The median touch time\index{touch time and wait time} per ticket is 11 minutes, and nearly all of the 1.8 days is queue time. The two error points match the audit. The first is an answer that uses the wrong country's or an outdated version of a policy (5.1\% of tickets), and the second is a confident answer to a question the policies do not actually address (1.9\%).
+Table~\ref{tab:harbor-map} maps Harbor's quote process as it was before any AI was involved. The data came from three sources: the CRM's timestamps, a two-week time log kept by the six pricing analysts, and an audit of 500 issued quotes by Harbor's controller.
 
 \begingroup
 \small
-\begin{xltabular}{\textwidth}{@{}c>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.3cm}r>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{3.3cm}@{}}
-\caption{Alder \& Finch's policy-question process today. Waits are medians from the ticketing system; touch times come from a two-week HR time log.}\label{tab:policy-map}\\
+\begin{xltabular}{\textwidth}{@{}c>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.3cm}r>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.5cm}@{}}
+\caption{Harbor's quote process before redesign. Touch times are medians from the analysts' time log; waits are medians from CRM timestamps. The last column marks the three points where errors enter, with the share of quotes affected.}\label{tab:harbor-map}\\
 \toprule
-\rowcolor{coHead} \# & Step & Who & Touch & Wait before & Errors entering here \\
+\rowcolor{coHead} \# & Step & Who & Touch & Wait before the step & Errors entering here \\
 \midrule
 \endfirsthead
 \toprule
-\rowcolor{coHead} \# & Step & Who & Touch & Wait before & Errors entering here \\
+\rowcolor{coHead} \# & Step & Who & Touch & Wait before the step & Errors entering here \\
 \midrule
 \endhead
-1 & Search the intranet, then give up & Employee & 9 min & --- & --- \\
-2 & Open a ticket & Employee & 3 min & --- & --- \\
-3 & Find the right policy and version & HR generalist & 6 min & 1.7 days & \risk{Wrong version} 5.1\% \\
-4 & Write the answer & HR generalist & 5 min & --- & \risk{Silent policy} 1.9\% \\
-5 & Read the answer and act on it & Employee & --- & --- & 12\% of tickets reopened \\
+1 & Write the quote request & Sales rep & 6 min & --- & --- \\
+2 & Read the request and clarify it with the rep & Pricing analyst & 7 min & 9 h; a further 6 h for the 31\% that need clarification & --- \\
+3 & Look up price, cost, stock and contract in the ERP & Pricing analyst & 14 min & --- & Wrong contract or customer, 0.9\% \\
+4 & Apply the discount policy and compute the price & Pricing analyst & 6 min & --- & Below the margin floor, 2.4\% \\
+5 & Approve the exception (18\% of quotes only) & Sales manager & 5 min & 11 h & --- \\
+6 & Write the quote and cover note in the CRM & Pricing analyst & 8 min & --- & Note disagrees with quote, 1.3\% \\
+7 & Review the quote and send it & Sales rep & 4 min & 4 h & --- \\
 \bottomrule
 \end{xltabular}
 \endgroup
 
-One step on the map is easy to overlook: the nine minutes an employee spends searching the intranet before giving up. It never appears in the HR budget, but across 2{,}600 tickets a month it is about 390 hours of engineers' time, and it does not count the employees who give up without asking.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm, lab/.style={font=\footnotesize, anchor=east, align=right, text width=4.0cm}]
+% scale: 26 hours = 9.75 cm, so 1 hour = 0.375 cm
+\node[lab] at (-0.15,2) {Hands-on work by analysts\\{\scriptsize median, all steps}};
+\fill[coGreen] (0,1.72) rectangle ({35/60*0.375},2.28);
+\node[font=\footnotesize\bfseries, anchor=west, text=coGreen!80!black] at ({35/60*0.375+0.1},2) {35 minutes};
+\node[lab] at (-0.15,1) {Median time to quote today};
+\fill[coRed!75] (0,0.72) rectangle ({26*0.375},1.28);
+\node[font=\footnotesize\bfseries, anchor=west, text=coRed] at ({26*0.375+0.1},1) {26 hours};
+\node[lab] at (-0.15,0) {Target after redesign};
+\fill[coBlue!70] (0,-0.28) rectangle ({4*0.375},0.28);
+\node[font=\footnotesize\bfseries, anchor=west, text=coBlue] at ({4*0.375+0.1},0) {under 4 hours};
+\draw[black!40] (0,-0.5) -- (0,2.5);
+\end{tikzpicture}
+\caption{Where the time goes. The analysts' work, drawn to the same scale as the customer's wait, is barely visible. Almost all of the 26 hours is waiting in queues, so that is where a redesign has to win.}
+\label{fig:time-bar}
+\end{figure}
+
+Read the table from the customer's side, and look at Figure~\ref{fig:time-bar}, and two facts stand out. First, the analysts' touch time in steps 2, 3, 4 and 6 totals about 35 minutes, but the median quote takes 26 hours; almost all of the delay is waiting, in three queues. Second, the 18\% of quotes that need a manager wait 11 more hours for a five-minute decision. Any design that speeds up the analyst's 35 minutes but leaves the queues alone will disappoint, and any business case built on the 35 minutes alone will undersell the redesign. The map tells the designer where the value is before a single design is drafted.
+
+\subsection{Getting honest numbers}
+
+Process maps fail in two familiar ways. They show the process as the policy manual describes it rather than as it is done, and they show averages that hide the cases that matter. Three habits help:
+\begin{itemize}[itemsep=1pt]
+  \item \emph{Prefer system timestamps to estimates.} People underestimate waiting and overestimate their own speed. CRM, ticketing and ERP systems record when work arrived and when it moved.
+  \item \emph{Report medians and tails.} The median says what a typical case experiences; the 90th percentile says what the angriest customer experiences. Both belong in the baseline.
+  \item \emph{Sample for errors.} Error rates are rarely recorded. Pull a random sample of finished work---200 to 500 items is usually enough for rates of a few percent---and have someone who knows the rules check each one. Harbor's controller did exactly this, and it was the only reason anyone knew that 2.4\% of quotes were issued below the floor.
+\end{itemize}
+
+\begin{designnote}
+Baseline measurement is not a formality. If the baseline is not measured before the pilot, it cannot be measured afterward: the old process is gone, and memories improve with time. Budget a week for it in every project plan.
+\end{designnote}
 
 % ----------------------------------------------------------------------
-\section{Stakeholders and KPIs: Who Cares, and How Will We Know?}
-\label{sec:policy-kpis}
+\section{Who Cares About This Solution?}
+\label{sec:stakeholders}
 
-\subsection{Stakeholders}
+\begin{thinkabout}
+Who at Harbor might quietly hope that this project fails, and why? It is a slightly uncomfortable question, but asking it early is much cheaper than discovering the answer after launch.
+\end{thinkabout}
+
+A solution has more than one customer inside the company. It helps to distinguish four roles\index{stakeholder roles (sponsor, users, approvers, owners)|textbf}, because each one needs something different from the design. Table~\ref{tab:stakeholders} lists them for Harbor's quote design.
 
 \begingroup
 \small
-\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}X@{}}
-\caption{Stakeholders of the policy assistant.}\label{tab:policy-stakeholders}\\
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\caption{The four stakeholder roles in Harbor's quote design, and what each one needs.}\label{tab:stakeholders}\\
 \toprule
-\rowcolor{coHead} Role & Who it is, and what they need \\
+\rowcolor{coHead} Role & Who it is at Harbor & What they need from the design \\
 \midrule
 \endfirsthead
 \toprule
-\rowcolor{coHead} Role & Who it is, and what they need \\
+\rowcolor{coHead} Role & Who it is at Harbor & What they need from the design \\
 \midrule
 \endhead
-\cotag{coBlue}{Sponsor} & The director of People Operations, who wants faster, more consistent answers and the generalists' time back. \\
-\cotag{coGreen}{Users} & All employees, who ask the questions, and the HR generalists, who receive the questions the assistant cannot answer. \\
-\cotag{coAmber}{Approvers} & The data protection officer, who must approve any system that processes employee data; the German works council, which under German law has a say in systems that could monitor employees; and IT security. \\
-\cotag{coPurple}{Owners} & People Operations' policy team, which owns the documents and their metadata; the internal platform team, which owns hosting and identity; and the HR systems team, which owns ticketing. \\
+\cotag{coBlue}{Sponsor} & The vice president of sales, who funds the solution and owns the business result & A credible value case, risks stated openly, and a clear point at which to decide \\
+\cotag{coGreen}{Users} & The sales representatives and pricing analysts, who work with the system every day & A tool that saves them time and does not embarrass them in front of customers \\
+\cotag{coAmber}{Approvers} & The sales managers, who approve discount exceptions; the controller, who owns the margin policy; IT security, who grant access to the ERP and the CRM & Enough context to decide quickly, and assurance that what they approve is what actually happens \\
+\cotag{coPurple}{Owners} & The pricing team (pricing server and policy configuration), sales operations (CRM server) and the platform team (hosting and monitoring) & Clear boundaries, written procedures for running the system, and a say in what they are signing up for \\
 \bottomrule
 \end{xltabular}
 \endgroup
 
-The works council deserves attention early. Its concern is not whether the assistant gives good answers but whether it could be used to track individual employees---who asked about parental leave, who asked about the disciplinary procedure. That concern becomes a constraint on logging and evaluation, and Section~\ref{sec:policy-changed} returns to it.
+Two practical consequences follow. Every \textbf{approver} appears in the design table\index{design table} as a person who decides a step, or as a constraint that every design must respect, and every \textbf{owner} is named next to the server, store or rule that they own. If a stakeholder has no place in the design table, either the table or the stakeholder list is wrong. And the roles often pull in different directions. The sponsor wants speed; the controller wants control; the representatives want fewer clicks; IT security wants fewer permissions. A design that satisfies only the sponsor will be blocked by an approver or quietly abandoned by its users. The weights in a trade-off table\index{trade-off table} (Section~\ref{sec:tradeoff}) are, in practice, a negotiated settlement among these roles, which is why they must be written down and shown to them.
 
-\subsection{The deflection trap}
+% ----------------------------------------------------------------------
+\section{How Will We Know It Worked?}
+\label{sec:kpis}
 
-The most common KPI for an information assistant is \keyterm{deflection}\index{deflection|textbf}: the share of questions answered without a human. It is a tempting KPI because it is easy to count and maps directly to labor savings.
+\subsection{What makes a good KPI}
 
-\begin{watchout}[Watch out: the deflection trap]
-Deflection violates the pairing rule from Chapter~\ref{ch:business}. An assistant that answers every question confidently, right or wrong, has a deflection rate of 100\%. So does an assistant so frustrating that employees give up and ask a colleague instead.
+A \keyterm{key performance indicator}\index{key performance indicator (KPI)|textbf} is a number that tells the sponsor whether the business result is changing. Good KPIs for an AI solution share five properties:
+\begin{enumerate}[itemsep=1pt]
+  \item \emph{Business-facing:} the sponsor already cares about it, or would recognize it at once (turnaround, cost per case, error rate, revenue), rather than a technical proxy (model accuracy).
+  \item \emph{Measured today:} it has a baseline from the process map.
+  \item \emph{Movable by the solution:} the design plausibly changes it, and the change can be attributed to the design rather than to the season or a price change.
+  \item \emph{Paired:} every KPI that rewards speed or volume has a partner that guards quality, so the solution cannot win one by losing the other.
+  \item \emph{Few:} three to five per case. More than that and none of them steers anything.
+\end{enumerate}
+
+\begin{watchout}[Watch out: the KPI that rewards failure]
+AI solutions break the pairing rule easily. A measure such as ``tickets closed without a human'' rises happily if the system closes tickets wrongly. Left unpaired, it will report success while customers grow angrier every week.
 \end{watchout}
 
-To be a usable KPI, deflection must be defined so that it counts only questions that were actually resolved, and it must be paired with a measure of whether the answers were right. Alder \& Finch adopted these definitions:
-\begin{itemize}[itemsep=1pt]
-  \item \emph{Resolved without HR}: the assistant answered, and the same employee did not open an HR ticket on the same topic within seven days.
-  \item \textbf{Answer accuracy}: the share of answers judged correct by an HR reviewer, on a weekly random sample of 100 answered questions.
-\end{itemize}
-The seven-day rule catches the employee who asked the assistant, did not believe it, and asked HR anyway. The sampled review catches the employee who believed a wrong answer---the more expensive failure, because no one notices it until a wrong expense claim or a miscalculated leave balance surfaces months later.
+Harbor therefore pairs its two speed measures, quote turnaround and analyst minutes per quote, with two quality guards, realized margin and the rate of quotes issued below the margin floor. If the system ever bought speed by giving away discounts, the guards would show it at once.
 
-\subsection{KPIs and risks}
+\subsection{The KPI tree}
 
-Table~\ref{tab:policy-kpis} lists the three KPIs and three risks. Each has a short name that the rest of the chapter uses, shown in blue for a KPI and red for a risk.
+KPIs live at the top of an organization's attention, while models and tools live at the bottom. A \keyterm{KPI tree}\index{key performance indicator (KPI)!KPI tree|textbf} connects the two. Its root is the business result, its middle layer holds the operational measures that drive the result, and its leaves are technical metrics, each owned by one step of the design. The tree is easiest to read as a table, with one row for each operational measure. Table~\ref{tab:kpi-tree} shows Harbor's.
 
 \begingroup
 \small
-\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}X@{}}
-\caption{KPIs and risks for the policy assistant.}\label{tab:policy-kpis}\\
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.6cm}@{}}
+\caption{A KPI tree for Harbor's quote design, written as a table. The root is gross profit from quoted orders. Each technical metric belongs to one step of the design in Table~\ref{tab:quote-design}, so a change in a KPI can be traced to the step that caused it.}\label{tab:kpi-tree}\\
 \toprule
-\rowcolor{coHead} Name & Definition and target \\
+\rowcolor{coHead} KPI or risk measure & Technical metrics that drive it & Step that owns the metric \\
 \midrule
 \endfirsthead
 \toprule
-\rowcolor{coHead} Name & Definition and target \\
+\rowcolor{coHead} KPI or risk measure & Technical metrics that drive it & Step that owns the metric \\
 \midrule
 \endhead
-\kpi{Resolved without HR} & Questions resolved without HR, as defined above. Target: 50\% of questions that would previously have become tickets. \\
-\kpi{Answer accuracy} & Accuracy on the weekly sampled review. Target: at least 97\% (HR's own answers: 93\%). \\
-\kpi{Time to answer} & Median time to a correct answer. Target: under one minute for resolved questions and under one business day for questions passed to HR (baseline 1.8 days). \\
-\risk{Wrong version} & An answer that applies the wrong country's or grade's version of a policy, or an outdated one. \\
-\risk{Restricted leak} & An employee shown any part of a document they are not entitled to see. This is a constraint, not a criterion: the budget is zero. \\
-\risk{Silent policy} & A confident answer where the policies are silent or ambiguous. \\
+Quote turnaround (median and 90th percentile) & Intake field accuracy; clarification rate; manager queue age & Intake agent (step 2); validation (step 3); sales manager (step 5) \\
+Win rate on quoted orders & Driven mainly by quote turnaround, so it has no metric of its own & --- \\
+Realized margin; below-floor rate & Policy-engine test pass rate; numbers-match guard pass rate & Policy engine (step 4); numbers-match guardrail (step 7) \\
+Analyst minutes per quote & Draft edit rate by analysts; clarification rate & Drafting agent (step 6); validation (step 3) \\
 \bottomrule
 \end{xltabular}
 \endgroup
 
-Notice that \risk{Wrong version} and \risk{Silent policy} are exactly the two error points on the process map\index{current-process map}. The assistant is not being asked to be perfect; it is being asked to beat the current process on the errors the current process actually makes.
+The tree does three jobs. It \emph{explains} to the sponsor why a technical metric matters: intake field accuracy matters because every wrong field triggers a clarification round trip, which adds hours to turnaround. It \emph{directs} engineering effort to the leaves that move the root most. And it \emph{diagnoses}: when turnaround slips, the tree tells you to look first at manager queue age and clarification rate, not at the model.
 
-\subsection{KPI tree and value hypothesis}
-
-The KPI tree\index{key performance indicator (KPI)!KPI tree} links these to step metrics that the evaluation in Section~\ref{sec:policy-evaluate} will measure: \kpi{Answer accuracy} depends on retrieval recall (did the right document reach the model?), on filtering (was it the right country's version?) and on citation precision (did the answer use only what was retrieved?); \risk{Silent policy} depends on abstention recall (did the assistant decline when nothing relevant was found?); \risk{Restricted leak} depends on leakage (was any restricted document ever retrieved for an unentitled user?). We draw this tree as an exercise.
-
-\begin{keyidea}[The value hypothesis, in one sentence]
-If employees can get a correct, cited answer for their own country and grade within a minute, at least half of today's policy tickets will not be needed, HR generalists will each gain back more than a day a week, and wrong answers will fall---without exposing restricted documents.
-\end{keyidea}
+Notice also what is \emph{not} in the tree. There is no generic ``model accuracy.'' Each technical metric belongs to a specific step and has a specific job. A step whose metric does not connect to any KPI or risk is a step without a reason to exist. This is the same conclusion that the ``why it is there'' column of the design table reached in Chapter~\ref{ch:toolkit}, reached here from the business side.

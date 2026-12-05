@@ -1,70 +1,96 @@
 % ======================================================================
-% Chapter 10 -- Case: KYC/AML Customer Onboarding
+% Chapter 10 -- Case: Airline Flight-Disruption Rebooking
 % Designing Agentic AI Solutions, Chris Kuo
 % Part A: brief, KPIs, designs, trade-offs
 % ======================================================================
 
-\chapter{Case: KYC and AML Onboarding}
-\label{ch:case-kyc}
+\chapter{Case: Airline Disruption Rebooking}
+\label{ch:case-airline}
 
 \begin{caseglance}
 \begin{tabularx}{\linewidth}{@{}>{\bfseries}p{3.4cm}X@{}}
-Company & Kestrel Bank, a US digital bank for small businesses \\
-Process & Opening business accounts: know-your-customer (KYC) and anti-money-laundering (AML) checks \\
+Company & Coral Air, a regional airline with about 220 daily flights in Europe \\
+Process & Rebooking, caring for and compensating passengers when flights are cancelled \\
 Starting point & Original design (Part III) \\
-Technical focus & Security and governance \\
-Business skill & Regulatory risk and audit readiness \\
-Patterns & Approval gate; router; retrieve-then-answer; guardrails throughout \\
-Deliverables & Design tables, threat model, permission matrix, audit trail, control tests, memo
+Technical focus & Sessions and state \\
+Business skill & Customer experience and cycle time \\
+Patterns & Multi-agent handoff; event-triggered agent; approval gate \\
+Deliverables & Design tables, surge model, handoff contract, compensation rules, evaluation by simulation, memo
 \end{tabularx}
 \end{caseglance}
 
 \begin{chapterquestions}
 By the end of this case you will be able to answer these questions:
 \begin{enumerate}[leftmargin=*,itemsep=2pt]
-  \item How do attackers reach an agentic system, including through the documents it reads?
-  \item How do you give each agent and tool only the access it needs, and show that on one page?
-  \item Which decisions may be automated, which only assisted, and which are reserved to people by law or policy?
-  \item How do you build an audit trail that records who or what decided, on what evidence and under which version, and that reveals tampering?
-  \item How do you present an agentic design to an examiner as a set of controls, each with a test?
+  \item Why can the value of automation jump suddenly in a surge, and how does queueing theory show it?
+  \item How do several agents hand a passenger's case to one another without losing it or fighting over it?
+  \item Where should each piece of state live---conversation, case, user or application---and for how long?
+  \item How do you hold scarce seats safely while thousands of passengers want them at once?
+  \item Why should legal entitlements such as compensation be computed in code and only explained by agents?
 \end{enumerate}
 \end{chapterquestions}
 
 \begin{beforeyoustart}
-\textbf{The business.} Kestrel Bank opens accounts for small businesses online. Before a bank in the United States opens an account, the law requires it to know who it is dealing with. This is called \emph{know your customer}, or KYC. The bank must also take part in the fight against \emph{money laundering}, which is making criminal money look legitimate; the checks for this are called \emph{anti-money laundering}, or AML. Government \emph{examiners} visit banks regularly and test whether these checks were done and recorded properly.
+\textbf{The business.} Coral Air is a regional airline. When bad weather or a closed runway forces it to cancel flights, thousands of passengers suddenly need help at once. This is called a \emph{disruption}. Each passenger needs a new \emph{itinerary} (the list of flights they will take), and some need a hotel, meals or transport while they wait, which the airline must provide. Under European law, known as \emph{EU261}, many are also owed a fixed cash \emph{compensation} that depends on the distance and the reason for the cancellation.
 
-\textbf{What the checks involve.} The bank verifies the business and the people who really own it, called \emph{beneficial owners}. It checks everyone against \emph{sanctions lists}, which are government lists of people and organizations banks must not serve. It searches for \emph{adverse media}, which is negative news, gives the customer a \emph{risk rating}, and applies extra checks, called \emph{enhanced due diligence}, to higher-risk customers.
+\textbf{What happens today.} The airline's \emph{reservation system} automatically moves passengers to the next available flight, which is called \emph{re-accommodation}. The automatic choice often does not suit the passenger, so most of them contact the airline's call centre in the first few hours, and the queue becomes very long.
 
 \textbf{Words in this chapter.}
-\pw{False-positive match.} A sanctions check that flags an innocent person, usually because their name resembles a listed name. Clearing these by hand takes much of the analysts' time.
-\pw{Threat model.} A structured list of the ways an attacker could harm a system, and the defense against each.
-\pw{Prompt injection.} Hidden instructions placed in a document or message that a model reads, written to make it misbehave. An uploaded PDF can carry them.
-\pw{Least privilege and permission matrix.} Each agent and tool gets only the access it needs; a permission matrix shows who may do what on one page.
-\pw{Audit trail.} A complete record of who or what decided each thing, on what evidence and under which version, kept so that an examiner can check it later and any tampering would show.
-\pw{Control.} A safeguard that a company can show is in place and working, together with a test that proves it.
+\pw{Surge.} A sudden, short burst of demand far above normal.
+\pw{Queueing theory.} The mathematics of waiting lines. It explains why a queue that is barely manageable can suddenly become hours long when demand rises a little.
+\pw{Handoff.} Passing a passenger's case from one agent, or person, to another, together with everything already known about it.
+\pw{State.} What the system must remember about a conversation or a case, such as which flights were offered and which seat is being held.
+\pw{Seat hold.} A temporary reservation of a seat that expires after a few minutes unless it is confirmed, so that two passengers are never promised the same seat.
+\pw{Cycle time.} How long it takes from the start of a case to its finish, here from the cancellation to a passenger's confirmed new trip.
 \end{beforeyoustart}
 
 
 % ----------------------------------------------------------------------
 \section{Business Brief: What Is Going Wrong Today?}
-\label{sec:kyc-brief}
+\label{sec:air-brief}
 
-Kestrel Bank serves small businesses entirely online. About 6{,}000 businesses apply for accounts each month. Before opening an account, US banks must identify and verify the customer, understand the nature of the business, identify and verify its beneficial owners---generally anyone owning 25\% or more, plus one person with significant control---screen all of them against sanctions lists, assign a risk rating, and apply enhanced due diligence to higher-risk customers. Records must be kept for at least five years. Examiners test all of it.
+On a bad winter day---a storm over a hub, a closed runway---Coral Air may cancel a hundred flights or more. Last February a single storm cancelled 120 flights and disrupted about 9{,}600 passengers in an afternoon. Each needed a new itinerary; many needed a hotel, meals or ground transport; some were owed compensation under EU Regulation 261/2004 (EU261), which sets fixed amounts depending on distance and circumstances.
+
+Coral Air's reservation system already includes an automatic \textbf{re-accommodation} engine: when a flight is cancelled, it moves passengers to the next available flight according to rules. But the automatic choice often does not suit the passenger---it is the wrong day, the wrong airport, or splits a family---and about 60\% of disrupted passengers contact the airline to change it, ask about hotels, or ask about compensation. Most contact in the first two hours.
+
+The contact centre can bring about 120 agents online at short notice; a disruption call takes about 11 minutes. Table~\ref{tab:air-today} summarizes last February's storm from the contact-centre and reservation logs.
 
 \begin{thinkabout}
-A stranger uploads a PDF, and software reads it to help decide whether to open a bank account. What could that PDF say to the software? Keep your answer in mind for the threat model later in the chapter.
+About 5{,}800 passengers contact the airline, 120 agents are available, and each call takes 11 minutes. Before doing any arithmetic, guess: how long does the last caller of the afternoon wait?
 \end{thinkabout}
 
-Today an applicant uploads formation documents, an owner's identity document and answers a questionnaire. Twenty-eight onboarding analysts check the documents, run identity verification and sanctions screening through vendor services, resolve possible matches, look for adverse media, rate the risk, and approve, decline or escalate. Median time to open is 4.5 days; 38\% of applicants abandon before completion; analysts spend about 70 minutes per application, much of it reconciling documents with the questionnaire and clearing false-positive sanctions matches. Kestrel's last examination found the risk-rating rationale undocumented in 11\% of sampled files---a finding that must not recur.
+\begingroup
+\small
+\begin{longtable}{@{}lr@{}}
+\caption{Last February's storm, from contact-centre and reservation logs.}\label{tab:air-today}\\
+\toprule
+\rowcolor{coHead} Measure & Value \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{coHead} Measure & Value \\
+\midrule
+\endhead
+Passengers on cancelled flights & 9{,}600 \\
+Contacted the airline & 5{,}760 (60\%) \\
+Median wait for an agent, first four hours & 2 h 40 min \\
+Abandoned calls & 31\% \\
+Median time from cancellation to confirmed new itinerary & 7.5 h \\
+Hotel vouchers issued by agents & 1{,}900 \\
+Compensation claims filed later by passengers & 2{,}300 \\
+Compensation claims paid in error (weather was extraordinary) & 4\% of claims audited \\
+\bottomrule
+\end{longtable}
+\endgroup
 
 % ----------------------------------------------------------------------
 \section{Stakeholders and KPIs: Who Cares, and How Will We Know?}
-\label{sec:kyc-kpis}
+\label{sec:air-kpis}
 
 \begingroup
 \small
 \begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}X@{}}
-\caption{Stakeholders of onboarding. Approvers carry unusual weight in this case.}\label{tab:kyc-stakeholders}\\
+\caption{Stakeholders of disruption rebooking.}\label{tab:air-stakeholders}\\
 \toprule
 \rowcolor{coHead} Role & Who it is \\
 \midrule
@@ -73,19 +99,19 @@ Today an applicant uploads formation documents, an owner's identity document and
 \rowcolor{coHead} Role & Who it is \\
 \midrule
 \endhead
-\cotag{coBlue}{Sponsor} & The chief operating officer. \\
-\cotag{coGreen}{Users} & Applicants and onboarding analysts. \\
-\cotag{coAmber}{Approvers} & The BSA/AML officer, who is personally accountable for the bank's program; compliance; model risk management; information security; and, indirectly, the bank's examiners. \\
-\cotag{coPurple}{Owners} & The onboarding operations team, the financial-crimes compliance team (screening rules and risk model) and the platform team. \\
+\cotag{coBlue}{Sponsor} & The chief customer officer. \\
+\cotag{coGreen}{Users} & Passengers and contact-centre agents. \\
+\cotag{coAmber}{Approvers} & The legal team (EU261 and consumer law), the data protection officer, and revenue management, which controls seat inventory. \\
+\cotag{coPurple}{Owners} & The operations control centre, which declares disruptions; the reservation-systems team; the contact centre; and the customer-relations team, which handles compensation. \\
 \bottomrule
 \end{xltabular}
 \endgroup
 
-\paragraph{KPIs and risks.} Table~\ref{tab:kyc-kpis} lists them.
+\paragraph{KPIs and risks.} Table~\ref{tab:air-kpis} lists them.
 \begingroup
 \small
-\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}X@{}}
-\caption{KPIs (blue) and risks (red) for onboarding.}\label{tab:kyc-kpis}\\
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}X@{}}
+\caption{KPIs (blue) and risks (red) for disruption rebooking.}\label{tab:air-kpis}\\
 \toprule
 \rowcolor{coHead} Name & Definition and target \\
 \midrule
@@ -94,46 +120,44 @@ Today an applicant uploads formation documents, an owner's identity document and
 \rowcolor{coHead} Name & Definition and target \\
 \midrule
 \endhead
-\kpi{Time to open} & Median time to open for low-risk applicants: under one business day, from 4.5. \\
-\kpi{Abandonment} & Applicants who abandon: under 22\%, from 38\%. \\
-\kpi{Analyst minutes} & Analyst minutes per application: down 40\%. \\
-\kpi{Documented rationale} & Files with complete, documented risk rationale on examination sampling: 100\%. \\
-\risk{Sanctioned party} & Opening an account for a sanctioned party, or for one whose beneficial owners were not identified. \\
-\risk{Document injection} & An agent manipulated by content in an uploaded document. \\
-\risk{Data exposure} & Personal or confidential data exposed or retained beyond need. \\
-\risk{Reserved decision} & A decision reserved to a person made, or effectively made, by a system---including any communication that discloses a suspicious-activity report, which US law prohibits. \\
+\kpi{Time to itinerary} & Median time from cancellation to a confirmed new itinerary: under one hour, from 7.5. \\
+\kpi{Reach a person} & Disrupted passengers who reach a person, when they need one, within 20 minutes: at least 90\%. \\
+\kpi{Satisfaction} & Post-disruption satisfaction score: up 15 points. \\
+\risk{Seat not issued} & A seat promised that cannot be issued, through a double sale or an expired hold. \\
+\risk{Wrong entitlement} & A compensation, refund or voucher decision that contradicts EU261 or Coral Air's policy. \\
+\risk{Special needs} & A passenger with special needs---reduced mobility, an unaccompanied minor, a medical condition---handled only by automation. \\
+\risk{Wrong passenger} & One passenger's booking or personal data shown to another. \\
 \bottomrule
 \end{xltabular}
 \endgroup
 
 \begin{keyidea}[The value hypothesis, in one sentence]
-If documents are read and reconciled automatically, low-risk applicants who pass every deterministic check are approved by rule within hours, and analysts receive every other file fully assembled with a written rationale, Kestrel will open accounts faster, lose fewer applicants, and pass examination sampling on documentation---without weakening any control.
+If most disrupted passengers can accept or change their new itinerary, and get care and compensation answers, in a conversation that starts the moment their flight is cancelled, the contact centre can keep up with the rest, and passengers will have confirmed plans within an hour instead of most of a day.
 \end{keyidea}
 
 % ----------------------------------------------------------------------
 \section{Alternative Designs: What Could We Build?}
-\label{sec:kyc-designs}
+\label{sec:air-designs}
 
-\subsection{The single-agent design: one onboarding agent}
+\subsection{The single-agent design: one disruption agent}
 
-One agent receives the application, reads the documents, calls identity verification and sanctions screening, searches the web for adverse media, rates the risk and approves low-risk applicants, escalating the rest. Its instruction contains the bank's onboarding policy. It is the design most vendors demonstrate. It also concentrates every permission in a component that reads untrusted documents, places risk rating---a regulated model---inside a prompt, and makes approvals a model output.
+One agent with tools for bookings, flight options, seat holds, ticket reissue, hotel vouchers, meal vouchers and compensation, available in the app and on the website. It is quick to build and flexible. It also concentrates every permission in one place, mixes three jobs with different rules in one instruction, and makes it hard to say at any moment what has been decided and what remains.
 
-\subsection{The controls-as-code design: agents as clerks}
+\subsection{The handoff design: specialized agents, one case}
 
-The controls-as-code design treats the bank's AML program as a set of controls and asks, for each, whether code, a model or a person should perform it. Table~\ref{tab:kyc-d2} writes it down as a design table\index{design table}.
+The handoff design divides the work into the stages a good human agent goes through, and gives each stage an agent with only the tools and instructions it needs. Table~\ref{tab:air-d2} writes it down as a design table\index{design table}.
 \begin{itemize}[itemsep=1pt]
-  \item A \textbf{document agent} (Level~1) extracts fields from uploaded documents into strict schemas. It runs inside a trust boundary with \emph{no tools at all}: it receives document contents and returns structured fields, nothing else.
-  \item \textbf{Code} reconciles extracted fields with the questionnaire, checks beneficial-ownership completeness (do the owners listed add up, is a control person named), and calls identity verification and sanctions screening through vendor MCP servers\index{Model Context Protocol (MCP)!server}.
-  \item A \textbf{screening agent} (Level~4, read-only) helps with possible sanctions matches and adverse media: it gathers the vendor's match details and searches a licensed news database, and writes a match analysis. It never clears a match.
-  \item The \textbf{risk rating} is the bank's validated model, run as code.
-  \item \textbf{Routing in code}: an applicant who is low risk, fully verified, with no screening hits, no open questions and complete beneficial ownership is approved by rule. Every other file goes to an analyst, assembled by a \textbf{file agent} that writes the KYC memo with citations to the evidence.
-  \item \emph{People decide} every decline, every enhanced-due-diligence case, every match clearance and every escalation to the financial-intelligence unit. The system never contacts the applicant about screening or suspicion.
+  \item When operations control cancels a flight, an \textbf{event} creates a \textbf{case} for each booking and sends a push notification with the re-accommodation engine's proposal and three buttons: accept, change, or talk to us. ``Accept'' confirms without any agent.
+  \item ``Change'' or ``talk to us'' opens a conversation with the \textbf{intake agent} (Level~1), which confirms identity through the signed-in app, records needs (``travelling with an infant'', ``must be in Lisbon by Friday''), and routes. Any special-assistance need hands the case to a person at once.
+  \item The \textbf{rebooking agent} (Level~4) searches options through the reservation server, places an expiring \textbf{hold} on the seats the passenger likes, and reissues the ticket only after the passenger confirms.
+  \item The \textbf{care agent} (Level~1) issues hotel and meal vouchers within rules, and explains compensation. Whether compensation is owed, and how much, is computed by a \textbf{code step} from the case facts, never by a model.
+  \item Each handoff moves a typed \textbf{case object} to the next owner. Any agent can hand the case to a person; a person can hand it back.
 \end{itemize}
 
 \begingroup
 \small
-\begin{xltabular}{\textwidth}{@{}c>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{3.0cm}@{}}
-\caption{The controls-as-code design as a design table. The document agent has no tools; approval is a rule over deterministic checks; every adverse decision is a person's.}\label{tab:kyc-d2}\\
+\begin{xltabular}{\textwidth}{@{}c>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{2.9cm}@{}}
+\caption{The handoff design as a design table. Accepting the engine's proposal involves no agent at all. Each handoff moves ownership of the case object, and any agent can hand the case to a person.}\label{tab:air-d2}\\
 \toprule
 \rowcolor{coHead} \# & Step & Done by & Uses & Why it is there \\
 \midrule
@@ -142,68 +166,98 @@ The controls-as-code design treats the bank's AML program as a set of controls a
 \rowcolor{coHead} \# & Step & Done by & Uses & Why it is there \\
 \midrule
 \endhead
-1 & The applicant uploads documents and fills in the form. Both are untrusted & \tagPerson\ Applicant & Upload portal & --- \\
-2 & Extract fields into strict schemas & \tagAgent\ Document agent, Level 1, no tools at all & The document contents only & \kpi{Analyst minutes} \risk{Document injection} \\
-3 & Check the extraction against the schema & \tagGuardrail & The schemas & \risk{Document injection} \\
-4 & Reconcile with the questionnaire, check beneficial ownership, verify identity and screen sanctions & \tagCode & Vendor servers (Compliance): \texttt{verify\_identity}, \texttt{screen\_sanctions} & \risk{Sanctioned party} \\
-5 & Analyze possible sanctions matches and adverse media. It never clears a match & \tagAgent\ Screening agent, Level 4, read-only & Vendor match details; licensed news server & \kpi{Analyst minutes} \\
-6 & Rate the risk & \tagCode\ The validated model, version 7 & Risk model (Financial-crimes compliance) & \kpi{Documented rationale} \\
-7 & Route. Low risk, verified, no hits and complete ownership: open by rule. Otherwise: step 8 & \tagCode & All check results & \kpi{Time to open} \\
-8 & Assemble the file and write the KYC memo, with citations to the evidence & \tagAgent\ File agent & The case file & \kpi{Documented rationale} \\
-9 & Decide: approve, decline, clear a match or order enhanced due diligence & \tagPerson\ Onboarding analyst & The memo and the match analysis & \risk{Sanctioned party} \risk{Reserved decision} \\
-10 & Refer suspicion to the financial-intelligence unit & \tagPerson\ Analyst & --- & \risk{Reserved decision} \\
+1 & When a flight is cancelled, create a case for each booking and push the proposal with three buttons: accept, change, talk to us & \tagCode\ Triggered by the cancellation & Re-accommodation engine; case store & \kpi{Time to itinerary} \\
+2 & Accept: confirm the engine's proposal & \tagPerson\ Passenger; no agent involved & Reservation server & \kpi{Time to itinerary} \\
+3 & Change or talk to us: confirm identity, record needs and route. Any special need goes to a person at once & \tagAgent\ Intake, Level 1; stops at needs and route & Signed-in app; case store & \risk{Special needs} \risk{Wrong passenger} \\
+4 & Find options, hold the seats the passenger likes, and reissue after confirmation & \tagAgent\ Rebooking, Level 4; stops when confirmed & Reservation server (Reservation systems): \texttt{options}, \texttt{hold\_seats}, \texttt{reissue} & \kpi{Time to itinerary} \risk{Seat not issued} \\
+5 & Compute compensation from the case facts & \tagCode & EU261 rules (owner: Legal) & \risk{Wrong entitlement} \\
+6 & Issue vouchers within the rules and explain the compensation & \tagAgent\ Care, Level 1 & Voucher rules; the computed amount & \kpi{Satisfaction} \\
+7 & Take over any case handed to a person, at any stage & \tagPerson\ Contact-centre agent & The case and its history & \kpi{Reach a person} \risk{Special needs} \\
 \bottomrule
 \end{xltabular}
 \endgroup
 
-\subsection{The assist-only design}
+\subsection{The self-service design: notification and a web page, no agents}
 
-The assist-only design is the controls-as-code design without automatic approval: every file, however clean, goes to an analyst, already assembled. It is the most conservative design and the easiest to explain to examiners.
+The self-service design keeps only the first step of the handoff design and a self-service web page: passengers receive the proposal and can accept it or pick from a list of alternatives; everything else goes to the contact centre. It is cheap, predictable and fast to build. Its limit is that the passengers who need to explain a constraint---``I can fly from either airport, but I need to be there by Friday''---still call. Table~\ref{tab:air-designs} compares the three designs.
+
+\begingroup
+\small
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\caption{The three rebooking designs side by side.}\label{tab:air-designs}\\
+\toprule
+\rowcolor{coHead} & Single agent & Handoff & Self-service \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{coHead} & Single agent & Handoff & Self-service \\
+\midrule
+\endhead
+Who handles a change & One agent with every tool & Intake, rebooking and care agents in turn & A web page of alternatives \\
+Permissions & All in one agent & Each agent holds only its own & None \\
+What is recorded & The conversation & A case object with one owner at a time & The booking \\
+Special needs & Depends on the prompt & Handed to a person at once & The passenger must call \\
+Self-service share (est.) & 70\% & 70\% & 50\% \\
+\bottomrule
+\end{xltabular}
+\endgroup
 
 % ----------------------------------------------------------------------
 \section{Trade-offs: Which Design Should We Pilot?}
-\label{sec:kyc-tradeoffs}
+\label{sec:air-tradeoffs}
 
-\subsection{Constraints first}
+\subsection{Why the value is non-linear}
 
-This case has more constraints than any other in the book, and they remove options before any scoring:
-\begin{itemize}[itemsep=1pt]
-  \item The risk-rating methodology is a validated model under the bank's model risk management; it cannot be replaced by a prompt. The single-agent design, which rates risk in its instruction, fails here.
-  \item Only people may clear a possible sanctions match, decide on enhanced due diligence, decline, or refer suspicion. The single-agent design's escalation is the model's choice, so it fails here too.
-  \item Records must allow an examiner to reconstruct every decision. The single-agent design can log its outputs, but its reasons are a model's narrative, not the application of a documented rule.
-\end{itemize}
+The business skill of this case is customer experience and cycle time, and in a surge the two are governed by queueing. Listing~\ref{lst:surge} computes waiting with the Erlang~C formula, the classic model of a contact centre \citep{gans2003callcenters}, for the first two hours after the storm, when 65\% of contacts arrive.
 
-The single-agent design is out. The comparison is between the controls-as-code design and the assist-only design, and it is a real business decision: how much of the onboarding flow may run without a person, given that the bank's regulators will examine exactly that.
+\lstinputlisting[language=Python, caption={Waiting in the first wave (\texttt{ch10/surge.py}).}, label={lst:surge}, firstline=6, lastline=36]{code/surge.py}
+
+\begin{lstlisting}[language={}, numbers=none, frame=none, xleftmargin=0em, basicstyle=\ttfamily\scriptsize]
+self-service   0%:  3744 calls, load 343.2 Erlangs, P(wait) 1.00, mean wait unbounded
+self-service  40%:  2246 calls, load 205.9 Erlangs, P(wait) 1.00, mean wait unbounded
+self-service  55%:  1685 calls, load 154.4 Erlangs, P(wait) 1.00, mean wait unbounded
+self-service  70%:  1123 calls, load 103.0 Erlangs, P(wait) 0.07, mean wait   0.0 min
+
+break-even self-service share: 65%
+self-service   0%: backlog after wave  2435 calls, last caller waits about 18.2 h from the start
+self-service  40%: backlog after wave   937 calls, last caller waits about  4.7 h from the start
+self-service  55%: backlog after wave   376 calls, last caller waits about  2.9 h from the start
+\end{lstlisting}
+
+The output carries the most important lesson of the case. Below about 65\% self-service, demand in the first wave exceeds what 120 agents can serve, and a queue builds that takes hours to clear; the steady-state formula reports an unbounded wait, and a simple backlog calculation puts the last caller's wait between three and eighteen hours. Above it, waiting almost disappears. Value is not proportional to automation: the last ten points of self-service before the break-even are worth far more than the first ten. A design that reaches 55\% is still a bad day for passengers; one that reaches 70\% is an ordinary one.
 
 \begin{keyidea}
-Constraints remove designs before any scoring. A design that breaks a law or a validated-model rule does not get a lower score; it is out.
+In a surge, value is not proportional to automation. Below the break-even share, queues grow for hours; just above it, they nearly vanish.
 \end{keyidea}
+
+That is why the self-service design alone is not enough. The re-accommodation engine's proposals are accepted by about 35\% of passengers; a better list of alternatives on the web lifts that to perhaps 50\%. Reaching 65--70\% requires handling the passengers who need to explain a constraint, which is what the handoff design's conversation does.
 
 \subsection{Scores and decision}
 
 \begingroup
 \small
-\begin{longtable}{@{}lccc@{}}
-\caption{Trade-off table for onboarding (the single-agent design removed by constraints).}\label{tab:kyc-tradeoff}\\
+\begin{longtable}{@{}lcccc@{}}
+\caption{Trade-off table for disruption rebooking.}\label{tab:air-tradeoff}\\
 \toprule
-\rowcolor{coHead} & Weight & Controls as code & Assist only \\
+\rowcolor{coHead} & Weight & Single agent & Handoff & Self-service \\
 \midrule
 \endfirsthead
 \toprule
-\rowcolor{coHead} & Weight & Controls as code & Assist only \\
+\rowcolor{coHead} & Weight & Single agent & Handoff & Self-service \\
 \midrule
 \endhead
-Speed and abandonment & 0.25 & 5 & 3 \\
-Analyst workload & 0.15 & 5 & 3 \\
-Control and auditability & 0.25 & 4 & 5 \\
-Security & 0.20 & 5 & 5 \\
-Regulatory acceptability & 0.15 & 4 & 5 \\
+Self-service share (est.) & --- & 70\% & 70\% & 50\% \\
 \midrule
-\rowcolor{coAmberBg} Weighted score & 1.00 & 4.60 & 4.20 \\
+Quality & 0.25 & 4 & 5 & 3 \\
+Speed in a surge & 0.20 & 5 & 5 & 2 \\
+Reliability & 0.15 & 2 & 4 & 5 \\
+Compliance & 0.20 & 2 & 5 & 4 \\
+Security and privacy & 0.10 & 2 & 4 & 4 \\
+Maintainability & 0.10 & 2 & 3 & 5 \\
+\midrule
+\rowcolor{coAmberBg} Weighted score & 1.00 & 3.10 & 4.55 & 3.60 \\
 \bottomrule
 \end{longtable}
 \endgroup
 
-The controls-as-code design approves only what a fully deterministic rule allows, over checks examiners already accept; its automated decision is the kind of straight-through processing that banks have used for years, now with better document handling. That narrows the regulatory difference with the assist-only design. The decision is the controls-as-code design, but the BSA/AML officer's sign-off on the approval rule is a precondition, and the rollout begins with the assist-only design's behavior for the first two months so that the bank can show examiners a body of analyst-reviewed files that the rule would have approved.
-
-The business skill of this case---regulatory risk---does not fit neatly into the expected-cost tables of earlier chapters. An enforcement action is rare, large and damaging to the bank's ability to grow; it is a tail risk, and averages understate it. The design responds to tail risks the way the constraints above do: by keeping the decisions that could produce them in human hands, and by making every control testable.
+The single-agent design and the handoff design reach similar self-service, but the single-agent design does it with one agent holding every permission and no clear record of what has been decided, which shows in reliability and compliance. The self-service design is the most reliable and the easiest to maintain, but it falls short of the break-even. The decision is the handoff design, with the self-service design's notification as its first step: passengers who accept the engine's proposal never meet an agent at all.

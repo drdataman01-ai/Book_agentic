@@ -1,117 +1,277 @@
 % ======================================================================
-% Chapter 2 -- Part B: writing the design down (step 4); patterns and
-% anti-patterns
+% Chapter 2 -- Part B: ADK primer and Google Cloud primer
 % ======================================================================
 
-\section{Step 4: How Do We Write a Design Down?}
-\label{sec:design-table}
-\label{sec:notation}
+\section{How Do We Build an Agent with ADK?}
+\label{sec:adk}
 
-\begin{inpractice}[In practice: three engineers, one design, three stories]
-After Harbor funded Team B's quote design, three engineers described it on the company wiki. One wrote that ``the agent looks up pricing and checks policy,'' another that ``a rules engine applies the discount cap,'' and the third that ``the model decides whether a manager needs to approve.'' The third description was wrong, because in Team B's design code makes that decision, but nobody could tell from the prose. The first design review spent most of its two hours agreeing on what the design was.
-\end{inpractice}
+Every case in this book is built with Google's open-source \keyterm{Agent Development Kit (ADK)}\index{Agent Development Kit (ADK)|textbf}. ADK is a code-first framework: you define agents, tools and the flow between them in ordinary code, then run them locally, evaluate them, and deploy them. It is available for Python, TypeScript, Go, Java and Kotlin; this book uses Python. ADK is optimized for Google's Gemini models and Google Cloud but is not tied to them: through its LiteLLM integration an ADK agent can use models from other providers \citep{adkdocs}.
 
-The remedy is a fixed format that puts the same few facts on the page for every part of a design. Step 4 asks you to draft two or three designs and to write each one in this format.
+If you are not a programmer, a Python \textbf{package} or \textbf{module} is simply a folder or a file of Python code, and a \textbf{terminal} is a window in which you type commands instead of clicking. You do not need to follow every line; read the explanation around each listing and the grey comments inside it. This section is a tour, not a manual, and Appendix~A covers installation and setup.
 
-\begin{definition}
-A \keyterm{design table}\index{design table|textbf} lists the steps of a solution in the order in which the work flows, and states for each step who or what does it, what it uses, and why it is there.
-\end{definition}
+\begin{versionnote}
+ADK changes quickly; the Python package has followed a roughly two-week release cycle. Version 2.0, released for general availability in May 2026, added a graph-based workflow runtime and changed parts of the agent and event APIs. The code in this book targets the ADK 2.x line. Every case in the companion repository pins exact versions of ADK, the MCP SDK and the model; when a listing in the printed book and the repository disagree, the repository is correct.
+\end{versionnote}
 
-Each of the four columns has a simple rule.
+\subsection{What does an ADK project look like?}
+
+An ADK project is a folder containing a Python package whose \texttt{agent.py} module defines a variable named \texttt{root\_agent}. For the refund agent in this chapter, the layout is:
+
+\begin{lstlisting}[language={},caption={Layout of the refund agent project.},label={lst:layout}]
+refund_desk/
+  __init__.py        # contains: from . import agent
+  agent.py           # defines root_agent
+  .env               # model and project settings (never committed)
+core_banking_server/
+  server.py          # a small MCP server over sample account data
+  data/fees.csv
+\end{lstlisting}
+
+Three commands make up the development loop. \texttt{adk run refund\_desk} starts a conversation in the terminal. \texttt{adk web} starts a local browser interface that shows each event the agent produces---every model call, tool call and tool result---which is the fastest way to see why an agent did what it did, and exactly when it took an action. \texttt{adk api\_server} exposes the agent as a local HTTP API, which is how you test it from other programs before deploying.
+
+\subsection{How do we give an agent a tool?}
+
+Listing~\ref{lst:agent} defines a minimal agent with one tool. In ADK a tool can be an ordinary Python function. ADK reads the function's name, the types of its inputs and its docstring, and builds from them the tool description that the model sees in every prompt (Section~\ref{sec:block-agent}).
+
+\begin{lstlisting}[language=Python,caption={A minimal ADK agent with one function tool (\texttt{refund\_desk/agent.py}, first version).},label={lst:agent}]
+import os
+from google.adk import Agent
+
+MODEL = os.getenv("REFUND_DESK_MODEL", "gemini-3.6-flash")
+CREDIT_LIMIT = 250.00  # policy, enforced in code -- not in the prompt
+
+def check_credit_policy(amount: float) -> dict:
+    """Check a proposed credit to a customer's account against Lakeshore's policy.
+
+    Args:
+        amount: The credit in US dollars, e.g. 35.00 for a $35 fee.
+
+    Returns:
+        A dict with 'allowed' (bool), 'needs_supervisor' (bool) and 'reason'.
+    """
+    if amount <= 0:
+        return {"allowed": False, "needs_supervisor": False,
+                "reason": "A credit must be a positive amount."}
+    if amount <= CREDIT_LIMIT:
+        return {"allowed": True, "needs_supervisor": False,
+                "reason": f"Within the ${CREDIT_LIMIT:,.0f} limit."}
+    return {"allowed": True, "needs_supervisor": True,
+            "reason": f"Above the ${CREDIT_LIMIT:,.0f} limit; supervisor approval required."}
+
+root_agent = Agent(
+    name="refund_desk",
+    model=MODEL,
+    instruction=(
+        "You help Lakeshore Bank customers with fee refunds. "
+        "Always call check_credit_policy before offering or issuing any credit. "
+        "Never state an amount that did not come from a tool."
+    ),
+    tools=[check_credit_policy],
+)
+\end{lstlisting}
+
+\paragraph{What makes a good docstring?} The model never sees the body of \texttt{check\_credit\_policy}; it sees only the name, the type hints and the docstring. The docstring is therefore part of the design, and it should record three decisions: what the tool does and when to use it, what each argument means including its units, and what each field of the result means. The docstring in Listing~\ref{lst:agent} records all three, in the Google style with \texttt{Args} and \texttt{Returns} sections that the book uses throughout. Compare a docstring that records none of them:
+\begin{lstlisting}[language=Python]
+# Weak: the model must guess the units and the meaning of the result.
+def check_credit_policy(a: float) -> dict:
+    """Checks credit."""
+\end{lstlisting}
+\begin{watchout}[Watch out: the \$3{,}500 overdraft fee]
+Many banking systems record amounts in cents, so a \$35 fee may appear in a tool result as \texttt{3500}. With the weak docstring, the model may pass that number straight through as \texttt{check\_credit\_policy(a=3500)}. The code treats it as a \$3{,}500 credit, reports that a supervisor must approve it, and nothing raises an error. The customer is told to wait days for a \$35 refund, a supervisor's queue fills with trivial cases, and nobody notices why. The single phrase ``in US dollars, e.g.\ 35.00'' prevents the mistake.
+\end{watchout}
+
+Notice where the limit lives. The instruction tells the model to call the tool, and the tool enforces the number. If the model ignores the instruction, the worst outcome is a missing check that an evaluation can catch, and the core banking server below refuses an oversized credit anyway.
+
+\begin{tryit}
+Change \texttt{CREDIT\_LIMIT} to \texttt{25.00} and ask the agent whether a \$35 fee can be refunded. The agent's answer changes, but you did not touch its instructions at all. That is what it means for a rule to live in code.
+\end{tryit}
+
+Notice also that the model identifier comes from an environment variable. Model names change several times a year, and older models are retired on published schedules. Hard-coding a model name into agent code is a maintenance bug waiting to happen.
+
+\subsection{How does the agent connect to an MCP server that can act?}
+
+In a real design, the account lookups and the credit itself would not live inside the agent's code. They belong to the team that owns core banking, behind an MCP server, as in Figure~\ref{fig:mcp-arch}. Listing~\ref{lst:server} is a tiny server written with the official MCP Python SDK (version 2, in which the server class is \texttt{MCPServer}; version 1 called it \texttt{FastMCP}); Listing~\ref{lst:mcpagent} connects the agent to it. One of the server's two tools only reads. The other, \texttt{issue\_credit}, changes the system of record, so it carries the protections described in Section~\ref{sec:block-agent}.
+
+\begin{lstlisting}[language=Python,caption={A small MCP server with one tool that reads and one that acts (\texttt{core\_banking\_server/server.py}).},label={lst:server}]
+import csv
+from pathlib import Path
+from mcp.server.mcpserver import MCPServer
+
+server = MCPServer("lakeshore-core-banking")
+FEES = list(csv.DictReader(
+    open(Path(__file__).parent / "data" / "fees.csv")))
+SERVER_LIMIT = 250.00  # the server's own limit, whatever the agent asks
+CREDITS = {}           # reference_id -> credit; a real server writes to the ledger
+
+@server.tool()
+def get_fees(account_id: str) -> dict:
+    """Return the fees charged to an account in the past 12 months."""
+    rows = [r for r in FEES if r["account_id"] == account_id]
+    return {"account_id": account_id,
+            "fees": [{"fee_id": r["fee_id"], "date": r["date"],
+                      "type": r["type"], "amount": float(r["amount"]),
+                      "reversed": r["reversed"] == "yes"} for r in rows]}
+
+@server.tool()
+def issue_credit(account_id: str, amount: float,
+                 reference_id: str, reason: str) -> dict:
+    """Credit a customer's account for a fee or a charge."""
+    if reference_id in CREDITS:            # never pay for the same item twice
+        return {"issued": False,
+                "reason": "A credit was already issued for this item.",
+                "existing": CREDITS[reference_id]}
+    if not 0 < amount <= SERVER_LIMIT:     # the limit, enforced at the source
+        return {"issued": False,
+                "reason": f"Amount must be above $0 and at most "
+                          f"${SERVER_LIMIT:,.0f}; send to a supervisor."}
+    credit = {"credit_id": f"CR-{30177 + len(CREDITS)}",
+              "account_id": account_id, "amount": round(amount, 2),
+              "reference_id": reference_id, "reason": reason}
+    CREDITS[reference_id] = credit         # a real server also writes a log
+    return {"issued": True, "credit": credit}
+
+if __name__ == "__main__":
+    server.run()  # stdio transport by default
+\end{lstlisting}
+
+Read \texttt{issue\_credit} slowly, because it is the first tool in the book that changes the world. Before it moves any money, it refuses a second credit for the same fee or charge, so a model that repeats itself cannot pay a customer twice, and it refuses any amount above its own limit, whatever the agent asks for. A tool that changes a system of record should never rely on its caller to have behaved.
+
+The docstring decisions apply unchanged on the server, where the \texttt{@server.tool()} decorator turns each function's name, type hints and docstring into the description that every client receives. The one-line docstring of \texttt{issue\_credit} leaves open the units of \texttt{amount}, what \texttt{reference\_id} must contain, and what the result means. For a tool that moves money, those gaps matter. A fuller version settles all three and also tells the model when the tool should be used:
+\begin{lstlisting}[language=Python]
+@server.tool()
+def issue_credit(account_id: str, amount: float,
+                 reference_id: str, reason: str) -> dict:
+    """Credit a customer's account for a fee or a charge.
+
+    Use this only after check_credit_policy reports that no supervisor
+    is needed. The server refuses any credit above $250 and any second
+    credit for the same item.
+
+    Args:
+        account_id: Lakeshore's account number, e.g. "A-20931".
+        amount: The credit in US dollars, e.g. 35.00.
+        reference_id: The fee_id or transaction ID being refunded,
+            e.g. "FEE-7731", taken from get_fees or get_card_transactions.
+        reason: A short reason recorded with the credit, e.g.
+            "courtesy overdraft reversal".
+
+    Returns:
+        A dict with 'issued' (True only if money moved) and either
+        'credit' (the credit record, with its credit_id) or 'reason'
+        (why nothing was issued).
+    """
+\end{lstlisting}
+
+\begin{lstlisting}[language=Python,caption={The agent using tools from the MCP server over stdio. \texttt{Agent}, \texttt{MODEL} and \texttt{check\_credit\_policy} are as in Listing~\ref{lst:agent}; \texttt{INSTRUCTION} holds the instruction text.},label={lst:mcpagent}]
+from google.adk.tools.mcp_tool import McpToolset
+from google.adk.tools.mcp_tool.mcp_session_manager import StdioConnectionParams
+from mcp import StdioServerParameters
+
+core_banking_tools = McpToolset(
+    connection_params=StdioConnectionParams(
+        server_params=StdioServerParameters(
+            command="python", args=["core_banking_server/server.py"]),
+    ),
+    tool_filter=["get_fees", "issue_credit"],
+)
+
+root_agent = Agent(
+    name="refund_desk",
+    model=MODEL,
+    instruction=INSTRUCTION,
+    tools=[check_credit_policy, core_banking_tools],
+)
+\end{lstlisting}
+
+The \texttt{tool\_filter} argument deserves attention. A real core banking server may expose tools that close accounts or move money between customers, and the refund agent should see only the two its job requires. Least privilege starts here, at the boundary. When the server moves to a remote service, only the connection parameters change, to \texttt{StreamableHTTPConnectionParams} with the server's URL and credentials.
+
+\begin{quickcheck}
+Next month the deposit operations team adds a third tool to the server, \texttt{close\_account}, for its own staff. Can Lakeshore's refund agent call it?
+\answer{No. The server announces the new tool, but the agent's \texttt{tool\_filter} lists only \texttt{get\_fees} and \texttt{issue\_credit}, so the model never sees the new tool's description and cannot ask for it.}
+\end{quickcheck}
+
+\subsection{What else does ADK offer?}
+
+The remaining parts of ADK appear as the cases need them. A brief preview:
 \begin{description}[leftmargin=1em,itemsep=2pt]
-  \item[Step.] Write a short phrase, such as ``check the warranty.'' If the work can go more than one way, write every branch, including the ``otherwise'' case.
-  \item[Done by.] Write one of four kinds of worker, \tagPerson, \tagAgent, \tagCode\ or \tagGuardrail, and add the one fact a reviewer needs: a person's role and response time, how much an agent may decide and when it stops, where a code rule comes from, or what a guardrail\index{guardrail} checks. A guardrail is an automatic check that blocks or repairs anything that breaks a policy.
-  \item[Uses.] Write the MCP servers, knowledge stores and inputs the step relies on. For a server, give its owner and only the tools this solution may use; that list is the \texttt{tool\_filter} you give ADK\index{Agent Development Kit (ADK)} in code (Listing~1.4). For a knowledge store, give its owner and how often it is refreshed. A company system appears only through its server.
-  \item[Why it is there.] Write the business measure the step improves or the risk it guards against. \emph{Every step must earn its place}, so a step with nothing in this column is missing its reason or should not be there.
+  \item[Workflows.] ADK~2 can express a fixed flow as a graph whose nodes are agents, tools or plain functions, with edges for sequence, routing, fan-out and loops, and pauses for human input. This is how fixed and routed workflows (Levels~2 and~3 in Table~\ref{tab:autonomy}) are built without asking a model to decide the order of the steps. A sequential flow is as short as \texttt{Workflow(name="root\_agent", edges=[("START", extract, route, reply)])}. Chapter~\ref{ch:case-invoice} uses workflows with approval gates.
+  \item[Agents as tools and sub-agents.] An agent can call another agent as a tool, or delegate to sub-agents. These are the building blocks of the router, planner--executor and handoff patterns in Chapter~\ref{ch:toolkit}.
+  \item[Sessions, state and memory.] A \textbf{session} holds one conversation's events; \textbf{state} is a key--value store scoped to that session (or to a user or the whole app); \textbf{memory} holds information across sessions. Chapter~\ref{ch:case-airline} goes deep.
+  \item[Callbacks.] Functions that run before or after a model call, tool call or agent step. They are the natural home for guardrails, logging and cost limits, and for a check that stops an action tool from being called when it should not be.
+  \item[Evaluation.] ADK can replay saved conversations (\textbf{eval sets}) against an agent and score both the final response and the sequence of tool calls. For an agent that acts, the sequence matters as much as the answer: an eval can check that \texttt{issue\_credit} was called exactly once, and only after \texttt{check\_credit\_policy}. Chapter~\ref{ch:case-fraud} makes evaluation the technical focus.
 \end{description}
 
-Table~\ref{tab:quote-design} writes Harbor's quote design from Chapter~\ref{ch:foundations} in this format. Its last column refers to three measures and three risks. The measures are \textbf{turnaround}, the median time to quote, which should fall below 4 hours from 26; \textbf{margin}, which should stay at least at today's level; and \textbf{analyst time}, the minutes per quote, which should fall below 8 from about 35. The risks are a \emph{below-floor} quote under the minimum margin, the \emph{wrong customer} or contract, and a \textbf{mismatch} between a number in the cover note and the quote itself.
+% ----------------------------------------------------------------------
+\section{Where Will Our Agents Run?}
+\label{sec:gcp}
+
+A design is not finished until it runs somewhere real. The cases deploy on Google Cloud so that, from the first case to the last, you move from a local prototype to production on one consistent platform. The design sections stay independent of the platform; Appendix~B maps each concept to other frameworks and clouds.
+
+\begin{versionnote}
+In April 2026 Google consolidated Vertex AI into the \keyterm{Gemini Enterprise Agent Platform}\index{Gemini Enterprise Agent Platform|textbf} and renamed several services: Vertex AI Agent Engine became \textbf{Agent Runtime}, Vertex AI RAG Engine became \textbf{RAG Engine}, Vertex AI Search became \textbf{Agent Search}, and so on \citep{gcpnames2026}. Older tutorials, and some command-line flags, still use the previous names. This book uses the current names and gives the old one in parentheses the first time each appears.
+\end{versionnote}
+
+Table~\ref{tab:gcp} lists the services the cases use, grouped by the need they meet. You do not need to learn them now; return to the table when a case introduces one.
 
 \begingroup
 \small
-\begin{xltabular}{\textwidth}{@{}c>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{2.0cm}@{}}
-\caption{Harbor's quote design as a design table. It is the same design as the sketch in Chapter~\ref{ch:foundations}, but the kind, owner, rule source and reason for every step are now on the page.}\label{tab:quote-design}\\
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.2cm}@{}}
+\caption{Google Cloud services used in this book, by need.}\label{tab:gcp}\\
 \toprule
-\rowcolor{coHead} \# & Step & Done by & Uses & Why it is there \\
+Need & Services & First used \\
 \midrule
 \endfirsthead
 \toprule
-\rowcolor{coHead} \# & Step & Done by & Uses & Why it is there \\
+Need & Services & First used \\
 \midrule
 \endhead
-1 & Screen the representative's request, which arrives by e-mail or chat and is untrusted text & \tagGuardrail\ Blocks instructions aimed at the system & The request & Wrong customer \\
-2 & Read the request and fill in the quote form & \tagAgent\ One model call; stops when the form is filled & The request & Turnaround; analyst time \\
-3 & Validate the fields and fetch prices. If a field is missing, ask the representative; otherwise continue & \tagCode & ERP server (owner: Pricing), tools \texttt{get\_item\_pricing} and \texttt{get\_contract\_terms} & Wrong customer \\
-4 & Apply the discount policy. If the quote is an exception, send it to step 5; otherwise go to step 6 & \tagCode\ Discount cap 15\%, margin floor 22\%, from configuration version 3 & Policy and contract index (owner: Finance; refreshed daily) & Margin; below floor \\
-5 & Approve or reject the exception. A rejected quote returns to the representative & \tagPerson\ Sales manager, within 4 business hours & The quote and the reason it is an exception & Below floor \\
-6 & Draft the cover note & \tagAgent\ One model call; stops when the note is written & The priced quote from step 4 & Analyst time \\
-7 & Check every number in the cover note against the policy engine's output & \tagGuardrail & The note and the priced quote & Mismatch \\
-8 & Save the quote as a draft in the CRM & \tagCode & CRM server (owner: Sales Ops), tool \texttt{create\_quote\_draft} & Turnaround \\
-9 & Review the draft and send it to the customer & \tagPerson\ The sales representative, who now owns the quote & The CRM draft & Turnaround \\
+Models & Gemini models on Agent Platform; partner and open models through Model Garden & Ch.~\ref{ch:case-policy} \\
+Running agents & Agent Runtime (formerly Agent Engine), Cloud Run, Google Kubernetes Engine (GKE) & Ch.~\ref{ch:case-policy}, \ref{ch:case-loan} \\
+Sessions and memory & Agent Platform Sessions, Memory Bank & Ch.~\ref{ch:case-airline} \\
+Knowledge & RAG Engine, Agent Search (formerly Vertex AI Search), Vector Search, BigQuery, Cloud Storage & Ch.~\ref{ch:case-policy} \\
+Running MCP servers & Cloud Run (stateless HTTP services) & Ch.~\ref{ch:case-support} \\
+Events and schedules & Pub/Sub, Eventarc, Cloud Scheduler & Ch.~\ref{ch:case-incident} \\
+Security & IAM and service accounts, Secret Manager, VPC Service Controls & Ch.~\ref{ch:case-kyc} \\
+Observability & Cloud Logging, Cloud Trace, Cloud Monitoring & Ch.~\ref{ch:case-incident} \\
+Delivery & Cloud Build, Artifact Registry & Ch.~\ref{ch:capstone} \\
 \bottomrule
 \end{xltabular}
 \endgroup
 
-The table makes three things explicit that the informal sketch left vague. Code, not the model, decides whether a manager is needed. Both agents make a single call and have a defined stopping point. And the only write to a company system, in step 8, comes after a guardrail that checks every number and before a person reviews the quote.
+Each service is explained in plain language in the case that first uses it. Two words are worth knowing now. A \textbf{managed service} is one that the cloud provider runs and maintains for you, and a \textbf{container} packages a program with everything it needs so that it runs the same way on any computer.
 
-\subsection{Eight checks before a review}
-\label{sec:checks}
+\subsection{Where can an agent run?}
 
-A design table is \emph{complete} when it passes the eight checks below. Each check catches a mistake that recurs in student designs and production systems alike, and each can be answered by reading down one column of the table.
+The first deployment decision in every case is where the agent runs. ADK supports three main targets, and the choice is a trade-off like any other (Table~\ref{tab:targets}). ADK's command line deploys to the first two directly: \texttt{adk deploy agent\_engine} for Agent Runtime (the command keeps the old name) and \texttt{adk deploy cloud\_run} for Cloud Run.
 
-\begin{tryit}[Checklist: eight checks before a review]
-\begin{description}[leftmargin=1em,itemsep=2pt]
-  \item[$\square$ Bounded agents.] Does every agent state how much it may decide and when it stops? An agent with no stopping point has no limit on its cost.
-  \item[$\square$ Protected writes.] Does every step that changes a company system, sends a message outside the company or moves money come after a person or a guardrail, or explain why neither is needed?
-  \item[$\square$ Servers in front of systems.] Is every company system reached only through an MCP server with a listed set of tools?
-  \item[$\square$ Rules in code.] Are thresholds, limits and eligibility rules done by code rather than written into an agent's instructions?
-  \item[$\square$ Owned knowledge.] Does every knowledge store name an owner and say how often it is refreshed?
-  \item[$\square$ Screened input.] Is untrusted content, such as outside e-mail or a customer's upload, screened by a guardrail before an agent reads it, or is there a note explaining why it need not be?
-  \item[$\square$ Complete branches.] Does every step that can go more than one way say what happens in every case, including ``otherwise''?
-  \item[$\square$ Justified steps.] Does every step have an entry in the ``why it is there'' column?
-\end{description}
-\end{tryit}
+\begingroup
+\small
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\caption{Choosing a deployment target. Chapter~\ref{ch:case-loan} returns to this choice with full cost figures.}\label{tab:targets}\\
+\toprule
+Target & Strengths & Costs and limits \\
+\midrule
+\endfirsthead
+\toprule
+Target & Strengths & Costs and limits \\
+\midrule
+\endhead
+Agent Runtime & Managed runtime built for agents; sessions and memory included; least operations work & Less control over the serving stack; pricing tied to the platform \\
+Cloud Run & Any container; scales to zero; familiar to most engineering teams; good for MCP servers too & You manage sessions storage, networking and some security yourself \\
+GKE & Full control; fits companies that already run Kubernetes; custom networking and hardware & Most operations work; rarely the right first choice for a pilot \\
+\bottomrule
+\end{xltabular}
+\endgroup
 
-Complete is not the same as good, because a complete design can still be too costly, too slow or aimed at the wrong problem. The checks only make a design explicit enough to be judged, and the judging is the subject of Section~\ref{sec:criteria}.
+A service that \textbf{scales to zero} runs nothing, and charges nothing, while nobody is using it. \textbf{Operations work} is the ongoing effort of keeping a system running, including updates, security patches and on-call support.
 
-\paragraph{Component cards.} Each agent, MCP server and guardrail also gets a short specification called a \keyterm{component card}\index{component card|textbf}. It states the component's purpose, inputs and outputs, autonomy and stopping point, tools, quality target, cost and time budget, and what happens when it fails. The quality target and the budget make the design testable. Chapter~\ref{ch:case-policy} shows a complete card, and Chapter~\ref{ch:case-fraud} builds the test set that a quality target refers to.
+\subsection{How do we keep the cloud bill under control?}
 
-% ----------------------------------------------------------------------
-\section{Patterns and Traps: Do We Have to Start from Scratch?}
-\label{sec:patterns}
+\begin{watchout}[Watch out: cloud bills do not stop on their own]
+Cloud resources keep charging until someone turns them off, and agent workloads add a new kind of cost: model usage that grows with every conversation and every tool loop. Before deploying anything, set three controls. First, put a billing budget with e-mail alerts on the project. Second, put a hard limit in the agent on the number of model calls and tool calls per request. Third, keep a cleanup script that deletes every resource the lab created. Each case in the repository includes the cleanup script, and Appendix~A explains the other two. An agent that can move money needs one more control of the same kind: a daily cap on the total it may credit, enforced by the server, so that a fault cannot drain more than a known amount before someone notices.
+\end{watchout}
 
-You rarely draft a design from nothing. A \keyterm{design pattern}\index{design pattern|textbf} is a named, reusable arrangement of steps that solves a recurring problem, with known costs and known ways to fail. A name lets a team say ``put an approval gate in front of the credit'' instead of describing the arrangement each time. This chapter presents the two patterns that appear in almost every case: \textbf{retrieve-then-answer}, which brings company knowledge in, and the \textbf{approval gate}\index{approval gate|textbf}, which keeps a person in charge of consequential actions.
+\begin{youmightask}{Will the labs cost me money?}
+They should cost you little or nothing if you follow the three controls above. Each reader works in a Google Cloud free trial account of their own; check the trial's current terms when you sign up. The labs begin in Chapter~\ref{ch:case-policy}. Those that use cloud services include a local path you can follow if a cloud step fails, and agents that issue credits write them to sample data.
+\end{youmightask}
 
-% ---------------- retrieve-then-answer
-\begin{patterncard}{Retrieve-then-answer}\index{retrieve-then-answer|textbf}
-\textbf{Intent.} Answer from the company's own documents rather than the model's memory, and cite the source. This is the RAG\index{retrieval-augmented generation (RAG)} building block of Chapter~\ref{ch:blocks} used as a pattern.\par\smallskip
-\textbf{How it works.} Code searches an index of company documents, an agent answers using only the passages found and cites each one, and a guardrail stops any answer that contains a claim without a citation.\par\smallskip
-\textbf{Use when} answers depend on private or changing text that users must be able to check. \textbf{Avoid when} the answer is a single database field, which should be looked up instead. \textbf{Cost} is one search and one model call per question. \textbf{Typical failures} are an answer from an outdated document, an answer with no supporting passage, and leaked documents that the user may not see. \textbf{In this book:} Chapter~\ref{ch:case-policy}, and the knowledge parts of Chapters~\ref{ch:case-incident} and~\ref{ch:case-loan}.
-\end{patterncard}
-
-% ---------------- approval gate
-\begin{patterncard}{Approval gate}
-\textbf{Intent.} Pause before a consequential action until an authorized person approves, edits or rejects it.\par\smallskip
-\textbf{How it works.} An agent or a code step proposes an action. A written rule in code decides whether the action needs approval. If it does, the action waits for an authorized person; if it does not, it goes ahead at once. Only then does code call the server tool that makes the change.\par\smallskip
-\textbf{Use when} an action is costly or hard to undo, or policy assigns the decision to a role. \textbf{Avoid when} the action is cheap and reversible, because a gate there only adds delay and a sampled review after the fact is better. \textbf{Cost} is mostly the approver's time and the wait. \textbf{Typical failures} are rubber-stamping\index{rubber-stamping} when approvals are too frequent, requests piling up when the approver is away, and approvers shown too little context to judge. \textbf{In this book:} Chapter~\ref{ch:case-invoice}, and also Chapters~\ref{ch:case-fraud}, \ref{ch:case-kyc} and~\ref{ch:case-loan}.
-\end{patterncard}
-
-Five more patterns appear in the chapters that first need them: the \textbf{router} in Chapter~\ref{ch:case-support}, the \textbf{planner--executor} and the \textbf{event-triggered agent} in Chapter~\ref{ch:case-incident}, \textbf{reflection} in Chapter~\ref{ch:case-fraud}, and the \textbf{multi-agent handoff} in Chapter~\ref{ch:case-airline}.
-
-\begin{thinkabout}
-Before reading the three traps below, look back at Team A's design in Chapter~\ref{ch:foundations}. How many things in it would you call a trap? Which one worried the chief risk officer most?
-\end{thinkabout}
-
-An \keyterm{anti-pattern}\index{anti-pattern|textbf} is an arrangement that looks reasonable and fails in a predictable way. Three are common enough to name now.
-
-\begin{antipattern}{The do-everything agent}
-One agent with many tools and a long prompt does everything, as Team A's design did. It demos well and fails in production. Every input can take every path, so it is hard to test; its permissions are the union of everything it might ever need; and a change to one part of the prompt can change behavior elsewhere. \emph{Remedy:} break the process down with the four questions of step 3, and use fixed workflows\index{workflow} and narrow agents.
-\end{antipattern}
-
-\begin{antipattern}{Policy in the prompt}
-Thresholds, eligibility rules and prohibitions are written into the model's instructions instead of into code. \emph{Remedy:} move the rule to a code step or a guardrail, and keep one sentence in the prompt that explains the rule so the model behaves consistently with it.
-\end{antipattern}
-
-\begin{antipattern}{The silent write}
-A write to a company system, a message to a customer or a payment happens with no checkpoint, no guardrail and no log that a person will read. \emph{Remedy:} an approval gate, a guardrail, or at least a reversible write plus a sampled review, chosen according to what a wrong write would cost.
-\end{antipattern}

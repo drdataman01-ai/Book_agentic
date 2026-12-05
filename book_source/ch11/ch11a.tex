@@ -1,70 +1,70 @@
 % ======================================================================
-% Chapter 11 -- Case: Demand Forecasting and Replenishment
+% Chapter 11 -- Case: KYC/AML Customer Onboarding
 % Designing Agentic AI Solutions, Chris Kuo
 % Part A: brief, KPIs, designs, trade-offs
 % ======================================================================
 
-\chapter{Case: Demand Forecasting and Replenishment}
-\label{ch:case-forecast}
+\chapter{Case: KYC and AML Onboarding}
+\label{ch:case-kyc}
 
 \begin{caseglance}
 \begin{tabularx}{\linewidth}{@{}>{\bfseries}p{3.4cm}X@{}}
-Company & Greenleaf Grocers, a regional grocery chain with 80 stores \\
-Process & Forecasting daily demand and placing replenishment orders, with a focus on fresh produce \\
+Company & Kestrel Bank, a US digital bank for small businesses \\
+Process & Opening business accounts: know-your-customer (KYC) and anti-money-laundering (AML) checks \\
 Starting point & Original design (Part III) \\
-Technical focus & Cost and latency \\
-Business skill & Inventory economics \\
-Patterns & Event-triggered agent; router (exceptions); approval gate \\
-Deliverables & Design tables, newsvendor and compute models, forecast MCP server, backtest, memo
+Technical focus & Security and governance \\
+Business skill & Regulatory risk and audit readiness \\
+Patterns & Approval gate; router; retrieve-then-answer; guardrails throughout \\
+Deliverables & Design tables, threat model, permission matrix, audit trail, control tests, memo
 \end{tabularx}
 \end{caseglance}
 
 \begin{chapterquestions}
 By the end of this case you will be able to answer these questions:
 \begin{enumerate}[leftmargin=*,itemsep=2pt]
-  \item How do you put a time-series foundation model behind an MCP server\index{Model Context Protocol (MCP)!server}, and when should it run in batch rather than on demand?
-  \item Why is ordering the expected demand wrong for perishable food, and what should you order instead?
-  \item Where does an agent pay for itself in a pipeline of 480{,}000 forecasts a night?
-  \item What will a nightly pipeline cost, how long will it take, and how much of that is the agent?
-  \item Why must a new model beat a simple baseline on your own data before anyone uses it?
+  \item How do attackers reach an agentic system, including through the documents it reads?
+  \item How do you give each agent and tool only the access it needs, and show that on one page?
+  \item Which decisions may be automated, which only assisted, and which are reserved to people by law or policy?
+  \item How do you build an audit trail that records who or what decided, on what evidence and under which version, and that reveals tampering?
+  \item How do you present an agentic design to an examiner as a set of controls, each with a test?
 \end{enumerate}
 \end{chapterquestions}
 
 \begin{beforeyoustart}
-\textbf{The business.} Greenleaf Grocers runs 80 supermarkets. Every night, its systems decide how much of each product each store should receive the next day. This is called \emph{replenishment}. To decide, the system needs a \emph{forecast}: an estimate of how much of each product each store will sell. Each store--product pair is a separate \emph{series} of daily sales, and there are about 480{,}000 of them.
+\textbf{The business.} Kestrel Bank opens accounts for small businesses online. Before a bank in the United States opens an account, the law requires it to know who it is dealing with. This is called \emph{know your customer}, or KYC. The bank must also take part in the fight against \emph{money laundering}, which is making criminal money look legitimate; the checks for this are called \emph{anti-money laundering}, or AML. Government \emph{examiners} visit banks regularly and test whether these checks were done and recorded properly.
 
-\textbf{Why fresh food is hard.} Strawberries, bread and milk spoil within days. Order too much and the excess is thrown away, which is called \emph{waste} or a \emph{write-off}. Order too little and the shelf is empty, which is called being \emph{out of stock}. Today's system uses a simple \emph{moving average} of recent sales plus some \emph{safety stock}, which is extra stock to cover surprises. Human \emph{planners} correct the orders for holidays, promotions and weather.
+\textbf{What the checks involve.} The bank verifies the business and the people who really own it, called \emph{beneficial owners}. It checks everyone against \emph{sanctions lists}, which are government lists of people and organizations banks must not serve. It searches for \emph{adverse media}, which is negative news, gives the customer a \emph{risk rating}, and applies extra checks, called \emph{enhanced due diligence}, to higher-risk customers.
 
 \textbf{Words in this chapter.}
-\pw{Time-series foundation model.} A large forecasting model trained on many kinds of data recorded over time, which can forecast a new series without being trained on it first.
-\pw{Batch versus on demand.} Running all the forecasts together on a schedule, such as every night, rather than one at a time whenever someone asks.
-\pw{Quantile.} A forecast stated as ``enough on 80\% of days'' rather than as a single average number.
-\pw{Newsvendor rule.} A classic rule for perishable goods: order more than the average when running out costs more than throwing away, and less when the opposite is true.
-\pw{Baseline and backtest.} The baseline is the simple method a new model must beat. A backtest checks a method on past data, as if it had been used at the time.
-\pw{Latency.} How long a step takes. Here, every forecast and every agent step must finish before the orders leave at 4~a.m.
+\pw{False-positive match.} A sanctions check that flags an innocent person, usually because their name resembles a listed name. Clearing these by hand takes much of the analysts' time.
+\pw{Threat model.} A structured list of the ways an attacker could harm a system, and the defense against each.
+\pw{Prompt injection.} Hidden instructions placed in a document or message that a model reads, written to make it misbehave. An uploaded PDF can carry them.
+\pw{Least privilege and permission matrix.} Each agent and tool gets only the access it needs; a permission matrix shows who may do what on one page.
+\pw{Audit trail.} A complete record of who or what decided each thing, on what evidence and under which version, kept so that an examiner can check it later and any tampering would show.
+\pw{Control.} A safeguard that a company can show is in place and working, together with a test that proves it.
 \end{beforeyoustart}
 
 
 % ----------------------------------------------------------------------
 \section{Business Brief: What Is Going Wrong Today?}
-\label{sec:fc-brief}
+\label{sec:kyc-brief}
 
-Greenleaf Grocers sells about 6{,}000 products in each of its 80 stores. Every night, the replenishment system computes an order for each product in each store---about 480{,}000 store--product combinations, or \textbf{series}---and sends the orders to Greenleaf's distribution centre and direct-delivery suppliers by 4~a.m. For most products, the system uses a moving average of recent sales with safety stock. Twelve planners review exceptions and override orders for promotions, holidays, weather and new products; they spend most of their day doing so.
-
-The results are worst where they cost most. Fresh produce, bakery and dairy are perishable: too much is thrown away, too little leaves empty shelves. Fresh waste runs at 6.8\% of fresh sales, and fresh items are out of stock at the time of a customer's visit about 7.5\% of the time. Both numbers are measured: waste from store write-offs, availability from shelf audits and sales gaps.
+Kestrel Bank serves small businesses entirely online. About 6{,}000 businesses apply for accounts each month. Before opening an account, US banks must identify and verify the customer, understand the nature of the business, identify and verify its beneficial owners---generally anyone owning 25\% or more, plus one person with significant control---screen all of them against sanctions lists, assign a risk rating, and apply enhanced due diligence to higher-risk customers. Records must be kept for at least five years. Examiners test all of it.
 
 \begin{thinkabout}
-A grocer expects to sell 40 trays of strawberries tomorrow. Should it order 40? When would it be right to order fewer, and when more?
+A stranger uploads a PDF, and software reads it to help decide whether to open a bank account. What could that PDF say to the software? Keep your answer in mind for the threat model later in the chapter.
 \end{thinkabout}
+
+Today an applicant uploads formation documents, an owner's identity document and answers a questionnaire. Twenty-eight onboarding analysts check the documents, run identity verification and sanctions screening through vendor services, resolve possible matches, look for adverse media, rate the risk, and approve, decline or escalate. Median time to open is 4.5 days; 38\% of applicants abandon before completion; analysts spend about 70 minutes per application, much of it reconciling documents with the questionnaire and clearing false-positive sanctions matches. Kestrel's last examination found the risk-rating rationale undocumented in 11\% of sampled files---a finding that must not recur.
 
 % ----------------------------------------------------------------------
 \section{Stakeholders and KPIs: Who Cares, and How Will We Know?}
-\label{sec:fc-kpis}
+\label{sec:kyc-kpis}
 
 \begingroup
 \small
 \begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}X@{}}
-\caption{Stakeholders of forecasting and replenishment.}\label{tab:fc-stakeholders}\\
+\caption{Stakeholders of onboarding. Approvers carry unusual weight in this case.}\label{tab:kyc-stakeholders}\\
 \toprule
 \rowcolor{coHead} Role & Who it is \\
 \midrule
@@ -73,19 +73,19 @@ A grocer expects to sell 40 trays of strawberries tomorrow. Should it order 40? 
 \rowcolor{coHead} Role & Who it is \\
 \midrule
 \endhead
-\cotag{coBlue}{Sponsor} & The supply-chain director. \\
-\cotag{coGreen}{Users} & Planners and store managers. \\
-\cotag{coAmber}{Approvers} & Finance, for inventory valuation, and the commercial team, for promotions. \\
-\cotag{coPurple}{Owners} & The supply-chain analytics team (forecasting), the replenishment-systems team and the planning team. \\
+\cotag{coBlue}{Sponsor} & The chief operating officer. \\
+\cotag{coGreen}{Users} & Applicants and onboarding analysts. \\
+\cotag{coAmber}{Approvers} & The BSA/AML officer, who is personally accountable for the bank's program; compliance; model risk management; information security; and, indirectly, the bank's examiners. \\
+\cotag{coPurple}{Owners} & The onboarding operations team, the financial-crimes compliance team (screening rules and risk model) and the platform team. \\
 \bottomrule
 \end{xltabular}
 \endgroup
 
-\paragraph{KPIs and risks.} Table~\ref{tab:fc-kpis} lists them.
+\paragraph{KPIs and risks.} Table~\ref{tab:kyc-kpis} lists them.
 \begingroup
 \small
-\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}X@{}}
-\caption{KPIs (blue) and risks (red) for forecasting and replenishment.}\label{tab:fc-kpis}\\
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}X@{}}
+\caption{KPIs (blue) and risks (red) for onboarding.}\label{tab:kyc-kpis}\\
 \toprule
 \rowcolor{coHead} Name & Definition and target \\
 \midrule
@@ -94,46 +94,46 @@ A grocer expects to sell 40 trays of strawberries tomorrow. Should it order 40? 
 \rowcolor{coHead} Name & Definition and target \\
 \midrule
 \endhead
-\kpi{Fresh waste} & At most 4.5\% of fresh sales, from 6.8\%. \\
-\kpi{Availability} & Fresh on-shelf availability: at least 96\%, from 92.5\%. \\
-\kpi{Planner hours} & Planner hours on routine overrides: halved. \\
-\kpi{Done by 3 a.m.} & The nightly pipeline complete by 3~a.m., at a known compute cost. \\
-\risk{Systematic error} & An error that over- or under-orders many series at once. \\
-\risk{Out-of-bounds order} & An adjusted order outside sensible bounds reaching a supplier. \\
-\risk{Silent drift} & Forecast quality degrading unnoticed. \\
+\kpi{Time to open} & Median time to open for low-risk applicants: under one business day, from 4.5. \\
+\kpi{Abandonment} & Applicants who abandon: under 22\%, from 38\%. \\
+\kpi{Analyst minutes} & Analyst minutes per application: down 40\%. \\
+\kpi{Documented rationale} & Files with complete, documented risk rationale on examination sampling: 100\%. \\
+\risk{Sanctioned party} & Opening an account for a sanctioned party, or for one whose beneficial owners were not identified. \\
+\risk{Document injection} & An agent manipulated by content in an uploaded document. \\
+\risk{Data exposure} & Personal or confidential data exposed or retained beyond need. \\
+\risk{Reserved decision} & A decision reserved to a person made, or effectively made, by a system---including any communication that discloses a suspicious-activity report, which US law prohibits. \\
 \bottomrule
 \end{xltabular}
 \endgroup
 
-\kpi{Fresh waste} and \kpi{Availability} are the textbook pair: ordering more raises availability and waste together. The design must improve both, which is only possible with better forecasts and a better ordering rule.
-
 \begin{keyidea}[The value hypothesis, in one sentence]
-If every series gets a probabilistic forecast and an order set by the economics of that product, and planners attend only to the few series where something unusual is happening, waste and stockouts will fall together and planners will have time for the decisions that need them.
+If documents are read and reconciled automatically, low-risk applicants who pass every deterministic check are approved by rule within hours, and analysts receive every other file fully assembled with a written rationale, Kestrel will open accounts faster, lose fewer applicants, and pass examination sampling on documentation---without weakening any control.
 \end{keyidea}
 
 % ----------------------------------------------------------------------
 \section{Alternative Designs: What Could We Build?}
-\label{sec:fc-designs}
+\label{sec:kyc-designs}
 
-\subsection{The agent-forecaster design: an agent that forecasts and orders}
+\subsection{The single-agent design: one onboarding agent}
 
-An agent reads each series' recent sales, the promotion calendar and the weather, and decides an order. It is easy to describe and wrong on three counts. Language models are not good numerical forecasters of large numbers of series compared with methods built for the job. At 480{,}000 series a night, the cost would be prohibitive (Section~\ref{sec:fc-tradeoffs}). And its errors would be hard to bound or audit.
+One agent receives the application, reads the documents, calls identity verification and sanctions screening, searches the web for adverse media, rates the risk and approves low-risk applicants, escalating the rest. Its instruction contains the bank's onboarding policy. It is the design most vendors demonstrate. It also concentrates every permission in a component that reads untrusted documents, places risk rating---a regulated model---inside a prompt, and makes approvals a model output.
 
-\subsection{The foundation-model design: batch forecasts, rules for orders, an agent for exceptions}
+\subsection{The controls-as-code design: agents as clerks}
 
-The foundation-model design assigns each job to the right block. Table~\ref{tab:fc-d2} writes it down as a design table\index{design table}.
+The controls-as-code design treats the bank's AML program as a set of controls and asks, for each, whether code, a model or a person should perform it. Table~\ref{tab:kyc-d2} writes it down as a design table\index{design table}.
 \begin{itemize}[itemsep=1pt]
-  \item A \textbf{time-series foundation model}---a model pretrained on very large collections of time series that can forecast new series without being trained on them, such as Chronos or TimesFM \citep{ansari2024chronos,das2024timesfm}---runs as a \textbf{nightly batch} over all series, producing quantile forecasts. The results are stored, and an MCP server owned by supply-chain analytics serves them.
-  \item \textbf{Code} computes each order from the forecast's quantiles with the newsvendor rule (Section~\ref{sec:fc-tradeoffs}) and existing constraints (pack sizes, shelf capacity, delivery days).
-  \item \textbf{Code} flags \emph{exceptions}: series with a promotion starting, a holiday, a severe-weather alert, a new product, or a large gap between recent forecasts and sales. About 2\% of series are flagged each night.
-  \item An \textbf{exception agent} (Level~4, budget of ten tool calls\index{tool call} per series) investigates each flagged series: promotion details, weather, local events, similar products' history, and a \emph{what-if} forecast with the promotion as a covariate. It proposes an adjusted order with a short rationale. Code rejects any adjustment outside $\pm$40\% of the computed order.
-  \item \emph{Planners} approve, edit or reject adjustments in a morning queue, sorted by money at stake. Unreviewed adjustments by 3~a.m. fall back to the computed order.
+  \item A \textbf{document agent} (Level~1) extracts fields from uploaded documents into strict schemas. It runs inside a trust boundary with \emph{no tools at all}: it receives document contents and returns structured fields, nothing else.
+  \item \textbf{Code} reconciles extracted fields with the questionnaire, checks beneficial-ownership completeness (do the owners listed add up, is a control person named), and calls identity verification and sanctions screening through vendor MCP servers\index{Model Context Protocol (MCP)!server}.
+  \item A \textbf{screening agent} (Level~4, read-only) helps with possible sanctions matches and adverse media: it gathers the vendor's match details and searches a licensed news database, and writes a match analysis. It never clears a match.
+  \item The \textbf{risk rating} is the bank's validated model, run as code.
+  \item \textbf{Routing in code}: an applicant who is low risk, fully verified, with no screening hits, no open questions and complete beneficial ownership is approved by rule. Every other file goes to an analyst, assembled by a \textbf{file agent} that writes the KYC memo with citations to the evidence.
+  \item \emph{People decide} every decline, every enhanced-due-diligence case, every match clearance and every escalation to the financial-intelligence unit. The system never contacts the applicant about screening or suspicion.
 \end{itemize}
 
 \begingroup
 \small
-\begin{xltabular}{\textwidth}{@{}c>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{3.0cm}@{}}
-\caption{The foundation-model design as a design table: batch forecasts for all series, orders by rule, and an agent only for exceptions. Unreviewed adjustments fall back to the computed order, never to the agent's proposal.}\label{tab:fc-d2}\\
+\begin{xltabular}{\textwidth}{@{}c>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{3.0cm}@{}}
+\caption{The controls-as-code design as a design table. The document agent has no tools; approval is a rule over deterministic checks; every adverse decision is a person's.}\label{tab:kyc-d2}\\
 \toprule
 \rowcolor{coHead} \# & Step & Done by & Uses & Why it is there \\
 \midrule
@@ -142,116 +142,68 @@ The foundation-model design assigns each job to the right block. Table~\ref{tab:
 \rowcolor{coHead} \# & Step & Done by & Uses & Why it is there \\
 \midrule
 \endhead
-1 & At 10~p.m., forecast every series in one batch, producing quantiles & \tagCode\ Scheduled job on accelerators & Time-series foundation model; forecast store (Analytics) & \kpi{Done by 3 a.m.} \risk{Silent drift} \\
-2 & Compute each order with the newsvendor rule & \tagCode & Forecast store; prices, costs and pack sizes & \kpi{Fresh waste} \kpi{Availability} \\
-3 & Flag exceptions: promotions, holidays, weather, new products and large gaps, about 2\% of series & \tagCode & Calendars and alerts & \kpi{Planner hours} \\
-4 & Investigate each flagged series and propose an adjusted order & \tagAgent\ Level 4; ten calls per series; no write tools & Forecast server (Analytics): \texttt{get\_forecast}, \texttt{what\_if}, \texttt{similar\_items} & \kpi{Fresh waste} \kpi{Availability} \\
-5 & Reject any adjustment beyond $\pm$40\% or shelf capacity & \tagGuardrail & The computed order & \risk{Out-of-bounds order} \\
-6 & Approve, edit or reject the adjustment. At 3~a.m., anything unreviewed falls back to the computed order & \tagPerson\ Planner & Queue sorted by money at stake & \risk{Systematic error} \\
-7 & Submit all orders by 4~a.m. & \tagCode & Replenishment server (Replenishment systems), \texttt{submit\_orders} & \kpi{Done by 3 a.m.} \\
+1 & The applicant uploads documents and fills in the form. Both are untrusted & \tagPerson\ Applicant & Upload portal & --- \\
+2 & Extract fields into strict schemas & \tagAgent\ Document agent, Level 1, no tools at all & The document contents only & \kpi{Analyst minutes} \risk{Document injection} \\
+3 & Check the extraction against the schema & \tagGuardrail & The schemas & \risk{Document injection} \\
+4 & Reconcile with the questionnaire, check beneficial ownership, verify identity and screen sanctions & \tagCode & Vendor servers (Compliance): \texttt{verify\_identity}, \texttt{screen\_sanctions} & \risk{Sanctioned party} \\
+5 & Analyze possible sanctions matches and adverse media. It never clears a match & \tagAgent\ Screening agent, Level 4, read-only & Vendor match details; licensed news server & \kpi{Analyst minutes} \\
+6 & Rate the risk & \tagCode\ The validated model, version 7 & Risk model (Financial-crimes compliance) & \kpi{Documented rationale} \\
+7 & Route. Low risk, verified, no hits and complete ownership: open by rule. Otherwise: step 8 & \tagCode & All check results & \kpi{Time to open} \\
+8 & Assemble the file and write the KYC memo, with citations to the evidence & \tagAgent\ File agent & The case file & \kpi{Documented rationale} \\
+9 & Decide: approve, decline, clear a match or order enhanced due diligence & \tagPerson\ Onboarding analyst & The memo and the match analysis & \risk{Sanctioned party} \risk{Reserved decision} \\
+10 & Refer suspicion to the financial-intelligence unit & \tagPerson\ Analyst & --- & \risk{Reserved decision} \\
 \bottomrule
 \end{xltabular}
 \endgroup
 
-\subsection{The statistical design: statistical forecasts and rules}
+\subsection{The assist-only design}
 
-The statistical design replaces moving averages with established statistical models fitted per series (exponential smoothing with seasonality, for example), keeps the newsvendor rule and the exception flags, and sends exceptions to planners without an agent. It is cheaper, well understood and a strong baseline. Table~\ref{tab:fc-designs} compares the three designs.
-
-\begingroup
-\small
-\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
-\caption{The three replenishment designs side by side.}\label{tab:fc-designs}\\
-\toprule
-\rowcolor{coHead} & \cellcolor{coRedBg}Agent forecaster & Foundation model & Statistical \\
-\midrule
-\endfirsthead
-\toprule
-\rowcolor{coHead} & \cellcolor{coRedBg}Agent forecaster & Foundation model & Statistical \\
-\midrule
-\endhead
-Forecasts made by & An agent, series by series & One nightly batch of a foundation model & Statistical models fitted per series \\
-Orders set by & The agent & The newsvendor rule, in code & The newsvendor rule, in code \\
-Exceptions handled by & The agent & An agent proposes; a planner approves & Planners alone \\
-Run cost per year (est.) & Over \$2 million & About \$0.1 million & About \$0.05 million \\
-\bottomrule
-\end{xltabular}
-\endgroup
+The assist-only design is the controls-as-code design without automatic approval: every file, however clean, goes to an analyst, already assembled. It is the most conservative design and the easiest to explain to examiners.
 
 % ----------------------------------------------------------------------
 \section{Trade-offs: Which Design Should We Pilot?}
-\label{sec:fc-tradeoffs}
+\label{sec:kyc-tradeoffs}
 
-\subsection{Inventory economics: order a quantile, not the mean}
+\subsection{Constraints first}
 
-The business skill of this case is inventory economics, and its central result is old and still widely ignored. For a perishable item, each unit ordered beyond demand costs the purchase price minus any salvage value ($c_o$, the cost of over-ordering); each unit of demand not met costs the lost margin ($c_u$, the cost of under-ordering). The order that maximizes expected profit is the quantile of the demand distribution at the \textbf{critical ratio}:
-\begin{equation}
-  q^\ast = F^{-1}\!\left(\frac{c_u}{c_u + c_o}\right),
-  \label{eq:newsvendor}
-\end{equation}
-where $F$ is the forecast distribution of demand \citep{silver2017inventory}. This is the \keyterm{newsvendor rule}\index{newsvendor rule|textbf}. It needs a \emph{probabilistic} forecast---a distribution or its quantiles---not just a single number, which is one reason the forecasting model's ability to produce quantiles matters.
+This case has more constraints than any other in the book, and they remove options before any scoring:
+\begin{itemize}[itemsep=1pt]
+  \item The risk-rating methodology is a validated model under the bank's model risk management; it cannot be replaced by a prompt. The single-agent design, which rates risk in its instruction, fails here.
+  \item Only people may clear a possible sanctions match, decide on enhanced due diligence, decline, or refer suspicion. The single-agent design's escalation is the model's choice, so it fails here too.
+  \item Records must allow an examiner to reconstruct every decision. The single-agent design can log its outputs, but its reasons are a model's narrative, not the application of a documented rule.
+\end{itemize}
 
-Listing~\ref{lst:replenish} applies the rule to a simulated fresh item that sells for \$4.00, costs \$2.60 and salvages at \$0.20, so that $c_u = 1.40$ and $c_o = 2.40$.
-
-\lstinputlisting[language=Python, caption={Newsvendor ordering and the nightly compute budget (\texttt{ch11/replenish.py}).}, label={lst:replenish}, firstline=2]{code/replenish.py}
-
-\begin{lstlisting}[language={}, numbers=none, frame=none, xleftmargin=1.5em]
-critical ratio 0.37  (order the 37% quantile)
-order = forecast mean      profit/day $ 26.68
-order = 37% quantile      profit/day $ 29.16
-order = 90% quantile       profit/day $ -4.33
-\end{lstlisting}
-
-For this item, the critical ratio is 0.37: because waste costs more than a lost sale, the best order is \emph{below} the median expected demand. Ordering the mean leaves about 9\% of the item's profit on the table; ordering the 90th percentile ``to be safe'' loses money. The right quantile differs by product---for a high-margin item with low waste cost, it is well above the median---which is why orders are computed by code from each product's economics rather than set by a blanket policy or a model's intuition.
-
-\begin{quickcheck}
-A high-margin item rarely spoils. Should its order be above or below the median expected demand?
-\answer{Above. A lost sale costs more than a leftover unit, so the critical ratio is above one half and the best order sits above the median.}
-\end{quickcheck}
-
-\subsection{Cost and latency: where the compute goes}
-
-The technical focus of this case is cost and latency, and the second half of Listing~\ref{lst:replenish} makes the point in three lines:
-\begin{lstlisting}[language={}, numbers=none, frame=none, xleftmargin=1.5em]
-nightly batch: 480,000 series, 0.53 GPU-hours, $1.33/night
-agent reviews 100% of series: $    5,760/night, $   2,102,400/year
-agent reviews   2% of series: $      115/night, $      42,048/year
-\end{lstlisting}
-
-At the assumed throughput and price, forecasting every series with a foundation model in a batch costs about a dollar a night. Asking an agent to review every series would cost about \$2.1 million a year---and, at a few seconds per series, would not finish before the trucks leave. Restricting the agent to the 2\% of series flagged as exceptions brings its cost to about \$42{,}000 a year and its run time to minutes when parallelized. The general lesson fits in one line.
+The single-agent design is out. The comparison is between the controls-as-code design and the assist-only design, and it is a real business decision: how much of the onboarding flow may run without a person, given that the bank's regulators will examine exactly that.
 
 \begin{keyidea}
-Batch the predictable; reserve agents for the exceptional.
+Constraints remove designs before any scoring. A design that breaks a law or a validated-model rule does not get a lower score; it is out.
 \end{keyidea}
-
- The throughput and price figures are assumptions to be replaced with measurements on Greenleaf's hardware, but the ratio between the lines is robust to any reasonable values.
-
-Latency shapes the design as much as cost. The nightly window runs from the close of sales data at 10~p.m. to order submission at 4~a.m. Batch forecasting must finish first; exception investigation next; planner review last, with a hard fallback at 3~a.m. The forecast server's \texttt{get\_forecast} tool therefore reads stored results---milliseconds---while \texttt{what\_if}, which runs the model with a changed covariate, is limited to flagged series and counted against the agent's budget.
 
 \subsection{Scores and decision}
 
 \begingroup
 \small
-\begin{longtable}{@{}lcccc@{}}
-\caption{Trade-off table for replenishment. Forecast quality scores are provisional until the backtest (Section~\ref{sec:fc-evaluate}).}\label{tab:fc-tradeoff}\\
+\begin{longtable}{@{}lccc@{}}
+\caption{Trade-off table for onboarding (the single-agent design removed by constraints).}\label{tab:kyc-tradeoff}\\
 \toprule
-\rowcolor{coHead} & Weight & Agent forecaster & Foundation model & Statistical \\
+\rowcolor{coHead} & Weight & Controls as code & Assist only \\
 \midrule
 \endfirsthead
 \toprule
-\rowcolor{coHead} & Weight & Agent forecaster & Foundation model & Statistical \\
+\rowcolor{coHead} & Weight & Controls as code & Assist only \\
 \midrule
 \endhead
-Run cost per year (est.) & --- & $>$\$2M & \$0.1M & \$0.05M \\
+Speed and abandonment & 0.25 & 5 & 3 \\
+Analyst workload & 0.15 & 5 & 3 \\
+Control and auditability & 0.25 & 4 & 5 \\
+Security & 0.20 & 5 & 5 \\
+Regulatory acceptability & 0.15 & 4 & 5 \\
 \midrule
-Quality & 0.30 & 2 & 5 & 4 \\
-Latency & 0.15 & 1 & 4 & 5 \\
-Planner workload & 0.20 & 3 & 5 & 3 \\
-Control and auditability & 0.15 & 1 & 4 & 5 \\
-Maintainability & 0.20 & 2 & 3 & 4 \\
-\midrule
-\rowcolor{coAmberBg} Weighted score & 1.00 & 1.90 & 4.30 & 4.10 \\
+\rowcolor{coAmberBg} Weighted score & 1.00 & 4.60 & 4.20 \\
 \bottomrule
 \end{longtable}
 \endgroup
 
-The foundation-model design leads on the provisional scores, but its quality advantage over the statistical design is an assumption until it is measured on Greenleaf's own data. The decision record\index{decision record} makes that explicit: the foundation-model design is chosen \emph{on condition} that the foundation model beats the statistical design's models in the backtest by a stated margin; if it does not, Greenleaf builds the statistical design with the foundation-model design's exception agent added, which is still a large improvement on moving averages.
+The controls-as-code design approves only what a fully deterministic rule allows, over checks examiners already accept; its automated decision is the kind of straight-through processing that banks have used for years, now with better document handling. That narrows the regulatory difference with the assist-only design. The decision is the controls-as-code design, but the BSA/AML officer's sign-off on the approval rule is a precondition, and the rollout begins with the assist-only design's behavior for the first two months so that the bank can show examiners a body of analyst-reviewed files that the rule would have approved.
+
+The business skill of this case---regulatory risk---does not fit neatly into the expected-cost tables of earlier chapters. An enforcement action is rare, large and damaging to the bank's ability to grow; it is a tail risk, and averages understate it. The design responds to tail risks the way the constraints above do: by keeping the decisions that could produce them in human hands, and by making every control testable.

@@ -3,7 +3,6 @@ Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: main.aux
 A level-1 auxiliary file: preface.aux
 A level-1 auxiliary file: ch01/ch01.aux
-A level-1 auxiliary file: blocks/blocks.aux
 A level-1 auxiliary file: ch02/ch02.aux
 A level-1 auxiliary file: ch03/ch03.aux
 A level-1 auxiliary file: ch04/ch04.aux
@@ -16,6 +15,7 @@ A level-1 auxiliary file: ch10/ch10.aux
 A level-1 auxiliary file: ch11/ch11.aux
 A level-1 auxiliary file: ch12/ch12.aux
 A level-1 auxiliary file: ch13/ch13.aux
+A level-1 auxiliary file: ch14/ch14.aux
 A level-1 auxiliary file: appendix/appA.aux
 A level-1 auxiliary file: appendix/appB.aux
 A level-1 auxiliary file: appendix/appC.aux
@@ -25,7 +25,7 @@ The style file: plainnat.bst
 Database file #1: common/refs.bib
 You've used 20 entries,
             2773 wiz_defined-function locations,
-            710 strings with 8658 characters,
+            710 strings with 8654 characters,
 and the built_in function-call counts, 8659 in all, are:
 = -- 690
 > -- 612

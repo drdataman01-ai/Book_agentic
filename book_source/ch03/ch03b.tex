@@ -1,253 +1,117 @@
 % ======================================================================
-% Chapter 3 -- Part B: value hypothesis, value case, unit economics,
-% cost of errors, risk
+% Chapter 3 -- Part B: writing the design down (step 4); patterns and
+% anti-patterns
 % ======================================================================
 
-\section{What Is It Worth?}
-\label{sec:value-case}
+\section{Step 4: How Do We Write a Design Down?}
+\label{sec:design-table}
+\label{sec:notation}
 
-\subsection{State the hypothesis first}
+\begin{inpractice}[In practice: three engineers, one design, three stories]
+After Harbor funded Team B's quote design, three engineers described it on the company wiki. One wrote that ``the agent looks up pricing and checks policy,'' another that ``a rules engine applies the discount cap,'' and the third that ``the model decides whether a manager needs to approve.'' The third description was wrong, because in Team B's design code makes that decision, but nobody could tell from the prose. The first design review spent most of its two hours agreeing on what the design was.
+\end{inpractice}
 
-Before estimating any money, write one sentence that says how the design creates value. This is the \keyterm{value hypothesis}\index{value hypothesis|textbf}.
+The remedy is a fixed format that puts the same few facts on the page for every part of a design. Step 4 asks you to draft two or three designs and to write each one in this format.
 
-\begin{keyidea}[Harbor's value hypothesis, in one sentence]
-\emph{If quotes reach customers in under four hours instead of a day, Harbor will win more of the orders it quotes; and if analysts only check drafts instead of building quotes, they can spend the freed time on large, complex deals---without lowering realized margin.}
-\end{keyidea}
+\begin{definition}
+A \keyterm{design table}\index{design table|textbf} lists the steps of a solution in the order in which the work flows, and states for each step who or what does it, what it uses, and why it is there.
+\end{definition}
 
-The hypothesis names the mechanism (faster quotes, freed analyst time), the result (more orders won, better use of analysts), and the guardrail\index{guardrail} (margin holds). Every number in the value case should map to a clause of the hypothesis. A number that does not is a sign that the case is being padded.
+Each of the four columns has a simple rule.
+\begin{description}[leftmargin=1em,itemsep=2pt]
+  \item[Step.] Write a short phrase, such as ``check the warranty.'' If the work can go more than one way, write every branch, including the ``otherwise'' case.
+  \item[Done by.] Write one of four kinds of worker, \tagPerson, \tagAgent, \tagCode\ or \tagGuardrail, and add the one fact a reviewer needs: a person's role and response time, how much an agent may decide and when it stops, where a code rule comes from, or what a guardrail\index{guardrail} checks. A guardrail is an automatic check that blocks or repairs anything that breaks a policy.
+  \item[Uses.] Write the MCP servers, knowledge stores and inputs the step relies on. For a server, give its owner and only the tools this solution may use; that list is the \texttt{tool\_filter} you give ADK\index{Agent Development Kit (ADK)} in code (Listing~1.4). For a knowledge store, give its owner and how often it is refreshed. A company system appears only through its server.
+  \item[Why it is there.] Write the business measure the step improves or the risk it guards against. \emph{Every step must earn its place}, so a step with nothing in this column is missing its reason or should not be there.
+\end{description}
 
-\subsection{Four kinds of benefit}
-
-The benefits of AI solutions fall into four kinds, and they differ sharply in how certain they are and how they show up in the accounts. Table~\ref{tab:benefits} compares them.
+Table~\ref{tab:quote-design} writes Harbor's quote design from Chapter~\ref{ch:foundations} in this format. Its last column refers to three measures and three risks. The measures are \textbf{turnaround}, the median time to quote, which should fall below 4 hours from 26; \textbf{margin}, which should stay at least at today's level; and \textbf{analyst time}, the minutes per quote, which should fall below 8 from about 35. The risks are a \emph{below-floor} quote under the minimum margin, the \emph{wrong customer} or contract, and a \textbf{mismatch} between a number in the cover note and the quote itself.
 
 \begingroup
 \small
-\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}X@{}}
-\caption{The four kinds of benefit, from the least certain to the best measured.}\label{tab:benefits}\\
+\begin{xltabular}{\textwidth}{@{}c>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{2.0cm}@{}}
+\caption{Harbor's quote design as a design table. It is the same design as the sketch in Chapter~\ref{ch:foundations}, but the kind, owner, rule source and reason for every step are now on the page.}\label{tab:quote-design}\\
 \toprule
-\rowcolor{coHead} Kind & What it means & How certain & Watch for \\
+\rowcolor{coHead} \# & Step & Done by & Uses & Why it is there \\
 \midrule
 \endfirsthead
 \toprule
-\rowcolor{coHead} Kind & What it means & How certain & Watch for \\
+\rowcolor{coHead} \# & Step & Done by & Uses & Why it is there \\
 \midrule
 \endhead
-Growth & More revenue or margin: more deals won, more customers served & \cotag{coRed}{Least certain} & Often the largest benefit, so it is tempting to promise it \\
-Labor capacity & Hours freed from routine work & \cotag{coAmber}{Real, but} & It becomes cash only if the freed time is put to valuable use or the team grows more slowly \\
-Error reduction & Fewer costly mistakes, such as margin leakage, refunds and rework & \cotag{coGreen}{Well measured} & Usually solid, because errors leave a trail \\
-Risk reduction & A lower chance of a rare, expensive event, such as a fine or a breach & \cotag{coAmber}{Hard to value} & Sometimes the real reason the project exists \\
+1 & Screen the representative's request, which arrives by e-mail or chat and is untrusted text & \tagGuardrail\ Blocks instructions aimed at the system & The request & Wrong customer \\
+2 & Read the request and fill in the quote form & \tagAgent\ One model call; stops when the form is filled & The request & Turnaround; analyst time \\
+3 & Validate the fields and fetch prices. If a field is missing, ask the representative; otherwise continue & \tagCode & ERP server (owner: Pricing), tools \texttt{get\_item\_pricing} and \texttt{get\_contract\_terms} & Wrong customer \\
+4 & Apply the discount policy. If the quote is an exception, send it to step 5; otherwise go to step 6 & \tagCode\ Discount cap 15\%, margin floor 22\%, from configuration version 3 & Policy and contract index (owner: Finance; refreshed daily) & Margin; below floor \\
+5 & Approve or reject the exception. A rejected quote returns to the representative & \tagPerson\ Sales manager, within 4 business hours & The quote and the reason it is an exception & Below floor \\
+6 & Draft the cover note & \tagAgent\ One model call; stops when the note is written & The priced quote from step 4 & Analyst time \\
+7 & Check every number in the cover note against the policy engine's output & \tagGuardrail & The note and the priced quote & Mismatch \\
+8 & Save the quote as a draft in the CRM & \tagCode & CRM server (owner: Sales Ops), tool \texttt{create\_quote\_draft} & Turnaround \\
+9 & Review the draft and send it to the customer & \tagPerson\ The sales representative, who now owns the quote & The CRM draft & Turnaround \\
 \bottomrule
 \end{xltabular}
 \endgroup
 
-\begin{watchout}
-A business case that counts every freed minute as saved salary is the most common overstatement in the field. Unless someone decides what the freed people will do, or the team stops hiring, the minutes never reach the bank.
-\end{watchout}
+The table makes three things explicit that the informal sketch left vague. Code, not the model, decides whether a manager is needed. Both agents make a single call and have a defined stopping point. And the only write to a company system, in step 8, comes after a guardrail that checks every number and before a person reviews the quote.
 
-\subsection{Harbor's value case}\index{value case|textbf}
+\subsection{Eight checks before a review}
+\label{sec:checks}
 
-Listing~\ref{lst:value} computes Harbor's annual value with every assumption in one place. Each input is either measured (from the process map and the controller's audit) or explicitly assumed; the assumed ones are the inputs the pilot must test.
+A design table is \emph{complete} when it passes the eight checks below. Each check catches a mistake that recurs in student designs and production systems alike, and each can be answered by reading down one column of the table.
 
-\lstinputlisting[language=Python, caption={Harbor's value case and one-at-a-time sensitivity (\texttt{ch03/value\_case.py}).}, label={lst:value}, firstline=2]{code/value_case.py}
+\begin{tryit}[Checklist: eight checks before a review]
+\begin{description}[leftmargin=1em,itemsep=2pt]
+  \item[$\square$ Bounded agents.] Does every agent state how much it may decide and when it stops? An agent with no stopping point has no limit on its cost.
+  \item[$\square$ Protected writes.] Does every step that changes a company system, sends a message outside the company or moves money come after a person or a guardrail, or explain why neither is needed?
+  \item[$\square$ Servers in front of systems.] Is every company system reached only through an MCP server with a listed set of tools?
+  \item[$\square$ Rules in code.] Are thresholds, limits and eligibility rules done by code rather than written into an agent's instructions?
+  \item[$\square$ Owned knowledge.] Does every knowledge store name an owner and say how often it is refreshed?
+  \item[$\square$ Screened input.] Is untrusted content, such as outside e-mail or a customer's upload, screened by a guardrail before an agent reads it, or is there a note explaining why it need not be?
+  \item[$\square$ Complete branches.] Does every step that can go more than one way say what happens in every case, including ``otherwise''?
+  \item[$\square$ Justified steps.] Does every step have an entry in the ``why it is there'' column?
+\end{description}
+\end{tryit}
 
-Its output, rounded, is in Table~\ref{tab:value}. Even before looking at sensitivity, two features are worth noticing. The growth line is roughly eight times the labor line. And the model cost---the line many teams spend most of their time debating---is the smallest number in the table: about \$600 a year at three cents per quote.
+Complete is not the same as good, because a complete design can still be too costly, too slow or aimed at the wrong problem. The checks only make a design explicit enough to be judged, and the judging is the subject of Section~\ref{sec:criteria}.
 
-\begingroup
-\small
-\begin{longtable}{@{}lrl@{}}
-\caption{Harbor's annual value case (base assumptions). One-time build cost: \$180{,}000.}\label{tab:value}\\
-\toprule
-\rowcolor{coHead} Line & \$ per year & Source of the main input \\
-\midrule
-\endfirsthead
-\toprule
-\rowcolor{coHead} Line & \$ per year & Source of the main input \\
-\midrule
-\endhead
-Growth (win rate +1 point) & 2{,}304{,}000 & \emph{Assumed}; to be tested in pilot \\
-Labor capacity (50\% redeployed) & 297{,}000 & Time log; redeploy share \emph{assumed} \\
-Error reduction (below-floor quotes) & 156{,}900 & Controller's audit (measured) \\
-Manager review time & $-34{,}600$ & 18\% exception rate (measured) \\
-Run cost (model, platform, 0.4 engineer) & $-84{,}600$ & Vendor pricing; staffing plan \\
-\midrule
-\rowcolor{coGreenBg} Net annual value & 2{,}638{,}700 & Payback on build cost: under one month \\
-\bottomrule
-\end{longtable}
-\endgroup
-
-\subsection{Which assumption is the case built on?}
-
-A payback of under one month should make you suspicious rather than pleased. The second half of Listing~\ref{lst:value} varies each uncertain input across a plausible range while holding the others at their base values. Figure~\ref{fig:tornado} shows the result, sorted by how much each input moves the answer.
-
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}[x=1.45cm,y=1.15cm,
-  lab/.style={font=\footnotesize, anchor=east, align=right, text width=5.6cm}]
-% x axis: $ millions, 0 to 5
-\foreach \m in {0,1,2,3,4,5} {
-  \draw[black!15] (\m,0.35) -- (\m,-5.45);
-  \node[font=\scriptsize, text=black!60] at (\m,-5.7) {\$\m M};
-}
-\foreach \k/\n/\r/\lo/\hi in {
-  0/{Rise in win rate}/{0 to 2 points: \$0.33M--\$4.94M}/0.3347/4.9427,
-  1/{Share of freed time put to use}/{0\% to 100\%: \$2.34M--\$2.94M}/2.3417/2.9357,
-  2/{Margin lost per below-floor order}/{\$600 to \$2{,}000: \$2.56M--\$2.75M}/2.5637/2.7546,
-  3/{Below-floor rate after redesign}/{1\% to 0\%: \$2.58M--\$2.65M}/2.5817/2.6530,
-  4/{Share of quotes sent to a manager}/{40\% to 10\%: \$2.60M--\$2.65M}/2.5965/2.6541,
-  5/{Model cost per quote}/{\$0.30 to \$0.01: \$2.633M--\$2.639M}/2.6333/2.6391} {
-  \node[lab] at (-0.12,-\k) {\textbf{\n}\\{\scriptsize\color{black!65}\r}};
-  \fill[coRed!65] (\lo,-\k-0.25) rectangle (2.6387,-\k+0.25);
-  \fill[coGreen!65] (2.6387,-\k-0.25) rectangle (\hi,-\k+0.25);
-}
-\draw[dashed, thick, black!70] (2.6387,0.45) -- (2.6387,-5.45);
-\node[font=\scriptsize\bfseries, anchor=south] at (2.6387,0.45) {base case \$2.64M};
-\end{tikzpicture}
-\caption{A tornado chart of Harbor's value case. Each bar shows how far the net annual value moves when one uncertain input swings across its plausible range while the others stay at their base values. Red is the pessimistic end and green the optimistic end. One input, the rise in win rate, dwarfs all the others.}
-\label{fig:tornado}
-\end{figure}
-
-This kind of chart comes from a \keyterm{tornado analysis}\index{tornado analysis|textbf}, and you can see where the name comes from: with the bars sorted from widest to narrowest, it looks like a funnel cloud. Its message is blunt. The entire case swings on one assumption, the win-rate lift: at zero lift the net value is about \$335{,}000 a year; at two points it is nearly \$5 million. Everything else, including a tenfold change in model cost, moves the answer by a few percent.
-
-This changes how the case should be presented and how the pilot should be designed:
-\begin{itemize}[itemsep=1pt]
-  \item \emph{Present the floor case.}\index{floor case|textbf} With zero growth benefit, the design still returns about \$335{,}000 a year and pays back its build cost in about six and a half months. That is the case to lead with, because it rests on measured inputs. The growth benefit is upside to be tested, not promised.
-  \item \emph{Design the pilot to measure the uncertain input.} Win rate can only be measured by comparing quotes handled by the new system with comparable quotes handled the old way, over enough weeks to see a difference. That requirement goes into the rollout plan (Section~\ref{sec:rollout}).
-  \item \emph{Stop optimizing what does not matter.} Choosing a cheaper model to save a fraction of a cent per quote would be wasted effort at Harbor. Choosing a model that makes intake more accurate, and so cuts clarification round trips, might matter a great deal. The value case tells the engineers where their effort pays.
-\end{itemize}
-
-\begin{principle}[Lead with the measured floor]
-Build the value case so that its conservative version rests only on measured inputs. Treat benefits that rest on assumptions as upside, and design the pilot to measure the largest of them.
-\end{principle}
+\paragraph{Component cards.} Each agent, MCP server and guardrail also gets a short specification called a \keyterm{component card}\index{component card|textbf}. It states the component's purpose, inputs and outputs, autonomy and stopping point, tools, quality target, cost and time budget, and what happens when it fails. The quality target and the budget make the design testable. Chapter~\ref{ch:case-policy} shows a complete card, and Chapter~\ref{ch:case-fraud} builds the test set that a quality target refers to.
 
 % ----------------------------------------------------------------------
-\section{What Does One Transaction Cost?}
-\label{sec:unit-econ}
+\section{Patterns and Traps: Do We Have to Start from Scratch?}
+\label{sec:patterns}
 
-Annual totals persuade sponsors; \keyterm{unit economics}\index{unit economics|textbf} guide design. The unit is one transaction---one quote, one ticket, one invoice---and the question is what it costs to process one, by design and by path. Chapter~\ref{ch:blocks} gave a first version for Lakeshore's refund desk (Table~\ref{tab:case-cost}). The full version adds the cost of errors:
-\begin{equation}
-  \begin{split}
-  C_{\text{unit}} \;=\; & \underbrace{c_{\text{model}} + c_{\text{tools}} + c_{\text{plat}}}_{\text{run cost}}
-  \;+\; \underbrace{\sum_{j} r_j \, m_j \, w_j}_{\text{human time}} \\
-  & +\; \underbrace{\sum_{k} p_k \, L_k}_{\text{expected error cost}} .
-  \end{split}
-  \label{eq:unit}
-\end{equation}
-Here $r_j$ is the share of transactions that reach human step $j$, taking $m_j$ minutes at a loaded cost of $w_j$ per minute; $p_k$ is the probability of error type $k$ per transaction and $L_k$ its average cost when it happens. The platform term $c_{\text{plat}}$ spreads fixed costs (hosting, search index, monitoring, the engineer who keeps it running) across the volume.
+You rarely draft a design from nothing. A \keyterm{design pattern}\index{design pattern|textbf} is a named, reusable arrangement of steps that solves a recurring problem, with known costs and known ways to fail. A name lets a team say ``put an approval gate in front of the credit'' instead of describing the arrangement each time. This chapter presents the two patterns that appear in almost every case: \textbf{retrieve-then-answer}, which brings company knowledge in, and the \textbf{approval gate}\index{approval gate|textbf}, which keeps a person in charge of consequential actions.
 
-\begin{keyidea}[Equation~\ref{eq:unit} in plain words]
-One transaction costs what the machines charge, plus the minutes that people spend on it, plus the mistakes it is expected to cause. The third part is the one most business cases forget.
-\end{keyidea}
+% ---------------- retrieve-then-answer
+\begin{patterncard}{Retrieve-then-answer}\index{retrieve-then-answer|textbf}
+\textbf{Intent.} Answer from the company's own documents rather than the model's memory, and cite the source. This is the RAG\index{retrieval-augmented generation (RAG)} building block of Chapter~\ref{ch:blocks} used as a pattern.\par\smallskip
+\textbf{How it works.} Code searches an index of company documents, an agent answers using only the passages found and cites each one, and a guardrail stops any answer that contains a claim without a citation.\par\smallskip
+\textbf{Use when} answers depend on private or changing text that users must be able to check. \textbf{Avoid when} the answer is a single database field, which should be looked up instead. \textbf{Cost} is one search and one model call per question. \textbf{Typical failures} are an answer from an outdated document, an answer with no supporting passage, and leaked documents that the user may not see. \textbf{In this book:} Chapter~\ref{ch:case-policy}, and the knowledge parts of Chapters~\ref{ch:case-incident} and~\ref{ch:case-loan}.
+\end{patterncard}
 
-The equation and the rest of the chapter use a few money terms that are worth defining. The \textbf{loaded cost} of an hour of a person's time is what that hour really costs the company: salary plus benefits, taxes, office space and equipment, which is usually well above the hourly wage. The \textbf{expected cost} of an error is how often the mistake happens multiplied by what it costs when it does, so a \$1{,}000 mistake that happens once in every hundred transactions has an expected cost of \$10 per transaction. \textbf{Payback} is how long the savings take to repay the cost of building the solution; a seven-month payback means that the solution has paid for itself after seven months. \textbf{Sensitivity} describes how much the result changes when one assumption changes, and an assumption that can flip the decision with a small change is the one to test first. Finally, the \textbf{median} is the middle value, with half the cases faster and half slower, while the \textbf{90th percentile} is the value that 90\% of cases beat, and it describes the slow cases that customers remember.
+% ---------------- approval gate
+\begin{patterncard}{Approval gate}
+\textbf{Intent.} Pause before a consequential action until an authorized person approves, edits or rejects it.\par\smallskip
+\textbf{How it works.} An agent or a code step proposes an action. A written rule in code decides whether the action needs approval. If it does, the action waits for an authorized person; if it does not, it goes ahead at once. Only then does code call the server tool that makes the change.\par\smallskip
+\textbf{Use when} an action is costly or hard to undo, or policy assigns the decision to a role. \textbf{Avoid when} the action is cheap and reversible, because a gate there only adds delay and a sampled review after the fact is better. \textbf{Cost} is mostly the approver's time and the wait. \textbf{Typical failures} are rubber-stamping\index{rubber-stamping} when approvals are too frequent, requests piling up when the approver is away, and approvers shown too little context to judge. \textbf{In this book:} Chapter~\ref{ch:case-invoice}, and also Chapters~\ref{ch:case-fraud}, \ref{ch:case-kyc} and~\ref{ch:case-loan}.
+\end{patterncard}
 
-
-Three uses of Equation~\eqref{eq:unit} recur throughout the cases.
-
-\paragraph{Comparing designs.} Each alternative in a trade-off table gets its own unit cost. The reviewed-workflow and straight-through designs for Harbor's returns (Chapter~\ref{ch:toolkit}) differ mainly in $r_j$, the share of cases a representative reviews, and in $p_k$, the money lost through return authorizations issued automatically when they should not have been. Writing both out turns the vague trade-off ``speed versus control'' into a number per return.
-
-\paragraph{Comparing paths.} Within one design, different paths have very different costs. A routed design might resolve 60\% of cases through a cheap path at a few cents and send 40\% to a person at several dollars. The average hides the fact that the design's economics depend almost entirely on the routing share. That share becomes a monitored metric.
-
-\paragraph{Scaling.} Run cost grows with volume, but platform cost per unit falls with it, and human cost depends on the routing share, not the volume. Writing the equation per unit shows at once what happens at ten times the traffic---one of the changed requirements every case asks you to handle.
-
-\subsection{Where model cost does and does not matter}
-
-At Harbor, model cost is negligible because each quote is worth tens of thousands of dollars and takes two short model calls. That is common in business-to-business work, but not universal. Model cost matters when:
-\begin{itemize}[itemsep=1pt]
-  \item volume is very high and value per transaction is low (consumer support, content moderation, transaction screening);
-  \item an agent loops, so the number of model calls per transaction is large and variable (planner--executor designs; Chapter~\ref{ch:case-incident});
-  \item contexts are long, as when large documents or long conversation histories are sent on every call;
-  \item latency is part of the product, and a larger model's slower response costs customers.
-\end{itemize}
-Chapters~\ref{ch:case-support} and~\ref{ch:case-forecast} are cases where model and infrastructure costs are a first-order design concern.
-
-% ----------------------------------------------------------------------
-\section{Which Mistakes Hurt Most?}
-\label{sec:error-cost}
+Five more patterns appear in the chapters that first need them: the \textbf{router} in Chapter~\ref{ch:case-support}, the \textbf{planner--executor} and the \textbf{event-triggered agent} in Chapter~\ref{ch:case-incident}, \textbf{reflection} in Chapter~\ref{ch:case-fraud}, and the \textbf{multi-agent handoff} in Chapter~\ref{ch:case-airline}.
 
 \begin{thinkabout}
-Which is worse for Harbor: a sales manager spending a few minutes checking a quote that was fine all along, or a below-floor quote slipping through to a customer? Guess how many times worse, and then read on.
+Before reading the three traps below, look back at Team A's design in Chapter~\ref{ch:foundations}. How many things in it would you call a trap? Which one worried the chief risk officer most?
 \end{thinkabout}
 
-Every AI component makes mistakes, and so do the people and rules around it. The design question is never ``how do we eliminate errors?'' but ``which errors are expensive, and is the design spending its protection in the right place?''
+An \keyterm{anti-pattern}\index{anti-pattern|textbf} is an arrangement that looks reasonable and fails in a predictable way. Three are common enough to name now.
 
-\subsection{Pricing an error}
+\begin{antipattern}{The do-everything agent}
+One agent with many tools and a long prompt does everything, as Team A's design did. It demos well and fails in production. Every input can take every path, so it is hard to test; its permissions are the union of everything it might ever need; and a change to one part of the prompt can change behavior elsewhere. \emph{Remedy:} break the process down with the four questions of step 3, and use fixed workflows\index{workflow} and narrow agents.
+\end{antipattern}
 
-For each error type $k$ in the failure walk-through\index{failure walk-through}, estimate $L_k$, the average cost when it happens. The components are usually some mix of:
-\begin{itemize}[itemsep=1pt]
-  \item \textbf{direct loss}: margin given away, a refund, a payment to the wrong party;
-  \item \emph{rework}: the staff time to find and fix it;
-  \item \emph{customer effect}: a lost order, a complaint, churn;
-  \item \emph{exposure}: fines, audit findings, legal cost, typically rare but large.
-\end{itemize}
-At Harbor, a below-floor quote that is won (31\% of quotes are) costs on average \$1{,}150 in margin given away. A quote that applies the wrong customer's contract costs less in money but more in trust; the sales director put it at one lost repeat order in five such errors.
+\begin{antipattern}{Policy in the prompt}
+Thresholds, eligibility rules and prohibitions are written into the model's instructions instead of into code. \emph{Remedy:} move the rule to a code step or a guardrail, and keep one sentence in the prompt that explains the rule so the model behaves consistently with it.
+\end{antipattern}
 
-\subsection{Asymmetric errors}\index{asymmetric error cost|textbf}
-
-Most decisions can go wrong in two directions, and the two directions rarely cost the same. Consider the manager-approval branch in Harbor's policy engine. A \textbf{false negative}---an exception that should have gone to a manager but did not---risks a below-floor quote, about \$1{,}150 when it matters. A \textbf{false positive}---a routine quote sent to a manager unnecessarily---costs six manager minutes, about \$10, plus some hours of delay. The first is roughly a hundred times as expensive as the second, as Figure~\ref{fig:asym} shows.
-
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}[x=1cm,y=1cm, lab/.style={font=\footnotesize, anchor=east, align=right, text width=4.8cm}]
-% scale: $1,150 = 7.5 cm
-\node[lab] at (-0.15,1) {\textbf{False positive}\\{\scriptsize routine quote sent to a manager}};
-\fill[coAmber] (0,0.72) rectangle ({10/1150*7.5},1.28);
-\node[font=\footnotesize\bfseries, anchor=west, text=coAmber!80!black] at ({10/1150*7.5+0.1},1) {about \$10};
-\node[lab] at (-0.15,0) {\textbf{False negative}\\{\scriptsize exception that skipped the manager}};
-\fill[coRed!75] (0,-0.28) rectangle (7.5,0.28);
-\node[font=\footnotesize\bfseries, anchor=west, text=coRed] at (7.6,0) {about \$1{,}150};
-\draw[black!40] (0,-0.5) -- (0,1.5);
-\end{tikzpicture}
-\caption{The two ways the manager-approval branch can go wrong, drawn to scale. When one error costs a hundred times the other, the design should be willing to make many cheap errors to avoid one expensive one.}
-\label{fig:asym}
-\end{figure}
-
-When costs are asymmetric, the right threshold is not the one that minimizes the number of errors; it is the one that minimizes their cost. If a component produces a score $s$ (a classifier's probability, a router's confidence) and acts when $s$ exceeds a threshold $\tau$, the expected error cost per transaction is
-\begin{equation}
-  E(\tau) \;=\; \Pr(\text{false positive} \mid \tau)\, L_{\text{FP}} \;+\; \Pr(\text{false negative} \mid \tau)\, L_{\text{FN}},
-  \label{eq:threshold}
-\end{equation}
-and $\tau$ should be chosen to minimize $E(\tau)$, subject to any capacity limit on the people who handle the positives. With $L_{\text{FN}}$ a hundred times $L_{\text{FP}}$, the best threshold sends many more cases to review than an accuracy-maximizing threshold would. Chapter~\ref{ch:case-fraud}, where missed fraud and wrongly blocked customers have very different costs, builds the whole case around Equation~\eqref{eq:threshold}.
-
-Harbor's design sidesteps the problem for its most expensive error in a way worth copying: the exception rule is a deterministic test in code, so there is no score and no threshold to tune. Where a rule can make the decision exactly, asymmetric costs are an argument for using it.
-
-\subsection{Error budgets}
-
-An \keyterm{error budget}\index{error budget|textbf} is the rate of a given error the business agrees to accept, stated before launch. It converts a vague hope (``the system should be accurate'') into a commitment that can be monitored and that triggers action when exceeded. Harbor's budgets for the pilot were:
-\begin{itemize}[itemsep=1pt]
-  \item For quotes issued below the margin floor, the budget is zero, and any occurrence stops the pilot for review.
-  \item For quotes that apply the wrong customer or contract, the budget is 0.3\% of quotes, against 0.9\% today.
-  \item For cover notes whose numbers disagree with the quote, the budget is zero reaching a customer, so the numbers-match guardrail must catch every one.
-\end{itemize}
-Budgets are set from the error's cost and the baseline: the new design should beat the old process on expensive errors, not merely match it, and the budget for a catastrophic error is zero with a defined response when it is breached. Error budgets become go/no-go criteria in the rollout plan and alert thresholds in operations (Chapter~\ref{ch:capstone}).
-
-% ----------------------------------------------------------------------
-\section{What Else Could Go Wrong?}
-\label{sec:risk}
-
-Errors are the risks you can count. A \keyterm{risk register}\index{risk register|textbf} also lists the ones you cannot count easily, each with an owner and a response. Table~\ref{tab:risk} shows the top of Harbor's.
-
-\begingroup
-\small
-\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.9cm}@{}}
-\caption{Top of Harbor's risk register for the quote design.}\label{tab:risk}\\
-\toprule
-\rowcolor{coHead} Risk & Kind & Response in the design or plan & Owner \\
-\midrule
-\endfirsthead
-\toprule
-\rowcolor{coHead} Risk & Kind & Response in the design or plan & Owner \\
-\midrule
-\endhead
-Below-floor quote issued & \cotag{coRed}{Financial} & Floor enforced in code; zero error budget; pilot stop rule & Controller \\
-Representatives bypass the system for big deals & \cotag{coPurple}{Adoption} & Pilot with volunteers; analysts available for complex quotes; measure share of eligible quotes handled & VP Sales \\
-Customer data sent to a model provider & \cotag{coBlue}{Privacy} & Models run within Harbor's cloud tenancy; no customer data in prompts beyond the request & IT security \\
-Policy text and configuration drift apart & \cotag{coGray}{Operational} & Policy engine reads configuration; retrieval cites version; mismatch alert & Pricing team \\
-Model or API version retired & \cotag{coTeal}{Technology} & Model name in configuration; regression evaluation before any model change & Platform team \\
-Growth benefit does not appear & \cotag{coAmber}{Business case} & Lead with floor case; pilot measures win rate & VP Sales \\
-\bottomrule
-\end{xltabular}
-\endgroup
-
-\begin{inpractice}
-Two risks in the table have nothing to do with models: adoption and the business case itself. In practice these sink more AI projects than hallucination\index{hallucination} does. A design that the people it serves will not use has a value of zero, whatever its evaluation scores.
-\end{inpractice}
+\begin{antipattern}{The silent write}
+A write to a company system, a message to a customer or a payment happens with no checkpoint, no guardrail and no log that a person will read. \emph{Remedy:} an approval gate, a guardrail, or at least a reversible write plus a sampled review, chosen according to what a wrong write would cost.
+\end{antipattern}

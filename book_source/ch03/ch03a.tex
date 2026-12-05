@@ -1,209 +1,187 @@
 % ======================================================================
-% Chapter 3 -- The Business of AI Solutions
+% Chapter 3 -- The Designer's Toolkit
 % Designing Agentic AI Solutions, Chris Kuo
-% Part A: process maps, stakeholders, KPIs
+% Part A: the design method at a glance; understanding the work (steps 1-3)
 % ======================================================================
 
-\chapter{The Business of AI Solutions}
-\label{ch:business}
+\chapter{The Designer's Toolkit}
+\label{ch:toolkit}
 
 \begin{chapterquestions}
 By the end of this chapter you will be able to answer these questions:
 \begin{enumerate}[leftmargin=*,itemsep=2pt]
-  \item Where do the time, the money and the mistakes in today's process actually go?
-  \item Who cares about this solution, and what does each of them need from it?
-  \item How will we know whether the solution worked?
-  \item What is the solution worth, and which assumption is the whole case resting on?
-  \item Which mistakes hurt most, and how much protection does each one deserve?
-  \item How do we try the solution safely, and how do we ask the sponsor for a yes?
+  \item What changes when an AI system can act, and not just answer?
+  \item What are the seven steps that lead from a business goal to a design decision?
+  \item How do I write a design down so that everyone reads it the same way?
+  \item Which two patterns appear in almost every case, and which three traps should I avoid?
+  \item How do I compare designs, find their weak points, and record the decision?
 \end{enumerate}
 \end{chapterquestions}
 
-% ----------------------------------------------------------------------
-\section{What Did the Vice President Actually Read?}
-\label{sec:business-question}
-
-In Chapter~\ref{ch:foundations}, Harbor's vice president of sales chose Team~B's quote design over Team~A's. The technical reasons were real: rules in code, retrieval with citations, a manager approving exceptions. But the vice president did not read the code. What she read was one page that answered the four questions in Table~\ref{tab:four-questions}.
-
-\begingroup
-\small
-\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}X@{}}
-\caption{The four questions every sponsor asks, and Team~B's answers.}\label{tab:four-questions}\\
-\toprule
-\rowcolor{coHead} The sponsor's question & Team B's answer \\
-\midrule
-\endfirsthead
-\toprule
-\rowcolor{coHead} The sponsor's question & Team B's answer \\
-\midrule
-\endhead
-\cotag{coBlue}{1} What will change? & Quote turnaround falls from 26 hours to under 4. \\
-\cotag{coGreen}{2} What is that worth? & More deals won, analyst time freed, and fewer quotes below the margin floor. \\
-\cotag{coRed}{3} What could go wrong, and what would it cost? & A quote below the floor, or the wrong customer's terms applied. \\
-\cotag{coPurple}{4} How will we know, and how soon? & A four-week pilot with pass and fail conditions stated in advance. \\
-\bottomrule
-\end{xltabular}
-\endgroup
-
-Chapter~\ref{ch:toolkit} used KPIs and risks as given and scored designs on a five-point scale. This chapter supplies what that left out: where the KPIs come from, how to put money on them, how to price errors, and how to propose a rollout someone can say yes to. These are the skills that turn a technically sound design into a funded one. They are also design skills in their own right. A value case regularly changes the design, because it reveals which step carries the money and which risk deserves the most protection.
-
-The chapter fits into the seven-step design method\index{design method} of Chapter~\ref{ch:toolkit} at four places. The process map and the KPIs give step~1 its goal and measures. The stakeholder roles sharpen step~2, the list of people and systems. The value case, unit economics and the cost of errors put money into step~5, the comparison of designs. And the pilot plan and the memo complete step~7, because they turn a recorded decision into an approved one. We return to Harbor's pricing desk throughout the chapter, so that every tool can be shown on a case you already know.
+Chapters~\ref{ch:foundations} and~\ref{ch:blocks} introduced the building blocks of an agentic solution and showed one informal sketch of a design. This chapter turns that sketch into a method you can repeat. The method has seven steps. The first three help you understand the work before any technology is chosen, the fourth writes each candidate design down in a plain table, and the last three compare the candidates, test the favorite for weak points, and record the decision. Every case in the book follows the same seven steps, so the chapter keeps each of them short and leaves the details to the cases. We use one running example throughout, a returns process at Harbor, so that you can watch a design take shape from the first question to the final decision. Before the method itself, Section~\ref{sec:answering-acting} shows why a method is needed at all, by following what happens when an assistant that only answers questions is gradually allowed to act.
 
 % ----------------------------------------------------------------------
-\section{Where Does the Time Go Today?}
-\label{sec:process-map}
+\section{What Changes When an AI Can Act?}
+\label{sec:answering-acting}
 
 \begin{thinkabout}
-Harbor's analysts spend about 35 minutes on a quote, yet customers wait 26 hours for it. If you could shrink only one thing, the analysts' 35 minutes or everything else, which would you choose? Hold that thought until you have seen the map.
+Would you let a chatbot approve a credit of \$1{,}800 to a customer on its own? If your answer is ``it depends,'' what exactly does it depend on? Keep your list; this section will add to it.
 \end{thinkabout}
 
-Every claim a design makes is a claim of \emph{change}: faster, cheaper, fewer errors. Change from what? The \keyterm{current-process map}\index{current-process map|textbf} is the answer. It records how the work is done today---who does each step, how long it takes, how long it waits, what it costs, and where it goes wrong---so that the design's claims can be checked against a baseline rather than against a hope.
+Many companies arrive at an agentic system without ever designing one. The story below shows how that usually happens. It is set at Harbor's returns desk, but it could take place at almost any company, and it explains why the rest of this chapter insists on a deliberate method.
 
-\subsection{Steps, times and error points}
+\paragraph{An assistant that only answers.} Three weeks after a plumbing contractor installs a batch of Harbor's pressure-reducing valves, one of them starts to leak at the seal. The contractor opens Harbor's support chat and types, ``One of the valves I bought three weeks ago is leaking at the seal.'' Within seconds the assistant asks two questions, suggests checking the seating torque against the installation guide, and explains what the warranty covers. The exchange is polite, quick and useful. Behind it sits the retrieve-then-answer arrangement of Chapter~\ref{ch:blocks}: the assistant searches the product manuals, troubleshooting guides and warranty documents, and writes its answer from what it finds. Its role is purely informational. It knows things, but it does not do things.
 
-The simplest map is a table with one row for each step of the work, in the order the work flows. Each row says who performs the step, and three further columns turn an ordinary list of steps into a business tool:
-\begin{itemize}[itemsep=1pt]
-  \item \textbf{Touch time}\index{touch time and wait time|textbf}: how long someone actually works on the step.
-  \item \textbf{Wait time}: how long the work sits before the step starts. In knowledge work, waiting usually dwarfs working.
-  \item \textbf{Error points}: where mistakes enter, with a rate if one can be measured.
-\end{itemize}
+An assistant that only answers works in a relatively safe environment. If its answer is wrong, the usual result is inconvenience. The contractor becomes frustrated, satisfaction scores dip, and someone ends up calling a representative. None of these outcomes is welcome, but all of them are manageable, because nothing in the company's systems has changed. In effect, the assistant is a capable search engine with a conversation wrapped around it.
 
-Table~\ref{tab:harbor-map} maps Harbor's quote process as it was before any AI was involved. The data came from three sources: the CRM's timestamps, a two-week time log kept by the six pricing analysts, and an audit of 500 issued quotes by Harbor's controller.
+\paragraph{The first tool.} The support team then noticed a pattern. When troubleshooting failed, contractors had to leave the chat and call a representative, who looked up the order and checked the warranty by hand. An engineer proposed a modest improvement: instead of explaining the warranty policy, the assistant could check the contractor's warranty status directly. The change seemed harmless, because the assistant would still make no decisions and would only retrieve a fact.
+
+From the contractor's side, nothing changed. The conversation was as smooth as before, and the screen looked exactly the same. Behind the scenes, however, the architecture had changed completely. Before, the contractor's message went to the model and the answer came straight back. Now the model sends a request through a server to the ERP, receives the result, and only then answers. For the first time, the assistant stands between a person and an operational system, and it relies on an action rather than on knowledge alone. That sounds like a technical detail, but it changes what the company must be able to trust.
+
+\paragraph{One promotion after another.} Once the warranty lookup worked, more requests followed. Could the assistant open a return case automatically? It could. Could it create the shipping label? It could. Could it issue the return authorization? It could. And finally, could it approve the credit on its own? Each addition looked like a small improvement, and each one shortened the contractor's wait. Taken together, however, they turned an assistant that explained the company's process into an agent that took part in it. This is how the do-everything agent of Section~\ref{sec:patterns} is usually born. It is not designed; it grows through a series of reasonable promotions, none of which is ever weighed against the whole. Figure~\ref{fig:promotions} shows the climb.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i/\c/\t in {
+  1/coGreen/{Answer questions},
+  2/coGreen!60!coAmber/{Check warranty status},
+  3/coAmber/{Open a return case},
+  4/coAmber!60!coRed/{Create the shipping label},
+  5/coRed!80!coAmber/{Issue the return authorization},
+  6/coRed/{Approve the credit}} {
+  \fill[\c!22, draw=\c, rounded corners=2pt] ({(\i-1)*2.35},0) rectangle ++(2.2,{0.55*\i});
+  \node[font=\scriptsize, align=center, text width=2.05cm, anchor=south] at ({(\i-1)*2.35+1.1},{0.55*\i+0.05}) {\t};
+  \node[font=\sffamily\bfseries\small, text=\c!85!black] at ({(\i-1)*2.35+1.1},{0.275*\i}) {\i};
+}
+\draw[-{Stealth[length=2.2mm]}, very thick, black!45] (0,-0.45) -- (13.9,-0.45);
+\node[font=\scriptsize\itshape, anchor=west] at (0,-0.8) {knows things};
+\node[font=\scriptsize\itshape, anchor=east] at (13.9,-0.8) {does things, and spends money};
+\end{tikzpicture}
+\caption{The assistant's promotions. Each step up looked small, but the cost of a mistake grows at every step, from a frustrated customer at the bottom to money paid out at the top.}
+\label{fig:promotions}
+\end{figure}
+
+
+\paragraph{Capability creates obligations.} Every promotion in the story improved the service. Contractors waited less, managers welcomed the efficiency, and engineers enjoyed watching the system become more capable. But each new capability brought an obligation with it. A tool that reads data must be governed, a tool that creates records must be auditable, a tool that spends money must be controlled, and a tool that approves credits must be accountable. The engineering question therefore changes on the day the assistant receives its first tool. Before that day, the team asks whether the model understands the question and whether its answer is accurate. After it, the team must also ask when the system should act, and whether it can show that what it did was right. The first pair of questions measures intelligence, while the second measures responsibility.
+
+\begin{principle}[Every action needs a chain of responsibility]
+Each capability that lets a system act needs a boundary that limits it, a rule that says when it may be used, a test that shows the rule holds, and evidence that the test was passed.
+\end{principle}
+
+The rest of this chapter turns that chain into everyday design practice. The design table of Section~\ref{sec:design-table} draws the boundary, because it lists for each step the only tools that step may use. The rules live in code rather than in a model's instructions, and the eight checks of Section~\ref{sec:checks} confirm that they do. The component cards set the quality targets that tests measure, and the failure walk-through and decision record of Section~\ref{sec:failure-walk} leave the evidence that a reviewer or auditor will ask for. Most importantly, the method raises these questions before any capability is added, rather than after a series of promotions has already produced an agent that nobody designed.
+
+% ----------------------------------------------------------------------
+\section{What Are the Seven Steps?}\index{design method|textbf}
+\label{sec:method}
+
+Good designs start from the business and work inward. The most tempting question, ``what should the agent do?'', is also the most dangerous one to ask first, because it assumes that an agent is needed before anyone has looked at the work. The method therefore postpones technology until the third step, when you know what the work is for and who is involved, and it postpones the choice of design until the fifth step, when you have at least two designs to choose between. Table~\ref{tab:method} lists the seven steps, the question each one answers, and the mistake most often made at each.
 
 \begingroup
 \small
-\begin{xltabular}{\textwidth}{@{}c>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.3cm}r>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.5cm}@{}}
-\caption{Harbor's quote process before redesign. Touch times are medians from the analysts' time log; waits are medians from CRM timestamps. The last column marks the three points where errors enter, with the share of quotes affected.}\label{tab:harbor-map}\\
+\begin{xltabular}{\textwidth}{@{}c>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\caption{The seven-step design method.}\label{tab:method}\\
 \toprule
-\rowcolor{coHead} \# & Step & Who & Touch & Wait before the step & Errors entering here \\
+\rowcolor{coHead} \# & Step & Question it answers & Common mistake \\
 \midrule
 \endfirsthead
 \toprule
-\rowcolor{coHead} \# & Step & Who & Touch & Wait before the step & Errors entering here \\
+\rowcolor{coHead} \# & Step & Question it answers & Common mistake \\
 \midrule
 \endhead
-1 & Write the quote request & Sales rep & 6 min & --- & --- \\
-2 & Read the request and clarify it with the rep & Pricing analyst & 7 min & 9 h; a further 6 h for the 31\% that need clarification & --- \\
-3 & Look up price, cost, stock and contract in the ERP & Pricing analyst & 14 min & --- & Wrong contract or customer, 0.9\% \\
-4 & Apply the discount policy and compute the price & Pricing analyst & 6 min & --- & Below the margin floor, 2.4\% \\
-5 & Approve the exception (18\% of quotes only) & Sales manager & 5 min & 11 h & --- \\
-6 & Write the quote and cover note in the CRM & Pricing analyst & 8 min & --- & Note disagrees with quote, 1.3\% \\
-7 & Review the quote and send it & Sales rep & 4 min & 4 h & --- \\
+1 & Set the goal and measures & What business result must change, and how will we measure it? & Starting from the technology (``we need a returns agent'') \\
+2 & List the people and systems & Who and what is involved in the work today? & Forgetting people further down the line, such as the warehouse \\
+3 & Ask four questions of each step & For each step of the work: is it judgment or a rule, what must be known, which systems are read or changed, and who must decide? & Calling a step judgment because staff find it tedious \\
+4 & Draft designs and write them down & What are two or three reasonable ways to do the work, and who or what does each step in each of them? & Drafting only the design you already favor \\
+5 & Compare the designs & Which design does best on the criteria the business cares about, and how sure are we? & Letting the designer's taste set the weights \\
+6 & Walk through the failures & How can each step of the chosen design fail, and what happens then? & Listing only model failures, not failures of tools, data or people \\
+7 & Record the decision & What did we choose, why, and what would make us reopen the choice? & Leaving the reasons in people's heads \\
 \bottomrule
 \end{xltabular}
 \endgroup
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[x=1cm,y=1cm, lab/.style={font=\footnotesize, anchor=east, align=right, text width=4.0cm}]
-% scale: 26 hours = 9.75 cm, so 1 hour = 0.375 cm
-\node[lab] at (-0.15,2) {Hands-on work by analysts\\{\scriptsize median, all steps}};
-\fill[coGreen] (0,1.72) rectangle ({35/60*0.375},2.28);
-\node[font=\footnotesize\bfseries, anchor=west, text=coGreen!80!black] at ({35/60*0.375+0.1},2) {35 minutes};
-\node[lab] at (-0.15,1) {Median time to quote today};
-\fill[coRed!75] (0,0.72) rectangle ({26*0.375},1.28);
-\node[font=\footnotesize\bfseries, anchor=west, text=coRed] at ({26*0.375+0.1},1) {26 hours};
-\node[lab] at (-0.15,0) {Target after redesign};
-\fill[coBlue!70] (0,-0.28) rectangle ({4*0.375},0.28);
-\node[font=\footnotesize\bfseries, anchor=west, text=coBlue] at ({4*0.375+0.1},0) {under 4 hours};
-\draw[black!40] (0,-0.5) -- (0,2.5);
+\begin{tikzpicture}[x=1cm,y=1cm,
+  st/.style={circle, minimum size=11mm, font=\sffamily\bfseries, text=white, inner sep=0pt},
+  lab/.style={font=\scriptsize, align=center, text width=1.75cm, anchor=north}]
+\fill[coBlueBg, rounded corners=6pt] (-0.9,-2.05) rectangle (5.0,0.95);
+\fill[coAmberBg, rounded corners=6pt] (5.2,-2.05) rectangle (7.4,0.95);
+\fill[coGreenBg, rounded corners=6pt] (7.6,-2.05) rectangle (14.1,0.95);
+\node[font=\sffamily\bfseries\small, text=coBlue] at (2.05,1.2) {Understand the work};
+\node[font=\sffamily\bfseries\small, text=coAmber] at (6.3,1.2) {Draft};
+\node[font=\sffamily\bfseries\small, text=coGreen] at (10.85,1.2) {Choose and record};
+\draw[line width=2pt, black!25] (0,0) -- (13.2,0);
+\foreach \i/\x/\c/\t in {1/0/coBlue/{Goal and measures}, 2/2/coBlue/{People and systems}, 3/4/coBlue/{Four questions per step},
+  4/6.3/coAmber/{Draft and write down designs},
+  5/8.6/coGreen/{Compare designs}, 6/10.9/coGreen/{Walk through failures}, 7/13.2/coGreen/{Record the decision}} {
+  \node[st, fill=\c] (s\i) at (\x,0) {\i};
+  \node[lab] at (\x,-0.7) {\t};
+}
 \end{tikzpicture}
-\caption{Where the time goes. The analysts' work, drawn to the same scale as the customer's wait, is barely visible. Almost all of the 26 hours is waiting in queues, so that is where a redesign has to win.}
-\label{fig:time-bar}
+\caption{The seven steps of the design method, in three groups. Every case in the book walks this same path.}
+\label{fig:roadmap}
 \end{figure}
 
-Read the table from the customer's side, and look at Figure~\ref{fig:time-bar}, and two facts stand out. First, the analysts' touch time in steps 2, 3, 4 and 6 totals about 35 minutes, but the median quote takes 26 hours; almost all of the delay is waiting, in three queues. Second, the 18\% of quotes that need a manager wait 11 more hours for a five-minute decision. Any design that speeds up the analyst's 35 minutes but leaves the queues alone will disappoint, and any business case built on the 35 minutes alone will undersell the redesign. The map tells the designer where the value is before a single design is drafted.
+The steps fall into three natural groups, as Figure~\ref{fig:roadmap} shows. Steps 1 to 3 are about understanding, and they are covered in Section~\ref{sec:understand}. Step 4 is about drafting, and Section~\ref{sec:design-table} introduces the design table while Section~\ref{sec:patterns} offers proven arrangements to draft from. Steps 5 to 7 are about choosing, and they are covered in Sections~\ref{sec:criteria} and~\ref{sec:failure-walk}. Chapter~\ref{ch:business} then adds the business numbers that steps 1 and 5 depend on.
 
-\subsection{Getting honest numbers}
-
-Process maps fail in two familiar ways. They show the process as the policy manual describes it rather than as it is done, and they show averages that hide the cases that matter. Three habits help:
-\begin{itemize}[itemsep=1pt]
-  \item \emph{Prefer system timestamps to estimates.} People underestimate waiting and overestimate their own speed. CRM, ticketing and ERP systems record when work arrived and when it moved.
-  \item \emph{Report medians and tails.} The median says what a typical case experiences; the 90th percentile says what the angriest customer experiences. Both belong in the baseline.
-  \item \emph{Sample for errors.} Error rates are rarely recorded. Pull a random sample of finished work---200 to 500 items is usually enough for rates of a few percent---and have someone who knows the rules check each one. Harbor's controller did exactly this, and it was the only reason anyone knew that 2.4\% of quotes were issued below the floor.
-\end{itemize}
-
-\begin{designnote}
-Baseline measurement is not a formality. If the baseline is not measured before the pilot, it cannot be measured afterward: the old process is gone, and memories improve with time. Budget a week for it in every project plan.
-\end{designnote}
-
-% ----------------------------------------------------------------------
-\section{Who Cares About This Solution?}
-\label{sec:stakeholders}
-
-\begin{thinkabout}
-Who at Harbor might quietly hope that this project fails, and why? It is a slightly uncomfortable question, but asking it early is much cheaper than discovering the answer after launch.
-\end{thinkabout}
-
-A solution has more than one customer inside the company. It helps to distinguish four roles\index{stakeholder roles (sponsor, users, approvers, owners)|textbf}, because each one needs something different from the design. Table~\ref{tab:stakeholders} lists them for Harbor's quote design.
-
-\begingroup
-\small
-\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
-\caption{The four stakeholder roles in Harbor's quote design, and what each one needs.}\label{tab:stakeholders}\\
-\toprule
-\rowcolor{coHead} Role & Who it is at Harbor & What they need from the design \\
-\midrule
-\endfirsthead
-\toprule
-\rowcolor{coHead} Role & Who it is at Harbor & What they need from the design \\
-\midrule
-\endhead
-\cotag{coBlue}{Sponsor} & The vice president of sales, who funds the solution and owns the business result & A credible value case, risks stated openly, and a clear point at which to decide \\
-\cotag{coGreen}{Users} & The sales representatives and pricing analysts, who work with the system every day & A tool that saves them time and does not embarrass them in front of customers \\
-\cotag{coAmber}{Approvers} & The sales managers, who approve discount exceptions; the controller, who owns the margin policy; IT security, who grant access to the ERP and the CRM & Enough context to decide quickly, and assurance that what they approve is what actually happens \\
-\cotag{coPurple}{Owners} & The pricing team (pricing server and policy configuration), sales operations (CRM server) and the platform team (hosting and monitoring) & Clear boundaries, written procedures for running the system, and a say in what they are signing up for \\
-\bottomrule
-\end{xltabular}
-\endgroup
-
-Two practical consequences follow. Every \textbf{approver} appears in the design table\index{design table} as a person who decides a step, or as a constraint that every design must respect, and every \textbf{owner} is named next to the server, store or rule that they own. If a stakeholder has no place in the design table, either the table or the stakeholder list is wrong. And the roles often pull in different directions. The sponsor wants speed; the controller wants control; the representatives want fewer clicks; IT security wants fewer permissions. A design that satisfies only the sponsor will be blocked by an approver or quietly abandoned by its users. The weights in a trade-off table\index{trade-off table} (Section~\ref{sec:tradeoff}) are, in practice, a negotiated settlement among these roles, which is why they must be written down and shown to them.
-
-% ----------------------------------------------------------------------
-\section{How Will We Know It Worked?}
-\label{sec:kpis}
-
-\subsection{What makes a good KPI}
-
-A \keyterm{key performance indicator}\index{key performance indicator (KPI)|textbf} is a number that tells the sponsor whether the business result is changing. Good KPIs for an AI solution share five properties:
-\begin{enumerate}[itemsep=1pt]
-  \item \emph{Business-facing:} the sponsor already cares about it, or would recognize it at once (turnaround, cost per case, error rate, revenue), rather than a technical proxy (model accuracy).
-  \item \emph{Measured today:} it has a baseline from the process map.
-  \item \emph{Movable by the solution:} the design plausibly changes it, and the change can be attributed to the design rather than to the season or a price change.
-  \item \emph{Paired:} every KPI that rewards speed or volume has a partner that guards quality, so the solution cannot win one by losing the other.
-  \item \emph{Few:} three to five per case. More than that and none of them steers anything.
+\begin{runningexample}[Running example: product returns at Harbor]
+We run the method on a new process at Harbor, product returns.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item Contractors sometimes receive a defective valve, the wrong part, or more than they need, and they report it by web form or e-mail.
+\item A customer-service representative reads the request, finds the order, checks the warranty terms, and decides whether to issue a \textbf{return authorization} (often called an RMA) together with a shipping label.
+\item When the item reaches the warehouse, an inspector checks whether the defect is covered or the item was misused, and finance then issues a credit.
+\item Credits above \$2{,}000 need a finance manager's approval. Harbor handles about 1{,}100 returns a month.
+\item A representative spends a median of 22 minutes on each, customers wait a median of three business days for an authorization, and an internal audit found that about 6\% of credits went to items outside their warranty, mostly because representatives misread the warranty table.
 \end{enumerate}
+\end{runningexample}
 
-\begin{watchout}[Watch out: the KPI that rewards failure]
-AI solutions break the pairing rule easily. A measure such as ``tickets closed without a human'' rises happily if the system closes tickets wrongly. Left unpaired, it will report success while customers grow angrier every week.
-\end{watchout}
+\section{Steps 1 to 3: What Is the Work, Really?}
+\label{sec:understand}
 
-Harbor therefore pairs its two speed measures, quote turnaround and analyst minutes per quote, with two quality guards, realized margin and the rate of quotes issued below the margin floor. If the system ever bought speed by giving away discounts, the guards would show it at once.
+The first three steps are quick, but they decide most of the design. By the end of them you know what the solution is for, whom it touches, and which parts of the work actually need a model.
 
-\subsection{The KPI tree}
+\paragraph{Step 1: Set the goal and measures.} The returns manager wants speed, and the controller wants to stop paying for items that are out of warranty. The measures are therefore \emph{time to authorization}, which should fall below one business day, \emph{representative minutes per return}, which should fall below 8, and \emph{out-of-warranty credits}, which should fall below 1\%. The two main risks are a \emph{credit that the policy does not allow} and \emph{abuse by repeat returners}. Notice that ``use AI'' appears nowhere in this list. If a clearer warranty table alone met the targets, that would be a legitimate design.
 
-KPIs live at the top of an organization's attention, while models and tools live at the bottom. A \keyterm{KPI tree}\index{key performance indicator (KPI)!KPI tree|textbf} connects the two. Its root is the business result, its middle layer holds the operational measures that drive the result, and its leaves are technical metrics, each owned by one step of the design. The tree is easiest to read as a table, with one row for each operational measure. Table~\ref{tab:kpi-tree} shows Harbor's.
+\paragraph{Step 2: List the people and systems.} The people are the customer, the representative, the warehouse inspector, the finance clerk who issues credits, and the finance manager who approves large ones. The systems are the ERP for orders and credits, the warehouse system for what arrived and what the inspector found, and the shipping system for labels. The warranty table and the product bulletins are the reference material. Making the list surfaced someone the sponsor had forgotten: the inspector, whose finding decides whether a credit is paid.
+
+\paragraph{Step 3: Ask four questions of each step.} Walk through the work one step at a time and ask the same four questions of every step.
+\begin{enumerate}[itemsep=2pt]
+  \item \emph{Is it judgment or a rule?}\index{judgment versus rule|textbf} If the right answer can be written down in advance, the step is a rule and belongs in code. If it cannot, as when a request arrives as free text, the step needs judgment and is a candidate for a model.
+  \item \emph{What must be known?} Text that a person would read, such as a policy or a bulletin, belongs in a searchable knowledge store. An exact fact, such as an order date, is looked up in a system.
+  \item \emph{Which systems are read or changed?} Each read or change becomes a tool on an MCP server\index{Model Context Protocol (MCP)!server}. List only the tasks the solution needs, not every function the system offers.
+  \item \emph{Who must decide?} A decision that policy assigns to a person, or that would be costly to get wrong, becomes a human checkpoint\index{human checkpoint}.
+\end{enumerate}
+\begin{tryit}
+Before reading Table~\ref{tab:returns-steps}, ask the four questions of the six returns steps yourself: understand the request, find the order, check the warranty, issue the authorization and label, inspect the item, and issue the credit. Which steps would you give to a model?
+\end{tryit}
+
+Table~\ref{tab:returns-steps} shows the answers. Read across a row to see what a step needs, and down a column to see how much of each kind of component the design will contain.
 
 \begingroup
 \small
-\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.6cm}@{}}
-\caption{A KPI tree for Harbor's quote design, written as a table. The root is gross profit from quoted orders. Each technical metric belongs to one step of the design in Table~\ref{tab:quote-design}, so a change in a KPI can be traced to the step that caused it.}\label{tab:kpi-tree}\\
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{2.2cm}@{}}
+\caption{The four questions answered for each step of Harbor's returns process.}\label{tab:returns-steps}\\
 \toprule
-\rowcolor{coHead} KPI or risk measure & Technical metrics that drive it & Step that owns the metric \\
+\rowcolor{coHead} Step of the work & Judgment or rule? & What must be known & Systems read or changed & Who must decide \\
 \midrule
 \endfirsthead
 \toprule
-\rowcolor{coHead} KPI or risk measure & Technical metrics that drive it & Step that owns the metric \\
+\rowcolor{coHead} Step of the work & Judgment or rule? & What must be known & Systems read or changed & Who must decide \\
 \midrule
 \endhead
-Quote turnaround (median and 90th percentile) & Intake field accuracy; clarification rate; manager queue age & Intake agent (step 2); validation (step 3); sales manager (step 5) \\
-Win rate on quoted orders & Driven mainly by quote turnaround, so it has no metric of its own & --- \\
-Realized margin; below-floor rate & Policy-engine test pass rate; numbers-match guard pass rate & Policy engine (step 4); numbers-match guardrail (step 7) \\
-Analyst minutes per quote & Draft edit rate by analysts; clarification rate & Drafting agent (step 6); validation (step 3) \\
+Understand the request & \tagJudgment\ The request is free text and may mention several orders & Product bulletins, so the reply can mention known problems & None & Nobody \\
+Find the order & \tagRule\ Match the customer and the order number & Nothing beyond the order & ERP (read the order) & Nobody \\
+Check the warranty & \tagRule\ The warranty table, which people misread but which is not ambiguous & The warranty table, kept as configuration & None & Nobody \\
+Issue the authorization and label & \tagRule\ Once eligibility is known, issuing is mechanical & Nothing more & ERP (create the RMA); shipping (create the label) & Open question: a representative for every one? \\
+Inspect the item & \tagJudgment\ Policy assigns it to the inspector & Nothing more & Warehouse system (record the finding) & The inspector \\
+Issue the credit & \tagRule\ The amount follows from the order and the finding & Nothing more & ERP (create the credit) & The finance manager, above \$2{,}000 \\
 \bottomrule
 \end{xltabular}
 \endgroup
 
-The tree does three jobs. It \emph{explains} to the sponsor why a technical metric matters: intake field accuracy matters because every wrong field triggers a clarification round trip, which adds hours to turnaround. It \emph{directs} engineering effort to the leaves that move the root most. And it \emph{diagnoses}: when turnaround slips, the tree tells you to look first at manager queue age and clarification rate, not at the model.
+The table shows the shape of the design before any design is drafted. Only one step, understanding the request, needs a model. Warranty eligibility looks like judgment because representatives got it wrong 6\% of the time, but the audit traced the errors to misreading the table rather than to any ambiguity in it. It is therefore a rule for code, and the warranty table is configuration rather than knowledge. The systems group into three MCP servers by owner. Two decisions belong to people by policy, and one is still open: should a representative review every authorization before it is issued? That open question is the real design choice, and the rest of the chapter settles it.
 
-Notice also what is \emph{not} in the tree. There is no generic ``model accuracy.'' Each technical metric belongs to a specific step and has a specific job. A step whose metric does not connect to any KPI or risk is a step without a reason to exist. This is the same conclusion that the ``why it is there'' column of the design table reached in Chapter~\ref{ch:toolkit}, reached here from the business side.
+\begin{watchout}[Watch out: tedious is not the same as judgment]
+People often say a step ``needs judgment'' because it is slow or boring, or because staff make mistakes at it. The real test is whether the right answer could be written down in advance. If it could, the step is a rule, and code will do it faster and more reliably than any model.
+\end{watchout}

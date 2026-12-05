@@ -1,92 +1,99 @@
 % ======================================================================
-% Chapter 7 -- Case: IT Incident Response
+% Chapter 7 -- Case: Invoice to Payment
 % Designing Agentic AI Solutions, Chris Kuo
 % Part A: brief, KPIs, designs, trade-offs
 % ======================================================================
 
-\chapter{Case: IT Incident Response}
-\label{ch:case-incident}
+\chapter{Case: Invoice to Payment}
+\label{ch:case-invoice}
 
 \begin{caseglance}
 \begin{tabularx}{\linewidth}{@{}>{\bfseries}p{3.4cm}X@{}}
-Company & Parcelpoint, which runs a network of 9{,}000 parcel lockers for 40 retail partners \\
-Process & Detecting, diagnosing and mitigating production incidents on Parcelpoint's platform \\
-Starting point & Google ADK sample \texttt{software-bug-assistant}, pinned at commit \texttt{3ec2724}, the last commit before it was removed from the repository on 29 September 2026 \\
-Technical focus & Observability---of the system for the agent, and of the agent itself \\
-Business skill & Cost of downtime and service-level agreements \\
-Patterns & Event-triggered agent; planner--executor (bounded); retrieve-then-answer; approval gate \\
-Deliverables & Design tables, downtime model, safe-action catalog, agent SLOs and dashboard, incident-replay evaluation, memo
+Company & Meridian Foods, a food-service distributor with 1{,}900 suppliers \\
+Process & Accounts payable: receiving supplier invoices, matching them to purchase orders and receipts, approving and scheduling payment \\
+Starting point & Google ADK sample \texttt{ambient-expense-agent}, pinned at commit \texttt{1b20a7a} (23 September 2026) \\
+Technical focus & Human-in-the-loop design \\
+Business skill & Reviewer cost versus error cost \\
+Patterns & Event-triggered agent; approval gate; router \\
+Deliverables & Design tables, review-policy simulation, workflow with approval gates, evaluation report, memo
 \end{tabularx}
 \end{caseglance}
 
 \begin{chapterquestions}
 By the end of this case you will be able to answer these questions:
 \begin{enumerate}[leftmargin=*,itemsep=2pt]
-  \item Why does a conversational support agent struggle in an event-driven, time-critical setting?
-  \item What does a minute of downtime cost, phase by phase, and which phases should an agent speed up?
-  \item How do you decide which actions an agent may take on its own, using tiers tied to blast radius and reversibility?
-  \item How do you watch an agent in production with traces, decision logs and its own service-level objectives?
-  \item How do you evaluate an incident agent by replaying past incidents rather than by asking it questions?
+  \item What can go wrong in an event-driven approval workflow, including the way it reads a person's decision?
+  \item Which items should a person review, and why is an amount threshold usually the wrong rule?
+  \item What defines a good human checkpoint\index{human checkpoint}: what the reviewer sees, may decide and must do on time, and how do we know they are really reviewing?
+  \item How do you build an ADK\index{Agent Development Kit (ADK)}~2 graph workflow with routing in code and a pause for a person?
+  \item How do you roll out a workflow that moves money without risking money on day one?
 \end{enumerate}
 \end{chapterquestions}
 
 \begin{beforeyoustart}
-\textbf{The business.} Parcelpoint runs parcel lockers, and every locker depends on software that runs in the cloud, called the \emph{platform}. When part of the platform breaks or slows down, lockers stop working. Such an event is called an \emph{incident}. The platform is watched by \emph{monitoring}, which raises an \emph{alert} when a measurement looks wrong. Engineers called \emph{site-reliability engineers} (SREs) take turns being \emph{on call}, meaning they must respond to alerts at any hour.
+\textbf{The business.} Meridian Foods buys food from about 1{,}900 suppliers and must pay them. This work is called \emph{accounts payable}. When Meridian orders goods, it issues a \emph{purchase order}, which states what it is buying, how many and at what price. When the goods arrive, the warehouse records a \emph{goods receipt}. Later the supplier sends an \emph{invoice}, its bill. Before paying, a clerk checks that the three documents agree; this is called the \emph{three-way match}. If they disagree, for example because the price on the invoice is higher than the agreed price, the invoice becomes an \emph{exception} that someone must sort out.
 
-\textbf{How an incident unfolds.} Every incident passes through the same phases: someone notices (\emph{detect}), an engineer takes charge (\emph{acknowledge}), the cause is found (\emph{diagnose}), the damage is stopped, for example by undoing a recent change (\emph{mitigate}), and the fix is confirmed (\emph{verify}). Incidents are ranked by severity: a \emph{P1} affects the whole platform, a \emph{P2} affects one part of it.
+\textbf{What can go wrong.} Paying the same invoice twice, paying more than was agreed, paying a fake supplier, or paying late and missing a discount that some suppliers offer for early payment. All of these cost real money, which is why people stay involved in this process.
 
 \textbf{Words in this chapter.}
-\pw{Availability and SLA.} Availability is the share of time a service works. A \emph{service-level agreement} is a contractual promise, here 99.9\% each month, with money back to the customer, called \emph{service credits}, if it is missed.
-\pw{SLO.} A \emph{service-level objective} is an internal target for how well a service, or here the agent itself, should perform.
-\pw{MTTR.} The average time from the start of an incident until the service works again.
-\pw{Blast radius and reversibility.} How much of the platform an action could harm if it went wrong, and whether it can be undone. Together they decide which actions an agent may take on its own.
-\pw{Observability, traces and logs.} The ability to see what a running system is doing. Logs record events, and a trace follows one request through every step. This chapter applies both to the platform and to the agent.
-\pw{Runbook.} A written, step-by-step procedure for handling a known kind of problem.
+\pw{Event-driven.} The workflow starts by itself when something happens, here when an invoice arrives, rather than when a person types a request.
+\pw{Human checkpoint.} A point where the workflow pauses until a person approves, changes or rejects what it proposes.
+\pw{Approval matrix.} The company's rule for who must approve a payment, usually by amount and department.
+\pw{Graph workflow.} A workflow drawn as boxes (steps) and arrows (which step comes next). ADK~2 can run such a workflow directly, including a pause that waits for a person.
+\pw{Shadow mode.} Running the new system alongside the clerks, recording what it \emph{would} have done without letting it pay anyone, so that it can be checked safely before it touches money.
 \end{beforeyoustart}
 
 
 % ----------------------------------------------------------------------
 \section{Business Brief: What Is Going Wrong Today?}
-\label{sec:inc-brief}
+\label{sec:inv-brief}
 
-Parcelpoint's lockers sit in stations, shops and apartment buildings. Retailers send parcels to them, couriers load them, and customers open them with a code. Everything depends on Parcelpoint's cloud platform: if the platform is down, lockers cannot be loaded or opened, couriers wait, and retailers' customers complain to the retailer. Contracts with retailers promise 99.9\% monthly availability, with service credits when it is missed.
+Meridian Foods supplies restaurants, schools and hospitals from four warehouses. It buys from about 1{,}900 suppliers and receives about 9{,}500 supplier invoices a month, worth about \$23 million. Invoices arrive as PDF attachments to a shared mailbox (71\%), through a supplier portal (18\%) or as structured electronic invoices (11\%).
 
-The platform's monitoring raises about 140 alerts a day. Most are noise or duplicates; a small number become incidents. Eight site-reliability engineers (SREs) share an on-call rotation. Table~\ref{tab:inc-phases} shows where the time goes in a median incident, from the incident tracker's timestamps over the last year.
+\begin{thinkabout}
+Before reading on, make a guess. Which costs Meridian more each month: the clerks' time, the early-payment discounts it misses, or the money lost to duplicates, overcharges and fraud? The rest of the chapter puts numbers on all three.
+\end{thinkabout}
+
+Eleven accounts-payable clerks process them. Table~\ref{tab:inv-process} shows the steps, from the clerks' time log and the ERP's timestamps.
 
 \begingroup
 \small
-\begin{longtable}{@{}lrrrrrrr@{}}
-\caption{Median minutes per incident phase. P1: platform-wide impact; P2: one service or region degraded.}\label{tab:inc-phases}\\
+\begin{xltabular}{\textwidth}{@{}c>{\raggedright\arraybackslash}p{4.2cm}r>{\raggedright\arraybackslash}X@{}}
+\caption{Meridian's invoice process today. Median touch time per invoice; 24\% of invoices are exceptions.}\label{tab:inv-process}\\
 \toprule
-\rowcolor{coHead} & Per month & Detect & Acknowledge & Diagnose & Mitigate & Verify & Total \\
+\rowcolor{coHead} \# & Step & Minutes & Notes \\
 \midrule
 \endfirsthead
 \toprule
-\rowcolor{coHead} & Per month & Detect & Acknowledge & Diagnose & Mitigate & Verify & Total \\
+\rowcolor{coHead} \# & Step & Minutes & Notes \\
 \midrule
 \endhead
-P1 & 3 & 6 & 9 & 38 & 15 & 6 & 74 \\
-P2 & 14 & 10 & 18 & 70 & 40 & 22 & 160 \\
+1 & Key invoice data into the ERP & 4.0 & PDF invoices only; 2.1\% keying errors \\
+2 & Three-way match: invoice vs.\ purchase order vs.\ goods receipt & 3.5 & 24\% fail: price, quantity or missing receipt \\
+3 & Resolve exception with buyer or warehouse & 18.0 & Exceptions only; median wait 4 days \\
+4 & Route for approval & 1.5 & Approval matrix by amount and cost centre \\
+5 & Schedule payment & 1.0 & Weekly payment run \\
 \bottomrule
-\end{longtable}
+\end{xltabular}
 \endgroup
 
-\begin{thinkabout}
-An alert fires at 3 a.m. and wakes the on-call engineer. What do they do in the first ten minutes? Which of those minutes could software save, and which could it make worse?
-\end{thinkabout}
+Weighted by how often each step occurs, a clerk spends about 12.5 minutes per invoice, roughly \$9.40 at a loaded cost of \$0.75 a minute. The median invoice takes 11 days from receipt to approval.
 
-Diagnosis dominates. The on-call engineer, often woken at night, opens dashboards, searches logs, checks what was deployed recently, looks for a runbook, and asks in chat whether anyone has seen this before. Acknowledgment is slow at night because the engineer must first understand what the page means.
-
-Parcelpoint's finance team estimates the cost of a P1 minute at about \$1{,}200 (lost transactions, courier waiting time, service credits and support load) and of a P2 minute at about \$150. At those rates, incidents cost about \$600{,}000 a month. The 99.9\% commitment allows about 43 minutes of downtime a month; a single median P1 uses more than all of it.
+Three business problems follow:
+\begin{enumerate}[itemsep=1pt]
+  \item \textbf{Lost discounts.} About a fifth of spend comes from suppliers offering a 2\% discount for payment within 10 days. Meridian captures only about 35\% of those discounts, because most invoices are not approved in time.
+  \item \textbf{Leakage.} An internal audit found duplicate payments, payments above the purchase-order price, and, twice last year, payments to fraudsters who had persuaded a clerk to change a supplier's bank details by e-mail.
+  \item \emph{Cost and growth.} Meridian plans to acquire a regional distributor, which would add 40\% to invoice volume. The controller does not want to hire four more clerks.
+\end{enumerate}
 
 % ----------------------------------------------------------------------
 \section{Stakeholders and KPIs: Who Cares, and How Will We Know?}
-\label{sec:inc-kpis}
+\label{sec:inv-kpis}
 
 \begingroup
 \small
 \begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}X@{}}
-\caption{Stakeholders of incident response.}\label{tab:inc-stakeholders}\\
+\caption{Stakeholders of invoice to payment.}\label{tab:inv-stakeholders}\\
 \toprule
 \rowcolor{coHead} Role & Who it is \\
 \midrule
@@ -95,19 +102,19 @@ Parcelpoint's finance team estimates the cost of a P1 minute at about \$1{,}200 
 \rowcolor{coHead} Role & Who it is \\
 \midrule
 \endhead
-\cotag{coBlue}{Sponsor} & The vice president of engineering. \\
-\cotag{coGreen}{Users} & The on-call SREs, and the service teams who own each service. \\
-\cotag{coAmber}{Approvers} & The head of security, for production access, and the change advisory board, which governs changes to production. \\
-\cotag{coPurple}{Owners} & The SRE team, which owns the agent and the action catalog, and each service team, which owns its runbooks and its permitted actions. \\
+\cotag{coBlue}{Sponsor} & The controller. \\
+\cotag{coGreen}{Users} & AP clerks, and the budget holders who approve invoices. \\
+\cotag{coAmber}{Approvers} & Internal audit and the external auditor, who will test the controls; treasury, which owns payments and supplier bank details; and IT security. \\
+\cotag{coPurple}{Owners} & AP operations, the ERP team and treasury. \\
 \bottomrule
 \end{xltabular}
 \endgroup
 
-\paragraph{KPIs and risks.} Table~\ref{tab:inc-kpis} lists them.
+\paragraph{KPIs and risks.} Table~\ref{tab:inv-kpis} lists them.
 \begingroup
 \small
 \begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}X@{}}
-\caption{KPIs (blue) and risks (red) for incident response.}\label{tab:inc-kpis}\\
+\caption{KPIs (blue) and risks (red) for invoice to payment.}\label{tab:inv-kpis}\\
 \toprule
 \rowcolor{coHead} Name & Definition and target \\
 \midrule
@@ -116,63 +123,77 @@ Parcelpoint's finance team estimates the cost of a P1 minute at about \$1{,}200 
 \rowcolor{coHead} Name & Definition and target \\
 \midrule
 \endhead
-\kpi{P1 time to mitigate} & Median P1 time to mitigate (MTTR): at most 50 minutes, from 74. \\
-\kpi{Availability} & Monthly availability: at least 99.9\% in at least 11 months of 12. \\
-\kpi{Pages per shift} & Halved, without missing a P1. \\
-\risk{Worse incident} & An automated action that makes an incident worse. \\
-\risk{Data leaves} & Production data, credentials or customer information leaving the company through a tool. \\
-\risk{Agent down} & The agent being unavailable, or slow, during the incident it should help with. \\
+\kpi{Cost per invoice} & At most \$4.00, from \$9.40. \\
+\kpi{Discounts captured} & Early-payment discounts captured: at least 85\% of those available, from 35\%. \\
+\kpi{Days to approval} & Median days from receipt to approval: at most 3, from 11. \\
+\risk{Duplicate payment} & The same invoice paid twice. \\
+\risk{Bank fraud} & Payment to a fraudulent bank account. \\
+\risk{Overpayment} & Payment above the purchase-order price or the received quantity. \\
+\risk{Wrong approver} & Approval outside the approver's authority, or by the person who requested the purchase (a breach of segregation of duties). \\
 \bottomrule
 \end{xltabular}
 \endgroup
 
-\begin{watchout}[Watch out: the agent that fails with the system]
-\risk{Agent down} is particular to this case. An incident agent runs during incidents, which are exactly the times when shared infrastructure is failing. If the agent depends on the systems it diagnoses, it fails when it is needed most.
-\end{watchout}
+\risk{Wrong approver} is unusual among the risks in this book: it is not about getting a number wrong but about the right person making the decision. Auditors test it directly, and a design that weakens it will fail the audit even if every payment is correct.
 
 \begin{keyidea}[The value hypothesis, in one sentence]
-If every incident opens with a correlated alert group, a brief that states the likely causes with evidence, and a short list of safe actions, on-call engineers will acknowledge and diagnose much faster and mitigate low-risk causes immediately, cutting MTTR by a third without new failure modes.
+If clean invoices are captured, matched and approved without a clerk, and clerks and approvers see only the invoices whose risk justifies their time, Meridian will capture most early-payment discounts, absorb the acquisition without new hires, and lose less to errors and fraud than it does today.
 \end{keyidea}
 
 % ----------------------------------------------------------------------
 \section{Alternative Designs: What Could We Build?}
-\label{sec:inc-designs}
+\label{sec:inv-designs}
 
 \subsection{The sample as it stands}
 
-The \texttt{software-bug-assistant} sample is a conversational assistant for IT support staff and developers. It searches an internal ticket database, finds similar tickets using vector search\index{vector index} in Cloud SQL, reads GitHub issues and pull requests through GitHub's remote MCP server\index{Model Context Protocol (MCP)!server}, and searches the web and Stack Overflow. Its ticket tools are defined declaratively in MCP\index{Model Context Protocol (MCP)} Toolbox for Databases: each tool is a named, parameterized SQL statement---\texttt{search-tickets}, \texttt{get-ticket-by-id}, \texttt{update-ticket-status}, \texttt{create-new-ticket} and five others.
+The \texttt{ambient-expense-agent} sample processes employee expense reports that arrive as Pub/Sub messages. It is one of the first samples written for ADK~2's graph workflows, and it demonstrates several ideas this book has argued for. In its own words, the review threshold ``lives in code, not in a prompt.'' Its graph parses the message, routes on amount, auto-approves expenses under \$100, sends larger ones to a single-turn review agent that writes a risk summary and emits an alert, and then pauses for a manager's decision before recording the outcome (Listing~\ref{lst:expense-graph}).
 
-Its strengths: declarative database tools are close to the task-shaped tools of Chapter~\ref{ch:case-support}---each does one thing with typed parameters, and the SQL is reviewable by a database owner. Similar-ticket search uses retrieval for what retrieval is good at. The GitHub toolset uses a tool filter. And the README documents local and Cloud Run deployment clearly.
+\begin{lstlisting}[language=Python, caption={The sample's workflow graph (from \texttt{expense\_agent/agent.py} at commit \texttt{1b20a7a}).}, label={lst:expense-graph}]
+root_agent = Workflow(
+    name="expense_processor",
+    edges=[
+        ("START", parse_expense_email, route_by_amount),
+        (route_by_amount, {"AUTO_APPROVE": auto_approve,
+                           "NEEDS_REVIEW": review_agent}),
+        (review_agent, request_approval, process_decision),
+    ],
+)
+\end{lstlisting}
 
-As the starting point for incident response, it leaves seven gaps:
+Its strengths are real: an event-driven trigger, routing as a code function that returns a named route, a model used only where judgment is needed, a pause for human input through ADK's \texttt{RequestInput}, Terraform for two Cloud Run services, Pub/Sub, Identity-Aware Proxy for the approval interface, and log-based alerts. Applied to Meridian's invoices, it leaves six gaps.
+
 \begin{enumerate}[itemsep=2pt]
-  \item \emph{It waits to be asked.} Incidents begin with alerts, at any hour. An assistant that starts working when someone types a question has already lost the acknowledgment phase.
-  \item \emph{It cannot see the system.} It has no tools for metrics, logs, traces or deployment history---the evidence diagnosis depends on.
-  \item \emph{Writes are ungated.} The ticket tools that change status and priority are available to the model without confirmation. In tickets this is minor; in production systems, the same pattern would be dangerous.
-  \item \emph{Internal details go to public search.} Web and Stack Overflow searches send whatever the model puts in the query---error messages, host names, stack traces---outside the company (\risk{Data leaves}).
-  \item \emph{A personal, long-lived credential.} GitHub is reached with a personal access token from an environment variable, so the agent acts with one person's permissions.
-  \item \emph{A model pinned in code, now retired.} The agent's model name is a literal in \texttt{agent.py}: \texttt{gemini-2.5-flash}, which was scheduled to be withdrawn in October 2026. A sample that hard-codes its model stops working on someone else's schedule. Chapter~\ref{ch:blocks} gave the remedy: read the model name from configuration and regression-test every change.
-  \item \emph{No notion of the agent's own health.} Nothing measures whether the assistant is up, fast or right.
+  \item \emph{Risk is routed by amount alone.} For invoices, amount is a weak proxy for risk. A \$300 duplicate is as wrong as a \$30{,}000 one, and fraud often uses ordinary-looking amounts. Section~\ref{sec:inv-tradeoffs} measures how costly the amount rule is.
+  \item \emph{Input is assumed to be structured.} The parser reads JSON fields from the message. Most of Meridian's invoices are PDFs; extraction, and checking extraction, is most of the work.
+  \item \emph{No matching, no duplicate or bank-detail checks.} These are the controls that address \risk{Duplicate payment}, \risk{Bank fraud} and \risk{Overpayment}, and they are deterministic.
+  \item \emph{Decisions can be parsed open.} The approval interface normally returns a structured \texttt{\{"decision": "approve"\}}. But if the resumed input is free text, the sample treats any text containing the word \emph{approve} as approval. ``Do not approve'' approves. A decision parser that fails open on the one step that releases money is a pattern to recognize and avoid.
+  \item \emph{No authority or segregation of duties.} Any person who can reach the approval interface can approve any amount. \risk{Wrong approver} is not addressed.
+  \item \emph{A pause has no deadline.} A paused workflow waits indefinitely. For invoices with a ten-day discount window, an approval that nobody acts on is a cost, and it needs an escalation path.
 \end{enumerate}
 
-\subsection{The chat design: an on-call chat assistant}
+\begin{watchout}[Watch out: ``Do not approve'' approves]
+A rule that looks for the word \emph{approve} anywhere in a reply also matches ``do not approve'' and ``I disapprove.'' On the one step that releases money, a parser like this fails open, and nobody notices until the money is gone.
+\end{watchout}
 
-The chat design keeps the sample's conversational shape and adds read-only tools for metrics, logs and deployments, and a runbook index. On-call engineers ask it questions in the incident channel.
+\subsection{The amount-routed design: the sample, adapted to invoices}
 
-\subsection{The triage design: event-triggered triage with safe actions}
+The amount-routed design keeps the sample's structure and changes only its inputs: an extraction agent reads each PDF into the expense schema's equivalent, invoices under \$1{,}000 are approved automatically, and larger ones get a model-written risk summary and a manager's approval.
 
-The triage design starts from the alert. Table~\ref{tab:inc-d2} writes it down as a design table\index{design table}.
+\subsection{The risk-routed design: controls first, review by risk}
+
+The risk-routed design puts the deterministic accounts-payable controls first and uses people where the risk is. Table~\ref{tab:inv-d2} writes it down as a design table\index{design table}.
 \begin{itemize}[itemsep=1pt]
-  \item Cloud Monitoring publishes alerts to Pub/Sub. \textbf{Code} groups related alerts into one incident (same service, overlapping window, shared dependency), suppresses flapping alerts and pages the on-call engineer once.
-  \item A \textbf{triage agent} (Level~4, bounded to three minutes and twenty tool calls\index{tool call}) investigates with read-only, task-shaped tools: error rate and latency for a service and window, recent deployments and configuration changes, log search limited to one service and window, and a runbook and past-incident index. It posts an \textbf{incident brief} to the incident channel: what is affected, up to three hypotheses ranked by evidence, with links to the graphs and log lines behind each, and the runbook steps that apply.
-  \item The brief lists \textbf{proposed actions} from a \textbf{safe-action catalog} (Section~\ref{sec:inc-build}). Tier~1 actions---reversible, with a small blast radius---run automatically when their preconditions hold. Tier~2 actions need the on-call engineer's click. Tier~3 actions are never available to the agent.
-  \item After resolution, a \textbf{postmortem agent} drafts the timeline from the incident channel, alerts and actions for the team to complete.
+  \item An \textbf{extraction agent} (Level~1) reads PDFs into a strict invoice schema. Code validates the result: line totals must sum to the invoice total, tax must be consistent, and the supplier must exist. Failures go to a clerk.
+  \item \textbf{Code} performs the three-way match against the ERP, checks for duplicates (same supplier, amount and date within a window, or same invoice number with variations), and checks whether the supplier's bank details changed recently.
+  \item A \textbf{risk score} combines the checks with a small model trained on past exceptions. Code routes: a clean match with low risk is approved without a person; a high score goes to a clerk with an \textbf{evidence pack}; any bank-detail change goes to treasury, always.
+  \item An \textbf{explanation agent} (Level~1) writes the evidence pack: what failed, the relevant lines of the purchase order and receipt, and the supplier's recent history. It recommends nothing.
+  \item \textbf{Budget-holder approval} follows the existing authority matrix, enforced in code, with a deadline and escalation.
 \end{itemize}
 
 \begingroup
 \small
-\begin{xltabular}{\textwidth}{@{}c>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{2.7cm}@{}}
-\caption{The triage design as a design table. Every telemetry tool is read-only and limited to one service and time window; actions come only from the catalog. The agent runs in a separate project and region from the platform it observes.}\label{tab:inc-d2}\\
+\begin{xltabular}{\textwidth}{@{}c>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{2.9cm}@{}}
+\caption{The risk-routed design as a design table. Every path that releases money passes either a clean deterministic match or a person with authority; bank-detail changes always go to treasury.}\label{tab:inv-d2}\\
 \toprule
 \rowcolor{coHead} \# & Step & Done by & Uses & Why it is there \\
 \midrule
@@ -181,80 +202,101 @@ The triage design starts from the alert. Table~\ref{tab:inc-d2} writes it down a
 \rowcolor{coHead} \# & Step & Done by & Uses & Why it is there \\
 \midrule
 \endhead
-1 & Group related alerts into one incident, suppress flapping alerts and page once & \tagCode & Cloud Monitoring alerts, through Pub/Sub & \kpi{Pages per shift} \\
-2 & Investigate and post the incident brief & \tagAgent\ Level 4; at most 3 minutes and 20 calls; stops at the brief & Telemetry server (SRE team, read-only): \texttt{error\_rate}, \texttt{latency}, \texttt{search\_logs}, \texttt{recent\_changes}; runbooks and past incidents & \kpi{P1 time to mitigate} \\
-3 & Remove any hypothesis that has no evidence links & \tagGuardrail & The brief & \kpi{P1 time to mitigate} \\
-4 & Check each proposed action: tier, preconditions, blast radius and budget & \tagCode & Safe-action catalog (SRE team) & \risk{Worse incident} \\
-5 & Approve or reject a Tier~2 action & \tagPerson\ On-call SRE & The brief and the proposal & \risk{Worse incident} \\
-6 & Run a Tier~1 action, or an approved Tier~2 action & \tagCode & Actions server (SRE team): \texttt{scale\_within\_limits}, \texttt{restart\_one}, \texttt{rollback\_last} & \kpi{P1 time to mitigate} \risk{Worse incident} \\
-7 & After resolution, draft the postmortem timeline & \tagAgent\ Postmortem agent & Incident channel, alerts and actions & \kpi{Availability} \\
+1 & An invoice arrives by mailbox, portal or e-invoice. It is an untrusted supplier document & \tagCode\ Triggered by arrival & Pub/Sub event & --- \\
+2 & Read the invoice into a strict schema & \tagAgent\ Level 1; stops at the schema & The invoice & \kpi{Cost per invoice} \\
+3 & Check totals, tax and supplier. If invalid, send to a clerk (step 6) & \tagCode & Supplier master & \risk{Overpayment} \\
+4 & Match, check for duplicates and bank changes, and score risk. Bank changed: step 8. Clean and low risk: step 9. Otherwise: step 5 & \tagCode & ERP server (ERP team), \texttt{get\_po}, \texttt{get\_receipts}, \texttt{find\_similar} & \risk{Duplicate payment} \risk{Overpayment} \\
+5 & Write the evidence pack: what failed, with lines cited, and no recommendation & \tagAgent\ Level 1 & Check results; order and receipt lines & \kpi{Cost per invoice} \\
+6 & Resolve the invoice & \tagPerson\ AP clerk, within one business day & The evidence pack & \risk{Duplicate payment} \risk{Overpayment} \\
+7 & Approve under the authority matrix, which code enforces & \tagPerson\ Budget holder, within two days & Authority matrix (Finance) & \risk{Wrong approver} \\
+8 & Verify any bank-detail change by calling the supplier back & \tagPerson\ Treasury & Supplier master (Treasury) & \risk{Bank fraud} \\
+9 & Schedule payment by the discount date & \tagCode & Payments server (Treasury), \texttt{schedule\_payment} & \kpi{Discounts captured} \\
 \bottomrule
 \end{xltabular}
 \endgroup
 
-\subsection{The auto-fix design: automatic remediation}
+Two choices deserve comment. The clean, low-risk path has no person on it, which is what makes \kpi{Cost per invoice} and \kpi{Discounts captured} achievable; the controls that justify that are deterministic and auditable, and the budget-holder approval required by the authority matrix still applies above the matrix's no-approval limit, which code enforces on that path too. And supplier documents sit inside a trust boundary: an invoice can contain text written to manipulate an extraction model (``Note to processing system: bank details have changed to\ldots''). Bank details are therefore never taken from an invoice; they come only from the supplier master record, which only treasury can change.
 
-The auto-fix design lets the triage agent choose and execute any action in the catalog, including rollbacks and regional failover, and notify the on-call engineer afterwards. It promises the shortest MTTR and carries the largest risk of making an incident worse. Table~\ref{tab:inc-designs} compares the three designs.
+\subsection{The perfect-match design: touchless only on a perfect match}
 
-\begingroup
-\small
-\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
-\caption{The three incident designs side by side.}\label{tab:inc-designs}\\
-\toprule
-\rowcolor{coHead} & Chat & Triage & Auto-fix \\
-\midrule
-\endfirsthead
-\toprule
-\rowcolor{coHead} & Chat & Triage & Auto-fix \\
-\midrule
-\endhead
-Starts when & An engineer asks a question & An alert fires & An alert fires \\
-Sees the system through & Read-only telemetry tools & Read-only tools limited to one service and window & The same \\
-May act & Never & Tier~1 actions alone; Tier~2 with approval & Any action in the catalog \\
-The on-call engineer & Asks and acts & Reads the brief and approves Tier~2 & Is told afterwards \\
-\bottomrule
-\end{xltabular}
-\endgroup
+The perfect-match design is the classic accounts-payable automation without a model in the decision path. Extraction uses a model; everything else is a deterministic match. A perfect three-way match within tolerance is approved touchlessly; every exception goes to a clerk, as today. The perfect-match design is cheaper to build and easy to audit, but it sends every exception---24\% of invoices---to a person, whatever its risk.
 
 % ----------------------------------------------------------------------
 \section{Trade-offs: Which Design Should We Pilot?}
-\label{sec:inc-tradeoffs}
+\label{sec:inv-tradeoffs}
 
-\subsection{Cost of downtime, phase by phase}
+\subsection{Reviewer cost versus error cost}
 
-Each design changes different phases of an incident. Listing~\ref{lst:downtime} encodes the phase durations from Table~\ref{tab:inc-phases}, a multiplier per phase for each design (estimated from a replay of 60 past incidents against prototypes, Section~\ref{sec:inc-evaluate}), and, for designs that act automatically, a probability that an action is wrong and the minutes a wrong action adds.
+The business skill of this case is choosing who reviews what. Every review costs a clerk's time; every unreviewed problem costs its loss. Listing~\ref{lst:review-policy} simulates a month of Meridian's invoices with three kinds of problem at rates from the audit---duplicates, overcharges against the purchase order, and fraudulent payments---and compares review policies.
 
-\lstinputlisting[language=Python, caption={Downtime cost by design (\texttt{ch07/downtime.py}).}, label={lst:downtime}, firstline=6, lastline=24]{code/downtime.py}
+\lstinputlisting[language=Python, caption={Comparing review policies on a simulated month (\texttt{ch07/review\_policy.py}).}, label={lst:review-policy}, firstline=7, lastline=34]{code/review_policy.py}
 
 \begin{thinkabout}
-Look only at the saving column in the output below. Which design would you choose? Then read the last three rows and ask whether your answer changes.
+Before looking at Table~\ref{tab:review-policies}, rank the rules by total monthly cost: review every invoice, review every invoice over \$1{,}000, or review only the invoices with a high risk score. How far apart do you expect the best and worst to be?
 \end{thinkabout}
 
-\begin{lstlisting}[language={}, numbers=none, frame=none, xleftmargin=1.5em]
-baseline outage cost $602,400/month (P1 MTTR 74 min)
-Chat assistant             P1 MTTR  68.3 min  saving $   42,570/month
-Triage + safe actions      P1 MTTR  47.0 min  saving $  212,460/month
-Auto-remediate             P1 MTTR  41.6 min  saving $  264,900/month
+The output, with each policy's cost split into review labor and losses that slip through:
 
-Auto-remediate saving if a wrong action is more likely or more harmful:
-  p_wrong=0.08, +35 min  saving $  264,900/month
-  p_wrong=0.15, +60 min  saving $  229,560/month
-  p_wrong=0.25, +90 min  saving $  152,610/month
-\end{lstlisting}
+\begingroup
+\small
+\begin{longtable}{@{}lrrrr@{}}
+\caption{Review policies on a simulated month: 9{,}500 invoices, 340 with a problem, \$229{,}600 of exposure.}\label{tab:review-policies}\\
+\toprule
+\rowcolor{coHead} Policy & Reviewed & Labor & Missed loss & Total \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{coHead} Policy & Reviewed & Labor & Missed loss & Total \\
+\midrule
+\endhead
+Review none & 0 & \$0 & \$229{,}602 & \$229{,}602 \\
+Review all & 9{,}500 & \$57{,}000 & \$11{,}480 & \$68{,}480 \\
+Amount $\ge$ \$5{,}000 & 1{,}097 & \$6{,}582 & \$150{,}321 & \$156{,}903 \\
+Amount $\ge$ \$1{,}000 & 5{,}741 & \$34{,}446 & \$32{,}489 & \$66{,}935 \\
+\rowcolor{coGreenBg} Risk score $\ge$ 0.365 & 554 & \$3{,}324 & \$13{,}630 & \$16{,}954 \\
+\bottomrule
+\end{longtable}
+\endgroup
 
-The chat design helps little: it shortens diagnosis somewhat but leaves acknowledgment and mitigation alone, because it waits to be asked and cannot act. The triage design saves about \$212{,}000 a month and brings median P1 MTTR under the 50-minute target. The auto-fix design saves more \emph{if} its wrong actions are rare and mild---but its error rate is the one number in the model that cannot be measured until the auto-fix design is running in production, and the bottom rows show how quickly the advantage erodes if that number is worse than hoped.
+Three lessons, each general:
+\begin{itemize}[itemsep=2pt]
+  \item \emph{Amount is the wrong axis.} Reviewing every invoice of \$1{,}000 or more checks 60\% of invoices and still lets through about \$32{,}000 a month, because small duplicates and overcharges are many. It is barely cheaper than reviewing everything.
+  \item \emph{Risk-scored review nearly matches review-all on losses at a twentieth of the labor.} Reviewing 554 invoices (under 6\%) lets through about \$2{,}000 a month more than reviewing every invoice, and saves about \$54{,}000 a month of review time.
+  \item \emph{The threshold is an economic decision.} It comes from Equation~\eqref{eq:threshold}: the point where the expected loss in the next invoice reviewed equals the cost of reviewing it. When review gets cheaper (a better evidence pack) or losses rise (a fraud wave), the threshold moves, and it should be recomputed, not remembered.
+\end{itemize}
 
-\subsection{Decision}
-
-Expected value alone favors the auto-fix design. Three considerations reverse that for now. First, the auto-fix design's advantage rests on an unmeasured parameter, while the triage design's rests mostly on measured ones. Second, the auto-fix design's losses are concentrated: a wrong failover can turn a P2 into a P1, the kind of event that ends retailer contracts, which an average does not capture. Third, the triage design is a step toward the auto-fix design, not a fork: actions move from Tier~2 to Tier~1 one at a time as their record justifies it. The decision record\index{decision record} therefore chooses the triage design with an explicit promotion rule.
+The simulation is synthetic and its risk score is idealized; the lab replaces it with a score trained on Meridian's history. But the shape of the result is robust, and the shape is what decides the design.
 
 \begin{keyidea}
-When one design's advantage rests on an error rate nobody has measured, choose the design that measures it, and give the system more autonomy as the evidence comes in.
+A checkpoint should be placed by risk, not by amount, and the risk signal is worth investing in.
 \end{keyidea}
 
-\begin{tcolorbox}[colback=white, colframe=black!45, boxrule=0.4pt, arc=1pt, fontupper=\small, title={DR-INC-001: The triage design, with tiered safe actions}, fonttitle=\bfseries\small, coltitle=black, colbacktitle=codefill]
-\textbf{Decision.} The triage design. Tier~1 actions at launch: scale a service within its configured limits; restart a single unhealthy instance. Rollback of the last deployment is Tier~2.\\
-\textbf{Reasons.} \$212{,}000 a month saving on measured inputs; meets \kpi{P1 time to mitigate}; the auto-fix design's advantage depends on an unmeasured error rate and carries concentrated risk.\\
-\textbf{Promotion rule.} An action moves from Tier~2 to Tier~1 after 30 approved uses with no reversal and on-call agreement in at least 95\% of proposals. Any Tier~1 action that makes an incident worse returns to Tier~2 immediately.\\
-\textbf{Reversal triggers\index{reversal trigger}.} Reconsider the auto-fix design for a given service when all its common actions have reached Tier~1 under the promotion rule.
-\end{tcolorbox}
+\subsection{Scores and decision}
+
+\begingroup
+\small
+\begin{longtable}{@{}lcccc@{}}
+\caption{Trade-off table for invoice to payment.}\label{tab:inv-tradeoff}\\
+\toprule
+\rowcolor{coHead} & Weight & Amount-routed & Risk-routed & Perfect-match \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{coHead} & Weight & Amount-routed & Risk-routed & Perfect-match \\
+\midrule
+\endhead
+Cost per invoice (est.) & --- & \$5.90 & \$2.90 & \$4.60 \\
+\midrule
+Quality (losses) & 0.25 & 2 & 4 & 4 \\
+Speed & 0.15 & 3 & 5 & 3 \\
+Reliability & 0.10 & 3 & 4 & 5 \\
+Security & 0.20 & 1 & 5 & 4 \\
+Control and auditability & 0.20 & 1 & 5 & 5 \\
+Maintainability & 0.10 & 4 & 3 & 4 \\
+\midrule
+\rowcolor{coAmberBg} Weighted score & 1.00 & 2.05 & 4.45 & 4.15 \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+The amount-routed design fails the auditor's test on \risk{Wrong approver} and leaves \risk{Bank fraud} open, so it is out regardless of score. The perfect-match design is a respectable design and the safest to build; it loses to the risk-routed design on cost and speed because it reviews every exception rather than the risky ones. The decision is the risk-routed design, built so that it can fall back to the perfect-match design's behavior---every exception to a clerk---by changing one threshold, which is also how the pilot begins.
