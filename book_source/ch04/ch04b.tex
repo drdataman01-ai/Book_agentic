@@ -251,3 +251,138 @@ Growth benefit does not appear & \cotag{coAmber}{Business case} & Lead with floo
 \begin{inpractice}
 Two risks in the table have nothing to do with models: adoption and the business case itself. In practice these sink more AI projects than hallucination\index{hallucination} does. A design that the people it serves will not use has a value of zero, whatever its evaluation scores.
 \end{inpractice}
+
+% ----------------------------------------------------------------------
+\section{Who Answers for What the Agent Does?}
+\label{sec:responsible}
+
+\begin{thinkabout}
+Six months after launch, the controller finds a quote that went out at a 19\% margin, below Harbor's 22\% floor. What would you need in order to explain to her exactly how that happened, and who should she call first? Write down both answers before you read on.
+\end{thinkabout}
+
+Chapter~\ref{ch:foundations} ended its opening story with two questions that every agent that acts must be able to answer. The first is whether we can show what the agent did and why, and the second is whether a named person answers for the result and has the power to change it. Chapter~\ref{ch:toolkit} turned those questions into a chain of responsibility for each action: a boundary, a rule, a test and the evidence that the test was passed. This section looks at the same questions from the sponsor's side of the table. A sponsor who funds an agent that can act is also accepting responsibility for what it does, and the approvers in Table~\ref{tab:stakeholders} will not sign until they see how that responsibility is carried. The risk register you have just built names an owner for every risk. This section makes sure the design gives each of those owners the evidence and the authority they need.
+
+\subsection{Standards and mechanisms}
+
+Discussions of \keyterm{responsible AI}\index{responsible AI|textbf} often produce long lists of principles, and many of them sound alike. The list becomes much easier to use once it is sorted into two layers. The first layer contains the \keyterm{standards}\index{responsible AI!standards|textbf}, which describe what a good system looks like. The second layer contains the \keyterm{mechanisms}\index{responsible AI!mechanisms|textbf}, which make sure the standards are checked and enforced. Table~\ref{tab:rai-standards} lists the standards, the question each one asks, and where this book teaches you to meet it. You will notice that most of them are already criteria in the trade-off table of Chapter~\ref{ch:toolkit}.
+
+\begingroup
+\small
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.6cm}@{}}
+\caption{The standards of responsible AI, the question each one asks, and where the book meets it.}\label{tab:rai-standards}\\
+\toprule
+\rowcolor{coHead} Standard & The question it asks & Where the book meets it \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{coHead} Standard & The question it asks & Where the book meets it \\
+\midrule
+\endhead
+\cotag{coBlue}{Validity} & Does the system do what we claim, consistently, under the conditions where it will be used? & Quality and reliability criteria; evaluation sets in every case \\
+\cotag{coRed}{Safety} & How much damage can a single wrong action do, and what limits it? & Rules in code, approval gates and error budgets \\
+\cotag{coTeal}{Security} & Can someone misuse the system, for example by hiding instructions in a message the agent reads? & Screened input; MCP servers in front of every system \\
+\cotag{coAmber}{Fairness} & Does the system produce unjustified differences in outcomes across groups of people? & Outcome checks across groups whenever a solution decides about people, such as the loan applications of Chapter~\ref{ch:case-loan} \\
+\cotag{coPurple}{Privacy} & Does the system collect, combine or keep more personal data than its purpose requires? & Security and privacy criterion; data kept within the company's cloud tenancy \\
+\bottomrule
+\end{xltabular}
+\endgroup
+
+The mechanisms are the two ideas from Chapter~\ref{ch:foundations}. \keyterm{Auditability}\index{auditability|textbf} provides the evidence, which is a complete record of what the system did, so that anyone reviewing it can check whether the standards were met. \keyterm{Accountability}\index{accountability|textbf} provides the ownership, which is a named person who must answer for the system and has the authority to change it. Neither layer works without the other. A system can be fully auditable and clearly owned and still be unfair, because its records would document every unfair decision perfectly. A system that meets every standard on the day it launches can also drift without anyone noticing if nobody reads its records or owns its results.
+
+\begin{keyidea}
+Auditability and accountability are not everything in responsible AI, but nothing else in responsible AI works without them. The standards say what ``good'' means; the mechanisms make sure someone can check it and someone must act on it.
+\end{keyidea}
+
+\subsection{Auditability: a record of the whole chain}
+
+A common first step is to log the prompts sent to the language model and the answers that come back. That record is useful, but it is not enough for an agentic solution, because an outcome is produced by a chain of steps rather than by a single model call. Harbor's quote passes through a guardrail, a model call, two kinds of code, possibly a manager, a second model call, a second guardrail, a write to the CRM and finally a representative. If the controller's 19\% quote is to be explained, every link in that chain must have left a trace.
+
+A complete \keyterm{audit trail}\index{audit trail|textbf} for an agentic solution therefore records six kinds of evidence:
+\begin{itemize}[itemsep=2pt]
+  \item the request and the person or system the agent was acting for;
+  \item the documents and records the solution read, with their versions, such as the contract terms fetched from the ERP and the policy configuration in force;
+  \item the model and the instructions in use, each with a version number, because a change to either can change the outcome;
+  \item every tool call with its arguments and result, and every permission check with whether it passed;
+  \item every decision made by a person, including who made it, when and on what information;
+  \item the final action taken in a company system, such as the quote draft saved in the CRM.
+\end{itemize}
+A single \keyterm{trace identifier}\index{trace identifier|textbf} links these pieces, so that one request can be followed from beginning to end without searching six systems by hand. The record must also be protected in two directions. It should be stored so that it cannot be edited quietly after the fact, and personal data should be masked before it is written, so that the audit trail does not become a privacy problem of its own. The trade-off table of Chapter~\ref{ch:toolkit} measured auditability as the share of outcomes with a full record. This list says what ``full'' means.
+
+\begin{keyidea}[Where you build it: Chapter~\ref{ch:case-kyc}]
+Chapter~\ref{ch:case-kyc} is the book's reference implementation of the audit trail, and its lab is where you build one yourself. Kestrel Bank's onboarding design writes one entry for every action, names each actor precisely down to the agent version, prompt version or rule version, and refers to evidence by identifier and hash instead of copying it. Each entry also carries the hash of the entry before it, so that anyone holding a copy can prove that nothing was changed. The lab then hands an internal auditor a test of the trail itself: verify the chain and reconcile every entry with the final case outcome. Whatever case you study, use Chapter~\ref{ch:case-kyc} as the model for the audit trail in your own design.
+\end{keyidea}
+
+\subsection{Accountability: owners, limits and a way back}
+
+Accountability starts with names. Every agent, MCP server, knowledge store and rule in the design table has an \textbf{owner}, and the solution as a whole has one \textbf{solution owner} who answers for its behavior in the same way a manager answers for the work of a team. At Harbor the vice president of sales owns the quote solution, the pricing team owns the ERP server and the policy configuration, and the controller owns the margin floor. Without these names, the audit trail shows what happened but leaves no one obliged to act on it.
+
+Names are not enough on their own, because an owner can only answer for what the design lets them control. Four design choices give owners that control, and you have already met each of them.
+\begin{description}[leftmargin=1em,itemsep=3pt]
+  \item[Limited authority.] The principle of \textbf{least sufficient autonomy}\index{least sufficient autonomy} from Chapter~\ref{ch:foundations} decides how much each step may decide, and \textbf{least privilege}\index{least privilege} decides which tools and data each component may reach. Both limits are enforced by code and by the MCP servers themselves, not by instructions in a prompt, because a cleverly written request can talk a model past its instructions but cannot talk a server past its permission checks. Chapter~\ref{ch:case-kyc} writes these limits down as a permission matrix.
+  \item[Approval before impact.] An \textbf{approval gate}\index{approval gate} sends actions that are expensive, irreversible or unusual to a person before they happen. At Harbor, the sales manager approves every discount exception, and code, not the model, decides which quotes are exceptions.
+  \item[A way to stop.] The pilot's stop rules halt the solution at once when a catastrophic error occurs, and in production every agent and every tool can be switched off in one step by the people who own it.
+  \item[A way back.] Every action the solution can take has a defined reversal, such as withdrawing a quote draft or recalling a message. Chapter~\ref{ch:capstone} explains why this must be designed in advance: rolling back the code does not roll back what the agent has already done.
+\end{description}
+
+Accountability must also reach the people the solution affects, who are often outside the company. They should be told when they are dealing with an AI system, they should receive a reason they can understand for any decision about them, and they should have a clear way to ask a person to review it. This last property is called \keyterm{contestability}\index{contestability|textbf}. It matters most in the cases where the solution decides about customers, such as fraud alerts, identity checks and loan applications.
+
+\subsection{The responsibility check}
+
+Table~\ref{tab:responsibility-check} gathers this section into a checklist. A design is not ready for the sponsor until its team can answer every question in the table, and the third column shows the answers for Harbor's quote design. Most of the answers point to something already in the design table, the risk register or the pilot plan. That is the point of the check: it does not add a new layer of paperwork, but confirms that responsibility has been designed into the solution rather than promised next to it.
+
+\begingroup
+\small
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}X@{}}
+\caption{The responsibility check for Harbor's quote design.}\label{tab:responsibility-check}\\
+\toprule
+\rowcolor{coHead} Check & Question the team must answer & Harbor's answer \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{coHead} Check & Question the team must answer & Harbor's answer \\
+\midrule
+\endhead
+\cotag{coBlue}{Audit trail} & Can we reconstruct every step behind any outcome? & One trace identifier links the request, the screened text, the model and prompt versions, the prices and contract terms fetched, policy configuration version~3, any manager decision, the number check and the CRM draft. \\
+\cotag{coBlue}{Authority} & What is the least each component needs, and where is that limit enforced? & The agents have no write tools. Only step~8 writes, through the CRM server's single tool \texttt{create\_quote\_draft}; the discount cap and margin floor are enforced in code. \\
+\cotag{coBlue}{Approval} & Which actions must a person approve first? & Every discount exception goes to a sales manager, and every quote is reviewed and sent by a representative. \\
+\cotag{coTeal}{Security} & How do we stop content the solution reads from acting as instructions? & A guardrail screens each request before the model reads it, and a second guardrail checks every number in the cover note. \\
+\cotag{coTeal}{Evaluation} & How do we know it works before launch, and how will we notice if it stops working? & Go/no-go criteria and error budgets for the pilot; regression evaluation before any model change; alerts on policy mismatches. \\
+\cotag{coPurple}{Owners} & Who answers for the solution and for each of its parts? & The vice president of sales owns the solution; the pricing team, sales operations, the controller and the platform team each own their part, as in Table~\ref{tab:stakeholders}. \\
+\cotag{coPurple}{Stop and undo} & How do we halt the solution, and how do we reverse a wrong action? & Any below-floor quote stops the pilot. A quote is a draft until a representative sends it, so most errors can be withdrawn before a customer sees them. \\
+\cotag{coAmber}{Disclosure} & Do affected people know AI is involved, and can they ask a person to review a decision? & Customers receive every quote from a named representative, who remains their point of contact and can revise it. \\
+\cotag{coRed}{Incidents} & Who is alerted when something goes wrong, and what happens next? & A below-floor quote or a data exposure alerts the controller or IT security, who contain the problem, use the trace to find the cause and report to the owner. \\
+\bottomrule
+\end{xltabular}
+\endgroup
+
+\begin{watchout}[Watch out: responsibility is not free]
+Every approval gate adds a delay and a person's time, and every limit on authority reduces what the solution can do on its own. A team that gates every action has built an expensive form rather than an agent, while a team that gates nothing has accepted risks it does not understand. The goal is to match the level of control to the cost of the error, using the error costs and budgets from earlier in this chapter, and to record who made each of those choices. That record is itself an act of accountability.
+\end{watchout}
+
+\subsection{Responsibility in the cases}
+
+Every case in Part~II passes the responsibility check, but each one goes deep on a different part of it. Table~\ref{tab:rai-cases} shows where to look when you need a worked example of a particular safeguard.
+
+\begingroup
+\small
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.0cm}@{}}
+\caption{Where the cases build each part of the responsibility check.}\label{tab:rai-cases}\\
+\toprule
+\rowcolor{coHead} Case & What it builds & Part of the check \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{coHead} Case & What it builds & Part of the check \\
+\midrule
+\endhead
+Chapter~\ref{ch:case-support}, support triage & MCP tools that enforce policy themselves, tested by trying to persuade the model to break it & Authority; security \\
+Chapter~\ref{ch:case-invoice}, invoice to payment & Approval gates, segregation of duties, and a write-once log of every routing, control and approval decision & Approval; audit trail \\
+Chapter~\ref{ch:case-incident}, incident response & Traces, decision logs and service-level objectives for the agent itself & Evaluation; incidents \\
+Chapter~\ref{ch:case-fraud}, fraud review & An evaluation that a model risk manager would accept & Evaluation \\
+\rowcolor{coAmberBg} Chapter~\ref{ch:case-kyc}, KYC and AML onboarding & A threat model, a permission matrix, a tamper-evident audit trail and controls with tests, all built in the lab & \textbf{Audit trail}; authority; security \\
+Chapter~\ref{ch:capstone}, many agents & An agent registry, risk tiers, rollback and an operating model with named owners & Owners; stop and undo \\
+\bottomrule
+\end{xltabular}
+\endgroup
+
+When a company runs many agentic solutions, responsibility moves from the single design to the whole organization. Section~\ref{sec:cap-operating} in Chapter~\ref{ch:capstone} shows how Harbor keeps an agent registry, sets risk tiers and assigns standing roles, so that every agent in production has an owner and every owner has the evidence needed to answer for it.

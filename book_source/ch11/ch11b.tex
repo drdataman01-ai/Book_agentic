@@ -72,6 +72,12 @@ Read Table~\ref{tab:kyc-perms}. Which automated component can write to accounts?
 \end{quickcheck}
 
 \subsection{The audit trail}
+\label{sec:kyc-audit}
+
+\begin{keyidea}[The book's reference audit trail]
+This subsection and the lab at the end of the chapter are where the book builds the audit trail that the responsibility check of Section~\ref{sec:responsible} asks of every design. The KYC case needs it most, because a regulator can ask Kestrel to reconstruct an onboarding decision years later, but the same design works for any agent that acts. When you reach the audit-trail row of the responsibility check in another case, come back here.
+\end{keyidea}
+
 
 Regulated decisions must be reconstructable years later: who or what acted, on which evidence, under which version of which rule, model or instruction. The controls-as-code design writes one audit entry per action, with the actor identified precisely (``\texttt{doc\_agent@2.3 / prompt v14}'', ``\texttt{risk\_rule@v7}'', ``\texttt{analyst:j.osei}''), and evidence referenced by identifier and hash rather than copied. To make tampering evident, each entry includes the hash of the previous one (Listing~\ref{lst:audit}).
 
@@ -84,6 +90,30 @@ after edit,  first break at: 2
 \end{lstlisting}
 
 A chained log does not prevent tampering; write-once storage with a retention lock does that. The chain lets anyone holding a copy---an auditor, an examiner---verify that it has not been changed, and shows exactly where it was if it has.
+
+Table~\ref{tab:kyc-audit-map} checks Kestrel's trail against the six kinds of evidence that Chapter~\ref{ch:business} asks every audit trail to record. The case identifier plays the role of the trace identifier, because it links every entry for one application.
+
+\begingroup
+\small
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}X@{}}
+\caption{Kestrel's audit trail against the six kinds of evidence from Chapter~\ref{ch:business}.}\label{tab:kyc-audit-map}\\
+\toprule
+\rowcolor{coHead} Evidence required & How Kestrel's trail records it \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{coHead} Evidence required & How Kestrel's trail records it \\
+\midrule
+\endhead
+The request and who it was for & The case identifier, such as \texttt{K-881}, ties every entry to one application \\
+What the solution read, with versions & Documents and vendor results referenced by identifier and hash, such as \texttt{doc\_sha256} \\
+Model and instructions, with versions & The actor field names them, as in \texttt{doc\_agent@2.3 / prompt v14} \\
+Tool calls and permission checks & One entry per action, such as \texttt{screened} by \texttt{sanctions\_screen@vendor-api v5} \\
+Decisions made by people & The analyst is named, as in \texttt{analyst:j.osei}, with a reason code \\
+The final action & The approval or decline entry, which control C5 reconciles with the case outcome \\
+\bottomrule
+\end{xltabular}
+\endgroup
 
 \subsection{Guardrails}
 
@@ -215,11 +245,12 @@ The rollout has four stages: the assist-only design for two months with the appr
 \begin{enumerate}[itemsep=2pt]
   \item In \texttt{ch11/}, start the mock identity and sanctions vendors and load 300 synthetic applications, including seeded sanctions hits, incomplete ownership and injection documents.
   \item Build the document agent with no tools and an output schema; build the reconciliation and routing code.
-  \item Write every action to the audit trail.
+  \item Write every action to the audit trail with \texttt{audit\_log.py}: every extraction, screening result, rule decision and analyst decision, each with its actor, version and evidence hash.
   \item Run the 300 applications. Produce the evidence for C1, C2, C3 and C5.
+  \item Pick one application and reconstruct its decision from the audit trail alone, without looking at any other system. Then alter one entry, run \texttt{verify}, and record where the chain breaks.
 \end{enumerate}
 
-\paragraph{Deliverable.} A controls evidence pack: for each control, the test, the result and the evidence files, as you would hand them to an auditor.
+\paragraph{Deliverable.} A controls evidence pack: for each control, the test, the result and the evidence files, as you would hand them to an auditor. Include the one-page reconstruction of a single application from the audit trail and the result of the tamper test.
 
 \section*{Further Reading}
 \addcontentsline{toc}{section}{Further Reading}

@@ -1,4 +1,4 @@
-"""A tamper-evident audit trail for onboarding decisions (Chapter 10).
+"""A tamper-evident audit trail for onboarding decisions (Chapter 11).
 
 Each entry includes the hash of the previous entry, so changing or deleting
 any past entry breaks the chain from that point on. Production systems also

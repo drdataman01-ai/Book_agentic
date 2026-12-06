@@ -139,7 +139,7 @@ From Chapter~\ref{ch:case-policy} onward, each case applies this chapter in the 
   \item Section 1, \emph{business brief and current process}: the process map with times, costs and error points.
   \item Section 2, \emph{stakeholders, KPIs and value hypothesis}: the four stakeholder roles, a KPI tree, and the hypothesis in one sentence.
   \item Section 4, \emph{trade-offs}: unit economics per design, with money rows where they can be measured.
-  \item Section 8, \emph{business case and rollout}: the value case with its tornado analysis, error budgets, the pilot plan and the memo.
+  \item Section 8, \emph{business case and rollout}: the value case with its tornado analysis, error budgets, the responsibility check, the pilot plan and the memo, whose ``Risks and safeguards'' paragraph summarizes the check for the sponsor.
 \end{itemize}
 Each case also has a \textbf{business skill} it emphasizes. Chapter~\ref{ch:case-policy} focuses on defining KPIs for a solution whose output is information rather than transactions; Chapter~\ref{ch:case-support} on unit economics at high volume; and so on through the book.
 
@@ -154,6 +154,7 @@ Each case also has a \textbf{business skill} it emphasizes. Chapter~\ref{ch:case
   \item A value case separates growth, labor capacity, error reduction and risk reduction. Lead with the floor case built from measured inputs; use tornado analysis to find the assumption the case rests on, and design the pilot to test it.
   \item Unit economics (Equation~\ref{eq:unit}) give a cost per transaction by design and by path, including expected error cost. Model cost is often the smallest term.
   \item When error costs are asymmetric, choose thresholds that minimize expected cost, not error count; where a rule can decide exactly, prefer the rule. Error budgets turn quality hopes into commitments.
+  \item Responsible AI has two layers: standards (validity, safety, security, fairness and privacy) and the mechanisms that enforce them, auditability and accountability. An agentic solution needs an audit trail of the whole chain, linked by one trace identifier, and a named owner for the solution and each of its parts; Chapter~\ref{ch:case-kyc} builds such a trail in its lab. The responsibility check confirms both before a design goes to the sponsor.
   \item A pilot needs scope, a comparison group, enough duration, go/no-go criteria agreed in advance, stop rules and a single owner. The one-page memo makes the case to the sponsor in the sponsor's terms.
 \end{itemize}
 
@@ -165,6 +166,7 @@ Each case also has a \textbf{business skill} it emphasizes. Chapter~\ref{ch:case
   \item In Harbor's tornado analysis, why does model cost barely matter? Describe a business where it would dominate.
   \item Explain Equation~\eqref{eq:threshold} in words. Why should the threshold for sending quotes to a manager differ from the accuracy-maximizing threshold?
   \item Why does the pilot need a comparison group? What could mislead Harbor without one?
+  \item A system can be fully auditable and clearly owned and still be irresponsible. Explain how, and say which part of the responsibility check would catch the problem.
   \item A pilot ends with mixed results: turnaround and analyst time pass, adoption reaches only 55\%. What should the owner decide, and what information would help?
 \end{enumerate}
 

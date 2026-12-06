@@ -179,6 +179,15 @@ This book is about doing what Team B did, again and again, for real business pro
 Building an agent answers the question ``Can we?'' Designing a solution answers three harder questions: ``Should we? How exactly? And is it worth it?'' When the agent can act on its own, a fourth question joins them: ``What may it do without asking?''
 \end{keyidea}
 
+\subsection{When an agent can act, who answers for it?}
+\label{sec:who-answers}
+
+Go back to the wrong \$412 credit for a moment. Suppose it had happened in production rather than in a demo, and suppose a customer had complained a month later that a different refund was missing. The bank would immediately face two questions. The first is how it would find out exactly what the agent did and why it did it: which transactions it read, which policy it applied, which credit it issued and on whose authority. The second is who in the bank is responsible for the mistake and has the power to fix it. The first question is about \keyterm{auditability}\index{auditability|textbf}, and the second is about \keyterm{accountability}\index{accountability|textbf}. Together they sit at the center of \keyterm{responsible AI}\index{responsible AI|textbf}, the practice of building AI systems that work as intended, treat people fairly and stay under human control.
+
+Team A could answer neither question. The limit lived in a prompt, nothing recorded why the agent believed the customer had been charged twice, and nobody had been named to own the agent's behavior. Team B could answer both. Every reply cited the section and version of the policy it applied, the server that issued credits enforced the \$250 limit and kept its own record of every request, a supervisor approved every exception, and the head of customer operations owned the result. Team B did not add these features after the demo. They were part of the design from the first diagram, because the evidence and the ownership that an auditor will ask for cannot be bolted on after the agent has already acted.
+
+That is why this book treats responsibility as part of design rather than as a compliance step at the end. Chapter~\ref{ch:toolkit} turns the idea into a chain of responsibility that every action must carry, and Section~\ref{sec:responsible} in Chapter~\ref{ch:business} gathers it into a responsibility check that every design must pass before it goes to the sponsor. Each case in Part~II applies that check.
+
 % ----------------------------------------------------------------------
 \section{Why Is Designing Harder Than Building?}
 \label{sec:design-gap}
