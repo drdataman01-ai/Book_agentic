@@ -225,33 +225,33 @@
 \indexentry{Gemini Enterprise Agent Platform|hyperpage}{237}
 \indexentry{guardrail|hyperpage}{238}
 \indexentry{tool call|hyperpage}{239}
-\indexentry{approval gate|hyperpage}{239}
+\indexentry{approval gate|hyperpage}{240}
 \indexentry{pod|hyperindexformat{\textbf}}{240}
-\indexentry{design table|hyperpage}{243}
+\indexentry{design table|hyperpage}{242}
 \indexentry{current-process map|hyperpage}{244}
-\indexentry{value case|hyperpage}{244}
+\indexentry{value case|hyperpage}{245}
 \indexentry{outcome (evaluation)|hyperindexformat{\textbf}}{246}
 \indexentry{trajectory|hyperindexformat{\textbf}}{246}
 \indexentry{confused deputy|hyperindexformat{\textbf}}{246}
 \indexentry{memory!session state|hyperindexformat{\textbf}}{246}
 \indexentry{memory!long-term memory|hyperindexformat{\textbf}}{246}
-\indexentry{memory!ingestion gate|hyperindexformat{\textbf}}{246}
+\indexentry{memory!ingestion gate|hyperindexformat{\textbf}}{247}
 \indexentry{skill (agent)|hyperindexformat{\textbf}}{247}
 \indexentry{anti-pattern|hyperpage}{247}
 \indexentry{release gate|hyperindexformat{\textbf}}{247}
 \indexentry{error budget|hyperpage}{247}
 \indexentry{go/no-go criteria|hyperpage}{247}
-\indexentry{Agent Development Kit (ADK)|hyperpage}{251}
-\indexentry{Model Context Protocol (MCP)|hyperpage}{251}
-\indexentry{Gemini Enterprise Agent Platform|hyperpage}{253}
-\indexentry{Model Context Protocol (MCP)!server|hyperpage}{256}
-\indexentry{guardrail|hyperpage}{257}
-\indexentry{agent loop|hyperpage}{257}
-\indexentry{workflow|hyperpage}{257}
-\indexentry{tool call|hyperpage}{257}
-\indexentry{autonomy spectrum|hyperpage}{258}
-\indexentry{reversal trigger|hyperpage}{259}
-\indexentry{current-process map|hyperpage}{259}
-\indexentry{floor case|hyperpage}{259}
-\indexentry{go/no-go criteria|hyperpage}{259}
-\indexentry{stop rule|hyperpage}{260}
+\indexentry{Agent Development Kit (ADK)|hyperpage}{252}
+\indexentry{Model Context Protocol (MCP)|hyperpage}{252}
+\indexentry{Gemini Enterprise Agent Platform|hyperpage}{254}
+\indexentry{Model Context Protocol (MCP)!server|hyperpage}{257}
+\indexentry{guardrail|hyperpage}{258}
+\indexentry{agent loop|hyperpage}{258}
+\indexentry{workflow|hyperpage}{258}
+\indexentry{tool call|hyperpage}{258}
+\indexentry{autonomy spectrum|hyperpage}{259}
+\indexentry{reversal trigger|hyperpage}{260}
+\indexentry{current-process map|hyperpage}{260}
+\indexentry{floor case|hyperpage}{260}
+\indexentry{go/no-go criteria|hyperpage}{260}
+\indexentry{stop rule|hyperpage}{261}

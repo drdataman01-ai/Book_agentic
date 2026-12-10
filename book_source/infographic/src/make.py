@@ -171,9 +171,9 @@ def chapter2():
 # Chapters 3 to 14
 # ---------------------------------------------------------------------------
 CASES = {
-3: dict(kicker="Chapter 3 · Running example · Harbor product returns", title="The Designer's Toolkit",
+3: dict(kicker="Chapter 3 · Running example · Lakeshore Bank refunds", title="The Designer's Toolkit",
   sub="A seven-step method that turns a business goal into a design decision you can defend, before any capability is added.",
-  stats=[("1,100", "returns a month"), ("22 min", "of a representative's time per return"), ("3 days", "median wait for a return authorization"), ("6%", "of credits paid on out-of-warranty items")],
+  stats=[("2,400", "refund requests a week"), ("18 min", "of an analyst's time per request"), ("3 days", "median wait for an answer"), ("5%", "of credits outside the policy")],
   questions=["What changes when an AI system can act, and not just answer?", "What are the seven steps from a business goal to a design decision?",
     "How do I write a design down so that everyone reads it the same way?", "Which two patterns recur, and which three traps should I avoid?",
     "How do I compare designs, find their weak points and record the decision?"],
@@ -183,7 +183,7 @@ CASES = {
     ("Write it as a design table", "For each step, record who or what does it, what it may use and why it is there."),
     ("Score with business weights", "Compare designs on eight fixed criteria, and check how sensitive the winner is to the weights."),
     ("Walk the failures", "Look at tools, data and people as well as models, and record the decision and what would reverse it.")],
-  key="A good failure walk-through looks at tools, data and people, not only at models. In Harbor's returns design, both changes it led to came from rules and data.",
+  key="A good failure walk-through looks at tools, data and people, not only at models. In Lakeshore's refund design, both changes it led to came from rules and data.",
   side_title="Practice · Your own process", side_text="Apply the seven steps to the process you broke down in Chapter 2, write two designs as design tables, and complete a trade-off table.",
   remember="Every action needs a chain of responsibility: a boundary that limits it, a rule for when it may be used, a test that the rule holds, and evidence that the test was passed."),
 5: dict(kicker="Chapter 5 · Case · Alder & Finch · Retrieve-then-answer", title="Case: A Company Policy Assistant",
@@ -431,30 +431,30 @@ def chapter4():
 <div class="card q4 blue"><h3><span class="qn">1</span>Where do the time, money and mistakes go?</h3>
 <div class="tool">Tool: the current-process map</div>
 <p>One row per step with its <b>touch time</b>, <b>wait time</b> and <b>error points</b>. Use system timestamps, report the median and the 90th percentile, and sample finished work for errors.</p>
-<div class="bigstat"><div><b>35 min</b>of work</div><i>vs</i><div><b>26 h</b>of waiting</div></div>
-<p class="small2">Harbor (Table 4.2): the delay is queues, so redesign pays there. Measure before the pilot.</p></div>
+<div class="bigstat"><div><b>18 min</b>of work</div><i>vs</i><div><b>3 days</b>of waiting</div></div>
+<p class="small2">Lakeshore (Table 4.2): the delay is queues, so redesign pays there. Measure before the pilot.</p></div>
 <div class="card q4 amber"><h3><span class="qn">3</span>How will we know it worked?</h3>
 <div class="tool">Tool: guarded KPIs and the KPI tree</div>
 <div class="chips"><span>Business-facing</span><span>Measured today</span><span>Movable</span><span>Paired with a guard</span><span>Three to five</span></div>
 <div class="flow"><span style="background:#fff"><b>Business result</b></span><i>&rarr;</i><span style="background:#fff">Operational KPIs</span><i>&rarr;</i><span style="background:#fff">Technical metrics, one step each</span></div>
-<p class="small2">Harbor pairs speed (turnaround) with guards (margin, below-floor rate), so speed cannot be bought with quality.</p></div>
+<p class="small2">Lakeshore pairs speed with two guards, so speed cannot be bought with quality.</p></div>
 <div class="card q4 red"><h3><span class="qn">5</span>Which mistakes hurt most?</h3>
 <div class="tool">Tool: unit cost and risk register &middot; Table 4.7</div>
 <div class="eq">Unit cost = <span style="background:#dfe9f5">run cost</span> + <span style="background:#dcefe2">human time</span> + <span style="background:#f4dcd6">expected error cost</span></div>
-<p class="small2">Errors are asymmetric: a missed exception costs about <b>$1,150</b>, a needless review about <b>$10</b>. Minimize error cost, not error count, and set budgets in advance.</p>
+<p class="small2">Errors are asymmetric: a missed exception costs about <b>$400</b>, a needless review about <b>$12</b>. Minimize error cost, not error count, and set budgets in advance.</p>
 <table class="tbl"><tr><th>Risk</th><th>Kind</th><th>Response</th><th>Owner</th></tr>
-<tr><td>Below floor</td><td>{T(RED,"Financial")}</td><td>Floor in code</td><td>Controller</td></tr>
-<tr><td>Bypassed</td><td>{T(PUR,"Adoption")}</td><td>Measure usage</td><td>VP Sales</td></tr>
-<tr><td>Data leak</td><td>{T(BLU,"Privacy")}</td><td>Own cloud only</td><td>IT security</td></tr>
-<tr><td>No growth</td><td>{T(AMB,"Business")}</td><td>Floor case first</td><td>VP Sales</td></tr></table></div>
+<tr><td>Wrong credit</td><td>{T(RED,"Financial")}</td><td>Limits in code</td><td>Risk officer</td></tr>
+<tr><td>Bypassed</td><td>{T(PUR,"Adoption")}</td><td>Measure usage</td><td>Customer ops</td></tr>
+<tr><td>Data leak</td><td>{T(BLU,"Privacy")}</td><td>Own cloud only</td><td>Info security</td></tr>
+<tr><td>No retention</td><td>{T(AMB,"Business")}</td><td>Floor case first</td><td>Customer ops</td></tr></table></div>
 </div><div class="col">
 <div class="card q4 green"><h3><span class="qn">2</span>Who cares, and what does each need?</h3>
 <div class="tool">Tool: four stakeholder roles &middot; Table 4.3</div>
-<table class="tbl"><tr><th>Role</th><th>At Harbor</th><th>Needs</th></tr>
-<tr><td>{T(BLU,"Sponsor")}</td><td>VP of sales</td><td>A credible case, a clear ask</td></tr>
-<tr><td>{T(GRN,"Users")}</td><td>Reps, analysts</td><td>Time saved, no surprises</td></tr>
-<tr><td>{T(AMB,"Approvers")}</td><td>Managers</td><td>Approvals honored</td></tr>
-<tr><td>{T(PUR,"Owners")}</td><td>Pricing, platform</td><td>Clear boundaries, procedures</td></tr></table>
+<table class="tbl"><tr><th>Role</th><th>At Lakeshore</th><th>Needs</th></tr>
+<tr><td>{T(BLU,"Sponsor")}</td><td>Customer ops head</td><td>A credible case, a clear ask</td></tr>
+<tr><td>{T(GRN,"Users")}</td><td>Analysts, customers</td><td>Time saved, no surprises</td></tr>
+<tr><td>{T(AMB,"Approvers")}</td><td>Supervisors, CRO</td><td>Approvals honored</td></tr>
+<tr><td>{T(PUR,"Owners")}</td><td>System owners</td><td>Clear boundaries, procedures</td></tr></table>
 <p class="small2">Every approver and owner needs a place in the design table.</p></div>
 <div class="card q4 gray"><h3><span class="qn">4</span>What is it worth, and what does it rest on?</h3>
 <div class="tool">Tool: value case and tornado analysis &middot; Table 4.5</div>
@@ -463,7 +463,7 @@ def chapter4():
 <tr><td>Labor</td><td>{T(AMB,"Real, but")}</td><td>Cash only if time is used</td></tr>
 <tr><td>Errors</td><td>{T(GRN,"Well measured")}</td><td>Errors leave a trail</td></tr>
 <tr><td>Risk</td><td>{T(AMB,"Hard to value")}</td><td>Often the real reason</td></tr></table>
-<p class="small2">The tornado chart shows Harbor's case swings on win-rate lift ($0.3M&ndash;$4.9M). <b>Lead with the floor case</b> from measured inputs; the pilot tests the upside.</p></div>
+<p class="small2">The tornado chart shows Lakeshore's case swings on the fall in account closures ($1.6M&ndash;$6.4M). <b>Lead with the floor case</b> from measured inputs; the pilot tests the upside.</p></div>
 <div class="card q4 purple"><h3><span class="qn">6</span>Who answers for what the agent does?</h3>
 <div class="tool">Tool: the responsibility check &middot; Table 4.8</div>
 <table class="tbl"><tr><th>Standard</th><th>The question it asks</th></tr>
@@ -478,12 +478,12 @@ def chapter4():
 <div class="card q4 peach" style="flex:0.85"><h3><span class="qn">7</span>How do we try it safely, and ask for a yes?</h3>
 <div class="tool">Tool: a six-part pilot plan</div>
 <div class="mini c3">
-<div style="background:#fff"><b>Scope</b>2 of 6 regions</div>
-<div style="background:#fff"><b>Comparison</b>Other 4 regions</div>
-<div style="background:#fff"><b>Duration</b>8 weeks</div>
+<div style="background:#fff"><b>Scope</b>Chat requests</div>
+<div style="background:#fff"><b>Comparison</b>Phone, branch</div>
+<div style="background:#fff"><b>Duration</b>4 weeks</div>
 <div style="background:#fff"><b>Go/no-go</b>Set in advance</div>
-<div style="background:#fff"><b>Stop rule</b>Any below floor</div>
-<div style="background:#fff"><b>Owner</b>VP Sales</div></div>
+<div style="background:#fff"><b>Stop rule</b>Credit over limit</div>
+<div style="background:#fff"><b>Owner</b>Customer ops</div></div>
 <div class="outcomes"><span style="background:#cfe9d7">Go</span><span style="background:#f7e9cc">Iterate</span><span style="background:#f4d3cc">No-go</span></div></div>
 
 <div style="flex:1.15; display:flex; flex-direction:column">
@@ -617,11 +617,11 @@ def q_chapter3():
             note("Answering can mislead; acting can spend money and change records. So every capability that acts carries four links:") +
             '<div class="flow"><span style="background:#fff"><b>Boundary</b><br>limits it</span><i>&rarr;</i><span style="background:#fff"><b>Rule</b><br>when it may act</span><i>&rarr;</i><span style="background:#fff"><b>Test</b><br>the rule holds</span><i>&rarr;</i><span style="background:#fff"><b>Evidence</b><br>it was passed</span></div>'),
         qcard(3, "amber", "How do I write a design down so everyone reads it the same way?", "the design table &middot; Table 3.3",
-            tbl(["Harbor quote step", "Kind"], [
-                ["Screen the untrusted request", chip("teal", "Guardrail")], ["Fill in the quote form", chip("blue", "Agent")],
-                ["Validate fields, fetch prices", chip("gray", "Code")], ["Apply 15% cap, 22% floor", chip("gray", "Code")],
-                ["Approve exceptions", chip("red", "Person")], ["Check every number in the note", chip("teal", "Guardrail")],
-                ["Review and send", chip("red", "Person")]]) +
+            tbl(["Lakeshore refund step", "Kind"], [
+                ["Screen the customer's message", chip("teal", "Guardrail")], ["Fill in the request form", chip("blue", "Agent")],
+                ["Investigate the charge or fee", chip("blue", "Agent")], ["Apply $250 limit, courtesy rule", chip("gray", "Code")],
+                ["Approve exceptions", chip("red", "Person")], ["Issue the credit (server limit)", chip("blue", "Agent")],
+                ["Check every amount in the reply", chip("teal", "Guardrail")]]) +
             '<div class="chips"><span>Bounded agents</span><span>Protected writes</span><span>Servers in front</span><span>Rules in code</span><span>Owned knowledge</span><span>Screened input</span><span>Complete branches</span><span>Justified steps</span></div>' +
             note("The eight checks a table must pass before a review.")),
     ]
@@ -647,7 +647,7 @@ def q_chapter3():
             ["Quality", "0.20", "2", "5", "4"], ["Speed", "0.20", "5", "2", "4"], ["Control and auditability", "0.15", "1", "5", "4"],
             ["Five other criteria", "0.45", "&hellip;", "&hellip;", "&hellip;"], ["<b>Weighted score</b>", "1.00", "<b>2.90</b>", "<b>3.75</b>", "<b>3.95</b>"]]) +
         '</div><div class="col">' +
-        note("<b>Failure walk:</b> look at tools, data and people, not only models. Harbor's two design changes came from rules and data.") +
+        note("<b>Failure walk:</b> look at tools, data and people, not only models. Lakeshore's two design changes came from rules and data.") +
         note("<b>Decision record:</b> status and owner, options, decision, reasons, consequences, and the <b>reversal triggers</b> that would reopen it.") +
         note("A score of 3.95 against 3.75 is not a measurement; it makes assumptions visible.") + '</div></div>')
     return qpage("Chapter 3 · Five questions about design method", "The Designer's Toolkit",

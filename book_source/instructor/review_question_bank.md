@@ -31,27 +31,27 @@ In total there are 109 questions: 60 in the book and 49 for the companion and th
 
 ## Chapter 3: The Designer's Toolkit
 
-1. Two versions of Harbor's returns assistant issue the same correct $1,800 credit. The first checks the warranty in code and creates the credit through the ERP tool that the design table allows. The second skips the warranty check and writes the credit straight into the ERP database. Name two ways in which the second path could lead to a larger failure later, even though its answer was right. — *In the book*
+1. Two versions of Lakeshore's refund agent issue the same correct $35 credit. The first checks the courtesy rule in code and issues the credit through the `issue_credit` tool that the design table allows. The second skips the policy check and writes the credit straight into the core banking database. Name two ways in which the second path could lead to a larger failure later, even though its answer was right. — *In the book*
 2. Why does the design method postpone the question “what should the agent do?” until step 3? — *Companion and instructor's guide*
 3. Why does a design table list only the tools that a solution may use, rather than every tool that a server offers? — *Companion and instructor's guide*
 4. Which of the eight checks does Team A's design from Chapter 1 fail? Give one sentence for each. — *In the book*
-5. In the returns case, why is warranty eligibility treated as a rule even though representatives found it hard? — *In the book*
+5. At Lakeshore, why is policy eligibility treated as a rule even though analysts got it wrong about 5% of the time? — *In the book*
 6. When is an approval gate the wrong choice, and what would you use instead? — *In the book*
 7. What is the difference between a constraint and a criterion, and why are constraints checked first? — *Companion and instructor's guide*
 8. What is a reversal trigger, and why are reversal triggers especially important for AI systems? — *Companion and instructor's guide*
 
 ## Chapter 4: The Business of AI Solutions
 
-1. Why does Harbor's process map change the designer's priorities, even though the analysts' work takes only 35 minutes? — *Companion and instructor's guide*
-2. Name the four stakeholder roles in Harbor's case. Where does each of them appear in the design table? — *Companion and instructor's guide*
+1. Why does Lakeshore's process map change the designer's priorities, even though the analysts' work takes only 18 minutes? — *Companion and instructor's guide*
+2. Name the four stakeholder roles in Lakeshore's case. Where does each of them appear in the design table? — *Companion and instructor's guide*
 3. Give an example of an unpaired KPI for an AI solution and explain how the solution could improve it while making the business worse. — *In the book*
 4. What is the difference between labor capacity and cash savings? What decision turns one into the other? — *Companion and instructor's guide*
-5. In Harbor's tornado analysis, why does model cost barely matter? Describe a business where it would dominate. — *In the book*
-6. Explain Equation (4.2) in words. Why should the threshold for sending quotes to a manager differ from the accuracy-maximizing threshold? — *In the book*
+5. In Lakeshore's tornado analysis, why does model cost barely matter? Describe a business where it would dominate. — *In the book*
+6. Explain Equation (4.2) in words. Why should the threshold for sending credits to a supervisor differ from the accuracy-maximizing threshold? — *In the book*
 7. What is an error budget, and how does one become a go/no-go criterion? — *Companion and instructor's guide*
-8. Why does the pilot need a comparison group? What could mislead Harbor without one? — *In the book*
+8. Why does the pilot need a comparison group? What could mislead Lakeshore without one? — *In the book*
 9. Why does the memo avoid words like **agent** and **MCP**? — *Companion and instructor's guide*
-10. A pilot ends with mixed results: turnaround and analyst time pass, adoption reaches only 55%. What should the owner decide, and what information would help? — *In the book*
+10. A pilot ends with mixed results: resolution time and analyst time pass, adoption reaches only 55%. What should the owner decide, and what information would help? — *In the book*
 
 ## Chapter 5: Case: A Company Policy Assistant
 
@@ -77,7 +77,7 @@ In total there are 109 questions: 60 in the book and 49 for the companion and th
 7. What is an idempotency key, and which failure does it prevent? — *Companion and instructor's guide*
 8. Explain the difference between the caller identity and the customer identity on a tool call. Why are both needed? — *In the book*
 9. What is a “claim without a call,” and how is it detected? — *Companion and instructor's guide*
-10. Why does this case use a randomized pilot when Harbor's did not? — *In the book*
+10. Why does this case use a randomized pilot when Lakeshore's refund pilot did not? — *In the book*
 
 ## Chapter 7: Case: Invoice to Payment
 

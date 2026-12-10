@@ -479,50 +479,50 @@
 \contentsline {section}{\numberline {14.3}The Operating Model: Who Owns What?}{240}{section.14.3}%
 \contentsline {subsection}{\numberline {14.3.1}The team that builds an agentic system}{240}{subsection.14.3.1}%
 \contentsline {subsection}{\numberline {14.3.2}Who owns what}{241}{subsection.14.3.2}%
-\contentsline {subsection}{\numberline {14.3.3}Risk tiers}{243}{subsection.14.3.3}%
-\contentsline {subsection}{\numberline {14.3.4}Managing the portfolio}{243}{subsection.14.3.4}%
-\contentsline {section}{\numberline {14.4}Change Management and Adoption: Will People Use It?}{243}{section.14.4}%
+\contentsline {subsection}{\numberline {14.3.3}Risk tiers}{242}{subsection.14.3.3}%
+\contentsline {subsection}{\numberline {14.3.4}Managing the portfolio}{242}{subsection.14.3.4}%
+\contentsline {section}{\numberline {14.4}Change Management and Adoption: Will People Use It?}{244}{section.14.4}%
 \contentsline {paragraph}{Design with the people whose work changes.}{244}{section*.188}%
-\contentsline {paragraph}{Say what happens to the freed time.}{244}{section*.189}%
-\contentsline {paragraph}{Calibrate trust, in both directions.}{244}{section*.190}%
-\contentsline {paragraph}{Measure adoption as a KPI.}{244}{section*.191}%
+\contentsline {paragraph}{Say what happens to the freed time.}{245}{section*.189}%
+\contentsline {paragraph}{Calibrate trust, in both directions.}{245}{section*.190}%
+\contentsline {paragraph}{Measure adoption as a KPI.}{245}{section*.191}%
 \contentsline {section}{\numberline {14.5}The Designer's Habits: What Should You Take Away?}{245}{section.14.5}%
 \contentsline {section}{\numberline {14.6}The Whole Journey: What Did Each New Power Cost?}{245}{section.14.6}%
 \contentsline {paragraph}{Acting and reaching data.}{246}{section*.192}%
 \contentsline {paragraph}{Remembering and forgetting.}{246}{section*.193}%
-\contentsline {paragraph}{Consulting another agent, and writing skills down.}{246}{section*.194}%
+\contentsline {paragraph}{Consulting another agent, and writing skills down.}{247}{section*.194}%
 \contentsline {paragraph}{A person walks in.}{247}{section*.195}%
 \contentsline {paragraph}{Running it in production.}{247}{section*.196}%
 \contentsline {paragraph}{What the journey teaches.}{247}{section*.197}%
-\contentsline {section}{Chapter Summary}{247}{section*.198}%
+\contentsline {section}{Chapter Summary}{248}{section*.198}%
 \contentsline {section}{Review Questions}{248}{section*.199}%
 \contentsline {section}{Exercises}{248}{section*.200}%
 \contentsline {section}{Lab~14: Release the Order Desk Safely}{249}{section*.201}%
 \contentsline {paragraph}{Goal.}{249}{section*.202}%
 \contentsline {paragraph}{Time.}{249}{section*.203}%
 \contentsline {paragraph}{Steps.}{249}{section*.204}%
-\contentsline {paragraph}{Deliverable.}{249}{section*.205}%
-\contentsline {chapter}{\numberline {A}Setting Up ADK and Google Cloud}{251}{appendix.A}%
-\contentsline {section}{\numberline {A.1}Local tools}{251}{section.A.1}%
-\contentsline {section}{\numberline {A.2}A Google Cloud account and project for the course}{251}{section.A.2}%
-\contentsline {subsection}{\numberline {A.2.1}Recommended: each student uses the Google Cloud free trial}{251}{subsection.A.2.1}%
-\contentsline {paragraph}{Signing up.}{252}{section*.206}%
-\contentsline {paragraph}{When to sign up.}{252}{section*.207}%
-\contentsline {paragraph}{Creating the course project.}{252}{section*.208}%
-\contentsline {subsection}{\numberline {A.2.2}What the trial covers, and the adjustments the labs need}{253}{subsection.A.2.2}%
-\contentsline {subsection}{\numberline {A.2.3}Keeping the credit}{254}{subsection.A.2.3}%
-\contentsline {subsection}{\numberline {A.2.4}If a student cannot use the free trial}{254}{subsection.A.2.4}%
-\contentsline {section}{\numberline {A.3}Cost controls}{255}{section.A.3}%
-\contentsline {section}{\numberline {A.4}Cleanup}{255}{section.A.4}%
-\contentsline {section}{\numberline {A.5}When things go wrong}{255}{section.A.5}%
-\contentsline {chapter}{\numberline {B}Concept-to-Framework Mapping}{256}{appendix.B}%
-\contentsline {section}{\numberline {B.1}Translating a design}{257}{section.B.1}%
-\contentsline {chapter}{\numberline {C}Templates}{258}{appendix.C}%
-\contentsline {section}{\numberline {C.1}Solution graph checklist}{258}{section.C.1}%
-\contentsline {section}{\numberline {C.2}Node card}{258}{section.C.2}%
-\contentsline {section}{\numberline {C.3}Trade-off table}{259}{section.C.3}%
-\contentsline {section}{\numberline {C.4}Failure walk-through}{259}{section.C.4}%
-\contentsline {section}{\numberline {C.5}Decision record}{259}{section.C.5}%
-\contentsline {section}{\numberline {C.6}One-page memo}{259}{section.C.6}%
-\contentsline {section}{\numberline {C.7}Go/no-go criteria}{260}{section.C.7}%
-\contentsline {chapter}{Index}{263}{section*.210}%
+\contentsline {paragraph}{Deliverable.}{250}{section*.205}%
+\contentsline {chapter}{\numberline {A}Setting Up ADK and Google Cloud}{252}{appendix.A}%
+\contentsline {section}{\numberline {A.1}Local tools}{252}{section.A.1}%
+\contentsline {section}{\numberline {A.2}A Google Cloud account and project for the course}{252}{section.A.2}%
+\contentsline {subsection}{\numberline {A.2.1}Recommended: each student uses the Google Cloud free trial}{252}{subsection.A.2.1}%
+\contentsline {paragraph}{Signing up.}{253}{section*.206}%
+\contentsline {paragraph}{When to sign up.}{253}{section*.207}%
+\contentsline {paragraph}{Creating the course project.}{253}{section*.208}%
+\contentsline {subsection}{\numberline {A.2.2}What the trial covers, and the adjustments the labs need}{254}{subsection.A.2.2}%
+\contentsline {subsection}{\numberline {A.2.3}Keeping the credit}{255}{subsection.A.2.3}%
+\contentsline {subsection}{\numberline {A.2.4}If a student cannot use the free trial}{255}{subsection.A.2.4}%
+\contentsline {section}{\numberline {A.3}Cost controls}{256}{section.A.3}%
+\contentsline {section}{\numberline {A.4}Cleanup}{256}{section.A.4}%
+\contentsline {section}{\numberline {A.5}When things go wrong}{256}{section.A.5}%
+\contentsline {chapter}{\numberline {B}Concept-to-Framework Mapping}{257}{appendix.B}%
+\contentsline {section}{\numberline {B.1}Translating a design}{258}{section.B.1}%
+\contentsline {chapter}{\numberline {C}Templates}{259}{appendix.C}%
+\contentsline {section}{\numberline {C.1}Solution graph checklist}{259}{section.C.1}%
+\contentsline {section}{\numberline {C.2}Node card}{259}{section.C.2}%
+\contentsline {section}{\numberline {C.3}Trade-off table}{260}{section.C.3}%
+\contentsline {section}{\numberline {C.4}Failure walk-through}{260}{section.C.4}%
+\contentsline {section}{\numberline {C.5}Decision record}{260}{section.C.5}%
+\contentsline {section}{\numberline {C.6}One-page memo}{260}{section.C.6}%
+\contentsline {section}{\numberline {C.7}Go/no-go criteria}{261}{section.C.7}%
+\contentsline {chapter}{Index}{264}{section*.210}%
