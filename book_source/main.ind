@@ -2,35 +2,35 @@
 
   \item A2A, \hyperindexformat{\see{Agent2Agent (A2A)}}{2}
   \item accountability, \hyperindexformat{\textbf}{5}, \hyperpage{18}, 
-		\hyperindexformat{\textbf}{78}
+		\hyperindexformat{\textbf}{80}
   \item ADK, \hyperindexformat{\see{Agent Development Kit (ADK)}}{2}
   \item agent, \hyperindexformat{\textbf}{14}
-  \item agent card, \hyperindexformat{\textbf}{232}
+  \item agent card, \hyperindexformat{\textbf}{235}
   \item Agent Development Kit (ADK), \hyperindexformat{\textbf}{37}, 
-		\hyperpage{54}, \hyperpage{89}, \hyperpage{116}, 
-		\hyperpage{135}, \hyperpage{159}, \hyperpage{185}, 
-		\hyperpage{220}, \hyperpage{232}, \hyperpage{248}
-  \item agent loop, \hyperindexformat{\textbf}{27}, \hyperpage{168}, 
-		\hyperpage{254}
-  \item agent registry, \hyperindexformat{\textbf}{234}
+		\hyperpage{54}, \hyperpage{92}, \hyperpage{119}, 
+		\hyperpage{138}, \hyperpage{162}, \hyperpage{188}, 
+		\hyperpage{223}, \hyperpage{235}, \hyperpage{251}
+  \item agent loop, \hyperindexformat{\textbf}{27}, \hyperpage{171}, 
+		\hyperpage{257}
+  \item agent registry, \hyperindexformat{\textbf}{237}
   \item Agent2Agent (A2A), \hyperindexformat{\textbf}{33}, 
-		\hyperpage{230}
-  \item anti-pattern, \hyperindexformat{\textbf}{57}, \hyperpage{123}, 
-		\hyperpage{158}, \hyperpage{244}
+		\hyperpage{233}
+  \item anti-pattern, \hyperindexformat{\textbf}{57}, \hyperpage{126}, 
+		\hyperpage{161}, \hyperpage{247}
   \item application programming interface (API), 
 		\hyperindexformat{\textbf}{11}
-  \item approval gate, \hyperpage{8}, \hyperindexformat{\textbf}{56}, 
-		\hyperpage{79}, \hyperpage{236}
-  \item asymmetric error cost, \hyperindexformat{\textbf}{75}
-  \item audit trail, \hyperpage{18}, \hyperindexformat{\textbf}{78}
+  \item approval gate, \hyperpage{8}, \hyperindexformat{\textbf}{57}, 
+		\hyperpage{81}, \hyperpage{239}
+  \item asymmetric error cost, \hyperindexformat{\textbf}{77}
+  \item audit trail, \hyperpage{18}, \hyperindexformat{\textbf}{80}
   \item auditability, \hyperindexformat{\textbf}{5}, 
-		\hyperindexformat{\textbf}{78}
+		\hyperindexformat{\textbf}{80}
   \item autonomy spectrum, \hyperindexformat{\textbf}{14}, 
-		\hyperpage{255}
+		\hyperpage{258}
 
   \indexspace
 
-  \item backtest, \hyperindexformat{\textbf}{214}
+  \item backtest, \hyperindexformat{\textbf}{217}
   \item business process, \hyperindexformat{\textbf}{10}
 
   \indexspace
@@ -40,78 +40,78 @@
   \item cloud, \hyperindexformat{\textbf}{11}
   \item compliance, \hyperpage{19}
   \item component card, \hyperindexformat{\textbf}{56}
-  \item confused deputy, \hyperindexformat{\textbf}{243}
-  \item constraint (versus criterion), \hyperindexformat{\textbf}{58}
-  \item containment, \hyperindexformat{\textbf}{116}
-  \item contestability, \hyperindexformat{\textbf}{80}
+  \item confused deputy, \hyperindexformat{\textbf}{246}
+  \item constraint (versus criterion), \hyperindexformat{\textbf}{59}
+  \item containment, \hyperindexformat{\textbf}{119}
+  \item contestability, \hyperindexformat{\textbf}{81}
   \item context window, \hyperindexformat{\textbf}{12}
   \item core banking system, \hyperindexformat{\textbf}{10}
   \item cost of an error, \hyperpage{18}
-  \item current-process map, \hyperindexformat{\textbf}{66}, 
-		\hyperpage{93}, \hyperpage{241}, \hyperpage{256}
+  \item current-process map, \hyperindexformat{\textbf}{67}, 
+		\hyperpage{96}, \hyperpage{244}, \hyperpage{259}
   \item customer relationship management (CRM), 
 		\hyperindexformat{\textbf}{10}
 
   \indexspace
 
   \item database, \hyperindexformat{\textbf}{9}
-  \item decision record, \hyperindexformat{\textbf}{61}, 
-		\hyperpage{128}, \hyperpage{157}, \hyperpage{212}
-  \item deflection, \hyperindexformat{\textbf}{92}
+  \item decision record, \hyperindexformat{\textbf}{62}, 
+		\hyperpage{131}, \hyperpage{160}, \hyperpage{215}
+  \item deflection, \hyperindexformat{\textbf}{95}
   \item deploy, \hyperindexformat{\textbf}{11}
   \item design gap, \hyperindexformat{\textbf}{8}
   \item design method, \hyperpage{34}, \hyperindexformat{\textbf}{50}, 
-		\hyperpage{66}, \hyperpage{89}, \hyperpage{167}
-  \item design pattern, \hyperindexformat{\textbf}{56}
+		\hyperpage{67}, \hyperpage{92}, \hyperpage{170}
+  \item design pattern, \hyperindexformat{\textbf}{57}
   \item design table, \hyperpage{8}, \hyperindexformat{\textbf}{54}, 
-		\hyperpage{68}, \hyperpage{95}, \hyperpage{118}, 
-		\hyperpage{139}, \hyperpage{155}, \hyperpage{168}, 
-		\hyperpage{182}, \hyperpage{196}, \hyperpage{208}, 
-		\hyperpage{220}, \hyperpage{240}
+		\hyperpage{69}, \hyperpage{98}, \hyperpage{121}, 
+		\hyperpage{142}, \hyperpage{158}, \hyperpage{171}, 
+		\hyperpage{185}, \hyperpage{199}, \hyperpage{211}, 
+		\hyperpage{223}, \hyperpage{243}
 
   \indexspace
 
   \item embedding, \hyperindexformat{\textbf}{23}
   \item enterprise resource planning (ERP), 
 		\hyperindexformat{\textbf}{10}
-  \item error budget, \hyperindexformat{\textbf}{76}, \hyperpage{160}, 
-		\hyperpage{244}
-  \item evaluation criteria, \hyperindexformat{\textbf}{57}, 
-		\hyperpage{81}
+  \item error budget, \hyperindexformat{\textbf}{77}, \hyperpage{163}, 
+		\hyperpage{247}
+  \item evaluation criteria, \hyperindexformat{\textbf}{58}, 
+		\hyperpage{83}
 
   \indexspace
 
-  \item failure walk-through, \hyperindexformat{\textbf}{60}, 
-		\hyperpage{75}, \hyperpage{99}, \hyperpage{122}
-  \item faithfulness, \hyperindexformat{\textbf}{172}
+  \item failure walk-through, \hyperindexformat{\textbf}{61}, 
+		\hyperpage{76}, \hyperpage{102}, \hyperpage{125}
+  \item faithfulness, \hyperindexformat{\textbf}{175}
   \item false negative, \hyperpage{18}
   \item false positive, \hyperpage{18}
-  \item floor case, \hyperindexformat{\textbf}{73}, \hyperpage{106}, 
-		\hyperpage{256}
+  \item floor case, \hyperindexformat{\textbf}{74}, \hyperpage{109}, 
+		\hyperpage{259}
 
   \indexspace
 
   \item Gemini Enterprise Agent Platform, 
-		\hyperindexformat{\textbf}{42}, \hyperpage{185}, 
-		\hyperpage{234}, \hyperpage{250}
+		\hyperindexformat{\textbf}{42}, \hyperpage{188}, 
+		\hyperpage{237}, \hyperpage{253}
   \item go/no-go criteria, \hyperpage{8}, \hyperpage{18}, 
-		\hyperindexformat{\textbf}{82}, \hyperpage{105}, 
-		\hyperpage{244}, \hyperpage{256}
+		\hyperindexformat{\textbf}{84}, \hyperpage{108}, 
+		\hyperpage{247}, \hyperpage{259}
   \item guardrail, \hyperindexformat{\textbf}{33}, \hyperpage{54}, 
-		\hyperpage{70}, \hyperpage{95}, \hyperpage{117}, 
-		\hyperpage{159}, \hyperpage{168}, \hyperpage{201}, 
-		\hyperpage{213}, \hyperpage{224}, \hyperpage{235}, 
-		\hyperpage{254}
+		\hyperpage{71}, \hyperpage{98}, \hyperpage{120}, 
+		\hyperpage{162}, \hyperpage{171}, \hyperpage{204}, 
+		\hyperpage{216}, \hyperpage{227}, \hyperpage{238}, 
+		\hyperpage{257}
 
   \indexspace
 
-  \item hallucination, \hyperindexformat{\textbf}{12}, \hyperpage{77}
+  \item hallucination, \hyperindexformat{\textbf}{12}, \hyperpage{78}
   \item human checkpoint, \hyperindexformat{\textbf}{33}, 
-		\hyperpage{52}, \hyperpage{135}
+		\hyperpage{52}, \hyperpage{138}
 
   \indexspace
 
-  \item incident replay, \hyperindexformat{\textbf}{160}
+  \item incident replay, \hyperindexformat{\textbf}{163}
   \item information system, \hyperindexformat{\textbf}{9}
 
   \indexspace
@@ -122,8 +122,8 @@
   \indexspace
 
   \item key performance indicator (KPI), \hyperpage{18}, 
-		\hyperindexformat{\textbf}{68}
-    \subitem KPI tree, \hyperindexformat{\textbf}{69}, \hyperpage{93}
+		\hyperindexformat{\textbf}{70}
+    \subitem KPI tree, \hyperindexformat{\textbf}{70}, \hyperpage{96}
   \item KPI, 
 		\hyperindexformat{\see{key performance indicator (KPI)}}{2}
 
@@ -131,9 +131,9 @@
 
   \item large language model (LLM), \hyperindexformat{\textbf}{12}
   \item latency, \hyperpage{18}
-  \item least privilege, \hyperpage{79}
+  \item least privilege, \hyperpage{81}
   \item least sufficient autonomy, \hyperindexformat{\textbf}{15}, 
-		\hyperpage{79}
+		\hyperpage{81}
   \item LLM, \hyperindexformat{\see{large language model (LLM)}}{2}
   \item log, \hyperindexformat{\textbf}{11}
 
@@ -142,38 +142,38 @@
   \item margin, \hyperpage{18}
   \item MCP, \hyperindexformat{\see{Model Context Protocol (MCP)}}{2}
   \item memory
-    \subitem ingestion gate, \hyperindexformat{\textbf}{243}
-    \subitem long-term memory, \hyperindexformat{\textbf}{243}
-    \subitem session state, \hyperpage{95}, \hyperpage{117}, 
-		\hyperpage{185}, \hyperindexformat{\textbf}{243}
+    \subitem ingestion gate, \hyperindexformat{\textbf}{246}
+    \subitem long-term memory, \hyperindexformat{\textbf}{246}
+    \subitem session state, \hyperpage{98}, \hyperpage{120}, 
+		\hyperpage{188}, \hyperindexformat{\textbf}{246}
   \item Model Context Protocol (MCP), \hyperindexformat{\textbf}{30}, 
-		\hyperpage{83}, \hyperpage{95}, \hyperpage{113}, 
-		\hyperpage{154}, \hyperpage{165}, \hyperpage{213}, 
-		\hyperpage{230}, \hyperpage{248}
+		\hyperpage{85}, \hyperpage{98}, \hyperpage{116}, 
+		\hyperpage{157}, \hyperpage{168}, \hyperpage{216}, 
+		\hyperpage{233}, \hyperpage{251}
     \subitem client, \hyperindexformat{\textbf}{30}
     \subitem host, \hyperindexformat{\textbf}{30}
     \subitem server, \hyperindexformat{\textbf}{30}, \hyperpage{52}, 
-		\hyperpage{102}, \hyperpage{115}, \hyperpage{147}, 
-		\hyperpage{154}, \hyperpage{168}, \hyperpage{196}, 
-		\hyperpage{206}, \hyperpage{221}, \hyperpage{234}, 
-		\hyperpage{253}
+		\hyperpage{105}, \hyperpage{118}, \hyperpage{150}, 
+		\hyperpage{157}, \hyperpage{171}, \hyperpage{199}, 
+		\hyperpage{209}, \hyperpage{224}, \hyperpage{237}, 
+		\hyperpage{256}
     \subitem tool, resource, prompt, \hyperindexformat{\textbf}{32}
 
   \indexspace
 
-  \item newsvendor rule, \hyperindexformat{\textbf}{210}
+  \item newsvendor rule, \hyperindexformat{\textbf}{213}
 
   \indexspace
 
-  \item one-page memo, \hyperpage{8}, \hyperindexformat{\textbf}{83}
-  \item outcome (evaluation), \hyperindexformat{\textbf}{243}
+  \item one-page memo, \hyperpage{8}, \hyperindexformat{\textbf}{85}
+  \item outcome (evaluation), \hyperindexformat{\textbf}{246}
   \item outcome versus process, \hyperpage{49}
 
   \indexspace
 
   \item permissions, \hyperindexformat{\textbf}{11}
-  \item pilot, \hyperpage{18}, \hyperindexformat{\textbf}{82}
-  \item pod, \hyperindexformat{\textbf}{237}
+  \item pilot, \hyperpage{18}, \hyperindexformat{\textbf}{84}
+  \item pod, \hyperindexformat{\textbf}{240}
   \item production, \hyperpage{19}
   \item prompt, \hyperindexformat{\textbf}{12}
 
@@ -181,70 +181,70 @@
 
   \item RAG, 
 		\hyperindexformat{\see{retrieval-augmented generation (RAG)}}{2}
-  \item release gate, \hyperindexformat{\textbf}{244}
+  \item release gate, \hyperindexformat{\textbf}{247}
   \item request and response, \hyperpage{11}
   \item responsible AI, \hyperindexformat{\textbf}{5}, \hyperpage{19}, 
-		\hyperindexformat{\textbf}{77}
-    \subitem mechanisms, \hyperindexformat{\textbf}{77}
-    \subitem standards, \hyperindexformat{\textbf}{77}
+		\hyperindexformat{\textbf}{79}
+    \subitem mechanisms, \hyperindexformat{\textbf}{79}
+    \subitem standards, \hyperindexformat{\textbf}{79}
   \item retrieval-augmented generation (RAG), 
-		\hyperindexformat{\textbf}{23}, \hyperpage{56}, 
-		\hyperpage{83}, \hyperpage{89}
-  \item retrieve-then-answer, \hyperindexformat{\textbf}{56}, 
-		\hyperpage{118}
-  \item reversal trigger, \hyperindexformat{\textbf}{61}, 
-		\hyperpage{99}, \hyperpage{122}, \hyperpage{157}, 
-		\hyperpage{256}
-  \item risk register, \hyperindexformat{\textbf}{76}
+		\hyperindexformat{\textbf}{23}, \hyperpage{57}, 
+		\hyperpage{85}, \hyperpage{92}
+  \item retrieve-then-answer, \hyperindexformat{\textbf}{57}, 
+		\hyperpage{121}
+  \item reversal trigger, \hyperindexformat{\textbf}{62}, 
+		\hyperpage{102}, \hyperpage{125}, \hyperpage{160}, 
+		\hyperpage{259}
+  \item risk register, \hyperindexformat{\textbf}{78}
   \item rubber-stamping, \hyperpage{57}, 
-		\hyperindexformat{\textbf}{144}
+		\hyperindexformat{\textbf}{147}
 
   \indexspace
 
   \item safe zone, \hyperindexformat{\textbf}{59}
   \item semantic search, \hyperindexformat{\textbf}{24}
   \item server, \hyperindexformat{\textbf}{11}
-  \item skill (agent), \hyperindexformat{\textbf}{244}
+  \item skill (agent), \hyperindexformat{\textbf}{247}
   \item solution design, \hyperindexformat{\textbf}{9}
   \item sponsor, \hyperpage{18}
   \item stakeholder, \hyperpage{18}
   \item stakeholder roles (sponsor, users, approvers, owners), 
-		\hyperindexformat{\textbf}{68}
-  \item stop rule, \hyperindexformat{\textbf}{82}, \hyperpage{107}, 
-		\hyperpage{129}, \hyperpage{257}
+		\hyperindexformat{\textbf}{69}
+  \item stop rule, \hyperindexformat{\textbf}{84}, \hyperpage{110}, 
+		\hyperpage{132}, \hyperpage{260}
   \item system of record, \hyperindexformat{\textbf}{10}
 
   \indexspace
 
   \item token, \hyperindexformat{\textbf}{12}
   \item tool, \hyperindexformat{\textbf}{27}
-  \item tool call, \hyperindexformat{\textbf}{27}, \hyperpage{127}, 
-		\hyperpage{155}, \hyperpage{168}, \hyperpage{209}, 
-		\hyperpage{236}, \hyperpage{254}
-  \item tornado analysis, \hyperindexformat{\textbf}{72}
-  \item touch time and wait time, \hyperindexformat{\textbf}{66}, 
-		\hyperpage{91}
-  \item trace identifier, \hyperindexformat{\textbf}{79}
-  \item trade-off table, \hyperpage{8}, \hyperindexformat{\textbf}{59}, 
-		\hyperpage{68}, \hyperpage{98}, \hyperpage{130}
-  \item trajectory, \hyperindexformat{\textbf}{243}
+  \item tool call, \hyperindexformat{\textbf}{27}, \hyperpage{130}, 
+		\hyperpage{158}, \hyperpage{171}, \hyperpage{212}, 
+		\hyperpage{239}, \hyperpage{257}
+  \item tornado analysis, \hyperindexformat{\textbf}{74}
+  \item touch time and wait time, \hyperindexformat{\textbf}{67}, 
+		\hyperpage{94}
+  \item trace identifier, \hyperindexformat{\textbf}{80}
+  \item trade-off table, \hyperpage{8}, \hyperindexformat{\textbf}{60}, 
+		\hyperpage{69}, \hyperpage{101}, \hyperpage{133}
+  \item trajectory, \hyperindexformat{\textbf}{246}
 
   \indexspace
 
   \item unit economics, \hyperpage{8}, \hyperpage{18}, 
-		\hyperindexformat{\textbf}{73}, \hyperpage{120}
+		\hyperindexformat{\textbf}{75}, \hyperpage{123}
 
   \indexspace
 
-  \item value case, \hyperindexformat{\textbf}{71}, \hyperpage{106}, 
-		\hyperpage{174}, \hyperpage{241}
+  \item value case, \hyperindexformat{\textbf}{72}, \hyperpage{109}, 
+		\hyperpage{177}, \hyperpage{244}
   \item value hypothesis, \hyperpage{17}, 
-		\hyperindexformat{\textbf}{70}
-  \item vector index, \hyperindexformat{\textbf}{23}, \hyperpage{154}
+		\hyperindexformat{\textbf}{71}
+  \item vector index, \hyperindexformat{\textbf}{23}, \hyperpage{157}
 
   \indexspace
 
-  \item workflow, \hyperindexformat{\textbf}{14}, \hyperpage{57}, 
-		\hyperpage{254}
+  \item workflow, \hyperindexformat{\textbf}{14}, \hyperpage{58}, 
+		\hyperpage{257}
 
 \end{theindex}

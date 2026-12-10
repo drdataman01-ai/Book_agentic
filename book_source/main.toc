@@ -87,442 +87,442 @@
 \contentsline {paragraph}{Step 1: Set the goal and measures.}{52}{section*.60}%
 \contentsline {paragraph}{Step 2: List the people and systems.}{52}{section*.61}%
 \contentsline {paragraph}{Step 3: Ask four questions of each step.}{52}{section*.62}%
-\contentsline {section}{\numberline {3.4}Step 4: How Do We Write a Design Down?}{53}{section.3.4}%
-\contentsline {subsection}{\numberline {3.4.1}Eight checks before a review}{55}{subsection.3.4.1}%
+\contentsline {section}{\numberline {3.4}Step 4: How Do We Write a Design Down?}{54}{section.3.4}%
+\contentsline {subsection}{\numberline {3.4.1}Eight checks before a review}{56}{subsection.3.4.1}%
 \contentsline {paragraph}{Component cards.}{56}{section*.63}%
-\contentsline {section}{\numberline {3.5}Patterns and Traps: Do We Have to Start from Scratch?}{56}{section.3.5}%
-\contentsline {section}{\numberline {3.6}Step 5: Which Design Is Best?}{57}{section.3.6}%
-\contentsline {subsection}{\numberline {3.6.1}Three designs for returns}{58}{subsection.3.6.1}%
-\contentsline {subsection}{\numberline {3.6.2}Scoring, weighting and checking the result}{59}{subsection.3.6.2}%
-\contentsline {section}{\numberline {3.7}Steps 6 and 7: What Could Go Wrong, and What Did We Decide?}{60}{section.3.7}%
-\contentsline {section}{\numberline {3.8}The Method in Every Case}{61}{section.3.8}%
-\contentsline {section}{Chapter Summary}{62}{section*.64}%
-\contentsline {section}{Review Questions}{63}{section*.65}%
-\contentsline {section}{Exercises}{63}{section*.66}%
-\contentsline {paragraph}{Design track}{63}{section*.67}%
-\contentsline {paragraph}{Build track}{63}{section*.68}%
-\contentsline {section}{Further Reading}{63}{section*.69}%
-\contentsline {chapter}{\numberline {4}The Business of AI Solutions}{65}{chapter.4}%
-\contentsline {section}{\numberline {4.1}What Did the Vice President Actually Read?}{65}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Where Does the Time Go Today?}{66}{section.4.2}%
-\contentsline {subsection}{\numberline {4.2.1}Steps, times and error points}{66}{subsection.4.2.1}%
-\contentsline {subsection}{\numberline {4.2.2}Getting honest numbers}{67}{subsection.4.2.2}%
-\contentsline {section}{\numberline {4.3}Who Cares About This Solution?}{68}{section.4.3}%
-\contentsline {section}{\numberline {4.4}How Will We Know It Worked?}{68}{section.4.4}%
-\contentsline {subsection}{\numberline {4.4.1}What makes a good KPI}{68}{subsection.4.4.1}%
-\contentsline {subsection}{\numberline {4.4.2}The KPI tree}{69}{subsection.4.4.2}%
-\contentsline {section}{\numberline {4.5}What Is It Worth?}{70}{section.4.5}%
-\contentsline {subsection}{\numberline {4.5.1}State the hypothesis first}{70}{subsection.4.5.1}%
-\contentsline {subsection}{\numberline {4.5.2}Four kinds of benefit}{70}{subsection.4.5.2}%
-\contentsline {subsection}{\numberline {4.5.3}Harbor's value case}{71}{subsection.4.5.3}%
-\contentsline {subsection}{\numberline {4.5.4}Which assumption is the case built on?}{72}{subsection.4.5.4}%
-\contentsline {section}{\numberline {4.6}What Does One Transaction Cost?}{73}{section.4.6}%
-\contentsline {paragraph}{Comparing designs.}{74}{section*.70}%
-\contentsline {paragraph}{Comparing paths.}{74}{section*.71}%
-\contentsline {paragraph}{Scaling.}{74}{section*.72}%
-\contentsline {subsection}{\numberline {4.6.1}Where model cost does and does not matter}{74}{subsection.4.6.1}%
-\contentsline {section}{\numberline {4.7}Which Mistakes Hurt Most?}{75}{section.4.7}%
-\contentsline {subsection}{\numberline {4.7.1}Pricing an error}{75}{subsection.4.7.1}%
-\contentsline {subsection}{\numberline {4.7.2}Asymmetric errors}{75}{subsection.4.7.2}%
-\contentsline {subsection}{\numberline {4.7.3}Error budgets}{76}{subsection.4.7.3}%
-\contentsline {section}{\numberline {4.8}What Else Could Go Wrong?}{76}{section.4.8}%
-\contentsline {section}{\numberline {4.9}Who Answers for What the Agent Does?}{77}{section.4.9}%
-\contentsline {subsection}{\numberline {4.9.1}Standards and mechanisms}{77}{subsection.4.9.1}%
-\contentsline {subsection}{\numberline {4.9.2}Auditability: a record of the whole chain}{78}{subsection.4.9.2}%
-\contentsline {subsection}{\numberline {4.9.3}Accountability: owners, limits and a way back}{79}{subsection.4.9.3}%
-\contentsline {subsection}{\numberline {4.9.4}The responsibility check}{80}{subsection.4.9.4}%
-\contentsline {subsection}{\numberline {4.9.5}Responsibility in the cases}{81}{subsection.4.9.5}%
-\contentsline {section}{\numberline {4.10}Can We Put Dollars on the Trade-off?}{81}{section.4.10}%
-\contentsline {section}{\numberline {4.11}How Do We Try It Safely?}{82}{section.4.11}%
-\contentsline {section}{\numberline {4.12}How Do We Ask for a Yes?}{83}{section.4.12}%
-\contentsline {section}{\numberline {4.13}The Business Layer in Every Case}{83}{section.4.13}%
-\contentsline {section}{Chapter Summary}{84}{section*.73}%
-\contentsline {section}{Review Questions}{85}{section*.74}%
-\contentsline {section}{Exercises}{85}{section*.75}%
-\contentsline {paragraph}{Design track}{85}{section*.76}%
-\contentsline {paragraph}{Build track}{86}{section*.77}%
-\contentsline {section}{Further Reading}{86}{section*.78}%
-\contentsline {part}{II\hspace {1em}Ten Business Cases}{88}{part.2}%
-\contentsline {chapter}{\numberline {5}Case: A Company Policy Assistant}{89}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Business Brief: What Is Going Wrong Today?}{90}{section.5.1}%
-\contentsline {subsection}{\numberline {5.1.1}The company}{90}{subsection.5.1.1}%
-\contentsline {subsection}{\numberline {5.1.2}The pain}{91}{subsection.5.1.2}%
-\contentsline {subsection}{\numberline {5.1.3}The current process}{91}{subsection.5.1.3}%
-\contentsline {section}{\numberline {5.2}Stakeholders and KPIs: Who Cares, and How Will We Know?}{91}{section.5.2}%
-\contentsline {subsection}{\numberline {5.2.1}Stakeholders}{91}{subsection.5.2.1}%
-\contentsline {subsection}{\numberline {5.2.2}The deflection trap}{92}{subsection.5.2.2}%
-\contentsline {subsection}{\numberline {5.2.3}KPIs and risks}{92}{subsection.5.2.3}%
-\contentsline {subsection}{\numberline {5.2.4}KPI tree and value hypothesis}{93}{subsection.5.2.4}%
-\contentsline {section}{\numberline {5.3}Alternative Designs: What Could We Build?}{93}{section.5.3}%
-\contentsline {subsection}{\numberline {5.3.1}The sample design: Google's sample as it stands}{93}{subsection.5.3.1}%
-\contentsline {subsection}{\numberline {5.3.2}The grounded design: permission-aware, cited and current}{95}{subsection.5.3.2}%
-\contentsline {subsection}{\numberline {5.3.3}The curated design: approved answers first}{96}{subsection.5.3.3}%
-\contentsline {section}{\numberline {5.4}Trade-offs: Which Design Should We Pilot?}{97}{section.5.4}%
-\contentsline {subsection}{\numberline {5.4.1}Constraint first, then scores}{97}{subsection.5.4.1}%
-\contentsline {subsection}{\numberline {5.4.2}A near tie}{98}{subsection.5.4.2}%
-\contentsline {subsection}{\numberline {5.4.3}Failure walk-through}{98}{subsection.5.4.3}%
-\contentsline {subsection}{\numberline {5.4.4}Decision record}{99}{subsection.5.4.4}%
-\contentsline {section}{\numberline {5.5}Build: How Do We Make It?}{99}{section.5.5}%
-\contentsline {subsection}{\numberline {5.5.1}Documents with metadata}{99}{subsection.5.5.1}%
-\contentsline {subsection}{\numberline {5.5.2}The instruction}{100}{subsection.5.5.2}%
-\contentsline {subsection}{\numberline {5.5.3}The permission-aware search tool}{100}{subsection.5.5.3}%
-\contentsline {subsection}{\numberline {5.5.4}The citation guardrail}{102}{subsection.5.5.4}%
-\contentsline {section}{\numberline {5.6}Deploy: How Do We Run It Safely?}{102}{section.5.6}%
-\contentsline {subsection}{\numberline {5.6.1}Choosing where it runs}{102}{subsection.5.6.1}%
-\contentsline {subsection}{\numberline {5.6.2}Steps}{102}{subsection.5.6.2}%
-\contentsline {section}{\numberline {5.7}Evaluate: How Do We Know It Works?}{103}{section.5.7}%
-\contentsline {subsection}{\numberline {5.7.1}Measure retrieval separately from answers}{103}{subsection.5.7.1}%
-\contentsline {subsection}{\numberline {5.7.2}The evaluation set}{105}{subsection.5.7.2}%
-\contentsline {subsection}{\numberline {5.7.3}Thresholds and judging}{105}{subsection.5.7.3}%
-\contentsline {subsection}{\numberline {5.7.4}Evaluating without watching employees}{106}{subsection.5.7.4}%
-\contentsline {section}{\numberline {5.8}Business Case: Is It Worth It?}{106}{section.5.8}%
-\contentsline {subsection}{\numberline {5.8.1}The value case}{106}{subsection.5.8.1}%
-\contentsline {subsection}{\numberline {5.8.2}Pilot plan}{107}{subsection.5.8.2}%
-\contentsline {subsection}{\numberline {5.8.3}The memo}{108}{subsection.5.8.3}%
-\contentsline {section}{\numberline {5.9}Changed Requirement: What If the World Changes?}{108}{section.5.9}%
-\contentsline {section}{Chapter Summary}{108}{section*.79}%
-\contentsline {section}{Review Questions}{109}{section*.80}%
-\contentsline {section}{Exercises}{109}{section*.81}%
-\contentsline {paragraph}{Design track}{109}{section*.82}%
-\contentsline {paragraph}{Build track}{109}{section*.83}%
-\contentsline {section}{Lab~5: Deploy and Measure the Policy Assistant}{110}{section*.84}%
-\contentsline {paragraph}{Goal.}{110}{section*.85}%
-\contentsline {paragraph}{Time.}{110}{section*.86}%
-\contentsline {paragraph}{Steps.}{110}{section*.87}%
-\contentsline {paragraph}{Deliverable.}{110}{section*.88}%
-\contentsline {section}{Further Reading}{110}{section*.89}%
-\contentsline {chapter}{\numberline {6}Case: Customer Support Triage}{113}{chapter.6}%
-\contentsline {section}{\numberline {6.1}Business Brief: What Is Going Wrong Today?}{114}{section.6.1}%
-\contentsline {subsection}{\numberline {6.1.1}The company}{114}{subsection.6.1.1}%
-\contentsline {subsection}{\numberline {6.1.2}What customers contact Cymbal about}{114}{subsection.6.1.2}%
-\contentsline {subsection}{\numberline {6.1.3}Errors}{115}{subsection.6.1.3}%
-\contentsline {section}{\numberline {6.2}Stakeholders and KPIs: Who Cares, and How Will We Know?}{115}{section.6.2}%
-\contentsline {subsection}{\numberline {6.2.1}Stakeholders}{115}{subsection.6.2.1}%
-\contentsline {subsection}{\numberline {6.2.2}Containment and its partners}{116}{subsection.6.2.2}%
-\contentsline {subsection}{\numberline {6.2.3}Value hypothesis}{116}{subsection.6.2.3}%
-\contentsline {section}{\numberline {6.3}Alternative Designs: What Could We Build?}{116}{section.6.3}%
-\contentsline {subsection}{\numberline {6.3.1}The sample as it stands}{116}{subsection.6.3.1}%
-\contentsline {subsection}{\numberline {6.3.2}The single-agent design: the sample extended to support}{118}{subsection.6.3.2}%
-\contentsline {subsection}{\numberline {6.3.3}The triage design: routing with task-shaped tools}{118}{subsection.6.3.3}%
-\contentsline {subsection}{\numberline {6.3.4}The assist design: a copilot for every agent}{119}{subsection.6.3.4}%
-\contentsline {subsection}{\numberline {6.3.5}The hybrid design: automate by intent}{119}{subsection.6.3.5}%
-\contentsline {section}{\numberline {6.4}Trade-offs: Which Design Should We Pilot?}{120}{section.6.4}%
-\contentsline {subsection}{\numberline {6.4.1}Cost per contact, by design and by intent}{120}{subsection.6.4.1}%
-\contentsline {paragraph}{Containment is not savings.}{121}{section*.90}%
-\contentsline {paragraph}{One intent carries the case.}{121}{section*.91}%
-\contentsline {paragraph}{Assist is a serious alternative.}{121}{section*.92}%
-\contentsline {paragraph}{Automating returns buys almost nothing.}{121}{section*.93}%
-\contentsline {subsection}{\numberline {6.4.2}Scores for what money does not capture}{121}{subsection.6.4.2}%
-\contentsline {subsection}{\numberline {6.4.3}Failure walk-through and decision}{122}{subsection.6.4.3}%
-\contentsline {section}{\numberline {6.5}Build: How Do We Design Tools We Can Trust?}{122}{section.6.5}%
-\contentsline {subsection}{\numberline {6.5.1}Nine principles of tool design}{123}{subsection.6.5.1}%
-\contentsline {subsection}{\numberline {6.5.2}The sample's tools, redesigned}{123}{subsection.6.5.2}%
-\contentsline {subsection}{\numberline {6.5.3}The returns server}{124}{subsection.6.5.3}%
-\contentsline {subsection}{\numberline {6.5.4}Assembling the agents}{126}{subsection.6.5.4}%
-\contentsline {section}{\numberline {6.6}Deploy: How Do We Run It Safely?}{126}{section.6.6}%
-\contentsline {paragraph}{Agents on Agent Runtime.}{127}{section*.94}%
-\contentsline {paragraph}{MCP servers on Cloud Run, one service per owner.}{127}{section*.95}%
-\contentsline {paragraph}{Two identities on every call.}{127}{section*.96}%
-\contentsline {paragraph}{Cost and capacity.}{127}{section*.97}%
-\contentsline {section}{\numberline {6.7}Evaluate: How Do We Know It Works?}{127}{section.6.7}%
-\contentsline {subsection}{\numberline {6.7.1}Evaluating tool use}{127}{subsection.6.7.1}%
-\contentsline {paragraph}{Claims without calls.}{128}{section*.98}%
-\contentsline {paragraph}{Adversarial scripts.}{128}{section*.99}%
-\contentsline {paragraph}{Draft acceptance.}{128}{section*.100}%
-\contentsline {subsection}{\numberline {6.7.2}From evaluation to production metrics}{128}{subsection.6.7.2}%
-\contentsline {section}{\numberline {6.8}Business Case: Is It Worth It?}{128}{section.6.8}%
-\contentsline {subsection}{\numberline {6.8.1}The value case}{128}{subsection.6.8.1}%
-\contentsline {subsection}{\numberline {6.8.2}Pilot: a randomized comparison}{129}{subsection.6.8.2}%
-\contentsline {subsection}{\numberline {6.8.3}The memo}{130}{subsection.6.8.3}%
-\contentsline {section}{\numberline {6.9}Changed Requirement: What If the World Changes?}{130}{section.6.9}%
-\contentsline {section}{Chapter Summary}{131}{section*.101}%
-\contentsline {section}{Review Questions}{131}{section*.102}%
-\contentsline {section}{Exercises}{131}{section*.103}%
-\contentsline {paragraph}{Design track}{131}{section*.104}%
-\contentsline {paragraph}{Build track}{132}{section*.105}%
-\contentsline {section}{Lab~6: Tools You Can Trust}{132}{section*.106}%
-\contentsline {paragraph}{Goal.}{132}{section*.107}%
-\contentsline {paragraph}{Time.}{132}{section*.108}%
-\contentsline {paragraph}{Steps.}{132}{section*.109}%
-\contentsline {paragraph}{Deliverable.}{132}{section*.110}%
-\contentsline {section}{Further Reading}{133}{section*.111}%
-\contentsline {chapter}{\numberline {7}Case: Invoice to Payment}{135}{chapter.7}%
-\contentsline {section}{\numberline {7.1}Business Brief: What Is Going Wrong Today?}{136}{section.7.1}%
-\contentsline {section}{\numberline {7.2}Stakeholders and KPIs: Who Cares, and How Will We Know?}{137}{section.7.2}%
-\contentsline {paragraph}{KPIs and risks.}{137}{section*.112}%
-\contentsline {section}{\numberline {7.3}Alternative Designs: What Could We Build?}{138}{section.7.3}%
-\contentsline {subsection}{\numberline {7.3.1}The sample as it stands}{138}{subsection.7.3.1}%
-\contentsline {subsection}{\numberline {7.3.2}The amount-routed design: the sample, adapted to invoices}{139}{subsection.7.3.2}%
-\contentsline {subsection}{\numberline {7.3.3}The risk-routed design: controls first, review by risk}{139}{subsection.7.3.3}%
-\contentsline {subsection}{\numberline {7.3.4}The perfect-match design: touchless only on a perfect match}{140}{subsection.7.3.4}%
-\contentsline {section}{\numberline {7.4}Trade-offs: Which Design Should We Pilot?}{140}{section.7.4}%
-\contentsline {subsection}{\numberline {7.4.1}Reviewer cost versus error cost}{140}{subsection.7.4.1}%
-\contentsline {subsection}{\numberline {7.4.2}Scores and decision}{142}{subsection.7.4.2}%
-\contentsline {section}{\numberline {7.5}Build: How Do We Make It?}{142}{section.7.5}%
-\contentsline {subsection}{\numberline {7.5.1}The workflow}{142}{subsection.7.5.1}%
-\contentsline {subsection}{\numberline {7.5.2}Designing the checkpoint}{143}{subsection.7.5.2}%
-\contentsline {paragraph}{What does the reviewer see?}{143}{section*.113}%
-\contentsline {paragraph}{What may the reviewer decide?}{144}{section*.114}%
-\contentsline {paragraph}{Who may decide?}{144}{section*.115}%
-\contentsline {paragraph}{What if nobody decides?}{144}{section*.116}%
-\contentsline {paragraph}{Is the reviewer really reviewing?}{144}{section*.117}%
-\contentsline {subsection}{\numberline {7.5.3}Failing closed}{144}{subsection.7.5.3}%
-\contentsline {section}{\numberline {7.6}Deploy: How Do We Run It Safely?}{145}{section.7.6}%
-\contentsline {section}{\numberline {7.7}Evaluate: How Do We Know It Works?}{145}{section.7.7}%
-\contentsline {section}{\numberline {7.8}Business Case: Is It Worth It?}{146}{section.7.8}%
-\contentsline {paragraph}{Value.}{146}{section*.118}%
-\contentsline {paragraph}{Pilot: shadow, then partial, then full.}{146}{section*.119}%
-\contentsline {section}{\numberline {7.9}Changed Requirement: What If the World Changes?}{147}{section.7.9}%
-\contentsline {section}{Chapter Summary}{147}{section*.120}%
-\contentsline {section}{Review Questions}{148}{section*.121}%
-\contentsline {section}{Exercises}{148}{section*.122}%
-\contentsline {section}{Lab~7: A Checkpoint That Holds}{148}{section*.123}%
-\contentsline {paragraph}{Goal.}{148}{section*.124}%
-\contentsline {paragraph}{Steps.}{148}{section*.125}%
-\contentsline {paragraph}{Deliverable.}{149}{section*.126}%
-\contentsline {chapter}{\numberline {8}Case: IT Incident Response}{151}{chapter.8}%
-\contentsline {section}{\numberline {8.1}Business Brief: What Is Going Wrong Today?}{152}{section.8.1}%
-\contentsline {section}{\numberline {8.2}Stakeholders and KPIs: Who Cares, and How Will We Know?}{153}{section.8.2}%
-\contentsline {paragraph}{KPIs and risks.}{153}{section*.127}%
-\contentsline {section}{\numberline {8.3}Alternative Designs: What Could We Build?}{154}{section.8.3}%
-\contentsline {subsection}{\numberline {8.3.1}The sample as it stands}{154}{subsection.8.3.1}%
-\contentsline {subsection}{\numberline {8.3.2}The chat design: an on-call chat assistant}{154}{subsection.8.3.2}%
-\contentsline {subsection}{\numberline {8.3.3}The triage design: event-triggered triage with safe actions}{155}{subsection.8.3.3}%
-\contentsline {subsection}{\numberline {8.3.4}The auto-fix design: automatic remediation}{156}{subsection.8.3.4}%
-\contentsline {section}{\numberline {8.4}Trade-offs: Which Design Should We Pilot?}{156}{section.8.4}%
-\contentsline {subsection}{\numberline {8.4.1}Cost of downtime, phase by phase}{156}{subsection.8.4.1}%
-\contentsline {subsection}{\numberline {8.4.2}Decision}{157}{subsection.8.4.2}%
-\contentsline {section}{\numberline {8.5}Build: How Do We Make It?}{158}{section.8.5}%
-\contentsline {subsection}{\numberline {8.5.1}Telemetry as task-shaped tools}{158}{subsection.8.5.1}%
-\contentsline {subsection}{\numberline {8.5.2}The safe-action catalog}{158}{subsection.8.5.2}%
-\contentsline {subsection}{\numberline {8.5.3}The brief}{159}{subsection.8.5.3}%
-\contentsline {section}{\numberline {8.6}Deploy: How Do We Watch the System and the Agent?}{159}{section.8.6}%
-\contentsline {subsection}{\numberline {8.6.1}Independence from what it observes}{159}{subsection.8.6.1}%
-\contentsline {subsection}{\numberline {8.6.2}Observing the agent}{159}{subsection.8.6.2}%
-\contentsline {subsection}{\numberline {8.6.3}Service-level objectives for the agent}{160}{subsection.8.6.3}%
-\contentsline {section}{\numberline {8.7}Evaluate: How Do We Know It Works?}{160}{section.8.7}%
-\contentsline {section}{\numberline {8.8}Business Case: Is It Worth It?}{161}{section.8.8}%
-\contentsline {paragraph}{Value and SLAs.}{161}{section*.128}%
-\contentsline {paragraph}{Rollout.}{161}{section*.129}%
-\contentsline {section}{\numberline {8.9}Changed Requirement: What If the World Changes?}{161}{section.8.9}%
-\contentsline {section}{Chapter Summary}{162}{section*.130}%
-\contentsline {section}{Review Questions}{162}{section*.131}%
-\contentsline {section}{Exercises}{162}{section*.132}%
-\contentsline {section}{Lab~8: An Agent You Can Watch}{162}{section*.133}%
-\contentsline {paragraph}{Goal.}{162}{section*.134}%
-\contentsline {paragraph}{Steps.}{163}{section*.135}%
-\contentsline {paragraph}{Deliverable.}{163}{section*.136}%
-\contentsline {section}{Further Reading}{163}{section*.137}%
-\contentsline {chapter}{\numberline {9}Case: Credit Card Fraud Review}{165}{chapter.9}%
-\contentsline {section}{\numberline {9.1}Business Brief: What Is Going Wrong Today?}{166}{section.9.1}%
-\contentsline {section}{\numberline {9.2}Stakeholders and KPIs: Who Cares, and How Will We Know?}{167}{section.9.2}%
-\contentsline {paragraph}{KPIs and risks.}{167}{section*.138}%
-\contentsline {section}{\numberline {9.3}Alternative Designs: What Could We Build?}{167}{section.9.3}%
-\contentsline {subsection}{\numberline {9.3.1}The agent-judge design: an agent that judges each transaction}{167}{subsection.9.3.1}%
-\contentsline {subsection}{\numberline {9.3.2}The assistant design: the model scores, the agent assists the analyst}{168}{subsection.9.3.2}%
-\contentsline {subsection}{\numberline {9.3.3}The verification design: ask the cardholder}{169}{subsection.9.3.3}%
-\contentsline {section}{\numberline {9.4}Trade-offs: Which Design Should We Pilot?}{169}{section.9.4}%
-\contentsline {subsection}{\numberline {9.4.1}Thresholds under asymmetric costs and limited capacity}{169}{subsection.9.4.1}%
-\contentsline {subsection}{\numberline {9.4.2}Scores and decision}{171}{subsection.9.4.2}%
-\contentsline {section}{\numberline {9.5}Build: How Do We Make It?}{171}{section.9.5}%
-\contentsline {subsection}{\numberline {9.5.1}The scoring server}{171}{subsection.9.5.1}%
-\contentsline {subsection}{\numberline {9.5.2}The case agent and its summary}{172}{subsection.9.5.2}%
-\contentsline {subsection}{\numberline {9.5.3}Faithfulness}{172}{subsection.9.5.3}%
-\contentsline {section}{\numberline {9.6}Deploy: How Do We Run It Safely?}{173}{section.9.6}%
-\contentsline {paragraph}{Out of the hot path.}{173}{section*.139}%
-\contentsline {paragraph}{Data minimization.}{173}{section*.140}%
-\contentsline {paragraph}{Model risk management.}{173}{section*.141}%
-\contentsline {section}{\numberline {9.7}Evaluate: How Do We Know It Works?}{173}{section.9.7}%
-\contentsline {subsection}{\numberline {9.7.1}Why accuracy is useless here}{173}{subsection.9.7.1}%
-\contentsline {subsection}{\numberline {9.7.2}Delayed labels and time-based splits}{173}{subsection.9.7.2}%
-\contentsline {subsection}{\numberline {9.7.3}Evaluating the agent}{174}{subsection.9.7.3}%
-\contentsline {subsection}{\numberline {9.7.4}Monitoring}{174}{subsection.9.7.4}%
-\contentsline {section}{\numberline {9.8}Business Case: Is It Worth It?}{174}{section.9.8}%
-\contentsline {section}{\numberline {9.9}Changed Requirement: What If the World Changes?}{175}{section.9.9}%
-\contentsline {section}{Chapter Summary}{175}{section*.142}%
-\contentsline {section}{Review Questions}{175}{section*.143}%
-\contentsline {section}{Exercises}{176}{section*.144}%
-\contentsline {section}{Lab~9: Evaluating What Matters}{176}{section*.145}%
-\contentsline {paragraph}{Goal.}{176}{section*.146}%
-\contentsline {paragraph}{Steps.}{176}{section*.147}%
-\contentsline {paragraph}{Deliverable.}{176}{section*.148}%
-\contentsline {section}{Further Reading}{176}{section*.149}%
-\contentsline {chapter}{\numberline {10}Case: Airline Disruption Rebooking}{179}{chapter.10}%
-\contentsline {section}{\numberline {10.1}Business Brief: What Is Going Wrong Today?}{180}{section.10.1}%
-\contentsline {section}{\numberline {10.2}Stakeholders and KPIs: Who Cares, and How Will We Know?}{181}{section.10.2}%
-\contentsline {paragraph}{KPIs and risks.}{181}{section*.150}%
-\contentsline {section}{\numberline {10.3}Alternative Designs: What Could We Build?}{182}{section.10.3}%
-\contentsline {subsection}{\numberline {10.3.1}The single-agent design: one disruption agent}{182}{subsection.10.3.1}%
-\contentsline {subsection}{\numberline {10.3.2}The handoff design: specialized agents, one case}{182}{subsection.10.3.2}%
-\contentsline {subsection}{\numberline {10.3.3}The self-service design: notification and a web page, no agents}{183}{subsection.10.3.3}%
-\contentsline {section}{\numberline {10.4}Trade-offs: Which Design Should We Pilot?}{183}{section.10.4}%
-\contentsline {subsection}{\numberline {10.4.1}Why the value is non-linear}{183}{subsection.10.4.1}%
-\contentsline {subsection}{\numberline {10.4.2}Scores and decision}{185}{subsection.10.4.2}%
-\contentsline {section}{\numberline {10.5}Build: Where Does Each Piece of State Live?}{185}{section.10.5}%
-\contentsline {subsection}{\numberline {10.5.1}Where each piece of state lives}{185}{subsection.10.5.1}%
-\contentsline {subsection}{\numberline {10.5.2}The handoff contract}{186}{subsection.10.5.2}%
-\contentsline {subsection}{\numberline {10.5.3}Holding scarce seats}{187}{subsection.10.5.3}%
-\contentsline {subsection}{\numberline {10.5.4}Compensation in code}{187}{subsection.10.5.4}%
-\contentsline {section}{\numberline {10.6}Deploy: How Do We Run It Safely?}{188}{section.10.6}%
-\contentsline {section}{\numberline {10.7}Evaluate: How Do We Know It Works?}{188}{section.10.7}%
-\contentsline {section}{\numberline {10.8}Business Case: Is It Worth It?}{189}{section.10.8}%
-\contentsline {section}{\numberline {10.9}Changed Requirement: What If the World Changes?}{190}{section.10.9}%
-\contentsline {section}{Chapter Summary}{190}{section*.151}%
-\contentsline {section}{Review Questions}{190}{section*.152}%
-\contentsline {section}{Exercises}{190}{section*.153}%
-\contentsline {section}{Lab~10: Surviving the Storm}{191}{section*.154}%
-\contentsline {paragraph}{Goal.}{191}{section*.155}%
-\contentsline {paragraph}{Steps.}{191}{section*.156}%
-\contentsline {paragraph}{Deliverable.}{191}{section*.157}%
-\contentsline {section}{Further Reading}{191}{section*.158}%
-\contentsline {chapter}{\numberline {11}Case: KYC and AML Onboarding}{193}{chapter.11}%
-\contentsline {section}{\numberline {11.1}Business Brief: What Is Going Wrong Today?}{194}{section.11.1}%
-\contentsline {section}{\numberline {11.2}Stakeholders and KPIs: Who Cares, and How Will We Know?}{195}{section.11.2}%
-\contentsline {paragraph}{KPIs and risks.}{195}{section*.159}%
-\contentsline {section}{\numberline {11.3}Alternative Designs: What Could We Build?}{195}{section.11.3}%
-\contentsline {subsection}{\numberline {11.3.1}The single-agent design: one onboarding agent}{195}{subsection.11.3.1}%
-\contentsline {subsection}{\numberline {11.3.2}The controls-as-code design: agents as clerks}{196}{subsection.11.3.2}%
-\contentsline {subsection}{\numberline {11.3.3}The assist-only design}{197}{subsection.11.3.3}%
-\contentsline {section}{\numberline {11.4}Trade-offs: Which Design Should We Pilot?}{197}{section.11.4}%
-\contentsline {subsection}{\numberline {11.4.1}Constraints first}{197}{subsection.11.4.1}%
-\contentsline {subsection}{\numberline {11.4.2}Scores and decision}{197}{subsection.11.4.2}%
-\contentsline {section}{\numberline {11.5}Build: How Do We Keep It Secure and Governed?}{198}{section.11.5}%
-\contentsline {subsection}{\numberline {11.5.1}Threat model}{198}{subsection.11.5.1}%
-\contentsline {subsection}{\numberline {11.5.2}Least privilege, written down}{199}{subsection.11.5.2}%
-\contentsline {subsection}{\numberline {11.5.3}The audit trail}{199}{subsection.11.5.3}%
-\contentsline {subsection}{\numberline {11.5.4}Guardrails}{201}{subsection.11.5.4}%
-\contentsline {section}{\numberline {11.6}Deploy: How Do We Run It Safely?}{201}{section.11.6}%
-\contentsline {section}{\numberline {11.7}Evaluate: How Do We Know It Works?}{201}{section.11.7}%
-\contentsline {subsection}{\numberline {11.7.1}Controls, each with a test}{201}{subsection.11.7.1}%
-\contentsline {subsection}{\numberline {11.7.2}Extraction and screening quality}{202}{subsection.11.7.2}%
-\contentsline {section}{\numberline {11.8}Business Case: Is It Worth It?}{202}{section.11.8}%
-\contentsline {section}{\numberline {11.9}Changed Requirement: What If the World Changes?}{203}{section.11.9}%
-\contentsline {section}{Chapter Summary}{203}{section*.160}%
-\contentsline {section}{Review Questions}{203}{section*.161}%
-\contentsline {section}{Exercises}{203}{section*.162}%
-\contentsline {section}{Lab~11: Controls You Can Show an Examiner}{204}{section*.163}%
-\contentsline {paragraph}{Goal.}{204}{section*.164}%
-\contentsline {paragraph}{Steps.}{204}{section*.165}%
-\contentsline {paragraph}{Deliverable.}{204}{section*.166}%
-\contentsline {section}{Further Reading}{204}{section*.167}%
-\contentsline {chapter}{\numberline {12}Case: Demand Forecasting and Replenishment}{206}{chapter.12}%
-\contentsline {section}{\numberline {12.1}Business Brief: What Is Going Wrong Today?}{207}{section.12.1}%
-\contentsline {section}{\numberline {12.2}Stakeholders and KPIs: Who Cares, and How Will We Know?}{207}{section.12.2}%
-\contentsline {paragraph}{KPIs and risks.}{208}{section*.168}%
-\contentsline {section}{\numberline {12.3}Alternative Designs: What Could We Build?}{208}{section.12.3}%
-\contentsline {subsection}{\numberline {12.3.1}The agent-forecaster design: an agent that forecasts and orders}{208}{subsection.12.3.1}%
-\contentsline {subsection}{\numberline {12.3.2}The foundation-model design: batch forecasts, rules for orders, an agent for exceptions}{208}{subsection.12.3.2}%
-\contentsline {subsection}{\numberline {12.3.3}The statistical design: statistical forecasts and rules}{209}{subsection.12.3.3}%
-\contentsline {section}{\numberline {12.4}Trade-offs: Which Design Should We Pilot?}{210}{section.12.4}%
-\contentsline {subsection}{\numberline {12.4.1}Inventory economics: order a quantile, not the mean}{210}{subsection.12.4.1}%
-\contentsline {subsection}{\numberline {12.4.2}Cost and latency: where the compute goes}{211}{subsection.12.4.2}%
-\contentsline {subsection}{\numberline {12.4.3}Scores and decision}{212}{subsection.12.4.3}%
-\contentsline {section}{\numberline {12.5}Build: How Do We Make It?}{212}{section.12.5}%
-\contentsline {subsection}{\numberline {12.5.1}The forecast server}{212}{subsection.12.5.1}%
-\contentsline {subsection}{\numberline {12.5.2}The exception agent}{213}{subsection.12.5.2}%
-\contentsline {subsection}{\numberline {12.5.3}The order calculation}{213}{subsection.12.5.3}%
-\contentsline {section}{\numberline {12.6}Deploy: How Do We Run It Safely?}{213}{section.12.6}%
-\contentsline {paragraph}{Batch on accelerators, serving on Cloud Run.}{213}{section*.169}%
-\contentsline {paragraph}{The nightly timeline as an SLO.}{213}{section*.170}%
-\contentsline {paragraph}{Cost controls.}{213}{section*.171}%
-\contentsline {section}{\numberline {12.7}Evaluate: How Do We Know It Works?}{214}{section.12.7}%
-\contentsline {subsection}{\numberline {12.7.1}A baseline must be beaten}{214}{subsection.12.7.1}%
-\contentsline {subsection}{\numberline {12.7.2}Exceptions and the agent}{214}{subsection.12.7.2}%
-\contentsline {subsection}{\numberline {12.7.3}Monitoring for drift}{214}{subsection.12.7.3}%
-\contentsline {section}{\numberline {12.8}Business Case: Is It Worth It?}{214}{section.12.8}%
-\contentsline {section}{\numberline {12.9}Changed Requirement: What If the World Changes?}{215}{section.12.9}%
-\contentsline {section}{Chapter Summary}{215}{section*.172}%
-\contentsline {section}{Review Questions}{216}{section*.173}%
-\contentsline {section}{Exercises}{216}{section*.174}%
-\contentsline {section}{Lab~12: Beat the Baseline}{216}{section*.175}%
-\contentsline {paragraph}{Goal.}{216}{section*.176}%
-\contentsline {paragraph}{Steps.}{216}{section*.177}%
-\contentsline {paragraph}{Deliverable.}{216}{section*.178}%
-\contentsline {section}{Further Reading}{216}{section*.179}%
-\contentsline {chapter}{\numberline {13}Case: Commercial Loan Underwriting Memo}{218}{chapter.13}%
-\contentsline {section}{\numberline {13.1}Business Brief: What Is Going Wrong Today?}{219}{section.13.1}%
-\contentsline {section}{\numberline {13.2}Stakeholders and KPIs: Who Cares, and How Will We Know?}{219}{section.13.2}%
-\contentsline {paragraph}{KPIs and risks.}{220}{section*.180}%
-\contentsline {section}{\numberline {13.3}Alternative Designs: What Could We Build, or Buy?}{220}{section.13.3}%
-\contentsline {subsection}{\numberline {13.3.1}The vendor design: buy a platform}{220}{subsection.13.3.1}%
-\contentsline {subsection}{\numberline {13.3.2}The workflow design: build a memo workflow}{220}{subsection.13.3.2}%
-\contentsline {subsection}{\numberline {13.3.3}The assistant design: build a drafting assistant only}{222}{subsection.13.3.3}%
-\contentsline {section}{\numberline {13.4}Trade-offs: Should We Build or Buy?}{222}{section.13.4}%
-\contentsline {subsection}{\numberline {13.4.1}Total cost of ownership}{222}{subsection.13.4.1}%
-\contentsline {subsection}{\numberline {13.4.2}Beyond cost}{223}{subsection.13.4.2}%
-\contentsline {section}{\numberline {13.5}Build: How Do We Make It?}{224}{section.13.5}%
-\contentsline {subsection}{\numberline {13.5.1}Numbers from tools, words from models}{224}{subsection.13.5.1}%
-\contentsline {subsection}{\numberline {13.5.2}Long-running work}{224}{subsection.13.5.2}%
-\contentsline {subsection}{\numberline {13.5.3}Bounded reflection}{224}{subsection.13.5.3}%
-\contentsline {section}{\numberline {13.6}Deploy: Where Should Each Part Run?}{225}{section.13.6}%
-\contentsline {section}{\numberline {13.7}Evaluate: How Do We Know It Works?}{225}{section.13.7}%
-\contentsline {section}{\numberline {13.8}Business Case: Is It Worth It?}{226}{section.13.8}%
-\contentsline {section}{\numberline {13.9}Changed Requirement: What If the World Changes?}{227}{section.13.9}%
-\contentsline {section}{Chapter Summary}{227}{section*.181}%
-\contentsline {section}{Review Questions}{227}{section*.182}%
-\contentsline {section}{Exercises}{227}{section*.183}%
-\contentsline {section}{Lab~13: Decide Where It Runs}{228}{section*.184}%
-\contentsline {paragraph}{Goal.}{228}{section*.185}%
-\contentsline {paragraph}{Steps.}{228}{section*.186}%
-\contentsline {paragraph}{Deliverable.}{228}{section*.187}%
-\contentsline {chapter}{\numberline {14}Running Many Agents: Cross-Department Operations}{230}{chapter.14}%
-\contentsline {section}{\numberline {14.1}One Company, Many Agents: How Should They Work Together?}{231}{section.14.1}%
-\contentsline {subsection}{\numberline {14.1.1}Three ways to connect}{232}{subsection.14.1.1}%
-\contentsline {subsection}{\numberline {14.1.2}Harbor's order desk: the tenth case}{233}{subsection.14.1.2}%
-\contentsline {subsection}{\numberline {14.1.3}Contracts between agents}{234}{subsection.14.1.3}%
-\contentsline {subsection}{\numberline {14.1.4}The agent registry}{234}{subsection.14.1.4}%
-\contentsline {section}{\numberline {14.2}Releasing Agent Systems: How Do We Change Them Safely?}{235}{section.14.2}%
-\contentsline {subsection}{\numberline {14.2.1}What changes, and what must be versioned}{235}{subsection.14.2.1}%
-\contentsline {subsection}{\numberline {14.2.2}Gates}{235}{subsection.14.2.2}%
-\contentsline {subsection}{\numberline {14.2.3}Rollout and rollback}{236}{subsection.14.2.3}%
-\contentsline {subsection}{\numberline {14.2.4}Model changes are events}{237}{subsection.14.2.4}%
-\contentsline {section}{\numberline {14.3}The Operating Model: Who Owns What?}{237}{section.14.3}%
-\contentsline {subsection}{\numberline {14.3.1}The team that builds an agentic system}{237}{subsection.14.3.1}%
-\contentsline {subsection}{\numberline {14.3.2}Who owns what}{238}{subsection.14.3.2}%
-\contentsline {subsection}{\numberline {14.3.3}Risk tiers}{240}{subsection.14.3.3}%
-\contentsline {subsection}{\numberline {14.3.4}Managing the portfolio}{240}{subsection.14.3.4}%
-\contentsline {section}{\numberline {14.4}Change Management and Adoption: Will People Use It?}{240}{section.14.4}%
-\contentsline {paragraph}{Design with the people whose work changes.}{241}{section*.188}%
-\contentsline {paragraph}{Say what happens to the freed time.}{241}{section*.189}%
-\contentsline {paragraph}{Calibrate trust, in both directions.}{241}{section*.190}%
-\contentsline {paragraph}{Measure adoption as a KPI.}{241}{section*.191}%
-\contentsline {section}{\numberline {14.5}The Designer's Habits: What Should You Take Away?}{242}{section.14.5}%
-\contentsline {section}{\numberline {14.6}The Whole Journey: What Did Each New Power Cost?}{242}{section.14.6}%
-\contentsline {paragraph}{Acting and reaching data.}{243}{section*.192}%
-\contentsline {paragraph}{Remembering and forgetting.}{243}{section*.193}%
-\contentsline {paragraph}{Consulting another agent, and writing skills down.}{243}{section*.194}%
-\contentsline {paragraph}{A person walks in.}{244}{section*.195}%
-\contentsline {paragraph}{Running it in production.}{244}{section*.196}%
-\contentsline {paragraph}{What the journey teaches.}{244}{section*.197}%
-\contentsline {section}{Chapter Summary}{244}{section*.198}%
-\contentsline {section}{Review Questions}{245}{section*.199}%
-\contentsline {section}{Exercises}{245}{section*.200}%
-\contentsline {section}{Lab~14: Release the Order Desk Safely}{246}{section*.201}%
-\contentsline {paragraph}{Goal.}{246}{section*.202}%
-\contentsline {paragraph}{Time.}{246}{section*.203}%
-\contentsline {paragraph}{Steps.}{246}{section*.204}%
-\contentsline {paragraph}{Deliverable.}{246}{section*.205}%
-\contentsline {chapter}{\numberline {A}Setting Up ADK and Google Cloud}{248}{appendix.A}%
-\contentsline {section}{\numberline {A.1}Local tools}{248}{section.A.1}%
-\contentsline {section}{\numberline {A.2}A Google Cloud account and project for the course}{248}{section.A.2}%
-\contentsline {subsection}{\numberline {A.2.1}Recommended: each student uses the Google Cloud free trial}{248}{subsection.A.2.1}%
-\contentsline {paragraph}{Signing up.}{249}{section*.206}%
-\contentsline {paragraph}{When to sign up.}{249}{section*.207}%
-\contentsline {paragraph}{Creating the course project.}{249}{section*.208}%
-\contentsline {subsection}{\numberline {A.2.2}What the trial covers, and the adjustments the labs need}{250}{subsection.A.2.2}%
-\contentsline {subsection}{\numberline {A.2.3}Keeping the credit}{251}{subsection.A.2.3}%
-\contentsline {subsection}{\numberline {A.2.4}If a student cannot use the free trial}{251}{subsection.A.2.4}%
-\contentsline {section}{\numberline {A.3}Cost controls}{252}{section.A.3}%
-\contentsline {section}{\numberline {A.4}Cleanup}{252}{section.A.4}%
-\contentsline {section}{\numberline {A.5}When things go wrong}{252}{section.A.5}%
-\contentsline {chapter}{\numberline {B}Concept-to-Framework Mapping}{253}{appendix.B}%
-\contentsline {section}{\numberline {B.1}Translating a design}{254}{section.B.1}%
-\contentsline {chapter}{\numberline {C}Templates}{255}{appendix.C}%
-\contentsline {section}{\numberline {C.1}Solution graph checklist}{255}{section.C.1}%
-\contentsline {section}{\numberline {C.2}Node card}{255}{section.C.2}%
-\contentsline {section}{\numberline {C.3}Trade-off table}{256}{section.C.3}%
-\contentsline {section}{\numberline {C.4}Failure walk-through}{256}{section.C.4}%
-\contentsline {section}{\numberline {C.5}Decision record}{256}{section.C.5}%
-\contentsline {section}{\numberline {C.6}One-page memo}{256}{section.C.6}%
-\contentsline {section}{\numberline {C.7}Go/no-go criteria}{257}{section.C.7}%
-\contentsline {chapter}{Index}{260}{section*.210}%
+\contentsline {section}{\numberline {3.5}Patterns and Traps: Do We Have to Start from Scratch?}{57}{section.3.5}%
+\contentsline {section}{\numberline {3.6}Step 5: Which Design Is Best?}{58}{section.3.6}%
+\contentsline {subsection}{\numberline {3.6.1}Three designs for refunds}{59}{subsection.3.6.1}%
+\contentsline {subsection}{\numberline {3.6.2}Scoring, weighting and checking the result}{60}{subsection.3.6.2}%
+\contentsline {section}{\numberline {3.7}Steps 6 and 7: What Could Go Wrong, and What Did We Decide?}{61}{section.3.7}%
+\contentsline {section}{\numberline {3.8}The Method in Every Case}{62}{section.3.8}%
+\contentsline {section}{Chapter Summary}{63}{section*.64}%
+\contentsline {section}{Review Questions}{64}{section*.65}%
+\contentsline {section}{Exercises}{64}{section*.66}%
+\contentsline {paragraph}{Design track}{64}{section*.67}%
+\contentsline {paragraph}{Build track}{64}{section*.68}%
+\contentsline {section}{Further Reading}{64}{section*.69}%
+\contentsline {chapter}{\numberline {4}The Business of AI Solutions}{66}{chapter.4}%
+\contentsline {section}{\numberline {4.1}What Did the Sponsor Actually Read?}{66}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Where Does the Time Go Today?}{67}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Steps, times and error points}{67}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Getting honest numbers}{68}{subsection.4.2.2}%
+\contentsline {section}{\numberline {4.3}Who Cares About This Solution?}{69}{section.4.3}%
+\contentsline {section}{\numberline {4.4}How Will We Know It Worked?}{70}{section.4.4}%
+\contentsline {subsection}{\numberline {4.4.1}What makes a good KPI}{70}{subsection.4.4.1}%
+\contentsline {subsection}{\numberline {4.4.2}The KPI tree}{70}{subsection.4.4.2}%
+\contentsline {section}{\numberline {4.5}What Is It Worth?}{71}{section.4.5}%
+\contentsline {subsection}{\numberline {4.5.1}State the hypothesis first}{71}{subsection.4.5.1}%
+\contentsline {subsection}{\numberline {4.5.2}Four kinds of benefit}{71}{subsection.4.5.2}%
+\contentsline {subsection}{\numberline {4.5.3}Lakeshore's value case}{72}{subsection.4.5.3}%
+\contentsline {subsection}{\numberline {4.5.4}Which assumption is the case built on?}{74}{subsection.4.5.4}%
+\contentsline {section}{\numberline {4.6}What Does One Transaction Cost?}{75}{section.4.6}%
+\contentsline {paragraph}{Comparing designs.}{75}{section*.70}%
+\contentsline {paragraph}{Comparing paths.}{76}{section*.71}%
+\contentsline {paragraph}{Scaling.}{76}{section*.72}%
+\contentsline {subsection}{\numberline {4.6.1}Where model cost does and does not matter}{76}{subsection.4.6.1}%
+\contentsline {section}{\numberline {4.7}Which Mistakes Hurt Most?}{76}{section.4.7}%
+\contentsline {subsection}{\numberline {4.7.1}Pricing an error}{76}{subsection.4.7.1}%
+\contentsline {subsection}{\numberline {4.7.2}Asymmetric errors}{77}{subsection.4.7.2}%
+\contentsline {subsection}{\numberline {4.7.3}Error budgets}{77}{subsection.4.7.3}%
+\contentsline {section}{\numberline {4.8}What Else Could Go Wrong?}{78}{section.4.8}%
+\contentsline {section}{\numberline {4.9}Who Answers for What the Agent Does?}{79}{section.4.9}%
+\contentsline {subsection}{\numberline {4.9.1}Standards and mechanisms}{79}{subsection.4.9.1}%
+\contentsline {subsection}{\numberline {4.9.2}Auditability: a record of the whole chain}{80}{subsection.4.9.2}%
+\contentsline {subsection}{\numberline {4.9.3}Accountability: owners, limits and a way back}{81}{subsection.4.9.3}%
+\contentsline {subsection}{\numberline {4.9.4}The responsibility check}{81}{subsection.4.9.4}%
+\contentsline {subsection}{\numberline {4.9.5}Responsibility in the cases}{83}{subsection.4.9.5}%
+\contentsline {section}{\numberline {4.10}Can We Put Dollars on the Trade-off?}{83}{section.4.10}%
+\contentsline {section}{\numberline {4.11}How Do We Try It Safely?}{84}{section.4.11}%
+\contentsline {section}{\numberline {4.12}How Do We Ask for a Yes?}{85}{section.4.12}%
+\contentsline {section}{\numberline {4.13}The Business Layer in Every Case}{87}{section.4.13}%
+\contentsline {section}{Chapter Summary}{87}{section*.73}%
+\contentsline {section}{Review Questions}{88}{section*.74}%
+\contentsline {section}{Exercises}{88}{section*.75}%
+\contentsline {paragraph}{Design track}{88}{section*.76}%
+\contentsline {paragraph}{Build track}{88}{section*.77}%
+\contentsline {section}{Further Reading}{88}{section*.78}%
+\contentsline {part}{II\hspace {1em}Ten Business Cases}{91}{part.2}%
+\contentsline {chapter}{\numberline {5}Case: A Company Policy Assistant}{92}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Business Brief: What Is Going Wrong Today?}{93}{section.5.1}%
+\contentsline {subsection}{\numberline {5.1.1}The company}{93}{subsection.5.1.1}%
+\contentsline {subsection}{\numberline {5.1.2}The pain}{94}{subsection.5.1.2}%
+\contentsline {subsection}{\numberline {5.1.3}The current process}{94}{subsection.5.1.3}%
+\contentsline {section}{\numberline {5.2}Stakeholders and KPIs: Who Cares, and How Will We Know?}{94}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Stakeholders}{94}{subsection.5.2.1}%
+\contentsline {subsection}{\numberline {5.2.2}The deflection trap}{95}{subsection.5.2.2}%
+\contentsline {subsection}{\numberline {5.2.3}KPIs and risks}{95}{subsection.5.2.3}%
+\contentsline {subsection}{\numberline {5.2.4}KPI tree and value hypothesis}{96}{subsection.5.2.4}%
+\contentsline {section}{\numberline {5.3}Alternative Designs: What Could We Build?}{96}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}The sample design: Google's sample as it stands}{96}{subsection.5.3.1}%
+\contentsline {subsection}{\numberline {5.3.2}The grounded design: permission-aware, cited and current}{98}{subsection.5.3.2}%
+\contentsline {subsection}{\numberline {5.3.3}The curated design: approved answers first}{99}{subsection.5.3.3}%
+\contentsline {section}{\numberline {5.4}Trade-offs: Which Design Should We Pilot?}{100}{section.5.4}%
+\contentsline {subsection}{\numberline {5.4.1}Constraint first, then scores}{100}{subsection.5.4.1}%
+\contentsline {subsection}{\numberline {5.4.2}A near tie}{101}{subsection.5.4.2}%
+\contentsline {subsection}{\numberline {5.4.3}Failure walk-through}{101}{subsection.5.4.3}%
+\contentsline {subsection}{\numberline {5.4.4}Decision record}{102}{subsection.5.4.4}%
+\contentsline {section}{\numberline {5.5}Build: How Do We Make It?}{102}{section.5.5}%
+\contentsline {subsection}{\numberline {5.5.1}Documents with metadata}{102}{subsection.5.5.1}%
+\contentsline {subsection}{\numberline {5.5.2}The instruction}{103}{subsection.5.5.2}%
+\contentsline {subsection}{\numberline {5.5.3}The permission-aware search tool}{103}{subsection.5.5.3}%
+\contentsline {subsection}{\numberline {5.5.4}The citation guardrail}{105}{subsection.5.5.4}%
+\contentsline {section}{\numberline {5.6}Deploy: How Do We Run It Safely?}{105}{section.5.6}%
+\contentsline {subsection}{\numberline {5.6.1}Choosing where it runs}{105}{subsection.5.6.1}%
+\contentsline {subsection}{\numberline {5.6.2}Steps}{105}{subsection.5.6.2}%
+\contentsline {section}{\numberline {5.7}Evaluate: How Do We Know It Works?}{106}{section.5.7}%
+\contentsline {subsection}{\numberline {5.7.1}Measure retrieval separately from answers}{106}{subsection.5.7.1}%
+\contentsline {subsection}{\numberline {5.7.2}The evaluation set}{108}{subsection.5.7.2}%
+\contentsline {subsection}{\numberline {5.7.3}Thresholds and judging}{108}{subsection.5.7.3}%
+\contentsline {subsection}{\numberline {5.7.4}Evaluating without watching employees}{109}{subsection.5.7.4}%
+\contentsline {section}{\numberline {5.8}Business Case: Is It Worth It?}{109}{section.5.8}%
+\contentsline {subsection}{\numberline {5.8.1}The value case}{109}{subsection.5.8.1}%
+\contentsline {subsection}{\numberline {5.8.2}Pilot plan}{110}{subsection.5.8.2}%
+\contentsline {subsection}{\numberline {5.8.3}The memo}{111}{subsection.5.8.3}%
+\contentsline {section}{\numberline {5.9}Changed Requirement: What If the World Changes?}{111}{section.5.9}%
+\contentsline {section}{Chapter Summary}{111}{section*.79}%
+\contentsline {section}{Review Questions}{112}{section*.80}%
+\contentsline {section}{Exercises}{112}{section*.81}%
+\contentsline {paragraph}{Design track}{112}{section*.82}%
+\contentsline {paragraph}{Build track}{112}{section*.83}%
+\contentsline {section}{Lab~5: Deploy and Measure the Policy Assistant}{113}{section*.84}%
+\contentsline {paragraph}{Goal.}{113}{section*.85}%
+\contentsline {paragraph}{Time.}{113}{section*.86}%
+\contentsline {paragraph}{Steps.}{113}{section*.87}%
+\contentsline {paragraph}{Deliverable.}{113}{section*.88}%
+\contentsline {section}{Further Reading}{113}{section*.89}%
+\contentsline {chapter}{\numberline {6}Case: Customer Support Triage}{116}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Business Brief: What Is Going Wrong Today?}{117}{section.6.1}%
+\contentsline {subsection}{\numberline {6.1.1}The company}{117}{subsection.6.1.1}%
+\contentsline {subsection}{\numberline {6.1.2}What customers contact Cymbal about}{117}{subsection.6.1.2}%
+\contentsline {subsection}{\numberline {6.1.3}Errors}{118}{subsection.6.1.3}%
+\contentsline {section}{\numberline {6.2}Stakeholders and KPIs: Who Cares, and How Will We Know?}{118}{section.6.2}%
+\contentsline {subsection}{\numberline {6.2.1}Stakeholders}{118}{subsection.6.2.1}%
+\contentsline {subsection}{\numberline {6.2.2}Containment and its partners}{119}{subsection.6.2.2}%
+\contentsline {subsection}{\numberline {6.2.3}Value hypothesis}{119}{subsection.6.2.3}%
+\contentsline {section}{\numberline {6.3}Alternative Designs: What Could We Build?}{119}{section.6.3}%
+\contentsline {subsection}{\numberline {6.3.1}The sample as it stands}{119}{subsection.6.3.1}%
+\contentsline {subsection}{\numberline {6.3.2}The single-agent design: the sample extended to support}{121}{subsection.6.3.2}%
+\contentsline {subsection}{\numberline {6.3.3}The triage design: routing with task-shaped tools}{121}{subsection.6.3.3}%
+\contentsline {subsection}{\numberline {6.3.4}The assist design: a copilot for every agent}{122}{subsection.6.3.4}%
+\contentsline {subsection}{\numberline {6.3.5}The hybrid design: automate by intent}{122}{subsection.6.3.5}%
+\contentsline {section}{\numberline {6.4}Trade-offs: Which Design Should We Pilot?}{123}{section.6.4}%
+\contentsline {subsection}{\numberline {6.4.1}Cost per contact, by design and by intent}{123}{subsection.6.4.1}%
+\contentsline {paragraph}{Containment is not savings.}{124}{section*.90}%
+\contentsline {paragraph}{One intent carries the case.}{124}{section*.91}%
+\contentsline {paragraph}{Assist is a serious alternative.}{124}{section*.92}%
+\contentsline {paragraph}{Automating returns buys almost nothing.}{124}{section*.93}%
+\contentsline {subsection}{\numberline {6.4.2}Scores for what money does not capture}{124}{subsection.6.4.2}%
+\contentsline {subsection}{\numberline {6.4.3}Failure walk-through and decision}{125}{subsection.6.4.3}%
+\contentsline {section}{\numberline {6.5}Build: How Do We Design Tools We Can Trust?}{125}{section.6.5}%
+\contentsline {subsection}{\numberline {6.5.1}Nine principles of tool design}{126}{subsection.6.5.1}%
+\contentsline {subsection}{\numberline {6.5.2}The sample's tools, redesigned}{126}{subsection.6.5.2}%
+\contentsline {subsection}{\numberline {6.5.3}The returns server}{127}{subsection.6.5.3}%
+\contentsline {subsection}{\numberline {6.5.4}Assembling the agents}{129}{subsection.6.5.4}%
+\contentsline {section}{\numberline {6.6}Deploy: How Do We Run It Safely?}{129}{section.6.6}%
+\contentsline {paragraph}{Agents on Agent Runtime.}{130}{section*.94}%
+\contentsline {paragraph}{MCP servers on Cloud Run, one service per owner.}{130}{section*.95}%
+\contentsline {paragraph}{Two identities on every call.}{130}{section*.96}%
+\contentsline {paragraph}{Cost and capacity.}{130}{section*.97}%
+\contentsline {section}{\numberline {6.7}Evaluate: How Do We Know It Works?}{130}{section.6.7}%
+\contentsline {subsection}{\numberline {6.7.1}Evaluating tool use}{130}{subsection.6.7.1}%
+\contentsline {paragraph}{Claims without calls.}{131}{section*.98}%
+\contentsline {paragraph}{Adversarial scripts.}{131}{section*.99}%
+\contentsline {paragraph}{Draft acceptance.}{131}{section*.100}%
+\contentsline {subsection}{\numberline {6.7.2}From evaluation to production metrics}{131}{subsection.6.7.2}%
+\contentsline {section}{\numberline {6.8}Business Case: Is It Worth It?}{131}{section.6.8}%
+\contentsline {subsection}{\numberline {6.8.1}The value case}{131}{subsection.6.8.1}%
+\contentsline {subsection}{\numberline {6.8.2}Pilot: a randomized comparison}{132}{subsection.6.8.2}%
+\contentsline {subsection}{\numberline {6.8.3}The memo}{133}{subsection.6.8.3}%
+\contentsline {section}{\numberline {6.9}Changed Requirement: What If the World Changes?}{133}{section.6.9}%
+\contentsline {section}{Chapter Summary}{134}{section*.101}%
+\contentsline {section}{Review Questions}{134}{section*.102}%
+\contentsline {section}{Exercises}{134}{section*.103}%
+\contentsline {paragraph}{Design track}{134}{section*.104}%
+\contentsline {paragraph}{Build track}{135}{section*.105}%
+\contentsline {section}{Lab~6: Tools You Can Trust}{135}{section*.106}%
+\contentsline {paragraph}{Goal.}{135}{section*.107}%
+\contentsline {paragraph}{Time.}{135}{section*.108}%
+\contentsline {paragraph}{Steps.}{135}{section*.109}%
+\contentsline {paragraph}{Deliverable.}{136}{section*.110}%
+\contentsline {section}{Further Reading}{136}{section*.111}%
+\contentsline {chapter}{\numberline {7}Case: Invoice to Payment}{138}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Business Brief: What Is Going Wrong Today?}{139}{section.7.1}%
+\contentsline {section}{\numberline {7.2}Stakeholders and KPIs: Who Cares, and How Will We Know?}{140}{section.7.2}%
+\contentsline {paragraph}{KPIs and risks.}{140}{section*.112}%
+\contentsline {section}{\numberline {7.3}Alternative Designs: What Could We Build?}{141}{section.7.3}%
+\contentsline {subsection}{\numberline {7.3.1}The sample as it stands}{141}{subsection.7.3.1}%
+\contentsline {subsection}{\numberline {7.3.2}The amount-routed design: the sample, adapted to invoices}{142}{subsection.7.3.2}%
+\contentsline {subsection}{\numberline {7.3.3}The risk-routed design: controls first, review by risk}{142}{subsection.7.3.3}%
+\contentsline {subsection}{\numberline {7.3.4}The perfect-match design: touchless only on a perfect match}{143}{subsection.7.3.4}%
+\contentsline {section}{\numberline {7.4}Trade-offs: Which Design Should We Pilot?}{143}{section.7.4}%
+\contentsline {subsection}{\numberline {7.4.1}Reviewer cost versus error cost}{143}{subsection.7.4.1}%
+\contentsline {subsection}{\numberline {7.4.2}Scores and decision}{145}{subsection.7.4.2}%
+\contentsline {section}{\numberline {7.5}Build: How Do We Make It?}{145}{section.7.5}%
+\contentsline {subsection}{\numberline {7.5.1}The workflow}{145}{subsection.7.5.1}%
+\contentsline {subsection}{\numberline {7.5.2}Designing the checkpoint}{146}{subsection.7.5.2}%
+\contentsline {paragraph}{What does the reviewer see?}{146}{section*.113}%
+\contentsline {paragraph}{What may the reviewer decide?}{147}{section*.114}%
+\contentsline {paragraph}{Who may decide?}{147}{section*.115}%
+\contentsline {paragraph}{What if nobody decides?}{147}{section*.116}%
+\contentsline {paragraph}{Is the reviewer really reviewing?}{147}{section*.117}%
+\contentsline {subsection}{\numberline {7.5.3}Failing closed}{147}{subsection.7.5.3}%
+\contentsline {section}{\numberline {7.6}Deploy: How Do We Run It Safely?}{148}{section.7.6}%
+\contentsline {section}{\numberline {7.7}Evaluate: How Do We Know It Works?}{148}{section.7.7}%
+\contentsline {section}{\numberline {7.8}Business Case: Is It Worth It?}{149}{section.7.8}%
+\contentsline {paragraph}{Value.}{149}{section*.118}%
+\contentsline {paragraph}{Pilot: shadow, then partial, then full.}{149}{section*.119}%
+\contentsline {section}{\numberline {7.9}Changed Requirement: What If the World Changes?}{150}{section.7.9}%
+\contentsline {section}{Chapter Summary}{150}{section*.120}%
+\contentsline {section}{Review Questions}{151}{section*.121}%
+\contentsline {section}{Exercises}{151}{section*.122}%
+\contentsline {section}{Lab~7: A Checkpoint That Holds}{151}{section*.123}%
+\contentsline {paragraph}{Goal.}{151}{section*.124}%
+\contentsline {paragraph}{Steps.}{151}{section*.125}%
+\contentsline {paragraph}{Deliverable.}{152}{section*.126}%
+\contentsline {chapter}{\numberline {8}Case: IT Incident Response}{154}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Business Brief: What Is Going Wrong Today?}{155}{section.8.1}%
+\contentsline {section}{\numberline {8.2}Stakeholders and KPIs: Who Cares, and How Will We Know?}{156}{section.8.2}%
+\contentsline {paragraph}{KPIs and risks.}{156}{section*.127}%
+\contentsline {section}{\numberline {8.3}Alternative Designs: What Could We Build?}{157}{section.8.3}%
+\contentsline {subsection}{\numberline {8.3.1}The sample as it stands}{157}{subsection.8.3.1}%
+\contentsline {subsection}{\numberline {8.3.2}The chat design: an on-call chat assistant}{157}{subsection.8.3.2}%
+\contentsline {subsection}{\numberline {8.3.3}The triage design: event-triggered triage with safe actions}{158}{subsection.8.3.3}%
+\contentsline {subsection}{\numberline {8.3.4}The auto-fix design: automatic remediation}{159}{subsection.8.3.4}%
+\contentsline {section}{\numberline {8.4}Trade-offs: Which Design Should We Pilot?}{159}{section.8.4}%
+\contentsline {subsection}{\numberline {8.4.1}Cost of downtime, phase by phase}{159}{subsection.8.4.1}%
+\contentsline {subsection}{\numberline {8.4.2}Decision}{160}{subsection.8.4.2}%
+\contentsline {section}{\numberline {8.5}Build: How Do We Make It?}{161}{section.8.5}%
+\contentsline {subsection}{\numberline {8.5.1}Telemetry as task-shaped tools}{161}{subsection.8.5.1}%
+\contentsline {subsection}{\numberline {8.5.2}The safe-action catalog}{161}{subsection.8.5.2}%
+\contentsline {subsection}{\numberline {8.5.3}The brief}{162}{subsection.8.5.3}%
+\contentsline {section}{\numberline {8.6}Deploy: How Do We Watch the System and the Agent?}{162}{section.8.6}%
+\contentsline {subsection}{\numberline {8.6.1}Independence from what it observes}{162}{subsection.8.6.1}%
+\contentsline {subsection}{\numberline {8.6.2}Observing the agent}{162}{subsection.8.6.2}%
+\contentsline {subsection}{\numberline {8.6.3}Service-level objectives for the agent}{163}{subsection.8.6.3}%
+\contentsline {section}{\numberline {8.7}Evaluate: How Do We Know It Works?}{163}{section.8.7}%
+\contentsline {section}{\numberline {8.8}Business Case: Is It Worth It?}{164}{section.8.8}%
+\contentsline {paragraph}{Value and SLAs.}{164}{section*.128}%
+\contentsline {paragraph}{Rollout.}{164}{section*.129}%
+\contentsline {section}{\numberline {8.9}Changed Requirement: What If the World Changes?}{164}{section.8.9}%
+\contentsline {section}{Chapter Summary}{165}{section*.130}%
+\contentsline {section}{Review Questions}{165}{section*.131}%
+\contentsline {section}{Exercises}{165}{section*.132}%
+\contentsline {section}{Lab~8: An Agent You Can Watch}{165}{section*.133}%
+\contentsline {paragraph}{Goal.}{165}{section*.134}%
+\contentsline {paragraph}{Steps.}{166}{section*.135}%
+\contentsline {paragraph}{Deliverable.}{166}{section*.136}%
+\contentsline {section}{Further Reading}{166}{section*.137}%
+\contentsline {chapter}{\numberline {9}Case: Credit Card Fraud Review}{168}{chapter.9}%
+\contentsline {section}{\numberline {9.1}Business Brief: What Is Going Wrong Today?}{169}{section.9.1}%
+\contentsline {section}{\numberline {9.2}Stakeholders and KPIs: Who Cares, and How Will We Know?}{170}{section.9.2}%
+\contentsline {paragraph}{KPIs and risks.}{170}{section*.138}%
+\contentsline {section}{\numberline {9.3}Alternative Designs: What Could We Build?}{170}{section.9.3}%
+\contentsline {subsection}{\numberline {9.3.1}The agent-judge design: an agent that judges each transaction}{170}{subsection.9.3.1}%
+\contentsline {subsection}{\numberline {9.3.2}The assistant design: the model scores, the agent assists the analyst}{171}{subsection.9.3.2}%
+\contentsline {subsection}{\numberline {9.3.3}The verification design: ask the cardholder}{172}{subsection.9.3.3}%
+\contentsline {section}{\numberline {9.4}Trade-offs: Which Design Should We Pilot?}{172}{section.9.4}%
+\contentsline {subsection}{\numberline {9.4.1}Thresholds under asymmetric costs and limited capacity}{172}{subsection.9.4.1}%
+\contentsline {subsection}{\numberline {9.4.2}Scores and decision}{174}{subsection.9.4.2}%
+\contentsline {section}{\numberline {9.5}Build: How Do We Make It?}{174}{section.9.5}%
+\contentsline {subsection}{\numberline {9.5.1}The scoring server}{174}{subsection.9.5.1}%
+\contentsline {subsection}{\numberline {9.5.2}The case agent and its summary}{175}{subsection.9.5.2}%
+\contentsline {subsection}{\numberline {9.5.3}Faithfulness}{175}{subsection.9.5.3}%
+\contentsline {section}{\numberline {9.6}Deploy: How Do We Run It Safely?}{176}{section.9.6}%
+\contentsline {paragraph}{Out of the hot path.}{176}{section*.139}%
+\contentsline {paragraph}{Data minimization.}{176}{section*.140}%
+\contentsline {paragraph}{Model risk management.}{176}{section*.141}%
+\contentsline {section}{\numberline {9.7}Evaluate: How Do We Know It Works?}{176}{section.9.7}%
+\contentsline {subsection}{\numberline {9.7.1}Why accuracy is useless here}{176}{subsection.9.7.1}%
+\contentsline {subsection}{\numberline {9.7.2}Delayed labels and time-based splits}{176}{subsection.9.7.2}%
+\contentsline {subsection}{\numberline {9.7.3}Evaluating the agent}{177}{subsection.9.7.3}%
+\contentsline {subsection}{\numberline {9.7.4}Monitoring}{177}{subsection.9.7.4}%
+\contentsline {section}{\numberline {9.8}Business Case: Is It Worth It?}{177}{section.9.8}%
+\contentsline {section}{\numberline {9.9}Changed Requirement: What If the World Changes?}{178}{section.9.9}%
+\contentsline {section}{Chapter Summary}{178}{section*.142}%
+\contentsline {section}{Review Questions}{178}{section*.143}%
+\contentsline {section}{Exercises}{179}{section*.144}%
+\contentsline {section}{Lab~9: Evaluating What Matters}{179}{section*.145}%
+\contentsline {paragraph}{Goal.}{179}{section*.146}%
+\contentsline {paragraph}{Steps.}{179}{section*.147}%
+\contentsline {paragraph}{Deliverable.}{179}{section*.148}%
+\contentsline {section}{Further Reading}{179}{section*.149}%
+\contentsline {chapter}{\numberline {10}Case: Airline Disruption Rebooking}{182}{chapter.10}%
+\contentsline {section}{\numberline {10.1}Business Brief: What Is Going Wrong Today?}{183}{section.10.1}%
+\contentsline {section}{\numberline {10.2}Stakeholders and KPIs: Who Cares, and How Will We Know?}{184}{section.10.2}%
+\contentsline {paragraph}{KPIs and risks.}{184}{section*.150}%
+\contentsline {section}{\numberline {10.3}Alternative Designs: What Could We Build?}{185}{section.10.3}%
+\contentsline {subsection}{\numberline {10.3.1}The single-agent design: one disruption agent}{185}{subsection.10.3.1}%
+\contentsline {subsection}{\numberline {10.3.2}The handoff design: specialized agents, one case}{185}{subsection.10.3.2}%
+\contentsline {subsection}{\numberline {10.3.3}The self-service design: notification and a web page, no agents}{186}{subsection.10.3.3}%
+\contentsline {section}{\numberline {10.4}Trade-offs: Which Design Should We Pilot?}{186}{section.10.4}%
+\contentsline {subsection}{\numberline {10.4.1}Why the value is non-linear}{186}{subsection.10.4.1}%
+\contentsline {subsection}{\numberline {10.4.2}Scores and decision}{188}{subsection.10.4.2}%
+\contentsline {section}{\numberline {10.5}Build: Where Does Each Piece of State Live?}{188}{section.10.5}%
+\contentsline {subsection}{\numberline {10.5.1}Where each piece of state lives}{188}{subsection.10.5.1}%
+\contentsline {subsection}{\numberline {10.5.2}The handoff contract}{189}{subsection.10.5.2}%
+\contentsline {subsection}{\numberline {10.5.3}Holding scarce seats}{190}{subsection.10.5.3}%
+\contentsline {subsection}{\numberline {10.5.4}Compensation in code}{190}{subsection.10.5.4}%
+\contentsline {section}{\numberline {10.6}Deploy: How Do We Run It Safely?}{191}{section.10.6}%
+\contentsline {section}{\numberline {10.7}Evaluate: How Do We Know It Works?}{191}{section.10.7}%
+\contentsline {section}{\numberline {10.8}Business Case: Is It Worth It?}{192}{section.10.8}%
+\contentsline {section}{\numberline {10.9}Changed Requirement: What If the World Changes?}{193}{section.10.9}%
+\contentsline {section}{Chapter Summary}{193}{section*.151}%
+\contentsline {section}{Review Questions}{193}{section*.152}%
+\contentsline {section}{Exercises}{193}{section*.153}%
+\contentsline {section}{Lab~10: Surviving the Storm}{194}{section*.154}%
+\contentsline {paragraph}{Goal.}{194}{section*.155}%
+\contentsline {paragraph}{Steps.}{194}{section*.156}%
+\contentsline {paragraph}{Deliverable.}{194}{section*.157}%
+\contentsline {section}{Further Reading}{194}{section*.158}%
+\contentsline {chapter}{\numberline {11}Case: KYC and AML Onboarding}{196}{chapter.11}%
+\contentsline {section}{\numberline {11.1}Business Brief: What Is Going Wrong Today?}{197}{section.11.1}%
+\contentsline {section}{\numberline {11.2}Stakeholders and KPIs: Who Cares, and How Will We Know?}{198}{section.11.2}%
+\contentsline {paragraph}{KPIs and risks.}{198}{section*.159}%
+\contentsline {section}{\numberline {11.3}Alternative Designs: What Could We Build?}{198}{section.11.3}%
+\contentsline {subsection}{\numberline {11.3.1}The single-agent design: one onboarding agent}{198}{subsection.11.3.1}%
+\contentsline {subsection}{\numberline {11.3.2}The controls-as-code design: agents as clerks}{199}{subsection.11.3.2}%
+\contentsline {subsection}{\numberline {11.3.3}The assist-only design}{200}{subsection.11.3.3}%
+\contentsline {section}{\numberline {11.4}Trade-offs: Which Design Should We Pilot?}{200}{section.11.4}%
+\contentsline {subsection}{\numberline {11.4.1}Constraints first}{200}{subsection.11.4.1}%
+\contentsline {subsection}{\numberline {11.4.2}Scores and decision}{200}{subsection.11.4.2}%
+\contentsline {section}{\numberline {11.5}Build: How Do We Keep It Secure and Governed?}{201}{section.11.5}%
+\contentsline {subsection}{\numberline {11.5.1}Threat model}{201}{subsection.11.5.1}%
+\contentsline {subsection}{\numberline {11.5.2}Least privilege, written down}{202}{subsection.11.5.2}%
+\contentsline {subsection}{\numberline {11.5.3}The audit trail}{202}{subsection.11.5.3}%
+\contentsline {subsection}{\numberline {11.5.4}Guardrails}{204}{subsection.11.5.4}%
+\contentsline {section}{\numberline {11.6}Deploy: How Do We Run It Safely?}{204}{section.11.6}%
+\contentsline {section}{\numberline {11.7}Evaluate: How Do We Know It Works?}{204}{section.11.7}%
+\contentsline {subsection}{\numberline {11.7.1}Controls, each with a test}{204}{subsection.11.7.1}%
+\contentsline {subsection}{\numberline {11.7.2}Extraction and screening quality}{205}{subsection.11.7.2}%
+\contentsline {section}{\numberline {11.8}Business Case: Is It Worth It?}{205}{section.11.8}%
+\contentsline {section}{\numberline {11.9}Changed Requirement: What If the World Changes?}{206}{section.11.9}%
+\contentsline {section}{Chapter Summary}{206}{section*.160}%
+\contentsline {section}{Review Questions}{206}{section*.161}%
+\contentsline {section}{Exercises}{206}{section*.162}%
+\contentsline {section}{Lab~11: Controls You Can Show an Examiner}{207}{section*.163}%
+\contentsline {paragraph}{Goal.}{207}{section*.164}%
+\contentsline {paragraph}{Steps.}{207}{section*.165}%
+\contentsline {paragraph}{Deliverable.}{207}{section*.166}%
+\contentsline {section}{Further Reading}{207}{section*.167}%
+\contentsline {chapter}{\numberline {12}Case: Demand Forecasting and Replenishment}{209}{chapter.12}%
+\contentsline {section}{\numberline {12.1}Business Brief: What Is Going Wrong Today?}{210}{section.12.1}%
+\contentsline {section}{\numberline {12.2}Stakeholders and KPIs: Who Cares, and How Will We Know?}{210}{section.12.2}%
+\contentsline {paragraph}{KPIs and risks.}{211}{section*.168}%
+\contentsline {section}{\numberline {12.3}Alternative Designs: What Could We Build?}{211}{section.12.3}%
+\contentsline {subsection}{\numberline {12.3.1}The agent-forecaster design: an agent that forecasts and orders}{211}{subsection.12.3.1}%
+\contentsline {subsection}{\numberline {12.3.2}The foundation-model design: batch forecasts, rules for orders, an agent for exceptions}{211}{subsection.12.3.2}%
+\contentsline {subsection}{\numberline {12.3.3}The statistical design: statistical forecasts and rules}{212}{subsection.12.3.3}%
+\contentsline {section}{\numberline {12.4}Trade-offs: Which Design Should We Pilot?}{213}{section.12.4}%
+\contentsline {subsection}{\numberline {12.4.1}Inventory economics: order a quantile, not the mean}{213}{subsection.12.4.1}%
+\contentsline {subsection}{\numberline {12.4.2}Cost and latency: where the compute goes}{214}{subsection.12.4.2}%
+\contentsline {subsection}{\numberline {12.4.3}Scores and decision}{215}{subsection.12.4.3}%
+\contentsline {section}{\numberline {12.5}Build: How Do We Make It?}{215}{section.12.5}%
+\contentsline {subsection}{\numberline {12.5.1}The forecast server}{215}{subsection.12.5.1}%
+\contentsline {subsection}{\numberline {12.5.2}The exception agent}{216}{subsection.12.5.2}%
+\contentsline {subsection}{\numberline {12.5.3}The order calculation}{216}{subsection.12.5.3}%
+\contentsline {section}{\numberline {12.6}Deploy: How Do We Run It Safely?}{216}{section.12.6}%
+\contentsline {paragraph}{Batch on accelerators, serving on Cloud Run.}{216}{section*.169}%
+\contentsline {paragraph}{The nightly timeline as an SLO.}{216}{section*.170}%
+\contentsline {paragraph}{Cost controls.}{216}{section*.171}%
+\contentsline {section}{\numberline {12.7}Evaluate: How Do We Know It Works?}{217}{section.12.7}%
+\contentsline {subsection}{\numberline {12.7.1}A baseline must be beaten}{217}{subsection.12.7.1}%
+\contentsline {subsection}{\numberline {12.7.2}Exceptions and the agent}{217}{subsection.12.7.2}%
+\contentsline {subsection}{\numberline {12.7.3}Monitoring for drift}{217}{subsection.12.7.3}%
+\contentsline {section}{\numberline {12.8}Business Case: Is It Worth It?}{217}{section.12.8}%
+\contentsline {section}{\numberline {12.9}Changed Requirement: What If the World Changes?}{218}{section.12.9}%
+\contentsline {section}{Chapter Summary}{218}{section*.172}%
+\contentsline {section}{Review Questions}{219}{section*.173}%
+\contentsline {section}{Exercises}{219}{section*.174}%
+\contentsline {section}{Lab~12: Beat the Baseline}{219}{section*.175}%
+\contentsline {paragraph}{Goal.}{219}{section*.176}%
+\contentsline {paragraph}{Steps.}{219}{section*.177}%
+\contentsline {paragraph}{Deliverable.}{219}{section*.178}%
+\contentsline {section}{Further Reading}{219}{section*.179}%
+\contentsline {chapter}{\numberline {13}Case: Commercial Loan Underwriting Memo}{221}{chapter.13}%
+\contentsline {section}{\numberline {13.1}Business Brief: What Is Going Wrong Today?}{222}{section.13.1}%
+\contentsline {section}{\numberline {13.2}Stakeholders and KPIs: Who Cares, and How Will We Know?}{222}{section.13.2}%
+\contentsline {paragraph}{KPIs and risks.}{223}{section*.180}%
+\contentsline {section}{\numberline {13.3}Alternative Designs: What Could We Build, or Buy?}{223}{section.13.3}%
+\contentsline {subsection}{\numberline {13.3.1}The vendor design: buy a platform}{223}{subsection.13.3.1}%
+\contentsline {subsection}{\numberline {13.3.2}The workflow design: build a memo workflow}{223}{subsection.13.3.2}%
+\contentsline {subsection}{\numberline {13.3.3}The assistant design: build a drafting assistant only}{225}{subsection.13.3.3}%
+\contentsline {section}{\numberline {13.4}Trade-offs: Should We Build or Buy?}{225}{section.13.4}%
+\contentsline {subsection}{\numberline {13.4.1}Total cost of ownership}{225}{subsection.13.4.1}%
+\contentsline {subsection}{\numberline {13.4.2}Beyond cost}{226}{subsection.13.4.2}%
+\contentsline {section}{\numberline {13.5}Build: How Do We Make It?}{227}{section.13.5}%
+\contentsline {subsection}{\numberline {13.5.1}Numbers from tools, words from models}{227}{subsection.13.5.1}%
+\contentsline {subsection}{\numberline {13.5.2}Long-running work}{227}{subsection.13.5.2}%
+\contentsline {subsection}{\numberline {13.5.3}Bounded reflection}{227}{subsection.13.5.3}%
+\contentsline {section}{\numberline {13.6}Deploy: Where Should Each Part Run?}{228}{section.13.6}%
+\contentsline {section}{\numberline {13.7}Evaluate: How Do We Know It Works?}{228}{section.13.7}%
+\contentsline {section}{\numberline {13.8}Business Case: Is It Worth It?}{229}{section.13.8}%
+\contentsline {section}{\numberline {13.9}Changed Requirement: What If the World Changes?}{230}{section.13.9}%
+\contentsline {section}{Chapter Summary}{230}{section*.181}%
+\contentsline {section}{Review Questions}{230}{section*.182}%
+\contentsline {section}{Exercises}{230}{section*.183}%
+\contentsline {section}{Lab~13: Decide Where It Runs}{231}{section*.184}%
+\contentsline {paragraph}{Goal.}{231}{section*.185}%
+\contentsline {paragraph}{Steps.}{231}{section*.186}%
+\contentsline {paragraph}{Deliverable.}{231}{section*.187}%
+\contentsline {chapter}{\numberline {14}Running Many Agents: Cross-Department Operations}{233}{chapter.14}%
+\contentsline {section}{\numberline {14.1}One Company, Many Agents: How Should They Work Together?}{234}{section.14.1}%
+\contentsline {subsection}{\numberline {14.1.1}Three ways to connect}{235}{subsection.14.1.1}%
+\contentsline {subsection}{\numberline {14.1.2}Harbor's order desk: the tenth case}{236}{subsection.14.1.2}%
+\contentsline {subsection}{\numberline {14.1.3}Contracts between agents}{237}{subsection.14.1.3}%
+\contentsline {subsection}{\numberline {14.1.4}The agent registry}{237}{subsection.14.1.4}%
+\contentsline {section}{\numberline {14.2}Releasing Agent Systems: How Do We Change Them Safely?}{238}{section.14.2}%
+\contentsline {subsection}{\numberline {14.2.1}What changes, and what must be versioned}{238}{subsection.14.2.1}%
+\contentsline {subsection}{\numberline {14.2.2}Gates}{238}{subsection.14.2.2}%
+\contentsline {subsection}{\numberline {14.2.3}Rollout and rollback}{239}{subsection.14.2.3}%
+\contentsline {subsection}{\numberline {14.2.4}Model changes are events}{240}{subsection.14.2.4}%
+\contentsline {section}{\numberline {14.3}The Operating Model: Who Owns What?}{240}{section.14.3}%
+\contentsline {subsection}{\numberline {14.3.1}The team that builds an agentic system}{240}{subsection.14.3.1}%
+\contentsline {subsection}{\numberline {14.3.2}Who owns what}{241}{subsection.14.3.2}%
+\contentsline {subsection}{\numberline {14.3.3}Risk tiers}{243}{subsection.14.3.3}%
+\contentsline {subsection}{\numberline {14.3.4}Managing the portfolio}{243}{subsection.14.3.4}%
+\contentsline {section}{\numberline {14.4}Change Management and Adoption: Will People Use It?}{243}{section.14.4}%
+\contentsline {paragraph}{Design with the people whose work changes.}{244}{section*.188}%
+\contentsline {paragraph}{Say what happens to the freed time.}{244}{section*.189}%
+\contentsline {paragraph}{Calibrate trust, in both directions.}{244}{section*.190}%
+\contentsline {paragraph}{Measure adoption as a KPI.}{244}{section*.191}%
+\contentsline {section}{\numberline {14.5}The Designer's Habits: What Should You Take Away?}{245}{section.14.5}%
+\contentsline {section}{\numberline {14.6}The Whole Journey: What Did Each New Power Cost?}{245}{section.14.6}%
+\contentsline {paragraph}{Acting and reaching data.}{246}{section*.192}%
+\contentsline {paragraph}{Remembering and forgetting.}{246}{section*.193}%
+\contentsline {paragraph}{Consulting another agent, and writing skills down.}{246}{section*.194}%
+\contentsline {paragraph}{A person walks in.}{247}{section*.195}%
+\contentsline {paragraph}{Running it in production.}{247}{section*.196}%
+\contentsline {paragraph}{What the journey teaches.}{247}{section*.197}%
+\contentsline {section}{Chapter Summary}{247}{section*.198}%
+\contentsline {section}{Review Questions}{248}{section*.199}%
+\contentsline {section}{Exercises}{248}{section*.200}%
+\contentsline {section}{Lab~14: Release the Order Desk Safely}{249}{section*.201}%
+\contentsline {paragraph}{Goal.}{249}{section*.202}%
+\contentsline {paragraph}{Time.}{249}{section*.203}%
+\contentsline {paragraph}{Steps.}{249}{section*.204}%
+\contentsline {paragraph}{Deliverable.}{249}{section*.205}%
+\contentsline {chapter}{\numberline {A}Setting Up ADK and Google Cloud}{251}{appendix.A}%
+\contentsline {section}{\numberline {A.1}Local tools}{251}{section.A.1}%
+\contentsline {section}{\numberline {A.2}A Google Cloud account and project for the course}{251}{section.A.2}%
+\contentsline {subsection}{\numberline {A.2.1}Recommended: each student uses the Google Cloud free trial}{251}{subsection.A.2.1}%
+\contentsline {paragraph}{Signing up.}{252}{section*.206}%
+\contentsline {paragraph}{When to sign up.}{252}{section*.207}%
+\contentsline {paragraph}{Creating the course project.}{252}{section*.208}%
+\contentsline {subsection}{\numberline {A.2.2}What the trial covers, and the adjustments the labs need}{253}{subsection.A.2.2}%
+\contentsline {subsection}{\numberline {A.2.3}Keeping the credit}{254}{subsection.A.2.3}%
+\contentsline {subsection}{\numberline {A.2.4}If a student cannot use the free trial}{254}{subsection.A.2.4}%
+\contentsline {section}{\numberline {A.3}Cost controls}{255}{section.A.3}%
+\contentsline {section}{\numberline {A.4}Cleanup}{255}{section.A.4}%
+\contentsline {section}{\numberline {A.5}When things go wrong}{255}{section.A.5}%
+\contentsline {chapter}{\numberline {B}Concept-to-Framework Mapping}{256}{appendix.B}%
+\contentsline {section}{\numberline {B.1}Translating a design}{257}{section.B.1}%
+\contentsline {chapter}{\numberline {C}Templates}{258}{appendix.C}%
+\contentsline {section}{\numberline {C.1}Solution graph checklist}{258}{section.C.1}%
+\contentsline {section}{\numberline {C.2}Node card}{258}{section.C.2}%
+\contentsline {section}{\numberline {C.3}Trade-off table}{259}{section.C.3}%
+\contentsline {section}{\numberline {C.4}Failure walk-through}{259}{section.C.4}%
+\contentsline {section}{\numberline {C.5}Decision record}{259}{section.C.5}%
+\contentsline {section}{\numberline {C.6}One-page memo}{259}{section.C.6}%
+\contentsline {section}{\numberline {C.7}Go/no-go criteria}{260}{section.C.7}%
+\contentsline {chapter}{Index}{263}{section*.210}%

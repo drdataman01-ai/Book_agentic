@@ -10,7 +10,7 @@
 
 At the base inputs, the hybrid design lowers the monthly cost of support from about \$252{,}600 to about \$183{,}700, a saving of about \$68{,}900 a month or \$827{,}000 a year, against a build cost estimated at \$420{,}000 for five servers, the agents, the copilot integration and the evaluation harness. Payback is about six months.
 
-Unlike Harbor's case, this one rests mostly on measured inputs: the contact mix, the handling times and the human cost come from the contact-centre platform, and the automation rates from replaying 2{,}000 real transcripts against prototypes. The script \texttt{d4\_sensitivity.py} in the repository varies the uncertain inputs one at a time:
+Unlike Lakeshore's refund case in Chapter~\ref{ch:business}, whose largest benefits rest on assumptions, this one rests mostly on measured inputs: the contact mix, the handling times and the human cost come from the contact-centre platform, and the automation rates from replaying 2{,}000 real transcripts against prototypes. The script \texttt{d4\_sensitivity.py} in the repository varies the uncertain inputs one at a time:
 
 \begin{lstlisting}[language={}, numbers=none, frame=none, xleftmargin=1.5em]
 base saving per month: $68,899
@@ -30,7 +30,7 @@ The largest swing is not a model property at all but the cost of a human minute.
 
 \subsection{Pilot: a randomized comparison}
 
-Support has a property that Harbor's quote desk lacked: high volume of nearly identical units. That makes a proper randomized experiment possible, and it is far more convincing than a before-and-after comparison \citep{kohavi2020trustworthy}.
+Support allows what Lakeshore's refund pilot could not. Its contacts arrive in high volume and are nearly identical, and answering two customers' questions in different ways raises none of the fair-treatment concerns that kept Lakeshore's compliance team from deciding two customers' refunds by different processes. That makes a proper randomized experiment possible, and it is far more convincing than a before-and-after comparison \citep{kohavi2020trustworthy}.
 
 \begin{itemize}[itemsep=1pt]
   \item \emph{Design:} 10\% of new chat and e-mail contacts, chosen at random by customer, are handled by the hybrid design; the rest by the current process. Randomizing by customer rather than by contact keeps each customer's experience consistent.
@@ -119,7 +119,7 @@ Choose one of the following changes. Redo the cost model, the design table, the 
   \item The single-agent design contains 50\% of contacts but saves only 14\% of cost. Explain each reason.
   \item Why is order status implemented as a workflow rather than given to an agent?
   \item Explain the difference between the caller identity and the customer identity on a tool call. Why are both needed?
-  \item Why does this case use a randomized pilot when Harbor's did not?
+  \item Why does this case use a randomized pilot when Lakeshore's refund pilot did not?
 \end{enumerate}
 
 \section*{Exercises}

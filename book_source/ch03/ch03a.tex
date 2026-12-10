@@ -18,38 +18,38 @@ By the end of this chapter you will be able to answer these questions:
 \end{enumerate}
 \end{chapterquestions}
 
-Chapters~\ref{ch:foundations} and~\ref{ch:blocks} introduced the building blocks of an agentic solution and showed one informal sketch of a design. This chapter turns that sketch into a method you can repeat. The method has seven steps. The first three help you understand the work before any technology is chosen, the fourth writes each candidate design down in a plain table, and the last three compare the candidates, test the favorite for weak points, and record the decision. Every case in the book follows the same seven steps, so the chapter keeps each of them short and leaves the details to the cases. We use one running example throughout, a returns process at Harbor, so that you can watch a design take shape from the first question to the final decision. Before the method itself, Section~\ref{sec:answering-acting} shows why a method is needed at all, by following what happens when an assistant that only answers questions is gradually allowed to act.
+Chapters~\ref{ch:foundations} and~\ref{ch:blocks} introduced the building blocks of an agentic solution and showed one informal sketch of a design. This chapter turns that sketch into a method you can repeat. The method has seven steps. The first three help you understand the work before any technology is chosen, the fourth writes each candidate design down in a plain table, and the last three compare the candidates, test the favorite for weak points, and record the decision. Every case in the book follows the same seven steps, so the chapter keeps each of them short and leaves the details to the cases. We use one running example throughout, Lakeshore Bank's refund desk from Chapters~\ref{ch:foundations} and~\ref{ch:blocks}, so that you can watch the informal sketch of Figure~\ref{fig:refund-sketch} become a design that can be defended, from the first question to the final decision. Before the method itself, Section~\ref{sec:answering-acting} shows why a method is needed at all, by following what happens when an assistant that only answers questions is gradually allowed to act.
 
 % ----------------------------------------------------------------------
 \section{What Changes When an AI Can Act?}
 \label{sec:answering-acting}
 
 \begin{thinkabout}
-Would you let a chatbot approve a credit of \$1{,}800 to a customer on its own? If your answer is ``it depends,'' what exactly does it depend on? Keep your list; this section will add to it.
+Would you let a chatbot put \$412 into a customer's account on its own? If your answer is ``it depends,'' what exactly does it depend on? Keep your list; this section will add to it.
 \end{thinkabout}
 
-Many companies arrive at an agentic system without ever designing one. The story below shows how that usually happens. It is set at Harbor's returns desk, but it could take place at almost any company, and it explains why the rest of this chapter insists on a deliberate method.
+Many companies arrive at an agentic system without ever designing one. The story below shows how that usually happens. It is set at Lakeshore's refund desk, but it could take place at almost any company, and it explains why the rest of this chapter insists on a deliberate method.
 
-\paragraph{An assistant that only answers.} Three weeks after a plumbing contractor installs a batch of Harbor's pressure-reducing valves, one of them starts to leak at the seal. The contractor opens Harbor's support chat and types, ``One of the valves I bought three weeks ago is leaking at the seal.'' Within seconds the assistant asks two questions, suggests checking the seating torque against the installation guide, and explains what the warranty covers. The exchange is polite, quick and useful. Behind it sits the retrieve-then-answer arrangement of Chapter~\ref{ch:blocks}: the assistant searches the product manuals, troubleshooting guides and warranty documents, and writes its answer from what it finds. Its role is purely informational. It knows things, but it does not do things.
+\paragraph{An assistant that only answers.} A Lakeshore customer notices a \$35 overdraft fee on her statement. She opens the chat window in the bank's mobile app and types, ``Why was I charged an overdraft fee, and can I get it back?'' Within seconds the assistant asks which account she means, explains when the bank charges the fee, and describes the courtesy policy that lets a customer have one overdraft or late fee reversed in any twelve months. The exchange is polite, quick and useful. Behind it sits the retrieve-then-answer arrangement of Chapter~\ref{ch:blocks}: the assistant searches the fee schedule, the refund policy and the help-center articles, and writes its answer from what it finds. Its role is purely informational. It knows things, but it does not do things.
 
-An assistant that only answers works in a relatively safe environment. If its answer is wrong, the usual result is inconvenience. The contractor becomes frustrated, satisfaction scores dip, and someone ends up calling a representative. None of these outcomes is welcome, but all of them are manageable, because nothing in the company's systems has changed. In effect, the assistant is a capable search engine with a conversation wrapped around it.
+An assistant that only answers works in a relatively safe environment. If its answer is wrong, the usual result is inconvenience. The customer becomes frustrated, satisfaction scores dip, and someone ends up calling the bank. None of these outcomes is welcome, but all of them are manageable, because nothing in the company's systems has changed. In effect, the assistant is a capable search engine with a conversation wrapped around it.
 
-\paragraph{The first tool.} The support team then noticed a pattern. When troubleshooting failed, contractors had to leave the chat and call a representative, who looked up the order and checked the warranty by hand. An engineer proposed a modest improvement: instead of explaining the warranty policy, the assistant could check the contractor's warranty status directly. The change seemed harmless, because the assistant would still make no decisions and would only retrieve a fact.
+\paragraph{The first tool.} The digital banking team then noticed a pattern. After reading the policy, most customers still had to leave the chat and wait for a servicing analyst, who looked up the fee history and checked by hand whether a courtesy reversal had already been used that year. An engineer proposed a modest improvement: instead of explaining the courtesy policy, the assistant could look up the customer's fee history and say directly whether she qualified. The change seemed harmless, because the assistant would still make no decisions and would only retrieve a fact.
 
-From the contractor's side, nothing changed. The conversation was as smooth as before, and the screen looked exactly the same. Behind the scenes, however, the architecture had changed completely. Before, the contractor's message went to the model and the answer came straight back. Now the model sends a request through a server to the ERP, receives the result, and only then answers. For the first time, the assistant stands between a person and an operational system, and it relies on an action rather than on knowledge alone. That sounds like a technical detail, but it changes what the company must be able to trust.
+From the customer's side, nothing changed. The conversation was as smooth as before, and the screen looked exactly the same. Behind the scenes, however, the architecture had changed completely. Before, the customer's message went to the model and the answer came straight back. Now the model sends a request through a server to core banking, receives the result, and only then answers. For the first time, the assistant stands between a person and an operational system, and it relies on an action rather than on knowledge alone. That sounds like a technical detail, but it changes what the company must be able to trust.
 
-\paragraph{One promotion after another.} Once the warranty lookup worked, more requests followed. Could the assistant open a return case automatically? It could. Could it create the shipping label? It could. Could it issue the return authorization? It could. And finally, could it approve the credit on its own? Each addition looked like a small improvement, and each one shortened the contractor's wait. Taken together, however, they turned an assistant that explained the company's process into an agent that took part in it. This is how the do-everything agent of Section~\ref{sec:patterns} is usually born. It is not designed; it grows through a series of reasonable promotions, none of which is ever weighed against the whole. Figure~\ref{fig:promotions} shows the climb.
+\paragraph{One promotion after another.} Once the fee lookup worked, more requests followed. Could the assistant open a refund case in the CRM automatically? It could. Could it search the customer's card transactions, so that it could answer questions about disputed charges too? It could. Could it reverse a courtesy fee on its own? It could. And finally, could it credit a disputed card charge on its own? Each addition looked like a small improvement, and each one shortened the customer's wait. Taken together, however, they turned an assistant that explained the company's process into an agent that took part in it. This is how an agent like Team A's, the do-everything agent of Section~\ref{sec:patterns}, is usually born in production. It is not designed; it grows through a series of reasonable promotions, none of which is ever weighed against the whole. Figure~\ref{fig:promotions} shows the climb.
 
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm]
 \foreach \i/\c/\t in {
   1/coGreen/{Answer questions},
-  2/coGreen!60!coAmber/{Check warranty status},
-  3/coAmber/{Open a return case},
-  4/coAmber!60!coRed/{Create the shipping label},
-  5/coRed!80!coAmber/{Issue the return authorization},
-  6/coRed/{Approve the credit}} {
+  2/coGreen!60!coAmber/{Look up the fee history},
+  3/coAmber/{Open a refund case},
+  4/coAmber!60!coRed/{Search card transactions},
+  5/coRed!80!coAmber/{Reverse a fee},
+  6/coRed/{Credit a disputed charge}} {
   \fill[\c!22, draw=\c, rounded corners=2pt] ({(\i-1)*2.35},0) rectangle ++(2.2,{0.55*\i});
   \node[font=\scriptsize, align=center, text width=2.05cm, anchor=south] at ({(\i-1)*2.35+1.1},{0.55*\i+0.05}) {\t};
   \node[font=\sffamily\bfseries\small, text=\c!85!black] at ({(\i-1)*2.35+1.1},{0.275*\i}) {\i};
@@ -63,7 +63,7 @@ From the contractor's side, nothing changed. The conversation was as smooth as b
 \end{figure}
 
 
-\paragraph{Capability creates obligations.} Every promotion in the story improved the service. Contractors waited less, managers welcomed the efficiency, and engineers enjoyed watching the system become more capable. But each new capability brought an obligation with it. A tool that reads data must be governed, a tool that creates records must be auditable, a tool that spends money must be controlled, and a tool that approves credits must be accountable. The engineering question therefore changes on the day the assistant receives its first tool. Before that day, the team asks whether the model understands the question and whether its answer is accurate. After it, the team must also ask when the system should act, and whether it can show that what it did was right.\index{outcome versus process} The first pair of questions measures intelligence, while the second measures responsibility.
+\paragraph{Capability creates obligations.} Every promotion in the story improved the service. Customers waited less, managers welcomed the efficiency, and engineers enjoyed watching the system become more capable. But each new capability brought an obligation with it. A tool that reads data must be governed, a tool that creates records must be auditable, a tool that moves money must be controlled, and a tool that decides who is owed money must be accountable. The engineering question therefore changes on the day the assistant receives its first tool. Before that day, the team asks whether the model understands the question and whether its answer is accurate. After it, the team must also ask when the system should act, and whether it can show that what it did was right.\index{outcome versus process} The first pair of questions measures intelligence, while the second measures responsibility.
 
 \begin{principle}[Every action needs a chain of responsibility]
 Each capability that lets a system act needs a boundary that limits it, a rule that says when it may be used, a test that shows the rule holds, and evidence that the test was passed.
@@ -89,8 +89,8 @@ Good designs start from the business and work inward. The most tempting question
 \rowcolor{coHead} \# & Step & Question it answers & Common mistake \\
 \midrule
 \endhead
-1 & Set the goal and measures & What business result must change, and how will we measure it? & Starting from the technology (``we need a returns agent'') \\
-2 & List the people and systems & Who and what is involved in the work today? & Forgetting people further down the line, such as the warehouse \\
+1 & Set the goal and measures & What business result must change, and how will we measure it? & Starting from the technology (``we need a refund agent'') \\
+2 & List the people and systems & Who and what is involved in the work today? & Forgetting people further down the line, such as the team that handles fraud reports \\
 3 & Ask four questions of each step & For each step of the work: is it judgment or a rule, what must be known, which systems are read or changed, and who must decide? & Calling a step judgment because staff find it tedious \\
 4 & Draft designs and write them down & What are two or three reasonable ways to do the work, and who or what does each step in each of them? & Drafting only the design you already favor \\
 5 & Compare the designs & Which design does best on the criteria the business cares about, and how sure are we? & Letting the designer's taste set the weights \\
@@ -125,14 +125,14 @@ Good designs start from the business and work inward. The most tempting question
 
 The steps fall into three natural groups, as Figure~\ref{fig:roadmap} shows. Steps 1 to 3 are about understanding, and they are covered in Section~\ref{sec:understand}. Step 4 is about drafting, and Section~\ref{sec:design-table} introduces the design table while Section~\ref{sec:patterns} offers proven arrangements to draft from. Steps 5 to 7 are about choosing, and they are covered in Sections~\ref{sec:criteria} and~\ref{sec:failure-walk}. Chapter~\ref{ch:business} then adds the business numbers that steps 1 and 5 depend on.
 
-\begin{runningexample}[Running example: product returns at Harbor]
-We run the method on a new process at Harbor, product returns.
+\begin{runningexample}[Running example: the refund desk at Lakeshore Bank]
+We run the method on the process that Chapters~\ref{ch:foundations} and~\ref{ch:blocks} sketched informally, Lakeshore's handling of fee refunds and disputed card charges.
 \begin{enumerate}[leftmargin=*,itemsep=2pt]
-\item Contractors sometimes receive a defective valve, the wrong part, or more than they need, and they report it by web form or e-mail.
-\item A customer-service representative reads the request, finds the order, checks the warranty terms, and decides whether to issue a \textbf{return authorization} (often called an RMA) together with a shipping label.
-\item When the item reaches the warehouse, an inspector checks whether the defect is covered or the item was misused, and finance then issues a credit.
-\item Credits above \$2{,}000 need a finance manager's approval. Harbor handles about 1{,}100 returns a month.
-\item A representative spends a median of 22 minutes on each, customers wait a median of three business days for an authorization, and an internal audit found that about 6\% of credits went to items outside their warranty, mostly because representatives misread the warranty table.
+\item About 2{,}400 customers a week ask the bank to refund a fee or to fix a card charge that they believe is wrong. They ask through the chat window in the mobile app, by phone or at a branch.
+\item A servicing analyst reads the request, finds the account, checks the fee history and the card transactions, applies the refund policy and, when the policy allows it, credits the money back to the account.
+\item The policy allows one courtesy reversal of an overdraft or late fee in any twelve months, refunds a card charge only after it has posted, and requires a supervisor's approval for any credit above \$250. Fraud reports and formal complaints go to a specialist team.
+\item An analyst spends a median of 18 minutes on each request, and customers wait a median of three business days for an answer.
+\item An internal audit found that about 5\% of credits were not allowed by the policy, mostly second courtesy reversals within twelve months and refunds of pending holds, because analysts missed an earlier reversal in the fee history or misread the status of a card entry.
 \end{enumerate}
 \end{runningexample}
 
@@ -141,27 +141,27 @@ We run the method on a new process at Harbor, product returns.
 
 The first three steps are quick, but they decide most of the design. By the end of them you know what the solution is for, whom it touches, and which parts of the work actually need a model.
 
-\paragraph{Step 1: Set the goal and measures.} The returns manager wants speed, and the controller wants to stop paying for items that are out of warranty. The measures are therefore \emph{time to authorization}, which should fall below one business day, \emph{representative minutes per return}, which should fall below 8, and \emph{out-of-warranty credits}, which should fall below 1\%. The two main risks are a \emph{credit that the policy does not allow} and \emph{abuse by repeat returners}. Notice that ``use AI'' appears nowhere in this list. If a clearer warranty table alone met the targets, that would be a legitimate design.
+\paragraph{Step 1: Set the goal and measures.} The head of customer operations wants speed, and the chief risk officer wants to stop paying out money that the bank does not owe. The measures are therefore \emph{time to resolution}, which should fall below fifteen minutes for most requests, \emph{analyst minutes per request}, which should fall below 3, and \emph{out-of-policy credits}, which should fall below 1\%. The two main risks are a \emph{credit that the policy does not allow}, such as Team A's \$412, and \emph{abuse by customers who ask for refunds again and again}. Notice that ``use AI'' appears nowhere in this list. If a fee-history screen that showed the last courtesy reversal in red met the targets on its own, that would be a legitimate design.
 
-\paragraph{Step 2: List the people and systems.} The people are the customer, the representative, the warehouse inspector, the finance clerk who issues credits, and the finance manager who approves large ones. The systems are the ERP for orders and credits, the warehouse system for what arrived and what the inspector found, and the shipping system for labels. The warranty table and the product bulletins are the reference material. Making the list surfaced someone the sponsor had forgotten: the inspector, whose finding decides whether a credit is paid.
+\paragraph{Step 2: List the people and systems.} The people are the customer, the servicing analyst, the supervisor who approves credits above \$250, and the specialist team that handles fraud reports and formal complaints. The systems are core banking for accounts, fees and credits, the card platform for card charges and holds, and the CRM for cases. The fee schedule, the refund policy and the procedures for disputed card charges are the reference material. Making the list is what brought the specialist team into Team B's design, because the head of customer operations had not thought of it as part of the refund process. Yet a customer who writes ``I never made this charge'' is not asking for a refund at all but reporting fraud, which carries legal duties and deadlines, and the request must reach that team rather than the refund process.
 
 \paragraph{Step 3: Ask four questions of each step.} Walk through the work one step at a time and ask the same four questions of every step.
 \begin{enumerate}[itemsep=2pt]
   \item \emph{Is it judgment or a rule?}\index{judgment versus rule|textbf} If the right answer can be written down in advance, the step is a rule and belongs in code. If it cannot, as when a request arrives as free text, the step needs judgment and is a candidate for a model.
-  \item \emph{What must be known?} Text that a person would read, such as a policy or a bulletin, belongs in a searchable knowledge store. An exact fact, such as an order date, is looked up in a system.
+  \item \emph{What must be known?} Text that a person would read, such as a policy or a procedure, belongs in a searchable knowledge store. An exact fact, such as the date of the last fee reversal, is looked up in a system.
   \item \emph{Which systems are read or changed?} Each read or change becomes a tool on an MCP server\index{Model Context Protocol (MCP)!server}. List only the tasks the solution needs, not every function the system offers.
   \item \emph{Who must decide?} A decision that policy assigns to a person, or that would be costly to get wrong, becomes a human checkpoint\index{human checkpoint}.
 \end{enumerate}
 \begin{tryit}
-Before reading Table~\ref{tab:returns-steps}, ask the four questions of the six returns steps yourself: understand the request, find the order, check the warranty, issue the authorization and label, inspect the item, and issue the credit. Which steps would you give to a model?
+Before reading Table~\ref{tab:refund-steps}, ask the four questions of the six steps of the refund desk yourself: understand the request, find the account and the fee or charge, investigate a disputed card charge, check the credit against policy, issue the credit, and tell the customer and record the case. Which steps would you give to a model?
 \end{tryit}
 
-Table~\ref{tab:returns-steps} shows the answers. Read across a row to see what a step needs, and down a column to see how much of each kind of component the design will contain.
+Table~\ref{tab:refund-steps} shows the answers. Read across a row to see what a step needs, and down a column to see how much of each kind of component the design will contain.
 
 \begingroup
 \small
 \begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{2.2cm}@{}}
-\caption{The four questions answered for each step of Harbor's returns process.}\label{tab:returns-steps}\\
+\caption{The four questions answered for each step of Lakeshore's refund process.}\label{tab:refund-steps}\\
 \toprule
 \rowcolor{coHead} Step of the work & Judgment or rule? & What must be known & Systems read or changed & Who must decide \\
 \midrule
@@ -170,18 +170,18 @@ Table~\ref{tab:returns-steps} shows the answers. Read across a row to see what a
 \rowcolor{coHead} Step of the work & Judgment or rule? & What must be known & Systems read or changed & Who must decide \\
 \midrule
 \endhead
-Understand the request & \tagJudgment\ The request is free text and may mention several orders & Product bulletins, so the reply can mention known problems & None & Nobody \\
-Find the order & \tagRule\ Match the customer and the order number & Nothing beyond the order & ERP (read the order) & Nobody \\
-Check the warranty & \tagRule\ The warranty table, which people misread but which is not ambiguous & The warranty table, kept as configuration & None & Nobody \\
-Issue the authorization and label & \tagRule\ Once eligibility is known, issuing is mechanical & Nothing more & ERP (create the RMA); shipping (create the label) & Open question: a representative for every one? \\
-Inspect the item & \tagJudgment\ Policy assigns it to the inspector & Nothing more & Warehouse system (record the finding) & The inspector \\
-Issue the credit & \tagRule\ The amount follows from the order and the finding & Nothing more & ERP (create the credit) & The finance manager, above \$2{,}000 \\
+Understand the request & \tagJudgment\ The request is free text and may mention several charges or fees & Nothing beyond the message & None & The specialist team, if it is a fraud report or a complaint \\
+Find the account and the fee or charge & \tagRule\ Match the customer, the account and the entry & Nothing beyond the account & Core banking and card platform (read) & Nobody \\
+Investigate a disputed card charge & \tagJudgment\ Which lookups to make depends on what each one shows: a true duplicate, a hold, or a charge the merchant has already reversed & The procedures for disputed card charges & Card platform (read the entries and their holds) & Nobody \\
+Check the credit against policy & \tagRule\ The policy, which analysts misapplied but which is not ambiguous & The policy, kept as configuration & Core banking (read the fee history) & Nobody \\
+Issue the credit & \tagRule\ The amount follows from the entries found & Nothing more & Core banking (create the credit) & The supervisor, above \$250; open question: an analyst for every credit? \\
+Tell the customer and record the case & \tagJudgment\ The words, though not the amounts & The policy section and version that applied & CRM (record the case) & Nobody \\
 \bottomrule
 \end{xltabular}
 \endgroup
 
-The table shows the shape of the design before any design is drafted. Only one step, understanding the request, needs a model. Warranty eligibility looks like judgment because representatives got it wrong 6\% of the time, but the audit traced the errors to misreading the table rather than to any ambiguity in it. It is therefore a rule for code, and the warranty table is configuration rather than knowledge. The systems group into three MCP servers by owner. Two decisions belong to people by policy, and one is still open: should a representative review every authorization before it is issued? That open question is the real design choice, and the rest of the chapter settles it.
+The table shows the shape of the design before any design is drafted. A model is needed in only three places: to read the request, to investigate a disputed charge, and to word the reply. Policy eligibility looks like judgment because analysts got it wrong 5\% of the time, but the audit traced the errors to a missed reversal or a misread status rather than to any ambiguity in the policy. It is therefore a rule for code, and the policy's limits are configuration rather than knowledge. The systems group into three MCP servers by owner: core banking (deposit operations), the card platform (card operations) and the CRM (customer operations). Two decisions belong to people by policy, the supervisor's approval of large credits and the specialist team's handling of fraud and complaints, and one is still open: should an analyst review every credit before it is issued? That open question is the real design choice, and the rest of the chapter settles it.
 
 \begin{watchout}[Watch out: tedious is not the same as judgment]
-People often say a step ``needs judgment'' because it is slow or boring, or because staff make mistakes at it. The real test is whether the right answer could be written down in advance. If it could, the step is a rule, and code will do it faster and more reliably than any model.
+People often say a step ``needs judgment'' because it is slow or boring, or because staff make mistakes at it, as Lakeshore's analysts did with the courtesy rule. The real test is whether the right answer could be written down in advance. If it could, the step is a rule, and code will do it faster and more reliably than any model.
 \end{watchout}
