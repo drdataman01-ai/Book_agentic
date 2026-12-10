@@ -1,7 +1,7 @@
 \begin{theindex}
 
   \item A2A, \hyperindexformat{\see{Agent2Agent (A2A)}}{2}
-  \item accountability, \hyperindexformat{\textbf}{5}, \hyperpage{18}, 
+  \item accountability, \hyperindexformat{\textbf}{6}, \hyperpage{19}, 
 		\hyperindexformat{\textbf}{80}
   \item ADK, \hyperindexformat{\see{Agent Development Kit (ADK)}}{2}
   \item agent, \hyperindexformat{\textbf}{14}
@@ -23,7 +23,7 @@
 		\hyperpage{81}, \hyperpage{240}
   \item asymmetric error cost, \hyperindexformat{\textbf}{77}
   \item audit trail, \hyperpage{18}, \hyperindexformat{\textbf}{80}
-  \item auditability, \hyperindexformat{\textbf}{5}, 
+  \item auditability, \hyperindexformat{\textbf}{6}, 
 		\hyperindexformat{\textbf}{80}
   \item autonomy spectrum, \hyperindexformat{\textbf}{14}, 
 		\hyperpage{259}
@@ -54,7 +54,7 @@
 
   \indexspace
 
-  \item database, \hyperindexformat{\textbf}{9}
+  \item database, \hyperindexformat{\textbf}{10}
   \item decision record, \hyperindexformat{\textbf}{62}, 
 		\hyperpage{131}, \hyperpage{160}, \hyperpage{215}
   \item deflection, \hyperindexformat{\textbf}{95}
@@ -112,7 +112,7 @@
   \indexspace
 
   \item incident replay, \hyperindexformat{\textbf}{163}
-  \item information system, \hyperindexformat{\textbf}{9}
+  \item information system, \hyperindexformat{\textbf}{10}
 
   \indexspace
 
@@ -183,7 +183,7 @@
 		\hyperindexformat{\see{retrieval-augmented generation (RAG)}}{2}
   \item release gate, \hyperindexformat{\textbf}{247}
   \item request and response, \hyperpage{11}
-  \item responsible AI, \hyperindexformat{\textbf}{5}, \hyperpage{19}, 
+  \item responsible AI, \hyperindexformat{\textbf}{6}, \hyperpage{19}, 
 		\hyperindexformat{\textbf}{79}
     \subitem mechanisms, \hyperindexformat{\textbf}{79}
     \subitem standards, \hyperindexformat{\textbf}{79}
@@ -203,7 +203,7 @@
 
   \item safe zone, \hyperindexformat{\textbf}{59}
   \item semantic search, \hyperindexformat{\textbf}{24}
-  \item server, \hyperindexformat{\textbf}{11}
+  \item server, \hyperindexformat{\textbf}{10}
   \item skill (agent), \hyperindexformat{\textbf}{247}
   \item solution design, \hyperindexformat{\textbf}{9}
   \item sponsor, \hyperpage{18}

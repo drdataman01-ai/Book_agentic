@@ -10,15 +10,15 @@
 \contentsline {section}{\numberline {1.1}Two Demos on a Friday Afternoon}{2}{section.1.1}%
 \contentsline {paragraph}{Team A}{2}{section*.17}%
 \contentsline {paragraph}{Team B}{3}{section*.18}%
-\contentsline {subsection}{\numberline {1.1.1}When an agent can act, who answers for it?}{5}{subsection.1.1.1}%
+\contentsline {subsection}{\numberline {1.1.1}When an agent can act, who answers for it?}{6}{subsection.1.1.1}%
 \contentsline {section}{\numberline {1.2}Why Is Designing Harder Than Building?}{7}{section.1.2}%
 \contentsline {subsection}{\numberline {1.2.1}If building is getting cheap, why is designing not?}{7}{subsection.1.2.1}%
 \contentsline {subsection}{\numberline {1.2.2}Which skills close the design gap?}{8}{subsection.1.2.2}%
 \contentsline {subsection}{\numberline {1.2.3}What exactly is a design?}{9}{subsection.1.2.3}%
 \contentsline {section}{\numberline {1.3}What Does a Company Run On?}{9}{section.1.3}%
-\contentsline {subsection}{\numberline {1.3.1}How do programs talk to one another?}{11}{subsection.1.3.1}%
-\contentsline {section}{\numberline {1.4}What Can a Language Model Do on Its Own?}{11}{section.1.4}%
-\contentsline {section}{\numberline {1.5}How Much Should the Model Decide?}{13}{section.1.5}%
+\contentsline {subsection}{\numberline {1.3.1}How do programs talk to one another?}{10}{subsection.1.3.1}%
+\contentsline {section}{\numberline {1.4}What Can a Language Model Do on Its Own?}{12}{section.1.4}%
+\contentsline {section}{\numberline {1.5}How Much Should the Model Decide?}{14}{section.1.5}%
 \contentsline {section}{\numberline {1.6}What Does It Take to Reach Production?}{16}{section.1.6}%
 \contentsline {section}{\numberline {1.7}How Should You Read This Book?}{16}{section.1.7}%
 \contentsline {paragraph}{Do I need to be a programmer?}{16}{section*.19}%
@@ -26,7 +26,7 @@
 \contentsline {paragraph}{How do the cases get harder?}{17}{section*.21}%
 \contentsline {paragraph}{Where is the code?}{17}{section*.22}%
 \contentsline {paragraph}{What if I am new to the field?}{17}{section*.23}%
-\contentsline {paragraph}{What do the boxes mean?}{17}{section*.24}%
+\contentsline {paragraph}{What do the boxes mean?}{18}{section*.24}%
 \contentsline {paragraph}{What do the colors in the figures mean?}{18}{section*.25}%
 \contentsline {paragraph}{What do the business words mean?}{18}{section*.26}%
 \contentsline {section}{Chapter Summary}{19}{section*.27}%

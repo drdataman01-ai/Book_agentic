@@ -5,9 +5,9 @@
 \indexentry{A2A|hyperindexformat{\see{Agent2Agent (A2A)}}}{2}
 \indexentry{KPI|hyperindexformat{\see{key performance indicator (KPI)}}}{2}
 \indexentry{checkpoint, human|hyperindexformat{\see{human checkpoint}}}{2}
-\indexentry{auditability|hyperindexformat{\textbf}}{5}
-\indexentry{accountability|hyperindexformat{\textbf}}{5}
-\indexentry{responsible AI|hyperindexformat{\textbf}}{5}
+\indexentry{auditability|hyperindexformat{\textbf}}{6}
+\indexentry{accountability|hyperindexformat{\textbf}}{6}
+\indexentry{responsible AI|hyperindexformat{\textbf}}{6}
 \indexentry{design gap|hyperindexformat{\textbf}}{8}
 \indexentry{design table|hyperpage}{8}
 \indexentry{approval gate|hyperpage}{8}
@@ -16,14 +16,14 @@
 \indexentry{one-page memo|hyperpage}{8}
 \indexentry{go/no-go criteria|hyperpage}{8}
 \indexentry{solution design|hyperindexformat{\textbf}}{9}
-\indexentry{information system|hyperindexformat{\textbf}}{9}
-\indexentry{database|hyperindexformat{\textbf}}{9}
+\indexentry{information system|hyperindexformat{\textbf}}{10}
+\indexentry{database|hyperindexformat{\textbf}}{10}
 \indexentry{enterprise resource planning (ERP)|hyperindexformat{\textbf}}{10}
 \indexentry{core banking system|hyperindexformat{\textbf}}{10}
 \indexentry{customer relationship management (CRM)|hyperindexformat{\textbf}}{10}
 \indexentry{system of record|hyperindexformat{\textbf}}{10}
 \indexentry{business process|hyperindexformat{\textbf}}{10}
-\indexentry{server|hyperindexformat{\textbf}}{11}
+\indexentry{server|hyperindexformat{\textbf}}{10}
 \indexentry{application programming interface (API)|hyperindexformat{\textbf}}{11}
 \indexentry{request and response|hyperpage}{11}
 \indexentry{JSON|hyperindexformat{\textbf}}{11}
@@ -53,7 +53,7 @@
 \indexentry{pilot|hyperpage}{18}
 \indexentry{go/no-go criteria|hyperpage}{18}
 \indexentry{audit trail|hyperpage}{18}
-\indexentry{accountability|hyperpage}{18}
+\indexentry{accountability|hyperpage}{19}
 \indexentry{responsible AI|hyperpage}{19}
 \indexentry{compliance|hyperpage}{19}
 \indexentry{production|hyperpage}{19}

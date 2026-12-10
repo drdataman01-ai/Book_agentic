@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.3.29)  9 DEC 2026 22:28
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.3.29)  10 DEC 2026 07:51
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1375,9 +1375,9 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 
 
 ]
-(./ch01/fig-team-a.tex) [3]
+(./ch01/fig-bayside.tex) (./ch01/fig-team-a.tex) [3] [4]
 LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 7
-7.
+9.
 
 (/usr/local/texlive/2024/texmf-dist/tex/latex/lm/t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
@@ -1386,26 +1386,25 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmtt' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
- [4
+ [5{/usr/local/texlive/2024/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc}] [6
 pdfTeX warning (ext4): destination with the same identifier (name{table.1.1}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.171 \end{xltabular}
-                     ] [5] [6{/usr/local/texlive/2024/texmf-dist/fonts/enc/dvip
-s/lm/lm-mathit.enc}] [7] [8] [9
+l.190 
+      ] [7] [8] [9
 pdfTeX warning (ext4): destination with the same identifier (name{table.1.2}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.299 
-      ] [10] [11] [12] [13] [14
+      ] [10] [11] [12] [13] [14] [15
 pdfTeX warning (ext4): destination with the same identifier (name{table.1.3}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.514 \end{xltabular}
-                     ] [15]) (./ch01/ch01b.tex [16] [17] [18
+l.534 
+      ]) (./ch01/ch01b.tex [16] [17] [18
 pdfTeX warning (ext4): destination with the same identifier (name{table.1.4}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
@@ -1423,7 +1422,7 @@ Package enumitem Warning: Negative labelwidth. This does not make much
 (enumitem)                sense, on input line 141.
 
 [19])) [20]
-<infographic/infographic01.pdf, id=2402, 614.295pt x 794.97pt>
+<infographic/infographic01.pdf, id=2406, 614.295pt x 794.97pt>
 File: infographic/infographic01.pdf Graphic file (type pdf)
 <use infographic/infographic01.pdf>
 Package pdftex.def Info: infographic/infographic01.pdf  used on input line 105.
@@ -1434,7 +1433,7 @@ File: infographic/infographic01.pdf Graphic file (type pdf)
 Package pdftex.def Info: infographic/infographic01.pdf  used on input line 105.
 
 (pdftex.def)             Requested size: 614.29349pt x 794.96806pt.
-<infographic/infographic01.pdf, id=2405, page=1, 614.295pt x 794.97pt>
+<infographic/infographic01.pdf, id=2409, page=1, 614.295pt x 794.97pt>
 File: infographic/infographic01.pdf Graphic file (type pdf)
 <use infographic/infographic01.pdf, page 1>
 Package pdftex.def Info: infographic/infographic01.pdf , page1 used on input li
@@ -1584,7 +1583,7 @@ Package enumitem Warning: Negative labelwidth. This does not make much
 (enumitem)                sense, on input line 10.
 
 [44] [45])) [46]
-<infographic/infographic02.pdf, id=3127, 614.295pt x 794.97pt>
+<infographic/infographic02.pdf, id=3131, 614.295pt x 794.97pt>
 File: infographic/infographic02.pdf Graphic file (type pdf)
 <use infographic/infographic02.pdf>
 Package pdftex.def Info: infographic/infographic02.pdf  used on input line 107.
@@ -1595,7 +1594,7 @@ File: infographic/infographic02.pdf Graphic file (type pdf)
 Package pdftex.def Info: infographic/infographic02.pdf  used on input line 107.
 
 (pdftex.def)             Requested size: 614.29349pt x 794.96806pt.
-<infographic/infographic02.pdf, id=3130, page=1, 614.295pt x 794.97pt>
+<infographic/infographic02.pdf, id=3134, page=1, 614.295pt x 794.97pt>
 File: infographic/infographic02.pdf Graphic file (type pdf)
 <use infographic/infographic02.pdf, page 1>
 Package pdftex.def Info: infographic/infographic02.pdf , page1 used on input li
@@ -1684,7 +1683,7 @@ as been already used, duplicate ignored
                                                   \__shipout_drop_firstpage_...
 l.206 
       ] [63])) [64]
-<infographic/infographic03.pdf, id=3645, 614.295pt x 794.97pt>
+<infographic/infographic03.pdf, id=3649, 614.295pt x 794.97pt>
 File: infographic/infographic03.pdf Graphic file (type pdf)
 <use infographic/infographic03.pdf>
 Package pdftex.def Info: infographic/infographic03.pdf  used on input line 109.
@@ -1695,7 +1694,7 @@ File: infographic/infographic03.pdf Graphic file (type pdf)
 Package pdftex.def Info: infographic/infographic03.pdf  used on input line 109.
 
 (pdftex.def)             Requested size: 614.29349pt x 794.96806pt.
-<infographic/infographic03.pdf, id=3648, page=1, 614.295pt x 794.97pt>
+<infographic/infographic03.pdf, id=3652, page=1, 614.295pt x 794.97pt>
 File: infographic/infographic03.pdf Graphic file (type pdf)
 <use infographic/infographic03.pdf, page 1>
 Package pdftex.def Info: infographic/infographic03.pdf , page1 used on input li
@@ -1919,7 +1918,7 @@ has been already used, duplicate ignored
 l.139   \item S
                ection 1, \emph{business brief and current process}: the proc...
 ] [86] [87] [88])) [89]
-<infographic/infographic04.pdf, id=4258, 614.295pt x 794.97pt>
+<infographic/infographic04.pdf, id=4262, 614.295pt x 794.97pt>
 File: infographic/infographic04.pdf Graphic file (type pdf)
 <use infographic/infographic04.pdf>
 Package pdftex.def Info: infographic/infographic04.pdf  used on input line 111.
@@ -1930,7 +1929,7 @@ File: infographic/infographic04.pdf Graphic file (type pdf)
 Package pdftex.def Info: infographic/infographic04.pdf  used on input line 111.
 
 (pdftex.def)             Requested size: 614.29349pt x 794.96806pt.
-<infographic/infographic04.pdf, id=4261, page=1, 614.295pt x 794.97pt>
+<infographic/infographic04.pdf, id=4265, page=1, 614.295pt x 794.97pt>
 File: infographic/infographic04.pdf Graphic file (type pdf)
 <use infographic/infographic04.pdf, page 1>
 Package pdftex.def Info: infographic/infographic04.pdf , page1 used on input li
@@ -2052,7 +2051,7 @@ has been already used, duplicate ignored
                                                   \__shipout_drop_firstpage_...
 l.100 
       ] [111] [112] [113])) [114]
-<infographic/infographic05.pdf, id=5003, 614.295pt x 794.97pt>
+<infographic/infographic05.pdf, id=5007, 614.295pt x 794.97pt>
 File: infographic/infographic05.pdf Graphic file (type pdf)
 <use infographic/infographic05.pdf>
 Package pdftex.def Info: infographic/infographic05.pdf  used on input line 115.
@@ -2063,7 +2062,7 @@ File: infographic/infographic05.pdf Graphic file (type pdf)
 Package pdftex.def Info: infographic/infographic05.pdf  used on input line 115.
 
 (pdftex.def)             Requested size: 614.29349pt x 794.96806pt.
-<infographic/infographic05.pdf, id=5006, page=1, 614.295pt x 794.97pt>
+<infographic/infographic05.pdf, id=5010, page=1, 614.295pt x 794.97pt>
 File: infographic/infographic05.pdf Graphic file (type pdf)
 <use infographic/infographic05.pdf, page 1>
 Package pdftex.def Info: infographic/infographic05.pdf , page1 used on input li
@@ -2160,7 +2159,7 @@ as been already used, duplicate ignored
                                                   \__shipout_drop_firstpage_...
 l.62 \end{xltabular}
                     ] [133] [134] [135])) [136]
-<infographic/infographic06.pdf, id=5644, 614.295pt x 794.97pt>
+<infographic/infographic06.pdf, id=5648, 614.295pt x 794.97pt>
 File: infographic/infographic06.pdf Graphic file (type pdf)
 <use infographic/infographic06.pdf>
 Package pdftex.def Info: infographic/infographic06.pdf  used on input line 117.
@@ -2171,7 +2170,7 @@ File: infographic/infographic06.pdf Graphic file (type pdf)
 Package pdftex.def Info: infographic/infographic06.pdf  used on input line 117.
 
 (pdftex.def)             Requested size: 614.29349pt x 794.96806pt.
-<infographic/infographic06.pdf, id=5647, page=1, 614.295pt x 794.97pt>
+<infographic/infographic06.pdf, id=5651, page=1, 614.295pt x 794.97pt>
 File: infographic/infographic06.pdf Graphic file (type pdf)
 <use infographic/infographic06.pdf, page 1>
 Package pdftex.def Info: infographic/infographic06.pdf , page1 used on input li
@@ -2253,7 +2252,7 @@ as been already used, duplicate ignored
                                                   \__shipout_drop_firstpage_...
 l.136 \end{xltabular}
                      ] [149] [150] [151])) [152]
-<infographic/infographic07.pdf, id=6205, 614.295pt x 794.97pt>
+<infographic/infographic07.pdf, id=6209, 614.295pt x 794.97pt>
 File: infographic/infographic07.pdf Graphic file (type pdf)
 <use infographic/infographic07.pdf>
 Package pdftex.def Info: infographic/infographic07.pdf  used on input line 119.
@@ -2264,7 +2263,7 @@ File: infographic/infographic07.pdf Graphic file (type pdf)
 Package pdftex.def Info: infographic/infographic07.pdf  used on input line 119.
 
 (pdftex.def)             Requested size: 614.29349pt x 794.96806pt.
-<infographic/infographic07.pdf, id=6208, page=1, 614.295pt x 794.97pt>
+<infographic/infographic07.pdf, id=6212, page=1, 614.295pt x 794.97pt>
 File: infographic/infographic07.pdf Graphic file (type pdf)
 <use infographic/infographic07.pdf, page 1>
 Package pdftex.def Info: infographic/infographic07.pdf , page1 used on input li
@@ -2355,7 +2354,7 @@ as been already used, duplicate ignored
                                                   \__shipout_drop_firstpage_...
 l.103 \section
               {Business Case: Is It Worth It?}] [164] [165])) [166]
-<infographic/infographic08.pdf, id=6722, 614.295pt x 794.97pt>
+<infographic/infographic08.pdf, id=6726, 614.295pt x 794.97pt>
 File: infographic/infographic08.pdf Graphic file (type pdf)
 <use infographic/infographic08.pdf>
 Package pdftex.def Info: infographic/infographic08.pdf  used on input line 121.
@@ -2366,7 +2365,7 @@ File: infographic/infographic08.pdf Graphic file (type pdf)
 Package pdftex.def Info: infographic/infographic08.pdf  used on input line 121.
 
 (pdftex.def)             Requested size: 614.29349pt x 794.96806pt.
-<infographic/infographic08.pdf, id=6725, page=1, 614.295pt x 794.97pt>
+<infographic/infographic08.pdf, id=6729, page=1, 614.295pt x 794.97pt>
 File: infographic/infographic08.pdf Graphic file (type pdf)
 <use infographic/infographic08.pdf, page 1>
 Package pdftex.def Info: infographic/infographic08.pdf , page1 used on input li
@@ -2436,7 +2435,7 @@ as been already used, duplicate ignored
                                                   \__shipout_drop_firstpage_...
 l.17 
      ] (./ch09/code/faithfulness.py) [175] [176] [177] [178] [179])) [180]
-<infographic/infographic09.pdf, id=7200, 614.295pt x 794.97pt>
+<infographic/infographic09.pdf, id=7204, 614.295pt x 794.97pt>
 File: infographic/infographic09.pdf Graphic file (type pdf)
 <use infographic/infographic09.pdf>
 Package pdftex.def Info: infographic/infographic09.pdf  used on input line 124.
@@ -2447,7 +2446,7 @@ File: infographic/infographic09.pdf Graphic file (type pdf)
 Package pdftex.def Info: infographic/infographic09.pdf  used on input line 124.
 
 (pdftex.def)             Requested size: 614.29349pt x 794.96806pt.
-<infographic/infographic09.pdf, id=7203, page=1, 614.295pt x 794.97pt>
+<infographic/infographic09.pdf, id=7207, page=1, 614.295pt x 794.97pt>
 File: infographic/infographic09.pdf Graphic file (type pdf)
 <use infographic/infographic09.pdf, page 1>
 Package pdftex.def Info: infographic/infographic09.pdf , page1 used on input li
@@ -2538,7 +2537,7 @@ has been already used, duplicate ignored
 l.157   \item \textbf
                      {A new passenger-rights rule.} A rule change requires t...
 ] [193])) [194]
-<infographic/infographic10.pdf, id=7720, 614.295pt x 794.97pt>
+<infographic/infographic10.pdf, id=7724, 614.295pt x 794.97pt>
 File: infographic/infographic10.pdf Graphic file (type pdf)
 <use infographic/infographic10.pdf>
 Package pdftex.def Info: infographic/infographic10.pdf  used on input line 126.
@@ -2549,7 +2548,7 @@ File: infographic/infographic10.pdf Graphic file (type pdf)
 Package pdftex.def Info: infographic/infographic10.pdf  used on input line 126.
 
 (pdftex.def)             Requested size: 614.29349pt x 794.96806pt.
-<infographic/infographic10.pdf, id=7723, page=1, 614.295pt x 794.97pt>
+<infographic/infographic10.pdf, id=7727, page=1, 614.295pt x 794.97pt>
 File: infographic/infographic10.pdf Graphic file (type pdf)
 <use infographic/infographic10.pdf, page 1>
 Package pdftex.def Info: infographic/infographic10.pdf , page1 used on input li
@@ -2649,7 +2648,7 @@ has been already used, duplicate ignored
                                                   \__shipout_drop_firstpage_...
 l.164 \end{xltabular}
                      ] [205] [206])) [207]
-<infographic/infographic11.pdf, id=8169, 614.295pt x 794.97pt>
+<infographic/infographic11.pdf, id=8173, 614.295pt x 794.97pt>
 File: infographic/infographic11.pdf Graphic file (type pdf)
 <use infographic/infographic11.pdf>
 Package pdftex.def Info: infographic/infographic11.pdf  used on input line 128.
@@ -2660,7 +2659,7 @@ File: infographic/infographic11.pdf Graphic file (type pdf)
 Package pdftex.def Info: infographic/infographic11.pdf  used on input line 128.
 
 (pdftex.def)             Requested size: 614.29349pt x 794.96806pt.
-<infographic/infographic11.pdf, id=8172, page=1, 614.295pt x 794.97pt>
+<infographic/infographic11.pdf, id=8176, page=1, 614.295pt x 794.97pt>
 File: infographic/infographic11.pdf Graphic file (type pdf)
 <use infographic/infographic11.pdf, page 1>
 Package pdftex.def Info: infographic/infographic11.pdf , page1 used on input li
@@ -2731,7 +2730,7 @@ has been already used, duplicate ignored
                                                   \__shipout_drop_firstpage_...
 l.15 \end{itemize}
                   ] [216] [217] [218])) [219]
-<infographic/infographic12.pdf, id=8601, 614.295pt x 794.97pt>
+<infographic/infographic12.pdf, id=8605, 614.295pt x 794.97pt>
 File: infographic/infographic12.pdf Graphic file (type pdf)
 <use infographic/infographic12.pdf>
 Package pdftex.def Info: infographic/infographic12.pdf  used on input line 130.
@@ -2742,7 +2741,7 @@ File: infographic/infographic12.pdf Graphic file (type pdf)
 Package pdftex.def Info: infographic/infographic12.pdf  used on input line 130.
 
 (pdftex.def)             Requested size: 614.29349pt x 794.96806pt.
-<infographic/infographic12.pdf, id=8604, page=1, 614.295pt x 794.97pt>
+<infographic/infographic12.pdf, id=8608, page=1, 614.295pt x 794.97pt>
 File: infographic/infographic12.pdf Graphic file (type pdf)
 <use infographic/infographic12.pdf, page 1>
 Package pdftex.def Info: infographic/infographic12.pdf , page1 used on input li
@@ -2820,7 +2819,7 @@ has been already used, duplicate ignored
 l.75   \item \textbf
                     {Completeness}: the policy checklist applied to the draf...
 ] [229] [230])) [231]
-<infographic/infographic13.pdf, id=9025, 614.295pt x 794.97pt>
+<infographic/infographic13.pdf, id=9030, 614.295pt x 794.97pt>
 File: infographic/infographic13.pdf Graphic file (type pdf)
 <use infographic/infographic13.pdf>
 Package pdftex.def Info: infographic/infographic13.pdf  used on input line 132.
@@ -2831,7 +2830,7 @@ File: infographic/infographic13.pdf Graphic file (type pdf)
 Package pdftex.def Info: infographic/infographic13.pdf  used on input line 132.
 
 (pdftex.def)             Requested size: 614.29349pt x 794.96806pt.
-<infographic/infographic13.pdf, id=9028, page=1, 614.295pt x 794.97pt>
+<infographic/infographic13.pdf, id=9033, page=1, 614.295pt x 794.97pt>
 File: infographic/infographic13.pdf Graphic file (type pdf)
 <use infographic/infographic13.pdf, page 1>
 Package pdftex.def Info: infographic/infographic13.pdf , page1 used on input li
@@ -2917,7 +2916,7 @@ has been already used, duplicate ignored
                                                   \__shipout_drop_firstpage_...
 l.537 
       ] [247] [248]) [249] [250]
-<infographic/infographic14.pdf, id=9577, 614.295pt x 794.97pt>
+<infographic/infographic14.pdf, id=9581, 614.295pt x 794.97pt>
 File: infographic/infographic14.pdf Graphic file (type pdf)
 <use infographic/infographic14.pdf>
 Package pdftex.def Info: infographic/infographic14.pdf  used on input line 135.
@@ -2928,7 +2927,7 @@ File: infographic/infographic14.pdf Graphic file (type pdf)
 Package pdftex.def Info: infographic/infographic14.pdf  used on input line 135.
 
 (pdftex.def)             Requested size: 614.29349pt x 794.96806pt.
-<infographic/infographic14.pdf, id=9580, page=1, 614.295pt x 794.97pt>
+<infographic/infographic14.pdf, id=9584, page=1, 614.295pt x 794.97pt>
 File: infographic/infographic14.pdf Graphic file (type pdf)
 <use infographic/infographic14.pdf, page 1>
 Package pdftex.def Info: infographic/infographic14.pdf , page1 used on input li
@@ -3029,42 +3028,44 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: B1F05960B40546ECC6557420B8A2F4EE;86322.
  ) 
 Here is how much of TeX's memory you used:
- 42945 strings out of 474116
- 823527 string characters out of 5743682
+ 42992 strings out of 474116
+ 824344 string characters out of 5743682
  2241187 words of memory out of 5000000
- 61310 multiletter control sequences out of 15000+600000
- 719571 words of font info for 433 fonts, out of 8000000 for 9000
+ 61343 multiletter control sequences out of 15000+600000
+ 727280 words of font info for 439 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  91i,25n,114p,1297b,2256s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2024/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></usr/lo
 cal/texlive/2024/texmf-dist/fonts/type1/public/lm/lmbx12.pfb></usr/local/texliv
-e/2024/texmf-dist/fonts/type1/public/lm/lmbx8.pfb></usr/local/texlive/2024/texm
-f-dist/fonts/type1/public/lm/lmbx9.pfb></usr/local/texlive/2024/texmf-dist/font
-s/type1/public/lm/lmbxi10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/p
-ublic/lm/lmex10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/lm/l
-mmi10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/lm/lmmi6.pfb><
-/usr/local/texlive/2024/texmf-dist/fonts/type1/public/lm/lmmi7.pfb></usr/local/
-texlive/2024/texmf-dist/fonts/type1/public/lm/lmmi8.pfb></usr/local/texlive/202
-4/texmf-dist/fonts/type1/public/lm/lmr10.pfb></usr/local/texlive/2024/texmf-dis
-t/fonts/type1/public/lm/lmr6.pfb></usr/local/texlive/2024/texmf-dist/fonts/type
-1/public/lm/lmr8.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/lm/
-lmr9.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/lm/lmri10.pfb><
-/usr/local/texlive/2024/texmf-dist/fonts/type1/public/lm/lmri8.pfb></usr/local/
-texlive/2024/texmf-dist/fonts/type1/public/lm/lmri9.pfb></usr/local/texlive/202
-4/texmf-dist/fonts/type1/public/lm/lmro10.pfb></usr/local/texlive/2024/texmf-di
-st/fonts/type1/public/lm/lmss8.pfb></usr/local/texlive/2024/texmf-dist/fonts/ty
-pe1/public/lm/lmssbx10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/publ
-ic/lm/lmsy10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/lm/lmsy
-8.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/lm/lmtk10.pfb></us
-r/local/texlive/2024/texmf-dist/fonts/type1/public/lm/lmtt10.pfb></usr/local/te
-xlive/2024/texmf-dist/fonts/type1/public/lm/lmtt8.pfb></usr/local/texlive/2024/
-texmf-dist/fonts/type1/public/lm/lmtt9.pfb></usr/local/texlive/2024/texmf-dist/
-fonts/type1/public/lm/lmtti10.pfb></usr/local/texlive/2024/texmf-dist/fonts/typ
-e1/public/amsfonts/symbols/msam10.pfb>
-Output written on main.pdf (281 pages, 4086812 bytes).
+e/2024/texmf-dist/fonts/type1/public/lm/lmbx6.pfb></usr/local/texlive/2024/texm
+f-dist/fonts/type1/public/lm/lmbx8.pfb></usr/local/texlive/2024/texmf-dist/font
+s/type1/public/lm/lmbx9.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/pub
+lic/lm/lmbxi10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/lm/lm
+ex10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/lm/lmmi10.pfb><
+/usr/local/texlive/2024/texmf-dist/fonts/type1/public/lm/lmmi6.pfb></usr/local/
+texlive/2024/texmf-dist/fonts/type1/public/lm/lmmi7.pfb></usr/local/texlive/202
+4/texmf-dist/fonts/type1/public/lm/lmmi8.pfb></usr/local/texlive/2024/texmf-dis
+t/fonts/type1/public/lm/lmr10.pfb></usr/local/texlive/2024/texmf-dist/fonts/typ
+e1/public/lm/lmr6.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/lm
+/lmr8.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/lm/lmr9.pfb></
+usr/local/texlive/2024/texmf-dist/fonts/type1/public/lm/lmri10.pfb></usr/local/
+texlive/2024/texmf-dist/fonts/type1/public/lm/lmri7.pfb></usr/local/texlive/202
+4/texmf-dist/fonts/type1/public/lm/lmri8.pfb></usr/local/texlive/2024/texmf-dis
+t/fonts/type1/public/lm/lmri9.pfb></usr/local/texlive/2024/texmf-dist/fonts/typ
+e1/public/lm/lmro10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/
+lm/lmss8.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/lm/lmssbx10
+.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/lm/lmsy10.pfb></usr
+/local/texlive/2024/texmf-dist/fonts/type1/public/lm/lmsy8.pfb></usr/local/texl
+ive/2024/texmf-dist/fonts/type1/public/lm/lmtk10.pfb></usr/local/texlive/2024/t
+exmf-dist/fonts/type1/public/lm/lmtt10.pfb></usr/local/texlive/2024/texmf-dist/
+fonts/type1/public/lm/lmtt8.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1
+/public/lm/lmtt9.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/lm/
+lmtti10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/sym
+bols/msam10.pfb>
+Output written on main.pdf (281 pages, 4134189 bytes).
 PDF statistics:
- 10903 PDF objects out of 12825 (max. 8388607)
- 6552 compressed objects within 66 object streams
- 2388 named destinations out of 2487 (max. 500000)
- 91166 words of extra memory for PDF output out of 106986 (max. 10000000)
+ 10916 PDF objects out of 12825 (max. 8388607)
+ 6561 compressed objects within 66 object streams
+ 2389 named destinations out of 2487 (max. 500000)
+ 95262 words of extra memory for PDF output out of 106986 (max. 10000000)
 
