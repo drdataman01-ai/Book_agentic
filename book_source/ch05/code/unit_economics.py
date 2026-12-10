@@ -24,8 +24,8 @@ DESIGNS = {  # model $/AI contact, error rate on AI-resolved, $ per error, fixed
     "Agent assist": dict(model=0.006, err=0.000, err_cost=22, fixed=17_000),
     "Hybrid by intent": dict(model=0.009, err=0.015, err_cost=22, fixed=36_000),
 }
-# The hybrid automates the low-risk intents as the triage design does and gives people the assist design's help on the rest
-HYBRID_ASSIST = {"return/refund", "complaint", "other"}
+# The hybrid automates as the triage design does, returns included, and gives people the assist design's help on complaints and other contacts
+HYBRID_ASSIST = {"complaint", "other"}
 ESCALATION_OVERHEAD_MIN = 1.5    # extra human minutes when a bot hands a case over
 TRIAGE_SUMMARY_SAVES_MIN = 3.0       # the triage design hands complaints over with a summary
 

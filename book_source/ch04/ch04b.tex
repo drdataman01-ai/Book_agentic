@@ -10,11 +10,11 @@
 
 Before estimating any money, write one sentence that says how the design creates value. This is the \keyterm{value hypothesis}\index{value hypothesis|textbf}.
 
-\begin{keyidea}[Lakeshore's value hypothesis, in one sentence]
-\emph{If refund requests are answered in minutes instead of three business days, fewer of the customers who ask will close their accounts; and if analysts handle only exceptions instead of every request, they can spend the freed time on fraud reports and complaints---without paying out more money that the bank does not owe.}
+\begin{keyidea}[Cymbal's value hypothesis, in one sentence]
+\emph{If return requests are answered in minutes instead of 19 hours, fewer of the customers who ask will stop buying from Cymbal; and if support agents handle only the requests outside the safe zone instead of every request, Cymbal can buy fewer outsourced hours and put its own agents on complaints---without paying out more money that it does not owe.}
 \end{keyidea}
 
-The hypothesis names the mechanism (faster answers, freed analyst time), the result (customers kept, better use of analysts), and the guardrail\index{guardrail} (out-of-policy credits do not rise). Every number in the value case should map to a clause of the hypothesis. A number that does not is a sign that the case is being padded.
+The hypothesis names the mechanism (faster answers, freed agent time), the result (customers kept, fewer paid hours), and the guardrail\index{guardrail} (refunds against policy do not rise). Every number in the value case should map to a clause of the hypothesis. A number that does not is a sign that the case is being padded.
 
 \subsection{Four kinds of benefit}
 
@@ -44,18 +44,18 @@ Risk reduction & A lower chance of a rare, expensive event, such as a fine or a 
 A business case that counts every freed minute as saved salary is the most common overstatement in the field. Unless someone decides what the freed people will do, or the team stops hiring, the minutes never reach the bank.
 \end{watchout}
 
-\subsection{Lakeshore's value case}\index{value case|textbf}
+\subsection{Cymbal's value case}\index{value case|textbf}
 
-Listing~\ref{lst:value} computes Lakeshore's annual value with every assumption in one place. Each input is either measured (from the process map and the internal auditors' sample) or explicitly assumed; the assumed ones are the inputs the pilot must test.
+Listing~\ref{lst:value} computes Cymbal's annual value with every assumption in one place. Each input is either measured (from the process map, the finance team's audit and a replay of 2{,}000 past requests) or explicitly assumed; the assumed ones are the inputs the pilot must test.
 
-\lstinputlisting[language=Python, caption={Lakeshore's value case and one-at-a-time sensitivity (\texttt{ch04/value\_case.py}).}, label={lst:value}, firstline=2]{code/value_case.py}
+\lstinputlisting[language=Python, caption={Cymbal's value case and one-at-a-time sensitivity (\texttt{ch04/value\_case.py}).}, label={lst:value}, firstline=2]{code/value_case.py}
 
-Its output, rounded, is in Table~\ref{tab:value}. Even before looking at sensitivity, three features are worth noticing. The growth line, from customers who keep their accounts, is the largest line and rests entirely on an assumption. The supervisor line is zero, because the design sends supervisors the same one request in ten that they see today; it appears in the table because it is the line that grows if the design sends more cases to people. And the model cost---the line many teams spend most of their time debating---is the smallest number in the table: about \$6{,}000 a year at five cents per request.
+Its output, rounded, is in Table~\ref{tab:value}. Even before looking at sensitivity, three features are worth noticing. The growth line, from customers who keep buying, is the largest line and rests entirely on an assumption. The labor line counts three quarters of the freed time: the half that outsourced agents would have spent is saved cash, because they are paid per productive hour, while only half of the in-house agents' freed time is assumed to be put to use. And the model cost---the line many teams spend most of their time debating---is too small to show on its own: about \$700 a year, at about a cent for each request resolved automatically, inside the run-cost line.
 
 \begingroup
 \small
 \begin{longtable}{@{}lrl@{}}
-\caption{Lakeshore's annual value case (base assumptions). One-time build cost: \$250{,}000.}\label{tab:value}\\
+\caption{Cymbal's annual value case (base assumptions). One-time build cost: \$150{,}000.}\label{tab:value}\\
 \toprule
 \rowcolor{coHead} Line & \$ per year & Source of the main input \\
 \midrule
@@ -64,13 +64,13 @@ Its output, rounded, is in Table~\ref{tab:value}. Even before looking at sensiti
 \rowcolor{coHead} Line & \$ per year & Source of the main input \\
 \midrule
 \endhead
-Growth (account closures $-1$ point) & 2{,}400{,}000 & \emph{Assumed}; to be tested in pilot \\
-Labor capacity (50\% redeployed) & 1{,}198{,}100 & Time log; redeploy share \emph{assumed} \\
-Error reduction (out-of-policy credits) & 550{,}400 & Internal audit (measured) \\
-Supervisor review time & 0 & 10\% of requests, today and in the design (measured) \\
-Run cost (model, platform, 0.5 engineer) & $-122{,}200$ & Vendor pricing; staffing plan \\
+Growth (customers lost $-1$ point) & 540{,}000 & \emph{Assumed}; to be tested in pilot \\
+Labor capacity (75\% of freed time used) & 194{,}600 & Time log and replay; use of in-house time \emph{assumed} \\
+Contact-centre software & 27{,}800 & Vendor contract (measured) \\
+Error reduction (refunds against policy) & 144{,}100 & Finance audit (measured) \\
+Run cost (model, platform, 0.5 engineer) & $-116{,}700$ & Vendor pricing; staffing plan \\
 \midrule
-\rowcolor{coGreenBg} Net annual value & 4{,}026{,}200 & Payback on build cost: under one month \\
+\rowcolor{coGreenBg} Net annual value & 789{,}700 & Payback on build cost: about two months \\
 \bottomrule
 \end{longtable}
 \endgroup
@@ -81,38 +81,38 @@ A payback of under one month should make you suspicious rather than pleased. The
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[x=1.05cm,y=1.15cm,
+\begin{tikzpicture}[x=5.0cm,y=1.15cm,
   lab/.style={font=\footnotesize, anchor=east, align=right, text width=5.6cm}]
-% x axis: $ millions, 0 to 7
-\foreach \m in {0,1,2,3,4,5,6,7} {
+% x axis: $ millions, 0 to 1.4
+\foreach \m/\t in {0/0, 0.2/0.2, 0.4/0.4, 0.6/0.6, 0.8/0.8, 1.0/1.0, 1.2/1.2, 1.4/1.4} {
   \draw[black!15] (\m,0.35) -- (\m,-5.45);
-  \node[font=\scriptsize, text=black!60] at (\m,-5.7) {\$\m M};
+  \node[font=\scriptsize, text=black!60] at (\m,-5.7) {\$\t M};
 }
 \foreach \k/\n/\r/\lo/\hi in {
-  0/{Fall in account closures}/{0 to 2 points: \$1.63M--\$6.43M}/1.6262/6.4262,
-  1/{Share of freed time put to use}/{0\% to 100\%: \$2.83M--\$5.22M}/2.8281/5.2243,
-  2/{Loss per wrong credit}/{\$60 to \$300: \$3.71M--\$4.66M}/3.7117/4.6552,
-  3/{Share sent to a supervisor}/{40\% to 5\%: \$3.58M--\$4.10M}/3.5769/4.1011,
-  4/{Out-of-policy rate after redesign}/{1\% to 0\%: \$3.97M--\$4.09M}/3.9651/4.0874,
-  5/{Model cost per request}/{\$0.50 to \$0.01: \$3.970M--\$4.031M}/3.9700/4.0312} {
-  \node[lab] at (-0.12,-\k) {\textbf{\n}\\{\scriptsize\color{black!65}\r}};
-  \fill[coRed!65] (\lo,-\k-0.25) rectangle (4.0262,-\k+0.25);
-  \fill[coGreen!65] (4.0262,-\k-0.25) rectangle (\hi,-\k+0.25);
+  0/{Fall in customers lost}/{0 to 2 points: \$0.25M--\$1.33M}/0.2497/1.3297,
+  1/{Loss per wrong refund}/{\$40 to \$200: \$0.71M--\$0.97M}/0.7097/0.9658,
+  2/{Share resolved with no person}/{33\% to 70\%: \$0.67M--\$0.87M}/0.6697/0.8715,
+  3/{Share of freed time used}/{50\% to 100\%: \$0.72M--\$0.85M}/0.7249/0.8546,
+  4/{Policy errors after redesign}/{0.8\% to 0\%: \$0.75M--\$0.81M}/0.7518/0.8125,
+  5/{Model cost per request}/{\$0.11 to \$0.001: \$0.784M--\$0.790M}/0.7836/0.7903} {
+  \node[lab] at (-0.025,-\k) {\textbf{\n}\\{\scriptsize\color{black!65}\r}};
+  \fill[coRed!65] (\lo,-\k-0.25) rectangle (0.7897,-\k+0.25);
+  \fill[coGreen!65] (0.7897,-\k-0.25) rectangle (\hi,-\k+0.25);
 }
-\draw[dashed, thick, black!70] (4.0262,0.45) -- (4.0262,-5.45);
-\node[font=\scriptsize\bfseries, anchor=south] at (4.0262,0.45) {base case \$4.03M};
+\draw[dashed, thick, black!70] (0.7897,0.45) -- (0.7897,-5.45);
+\node[font=\scriptsize\bfseries, anchor=south] at (0.7897,0.45) {base case \$0.79M};
 \end{tikzpicture}
-\caption{A tornado chart of Lakeshore's value case. Each bar shows how far the net annual value moves when one uncertain input swings across its plausible range while the others stay at their base values. Red is the pessimistic end and green the optimistic end. Two assumed inputs, the fall in closures and the use of freed time, dwarf all the measured ones.}
+\caption{A tornado chart of Cymbal's value case. Each bar shows how far the net annual value moves when one uncertain input swings across its plausible range while the others stay at their base values. Red is the pessimistic end and green the optimistic end. One assumed input, the fall in customers lost, dwarfs all the others.}
 \label{fig:tornado}
 \end{figure}
 
-This kind of chart comes from a \keyterm{tornado analysis}\index{tornado analysis|textbf}, and you can see where the name comes from: with the bars sorted from widest to narrowest, it looks like a funnel cloud. Its message is blunt. The case swings on two assumptions, and the larger is the fall in account closures: at no fall the net value is about \$1.6 million a year; at two points it is about \$6.4 million. The second is the share of freed analyst time that is put to use, which is not a forecast at all but a decision that the head of customer operations has not yet made. Everything that was measured, including a tenfold change in model cost, moves the answer far less.
+This kind of chart comes from a \keyterm{tornado analysis}\index{tornado analysis|textbf}, and you can see where the name comes from: with the bars sorted from widest to narrowest, it looks like a funnel cloud. Its message is blunt. The entire case swings on one assumption, the fall in customers lost: at no fall the net value is about \$250{,}000 a year; at two points it is about \$1.33 million. Everything that was measured, including a tenfold change in model cost, moves the answer far less.
 
 This changes how the case should be presented and how the pilot should be designed:
 \begin{itemize}[itemsep=1pt]
-  \item \emph{Present the floor case.}\index{floor case|textbf} With no fall in closures and none of the freed time put to use, the design still returns about \$428{,}000 a year from fewer credits that the bank does not owe, net of run costs, and pays back its build cost in about seven months. That is the case to lead with, because it rests on measured inputs. The labor benefit depends on the sponsor's decision about the freed time, and the retention benefit is upside to be tested, not promised.
-  \item \emph{Design the pilot to measure the uncertain input.} A change in account closures can only be measured by comparing customers whose requests went through the new system with comparable customers handled the old way, over enough weeks to see a difference. Closures take months to appear, so the pilot also tracks complaints and reopened requests, which move sooner. That requirement goes into the rollout plan (Section~\ref{sec:rollout}).
-  \item \emph{Stop optimizing what does not matter.} Choosing a cheaper model to save a fraction of a cent per request would be wasted effort at Lakeshore. Choosing a model that tells a hold from a duplicate more reliably, and so cuts both wrong credits and wrongly refused refunds, might matter a great deal. The value case tells the engineers where their effort pays.
+  \item \emph{Present the floor case.}\index{floor case|textbf} With no fall in customers lost, and counting only the outsourced half of the freed time, the design still returns about \$185{,}000 a year from fewer refunds that Cymbal does not owe, from software and from the outsourced hours it no longer buys, net of run costs, and pays back its build cost in about ten months. That is the case to lead with, because it rests on measured inputs and on the outsourcing contract. The rest of the labor benefit depends on the sponsor's decision about the in-house agents' freed time, and the retention benefit is upside to be tested, not promised.
+  \item \emph{Design the pilot to measure the uncertain input.} A change in customers lost can only be measured by comparing customers whose requests went through the new system with comparable customers handled the old way, over enough weeks to see a difference. Lost customers take months to show, so the pilot also tracks re-contacts within 72 hours, which move sooner. That requirement goes into the rollout plan (Section~\ref{sec:rollout}).
+  \item \emph{Stop optimizing what does not matter.} Choosing a cheaper model to save a fraction of a cent per request would be wasted effort at Cymbal. Choosing a model that handles messages about several items more reliably, and so resolves more requests without a person and refuses fewer valid returns, might matter a great deal. The value case tells the engineers where their effort pays.
 \end{itemize}
 
 \begin{principle}[Lead with the measured floor]
@@ -123,7 +123,7 @@ Build the value case so that its conservative version rests only on measured inp
 \section{What Does One Transaction Cost?}
 \label{sec:unit-econ}
 
-Annual totals persuade sponsors; \keyterm{unit economics}\index{unit economics|textbf} guide design. The unit is one transaction---one refund request, one ticket, one invoice---and the question is what it costs to process one, by design and by path. Chapter~\ref{ch:blocks} gave a first version for Lakeshore's refund desk (Table~\ref{tab:case-cost}). The full version adds the cost of errors:
+Annual totals persuade sponsors; \keyterm{unit economics}\index{unit economics|textbf} guide design. The unit is one transaction---one return request, one ticket, one invoice---and the question is what it costs to process one, by design and by path. Chapter~\ref{ch:blocks} gave a first version for Cymbal's returns desk (Table~\ref{tab:case-cost}). The full version adds the cost of errors:
 \begin{equation}
   \begin{split}
   C_{\text{unit}} \;=\; & \underbrace{c_{\text{model}} + c_{\text{tools}} + c_{\text{plat}}}_{\text{run cost}}
@@ -143,7 +143,7 @@ The equation and the rest of the chapter use a few money terms that are worth de
 
 Three uses of Equation~\eqref{eq:unit} recur throughout the cases.
 
-\paragraph{Comparing designs.} Each alternative in a trade-off table gets its own unit cost. The reviewed-workflow and straight-through designs for Lakeshore's refunds (Chapter~\ref{ch:toolkit}) differ mainly in $r_j$, the share of requests an analyst reviews, and in $p_k$, the money lost through credits issued automatically when they should not have been. Writing both out turns the vague trade-off ``speed versus control'' into a number per request.
+\paragraph{Comparing designs.} Each alternative in a trade-off table gets its own unit cost. The reviewed-workflow and straight-through designs for Cymbal's returns (Chapter~\ref{ch:toolkit}) differ mainly in $r_j$, the share of requests a person reviews, and in $p_k$, the money lost through refunds issued automatically when they should not have been. Writing both out turns the vague trade-off ``speed versus control'' into a number per request.
 
 \paragraph{Comparing paths.} Within one design, different paths have very different costs. A routed design might resolve 60\% of cases through a cheap path at a few cents and send 40\% to a person at several dollars. The average hides the fact that the design's economics depend almost entirely on the routing share. That share becomes a monitored metric.
 
@@ -151,7 +151,7 @@ Three uses of Equation~\eqref{eq:unit} recur throughout the cases.
 
 \subsection{Where model cost does and does not matter}
 
-At Lakeshore, model cost is negligible because a request takes a few short model calls costing about five cents, while it saves an analyst about sixteen minutes, worth more than \$19 (Table~\ref{tab:case-cost}). That is common when an agent replaces skilled staff time, but not universal. Model cost matters when:
+At Cymbal, model cost is negligible because a request resolved automatically takes a few short model calls costing about a cent, while it saves eight minutes of people's time and \$0.45 of software, worth more than \$5 (Table~\ref{tab:case-cost}). That is common when an agent replaces skilled staff time, but not universal. Model cost matters when:
 \begin{itemize}[itemsep=1pt]
   \item volume is very high and value per transaction is low (consumer support, content moderation, transaction screening);
   \item an agent loops, so the number of model calls per transaction is large and variable (planner--executor designs; Chapter~\ref{ch:case-incident});
@@ -165,7 +165,7 @@ Chapters~\ref{ch:case-support} and~\ref{ch:case-forecast} are cases where model 
 \label{sec:error-cost}
 
 \begin{thinkabout}
-Which is worse for Lakeshore: a supervisor spending ten minutes checking a credit that was fine all along, or a \$400 credit that the bank did not owe slipping through without a supervisor? Guess how many times worse, and then read on.
+Which is worse for Cymbal: a returns specialist spending eight minutes checking a refund that was fine all along, or a \$250 refund that Cymbal did not owe slipping through without a specialist? Guess how many times worse, and then read on.
 \end{thinkabout}
 
 Every AI component makes mistakes, and so do the people and rules around it. The design question is never ``how do we eliminate errors?'' but ``which errors are expensive, and is the design spending its protection in the right place?''
@@ -174,30 +174,30 @@ Every AI component makes mistakes, and so do the people and rules around it. The
 
 For each error type $k$ in the failure walk-through\index{failure walk-through}, estimate $L_k$, the average cost when it happens. The components are usually some mix of:
 \begin{itemize}[itemsep=1pt]
-  \item \textbf{direct loss}: margin given away, a credit that was not owed, a payment to the wrong party;
+  \item \textbf{direct loss}: margin given away, a refund that was not owed, a payment to the wrong party;
   \item \emph{rework}: the staff time to find and fix it;
   \item \emph{customer effect}: a lost order, a complaint, churn;
   \item \emph{exposure}: fines, audit findings, legal cost, typically rare but large.
 \end{itemize}
-At Lakeshore, the internal auditors found that an out-of-policy credit costs on average \$140 in money the bank did not owe. Most are \$35 fees reversed a second time in a year, but a refunded hold costs its full amount, often several hundred dollars, and the money is rarely recovered. A valid refund that is wrongly refused costs less in money but more in trust; the head of customer operations put it at one closed account in twenty such errors, and some become complaints to the bank's regulator.
+At Cymbal, the finance team found that a refund against policy costs on average \$90 in money Cymbal did not owe. Most are small items refunded after the 90-day window, but a second refund for an item already on its way back costs its full price, often several hundred dollars, and the money is rarely recovered. A valid return that is wrongly refused costs less in money but more in trust; the vice president put it at one lost customer in ten such errors, and some customers dispute the charge with their card issuer, which adds a chargeback fee.
 
 \subsection{Asymmetric errors}\index{asymmetric error cost|textbf}
 
-Most decisions can go wrong in two directions, and the two directions rarely cost the same. Consider the supervisor-approval branch in Lakeshore's policy check. A \textbf{false negative}---an exception that should have gone to a supervisor but did not---risks a credit the bank did not owe, about \$400 when it matters, since exceptions are mostly the larger credits. A \textbf{false positive}---a routine credit sent to a supervisor unnecessarily---costs ten supervisor minutes, about \$12, plus some hours of delay for the customer. The first is more than thirty times as expensive as the second, as Figure~\ref{fig:asym} shows.
+Most decisions can go wrong in two directions, and the two directions rarely cost the same. Consider the specialist-approval branch in Cymbal's returns server. A \textbf{false negative}---a refund that should have gone to a returns specialist but did not---risks money Cymbal did not owe, about \$250 when it matters, since these are the larger refunds. A \textbf{false positive}---a routine refund sent to a specialist unnecessarily---costs eight specialist minutes, about \$5, plus some hours of delay for the customer. The first is about fifty times as expensive as the second, as Figure~\ref{fig:asym} shows.
 
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm, lab/.style={font=\footnotesize, anchor=east, align=right, text width=4.8cm}]
-% scale: $400 = 7.5 cm
-\node[lab] at (-0.15,1) {\textbf{False positive}\\{\scriptsize routine credit sent to a supervisor}};
-\fill[coAmber] (0,0.72) rectangle ({12/400*7.5},1.28);
-\node[font=\footnotesize\bfseries, anchor=west, text=coAmber!80!black] at ({12/400*7.5+0.1},1) {about \$12};
-\node[lab] at (-0.15,0) {\textbf{False negative}\\{\scriptsize exception that skipped the supervisor}};
+% scale: $250 = 7.5 cm
+\node[lab] at (-0.15,1) {\textbf{False positive}\\{\scriptsize routine refund sent to a specialist}};
+\fill[coAmber] (0,0.72) rectangle ({5/250*7.5},1.28);
+\node[font=\footnotesize\bfseries, anchor=west, text=coAmber!80!black] at ({5/250*7.5+0.1},1) {about \$5};
+\node[lab] at (-0.15,0) {\textbf{False negative}\\{\scriptsize large refund that skipped the specialist}};
 \fill[coRed!75] (0,-0.28) rectangle (7.5,0.28);
-\node[font=\footnotesize\bfseries, anchor=west, text=coRed] at (7.6,0) {about \$400};
+\node[font=\footnotesize\bfseries, anchor=west, text=coRed] at (7.6,0) {about \$250};
 \draw[black!40] (0,-0.5) -- (0,1.5);
 \end{tikzpicture}
-\caption{The two ways the supervisor-approval branch can go wrong, drawn to scale. When one error costs thirty times the other, the design should be willing to make many cheap errors to avoid one expensive one.}
+\caption{The two ways the specialist-approval branch can go wrong, drawn to scale. When one error costs fifty times the other, the design should be willing to make many cheap errors to avoid one expensive one.}
 \label{fig:asym}
 \end{figure}
 
@@ -206,17 +206,18 @@ When costs are asymmetric, the right threshold is not the one that minimizes the
   E(\tau) \;=\; \Pr(\text{false positive} \mid \tau)\, L_{\text{FP}} \;+\; \Pr(\text{false negative} \mid \tau)\, L_{\text{FN}},
   \label{eq:threshold}
 \end{equation}
-and $\tau$ should be chosen to minimize $E(\tau)$, subject to any capacity limit on the people who handle the positives. With $L_{\text{FN}}$ thirty times $L_{\text{FP}}$, the best threshold sends many more cases to review than an accuracy-maximizing threshold would. Chapter~\ref{ch:case-fraud}, where missed fraud and wrongly blocked customers have very different costs, builds the whole case around Equation~\eqref{eq:threshold}.
+and $\tau$ should be chosen to minimize $E(\tau)$, subject to any capacity limit on the people who handle the positives. With $L_{\text{FN}}$ fifty times $L_{\text{FP}}$, the best threshold sends many more cases to review than an accuracy-maximizing threshold would. Chapter~\ref{ch:case-fraud}, where missed fraud and wrongly blocked customers have very different costs, builds the whole case around Equation~\eqref{eq:threshold}.
 
-Lakeshore's design sidesteps the problem for its most expensive error in a way worth copying: the exception rule is a deterministic test in code, repeated by the server that issues the credit, so there is no score and no threshold to tune. Where a rule can make the decision exactly, asymmetric costs are an argument for using it.
+Cymbal's design sidesteps the problem for its most expensive error in a way worth copying: the exception rule is a deterministic test in code, inside the server that starts the return, so there is no score and no threshold to tune. Where a rule can make the decision exactly, asymmetric costs are an argument for using it.
 
 \subsection{Error budgets}
 
-An \keyterm{error budget}\index{error budget|textbf} is the rate of a given error the business agrees to accept, stated before launch. It converts a vague hope (``the system should be accurate'') into a commitment that can be monitored and that triggers action when exceeded. Lakeshore's budgets for the pilot were:
+An \keyterm{error budget}\index{error budget|textbf} is the rate of a given error the business agrees to accept, stated before launch. It converts a vague hope (``the system should be accurate'') into a commitment that can be monitored and that triggers action when exceeded. Cymbal's budgets for the pilot were:
 \begin{itemize}[itemsep=1pt]
-  \item For credits above \$250 issued without a supervisor's approval, the budget is zero, and any occurrence stops the pilot for review.
-  \item For credits outside the policy, the budget is 0.5\% of credits, against about 5\% today.
-  \item For replies whose amounts disagree with the credit actually issued, the budget is zero reaching a customer, so the amount check must catch every one.
+  \item For refunds above \$150 issued without a returns specialist's approval, the budget is zero, and any occurrence stops the pilot for review.
+  \item For any action on another customer's order, the budget is zero, and any occurrence stops the pilot.
+  \item For refunds against policy, the budget is 0.3\% of refunds, against 2.2\% today.
+  \item For replies whose amounts or dates disagree with what the systems did, the budget is zero reaching a customer, so the amount check must catch every one.
 \end{itemize}
 Budgets are set from the error's cost and the baseline: the new design should beat the old process on expensive errors, not merely match it, and the budget for a catastrophic error is zero with a defined response when it is breached. Error budgets become go/no-go criteria in the rollout plan and alert thresholds in operations (Chapter~\ref{ch:capstone}).
 
@@ -224,12 +225,12 @@ Budgets are set from the error's cost and the baseline: the new design should be
 \section{What Else Could Go Wrong?}
 \label{sec:risk}
 
-Errors are the risks you can count. A \keyterm{risk register}\index{risk register|textbf} also lists the ones you cannot count easily, each with an owner and a response. Table~\ref{tab:risk} shows the top of Lakeshore's.
+Errors are the risks you can count. A \keyterm{risk register}\index{risk register|textbf} also lists the ones you cannot count easily, each with an owner and a response. Table~\ref{tab:risk} shows the top of Cymbal's.
 
 \begingroup
 \small
 \begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.9cm}@{}}
-\caption{Top of Lakeshore's risk register for the refund design.}\label{tab:risk}\\
+\caption{Top of Cymbal's risk register for the returns design.}\label{tab:risk}\\
 \toprule
 \rowcolor{coHead} Risk & Kind & Response in the design or plan & Owner \\
 \midrule
@@ -238,13 +239,13 @@ Errors are the risks you can count. A \keyterm{risk register}\index{risk registe
 \rowcolor{coHead} Risk & Kind & Response in the design or plan & Owner \\
 \midrule
 \endhead
-Credit issued that the bank does not owe & \cotag{coRed}{Financial} & Policy and \$250 limit enforced in code and again by the server; error budget; daily cap on the total credited during the pilot & Chief risk officer \\
-Fraud report handled as a refund & \cotag{coRed}{Regulatory} & Routing in code sends fraud reports and complaints to the specialist team; sampled checks of routing decisions & Compliance \\
-Analysts override the system, or customers keep phoning & \cotag{coPurple}{Adoption} & Pilot with volunteers; analysts handle exceptions; measure the share of eligible requests resolved without a person & Head of customer operations \\
-Customer data sent to a model provider & \cotag{coBlue}{Privacy} & Models run within the bank's cloud tenancy; account and card numbers masked in prompts & Information security \\
-Policy text and configuration drift apart & \cotag{coGray}{Operational} & Policy check reads configuration; retrieval cites version; mismatch alert & Finance \\
+Refund paid that Cymbal does not owe & \cotag{coRed}{Financial} & Policy and \$150 limit enforced in the returns server; error budget; daily cap on the total refunded without a person during the pilot & Controller \\
+Action on another customer's order & \cotag{coBlue}{Privacy} & Identity from the verified sign-in, never from the chat; tests that a second customer cannot see the order & Information security \\
+Customer cannot reach a person & \cotag{coRed}{Regulatory} & ``I want a person'' always routed to an agent; the assistant says that it is automated & Legal \\
+Agents override the system, or customers keep e-mailing & \cotag{coPurple}{Adoption} & Pilot with volunteers; agents handle the requests outside the safe zone; measure the share resolved without a person & Vice president of customer experience \\
+Policy text and server limits drift apart & \cotag{coGray}{Operational} & Retrieval cites the policy version; a test compares the server's limits with the policy & Finance \\
 Model or API version retired & \cotag{coTeal}{Technology} & Model name in configuration; regression evaluation before any model change & Platform team \\
-Retention benefit does not appear & \cotag{coAmber}{Business case} & Lead with floor case; pilot measures closures, complaints and reopened requests & Head of customer operations \\
+Retention benefit does not appear & \cotag{coAmber}{Business case} & Lead with floor case; pilot measures re-contacts and repeat purchases & Vice president of customer experience \\
 \bottomrule
 \end{xltabular}
 \endgroup
@@ -258,7 +259,7 @@ Two risks in the table have nothing to do with models: adoption and the business
 \label{sec:responsible}
 
 \begin{thinkabout}
-Six months after launch, the chief risk officer finds a \$380 credit that went out with no supervisor's approval, although Lakeshore's limit is \$250. What would you need in order to explain to her exactly how that happened, and who should she call first? Write down both answers before you read on.
+Six months after launch, the controller finds a \$260 refund that went out with no returns specialist's approval, although Cymbal's limit is \$150. What would you need in order to explain to her exactly how that happened, and who should she call first? Write down both answers before you read on.
 \end{thinkabout}
 
 Chapter~\ref{ch:foundations} ended its opening story with two questions that every agent that acts must be able to answer. The first is whether we can show what the agent did and why, and the second is whether a named person answers for the result and has the power to change it. Chapter~\ref{ch:toolkit} turned those questions into a chain of responsibility for each action: a boundary, a rule, a test and the evidence that the test was passed. This section looks at the same questions from the sponsor's side of the table. A sponsor who funds an agent that can act is also accepting responsibility for what it does, and the approvers in Table~\ref{tab:stakeholders} will not sign until they see how that responsibility is carried. The risk register you have just built names an owner for every risk. This section makes sure the design gives each of those owners the evidence and the authority they need.
@@ -296,16 +297,16 @@ Auditability and accountability are not everything in responsible AI, but nothin
 
 \subsection{Auditability: a record of the whole chain}
 
-A common first step is to log the prompts sent to the language model and the answers that come back. That record is useful, but it is not enough for an agentic solution, because an outcome is produced by a chain of steps rather than by a single model call. A request at Lakeshore passes through a guardrail, a model call, routing code, an agent that chooses its own lookups, a policy check in code, possibly a supervisor, the credit tool, a second model call, a second guardrail and a write to the CRM. If the chief risk officer's \$380 credit is to be explained, every link in that chain must have left a trace.
+A common first step is to log the prompts sent to the language model and the answers that come back. That record is useful, but it is not enough for an agentic solution, because an outcome is produced by a chain of steps rather than by a single model call. A request at Cymbal passes through a guardrail, a model call, routing code, an agent that chooses its own lookups, the returns server's policy check, possibly a returns specialist, the refund in order management, a second model call, a second guardrail and a write to the CRM. If the controller's \$260 refund is to be explained, every link in that chain must have left a trace.
 
 A complete \keyterm{audit trail}\index{audit trail|textbf} for an agentic solution therefore records six kinds of evidence:
 \begin{itemize}[itemsep=2pt]
   \item the request and the person or system the agent was acting for;
-  \item the documents and records the solution read, with their versions, such as the card entries fetched from the card platform and the policy configuration in force;
+  \item the documents and records the solution read, with their versions, such as the order lines and open returns fetched from the returns server and the policy limits in force;
   \item the model and the instructions in use, each with a version number, because a change to either can change the outcome;
   \item every tool call with its arguments and result, and every permission check with whether it passed;
   \item every decision made by a person, including who made it, when and on what information;
-  \item the final action taken in a company system, such as the credit written to core banking.
+  \item the final action taken in a company system, such as the return and refund written to order management.
 \end{itemize}
 A single \keyterm{trace identifier}\index{trace identifier|textbf} links these pieces, so that one request can be followed from beginning to end without searching six systems by hand. The record must also be protected in two directions. It should be stored so that it cannot be edited quietly after the fact, and personal data should be masked before it is written, so that the audit trail does not become a privacy problem of its own. The trade-off table of Chapter~\ref{ch:toolkit} measured auditability as the share of outcomes with a full record. This list says what ``full'' means.
 
@@ -315,43 +316,43 @@ Chapter~\ref{ch:case-kyc} is the book's reference implementation of the audit tr
 
 \subsection{Accountability: owners, limits and a way back}
 
-Accountability starts with names. Every agent, MCP server, knowledge store and rule in the design table has an \textbf{owner}, and the solution as a whole has one \textbf{solution owner} who answers for its behavior in the same way a manager answers for the work of a team. At Lakeshore the head of customer operations owns the refund solution, deposit operations owns the core banking server, card operations owns the card server, Finance owns the policy configuration, and the chief risk officer owns the \$250 limit. Without these names, the audit trail shows what happened but leaves no one obliged to act on it.
+Accountability starts with names. Every agent, MCP server, knowledge store and rule in the design table has an \textbf{owner}, and the solution as a whole has one \textbf{solution owner} who answers for its behavior in the same way a manager answers for the work of a team. At Cymbal the vice president of customer experience owns the returns solution, the order-management team owns the returns and orders servers, support operations owns the CRM server and the agent, Finance owns the policy and the \$150 limit, and warehouse operations owns the scans that release refunds. Without these names, the audit trail shows what happened but leaves no one obliged to act on it.
 
 Names are not enough on their own, because an owner can only answer for what the design lets them control. Four design choices give owners that control, and you have already met each of them.
 \begin{description}[leftmargin=1em,itemsep=3pt]
   \item[Limited authority.] The principle of \textbf{least sufficient autonomy}\index{least sufficient autonomy} from Chapter~\ref{ch:foundations} decides how much each step may decide, and \textbf{least privilege}\index{least privilege} decides which tools and data each component may reach. Both limits are enforced by code and by the MCP servers themselves, not by instructions in a prompt, because a cleverly written request can talk a model past its instructions but cannot talk a server past its permission checks. Chapter~\ref{ch:case-kyc} writes these limits down as a permission matrix.
-  \item[Approval before impact.] An \textbf{approval gate}\index{approval gate} sends actions that are expensive, irreversible or unusual to a person before they happen. At Lakeshore, a supervisor approves every credit above \$250 or outside the policy, and code, not the model, decides which credits are exceptions.
+  \item[Approval before impact.] An \textbf{approval gate}\index{approval gate} sends actions that are expensive, irreversible or unusual to a person before they happen. At Cymbal, a returns specialist approves every refund above \$150, and code in the returns server, not the model, decides which refunds those are.
   \item[A way to stop.] The pilot's stop rules halt the solution at once when a catastrophic error occurs, and in production every agent and every tool can be switched off in one step by the people who own it.
-  \item[A way back.] Every action the solution can take has a defined reversal, such as a correcting entry for a credit issued in error, together with a message that tells the customer why. Chapter~\ref{ch:capstone} explains why this must be designed in advance: rolling back the code does not roll back what the agent has already done.
+  \item[A way back.] Every action the solution can take has a defined reversal, such as a correcting entry for a refund paid in error, together with a message that tells the customer why; recovering the money itself means asking the customer for it, which is why the design prevents wrong refunds instead of relying on reversal. Chapter~\ref{ch:capstone} explains why this must be designed in advance: rolling back the code does not roll back what the agent has already done.
 \end{description}
 
 Accountability must also reach the people the solution affects, who are often outside the company. They should be told when they are dealing with an AI system, they should receive a reason they can understand for any decision about them, and they should have a clear way to ask a person to review it. This last property is called \keyterm{contestability}\index{contestability|textbf}. It matters most in the cases where the solution decides about customers, such as fraud alerts, identity checks and loan applications.
 
 \subsection{The responsibility check}
 
-Table~\ref{tab:responsibility-check} gathers this section into a checklist. A design is not ready for the sponsor until its team can answer every question in the table, and the third column shows the answers for Lakeshore's refund design. Most of the answers point to something already in the design table, the risk register or the pilot plan. That is the point of the check: it does not add a new layer of paperwork, but confirms that responsibility has been designed into the solution rather than promised next to it.
+Table~\ref{tab:responsibility-check} gathers this section into a checklist. A design is not ready for the sponsor until its team can answer every question in the table, and the third column shows the answers for Cymbal's returns design. Most of the answers point to something already in the design table, the risk register or the pilot plan. That is the point of the check: it does not add a new layer of paperwork, but confirms that responsibility has been designed into the solution rather than promised next to it.
 
 \begingroup
 \small
 \begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}X@{}}
-\caption{The responsibility check for Lakeshore's refund design.}\label{tab:responsibility-check}\\
+\caption{The responsibility check for Cymbal's returns design.}\label{tab:responsibility-check}\\
 \toprule
-\rowcolor{coHead} Check & Question the team must answer & Lakeshore's answer \\
+\rowcolor{coHead} Check & Question the team must answer & Cymbal's answer \\
 \midrule
 \endfirsthead
 \toprule
-\rowcolor{coHead} Check & Question the team must answer & Lakeshore's answer \\
+\rowcolor{coHead} Check & Question the team must answer & Cymbal's answer \\
 \midrule
 \endhead
-\cotag{coBlue}{Audit trail} & Can we reconstruct every step behind any outcome? & One trace identifier links the message, the screened text, the model and prompt versions, every lookup the agent made and its result, policy configuration version~3, any supervisor decision, the credit and its unique key, the amount check and the CRM case. \\
-\cotag{coBlue}{Authority} & What is the least each component needs, and where is that limit enforced? & The reading and drafting steps have no tools. The investigating agent may read through three lookup tools and write through one, \texttt{issue\_credit}, which refuses any credit above \$250 without an approval and any second credit for the same item; the policy rules are enforced in code. \\
-\cotag{coBlue}{Approval} & Which actions must a person approve first? & Every credit above \$250 or outside the policy goes to a supervisor, and every fraud report or complaint goes to the specialist team. \\
-\cotag{coTeal}{Security} & How do we stop content the solution reads from acting as instructions? & A guardrail screens each message before the model reads it, and a second guardrail checks every amount in the reply against the credit issued. \\
-\cotag{coTeal}{Evaluation} & How do we know it works before launch, and how will we notice if it stops working? & Go/no-go criteria and error budgets for the pilot; regression evaluation before any model change; alerts on policy mismatches. \\
-\cotag{coPurple}{Owners} & Who answers for the solution and for each of its parts? & The head of customer operations owns the solution; deposit operations, card operations, customer operations, Finance, the chief risk officer and the platform team each own their part, as in Table~\ref{tab:stakeholders}. \\
-\cotag{coPurple}{Stop and undo} & How do we halt the solution, and how do we reverse a wrong action? & Any credit above \$250 without an approval stops the pilot, and a daily cap limits the total credited. A wrong credit can be reversed by a correcting entry, but the customer may already have spent the money, which is why the design prevents wrong credits instead of relying on reversal. \\
-\cotag{coAmber}{Disclosure} & Do affected people know AI is involved, and can they ask a person to review a decision? & The chat tells customers that an AI assistant is handling the request, every reply cites the policy section that applied, and any customer can ask for an analyst to review the decision. \\
-\cotag{coRed}{Incidents} & Who is alerted when something goes wrong, and what happens next? & An unapproved credit above the limit or a data exposure alerts the chief risk officer or information security, who contain the problem, use the trace to find the cause and report to the owner. \\
+\cotag{coBlue}{Audit trail} & Can we reconstruct every step behind any outcome? & One trace identifier links the message, the screened text, the model and prompt versions, every lookup the agent made and its result, the policy limits in force, any specialist's decision, the return and its idempotency key, the refund, the amount check and the CRM case. \\
+\cotag{coBlue}{Authority} & What is the least each component needs, and where is that limit enforced? & The reading and drafting steps have no tools. The returns agent may read through two lookup tools and act through one, \texttt{start\_return}, which takes no amount, applies the window and the \$150 limit and refuses a second refund for the same item; the customer's identity comes from her sign-in. \\
+\cotag{coBlue}{Approval} & Which actions must a person approve first? & Every refund above \$150 goes to a returns specialist, and every complaint or request for a person goes to a support agent. \\
+\cotag{coTeal}{Security} & How do we stop content the solution reads from acting as instructions? & A guardrail screens each message before the model reads it, and a second guardrail checks every amount and date in the reply against the systems. \\
+\cotag{coTeal}{Evaluation} & How do we know it works before launch, and how will we notice if it stops working? & Go/no-go criteria and error budgets for the pilot; the returns server's tests; regression evaluation before any model change. \\
+\cotag{coPurple}{Owners} & Who answers for the solution and for each of its parts? & The vice president of customer experience owns the solution; the order-management team, support operations, Finance, warehouse operations and the platform team each own their part, as in Table~\ref{tab:stakeholders}. \\
+\cotag{coPurple}{Stop and undo} & How do we halt the solution, and how do we reverse a wrong action? & Any refund above \$150 without an approval, or any action on another customer's order, stops the pilot, and a daily cap limits the total refunded without a person. A wrong refund can be recorded with a correcting entry, but the money is hard to recover, which is why the design prevents wrong refunds instead of relying on reversal. \\
+\cotag{coAmber}{Disclosure} & Do affected people know AI is involved, and can they ask a person to review a decision? & The chat tells customers that an automated assistant is handling the request, every reply cites the policy section that applied, and any customer can ask for a person at any point. \\
+\cotag{coRed}{Incidents} & Who is alerted when something goes wrong, and what happens next? & An unapproved refund above the limit or a data exposure alerts the controller or information security, who contain the problem, use the trace to find the cause and report to the owner. \\
 \bottomrule
 \end{xltabular}
 \endgroup

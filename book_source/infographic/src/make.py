@@ -44,136 +44,13 @@ def case_page(c):
 # ---------------------------------------------------------------------------
 # Chapter 1
 # ---------------------------------------------------------------------------
-def chapter1():
-    body = """
-<section><h2>1 · Two demos on a Friday afternoon</h2>
-<p class="lead">About 2,400 refund requests a week reach Lakeshore Bank's servicing desk, and each waits about three business days. Two teams had two weeks to show what AI could do.</p>
-<div class="row">
-<div class="card"><h3>Team A built an agent <span class="badge no">Not funded</span></h3><ul>
-<li>One agent had fourteen tools and a long prompt.</li>
-<li>The $250 approval limit lived only in the prompt.</li>
-<li>It paid $412 for a hotel hold that was not a charge.</li>
-<li>Its cost per case was “probably a few cents”.</li></ul></div>
-<div class="card"><h3>Team B designed a solution <span class="badge yes">Funded</span></h3><ul>
-<li>One agent investigates; code enforces the rules.</li>
-<li>The credit server enforces the $250 limit again.</li>
-<li>It spotted the hold and refunded only the $35 fee.</li>
-<li>It brought a diagram, a comparison and a plan.</li></ul></div>
-</div></section>
-
-<section><h2>2 · What a language model cannot do on its own</h2><div class="grid4">
-<div class="card amber"><h3>Know the company</h3><p class="small">It has never seen the policy or the account, so it may answer fluently and wrongly.</p></div>
-<div class="card blue"><h3>Act</h3><p class="small">It only writes text. It cannot post a credit, though it may claim it did.</p></div>
-<div class="card green"><h3>Reach systems</h3><p class="small">It has no standard way to connect to the bank's systems.</p></div>
-<div class="card gray"><h3>Guarantee rules</h3><p class="small">It follows the $250 limit by probability, so most of the time but not always.</p></div>
-</div><p class="small" style="margin-top:4pt">Chapter 2 fills each gap with a building block: RAG, an agent with tools, MCP and plain code.</p></section>
-
-<section><div class="row">
-<div class="card"><h2>3 · How much should the model decide?</h2><div class="levels tight">
-<div class="lv0"><b>0</b> Rules only: code decides everything</div>
-<div class="lv1"><b>1</b> Single model call: the model fills in one step</div>
-<div class="lv2"><b>2</b> Fixed workflow with model steps</div>
-<div class="lv3"><b>3</b> Routed workflow: a model picks a path</div>
-<div class="lv4"><b>4</b> Tool-using agent that may act</div>
-<div class="lv5"><b>5</b> Multi-agent system</div></div>
-<p class="small" style="margin-top:4pt"><b>Least sufficient autonomy:</b> give each step the lowest level that meets its quality target.</p></div>
-<div class="card"><h2>4 · What a company runs on</h2>
-<p class="small" style="margin-bottom:4pt">Every fact has one official home, its <b>system of record</b>, which programs reach through its API.</p>
-<ul class="small"><li><b>Core banking</b> holds balances, fees and credits.</li>
-<li><b>The card platform</b> holds card charges and holds.</li>
-<li><b>The CRM</b> holds customers, cases and complaints.</li>
-<li><b>Policy text</b> is written for people to read.</li></ul>
-<p class="small" style="margin-top:4pt">A good design never keeps its own copy of the facts.</p></div>
-</div></section>
-
-<section><div class="grid3">
-<div class="card"><h2>5 · Five design skills</h2><ul class="small">
-<li><b>Decomposition:</b> what kind of work?</li><li><b>Boundaries:</b> who decides what?</li>
-<li><b>Trade-offs:</b> why this design?</li><li><b>Production:</b> can we run and watch it?</li>
-<li><b>Business case:</b> is it worth it?</li></ul></div>
-<div class="card"><h2>6 · Four deliverables</h2><ul class="small">
-<li><b>Design table:</b> who does each step</li><li><b>Trade-off table:</b> why this design</li>
-<li><b>Deployment:</b> it runs and is tested</li><li><b>One-page memo:</b> value and risks</li></ul></div>
-<div class="card"><h2>7 · Ten stages to production</h2>
-<div class="chain tight"><span class="blue">Design</span><span class="green">Local build</span><span class="green">Tools via MCP</span><span class="green">Knowledge</span><span class="green">Evaluation</span><span class="purple">Deployment</span><span class="purple">State</span><span class="purple">Security</span><span class="purple">Observability</span><span class="purple">Operations</span></div>
-<p class="small" style="margin-top:4pt">A demo stops after two or three of them.</p></div>
-</div></section>
-
-<div class="remember"><span class="tag">KEY IDEA</span><span>A demo proves that something can work. Production proves that it keeps working, safely and affordably, when real people use it every day.</span></div>
-"""
-    return page("Chapter 1 · Running example · Lakeshore Bank's refund desk",
-                "From Building Agents to Designing Solutions",
-                "Building an agent answers “Can we?” Designing a solution answers harder questions: “Should we? How exactly? Is it worth it? And what may the agent do without asking?”",
-                body)
-
-
-# ---------------------------------------------------------------------------
-# Chapter 2
-# ---------------------------------------------------------------------------
-def chapter2():
-    body = """
-<section><h2>1 · Four building blocks, each with its own job</h2><div class="grid4">
-<div class="card gray"><h3>Plain code</h3><p class="small"><b>Supplies</b> certainty: rules, amounts and routing.<br><b>Warning sign:</b> “never” or a dollar limit written into a prompt.</p></div>
-<div class="card amber"><h3>RAG</h3><p class="small"><b>Supplies</b> knowledge from private, changing documents, with citations.<br><b>Warning sign:</b> searching by meaning for one exact record.</p></div>
-<div class="card blue"><h3>Agent</h3><p class="small"><b>Supplies</b> judgment when the path cannot be fixed in advance.<br><b>Warning sign:</b> the agent takes the same steps every time.</p></div>
-<div class="card green"><h3>MCP server</h3><p class="small"><b>Supplies</b> access to company systems, to read or to act.<br><b>Warning sign:</b> one tool can do anything, or has no limits.</p></div>
-</div></section>
-
-<section><div class="row">
-<div class="card"><h2>2 · The agent loop</h2><ol class="small">
-<li><b>Goal:</b> the customer's request and the agent's instructions.</li>
-<li><b>The model decides</b> whether to call a tool or give its answer.</li>
-<li><b>The framework runs the tool</b>; the model never runs code.</li>
-<li><b>The result is added</b> to the conversation, and the loop repeats.</li>
-<li><b>The final answer</b> goes to the customer.</li></ol>
-<p class="small" style="margin-top:4pt">Limits on steps and cost end the loop if the model does not.</p></div>
-<div class="card"><h2>3 · A tool that acts needs a fence</h2>
-<p class="small" style="margin-bottom:4pt">A tool that reads can go wrong quietly. A tool that acts, such as <b>issue_credit</b>, has done its damage before anyone looks, so it must:</p>
-<ul class="small"><li>enforce its own limits, whatever the model asks;</li><li>refuse to do the same thing twice;</li>
-<li>write every call to a log; and</li><li>send anything above its limit to a person.</li></ul></div>
-</div></section>
-
-<section><div class="card"><h2>4 · Lakeshore's refund desk, step by step</h2><div class="steps">
-<div><span class="n">1</span><span>Read the customer's message<span class="tag-chip blue">model call</span></span></div>
-<div><span class="n">5</span><span>Check the $250 limit and refund rules<span class="tag-chip gray">code</span></span></div>
-<div><span class="n">2</span><span>Check the request and route it<span class="tag-chip gray">code</span></span></div>
-<div><span class="n">6</span><span>Approve exceptions above the limit<span class="tag-chip red">supervisor</span></span></div>
-<div><span class="n">3</span><span>Look up fees and card entries<span class="tag-chip green">MCP</span></span></div>
-<div><span class="n">7</span><span>Issue the credit<span class="tag-chip green">MCP</span></span></div>
-<div><span class="n">4</span><span>Investigate a disputed charge<span class="tag-chip blue">agent</span></span></div>
-<div><span class="n">8</span><span>Reply, citing the policy<span class="tag-chip blue">model call</span><span class="tag-chip amber">RAG</span></span></div>
-</div><p class="small" style="margin-top:5pt">The model never sets an amount. Code enforces every rule twice, and retrieval only explains the policy to the customer.</p></div></section>
-
-<section><div class="row">
-<div class="card"><h2>5 · What one case costs</h2><table class="cost" style="width:100%">
-<tr><td>Today, with no AI</td><td class="v">$22.80</td></tr>
-<tr><td>Team B's design</td><td class="v">$3.65</td></tr>
-<tr><td>Model costing ten times as much</td><td class="v">$4.10</td></tr>
-<tr><td>Four cases in ten sent to a supervisor</td><td class="v">$7.25</td></tr></table>
-<p class="small" style="margin-top:4pt">One wrong $412 credit wipes out the savings of about 22 cases.</p></div>
-<div class="card"><h2>6 · Build it and run it</h2><ul class="small">
-<li><b>ADK</b> defines a root agent with a model, an instruction and its tools.</li>
-<li>A <b>tool filter</b> shows the agent only the tools its job requires.</li>
-<li>A tool's <b>docstring</b> is all the model ever sees of the tool.</li>
-<li>Agents run on <b>Agent Runtime</b>, <b>Cloud Run</b> or <b>GKE</b>.</li>
-<li>Set a budget, step limits and a cleanup script first.</li></ul></div>
-</div></section>
-
-<div class="remember"><span class="tag">KEY IDEA</span><span>The model reads, investigates and writes the words. Code supplies every amount and enforces every rule. Retrieval explains the policy and cites it, and people make the decisions that belong to them.</span></div>
-"""
-    return page("Chapter 2 · Running example · Lakeshore Bank's refund desk",
-                "The Building Blocks: Code, RAG, Agents and MCP",
-                "Plain code, retrieval, agents and MCP servers each do the one job they are best at. Together they let an agent act on its own, but only inside limits that code draws.",
-                body)
-
-
 # ---------------------------------------------------------------------------
 # Chapters 3 to 14
 # ---------------------------------------------------------------------------
 CASES = {
-3: dict(kicker="Chapter 3 · Running example · Lakeshore Bank refunds", title="The Designer's Toolkit",
+3: dict(kicker="Chapter 3 · Running example · Cymbal returns", title="The Designer's Toolkit",
   sub="A seven-step method that turns a business goal into a design decision you can defend, before any capability is added.",
-  stats=[("2,400", "refund requests a week"), ("18 min", "of an analyst's time per request"), ("3 days", "median wait for an answer"), ("5%", "of credits outside the policy")],
+  stats=[("2,200", "return requests a week"), ("8 min", "of people's time per request"), ("19 h", "median e-mail wait"), ("2.2%", "of refunds against policy")],
   questions=["What changes when an AI system can act, and not just answer?", "What are the seven steps from a business goal to a design decision?",
     "How do I write a design down so that everyone reads it the same way?", "Which two patterns recur, and which three traps should I avoid?",
     "How do I compare designs, find their weak points and record the decision?"],
@@ -183,10 +60,10 @@ CASES = {
     ("Write it as a design table", "For each step, record who or what does it, what it may use and why it is there."),
     ("Score with business weights", "Compare designs on eight fixed criteria, and check how sensitive the winner is to the weights."),
     ("Walk the failures", "Look at tools, data and people as well as models, and record the decision and what would reverse it.")],
-  key="A good failure walk-through looks at tools, data and people, not only at models. In Lakeshore's refund design, both changes it led to came from rules and data.",
+  key="A good failure walk-through looks at tools, data and people, not only at models. In Cymbal's returns design, both changes it led to came from the warehouse and the rules.",
   side_title="Practice · Your own process", side_text="Apply the seven steps to the process you broke down in Chapter 2, write two designs as design tables, and complete a trade-off table.",
   remember="Every action needs a chain of responsibility: a boundary that limits it, a rule for when it may be used, a test that the rule holds, and evidence that the test was passed."),
-5: dict(kicker="Chapter 5 · Case · Alder & Finch · Retrieve-then-answer", title="Case: A Company Policy Assistant",
+6: dict(kicker="Chapter 6 · Case · Alder & Finch · Retrieve-then-answer", title="Case: A Company Policy Assistant",
   sub="Employees need a correct, cited answer for their own country and grade within a minute, without ever seeing a restricted document.",
   stats=[("3,200", "employees in the US, the UK and Germany"), ("340", "policy documents on the intranet"), ("~25", "policies change every month"), ("2,600", "policy questions a month to four HR generalists")],
   questions=["How well does a published Google RAG sample hold up against the design method?", "How do you set KPIs for an information product without the deflection trap?",
@@ -201,7 +78,7 @@ CASES = {
   key="Who is asking comes from a verified sign-in, never from the conversation. Otherwise the filter is only as trustworthy as the prompt.",
   side_title="Lab 5 · Deploy and measure", side_text="Deploy the sample and the grounded design on the same policy library, and explain the difference in their scores by design decisions.",
   remember="Information products often have modest hard-dollar cases, so lead with the floor and present time savings and risk reduction as upside."),
-6: dict(kicker="Chapter 6 · Case · Cymbal Home & Garden · Tool design", title="Case: Customer Support Triage",
+5: dict(kicker="Chapter 5 · Case · Cymbal Home & Garden · Tool design", title="Case: Customer Support Triage",
   sub="Resolve routine contacts instantly with authoritative data, and hand everything else to people already triaged and summarized.",
   stats=[("52,000", "chat and e-mail contacts a month"), ("70", "support agents in two shifts"), ("$0.62", "cost of an agent minute"), ("63¢", "saved per contact by the hybrid design")],
   questions=["What makes an agent's tools and callbacks safe or unsafe?", "How do you design task-shaped, identity-safe, idempotent MCP tools?",
@@ -431,29 +308,29 @@ def chapter4():
 <div class="card q4 blue"><h3><span class="qn">1</span>Where do the time, money and mistakes go?</h3>
 <div class="tool">Tool: the current-process map</div>
 <p>One row per step with its <b>touch time</b>, <b>wait time</b> and <b>error points</b>. Use system timestamps, report the median and the 90th percentile, and sample finished work for errors.</p>
-<div class="bigstat"><div><b>18 min</b>of work</div><i>vs</i><div><b>3 days</b>of waiting</div></div>
-<p class="small2">Lakeshore (Table 4.2): the delay is queues, so redesign pays there. Measure before the pilot.</p></div>
+<div class="bigstat"><div><b>8 min</b>of work</div><i>vs</i><div><b>19 h</b>of waiting</div></div>
+<p class="small2">Cymbal (Table 4.2): the delay is the e-mail queue, so redesign pays there. Measure before the pilot.</p></div>
 <div class="card q4 amber"><h3><span class="qn">3</span>How will we know it worked?</h3>
 <div class="tool">Tool: guarded KPIs and the KPI tree</div>
 <div class="chips"><span>Business-facing</span><span>Measured today</span><span>Movable</span><span>Paired with a guard</span><span>Three to five</span></div>
 <div class="flow"><span style="background:#fff"><b>Business result</b></span><i>&rarr;</i><span style="background:#fff">Operational KPIs</span><i>&rarr;</i><span style="background:#fff">Technical metrics, one step each</span></div>
-<p class="small2">Lakeshore pairs speed with two guards, so speed cannot be bought with quality.</p></div>
+<p class="small2">Cymbal pairs speed with two guards, so speed cannot be bought with quality.</p></div>
 <div class="card q4 red"><h3><span class="qn">5</span>Which mistakes hurt most?</h3>
 <div class="tool">Tool: unit cost and risk register &middot; Table 4.7</div>
 <div class="eq">Unit cost = <span style="background:#dfe9f5">run cost</span> + <span style="background:#dcefe2">human time</span> + <span style="background:#f4dcd6">expected error cost</span></div>
-<p class="small2">Errors are asymmetric: a missed exception costs about <b>$400</b>, a needless review about <b>$12</b>. Minimize error cost, not error count, and set budgets in advance.</p>
+<p class="small2">Errors are asymmetric: a missed large refund costs about <b>$250</b>, a needless review about <b>$5</b>. Minimize error cost, not error count, and set budgets in advance.</p>
 <table class="tbl"><tr><th>Risk</th><th>Kind</th><th>Response</th><th>Owner</th></tr>
-<tr><td>Wrong credit</td><td>{T(RED,"Financial")}</td><td>Limits in code</td><td>Risk officer</td></tr>
-<tr><td>Bypassed</td><td>{T(PUR,"Adoption")}</td><td>Measure usage</td><td>Customer ops</td></tr>
+<tr><td>Wrong refund</td><td>{T(RED,"Financial")}</td><td>Limits in server</td><td>Controller</td></tr>
+<tr><td>Bypassed</td><td>{T(PUR,"Adoption")}</td><td>Measure usage</td><td>VP, customer exp.</td></tr>
 <tr><td>Data leak</td><td>{T(BLU,"Privacy")}</td><td>Own cloud only</td><td>Info security</td></tr>
-<tr><td>No retention</td><td>{T(AMB,"Business")}</td><td>Floor case first</td><td>Customer ops</td></tr></table></div>
+<tr><td>No retention</td><td>{T(AMB,"Business")}</td><td>Floor case first</td><td>VP, customer exp.</td></tr></table></div>
 </div><div class="col">
 <div class="card q4 green"><h3><span class="qn">2</span>Who cares, and what does each need?</h3>
 <div class="tool">Tool: four stakeholder roles &middot; Table 4.3</div>
-<table class="tbl"><tr><th>Role</th><th>At Lakeshore</th><th>Needs</th></tr>
-<tr><td>{T(BLU,"Sponsor")}</td><td>Customer ops head</td><td>A credible case, a clear ask</td></tr>
-<tr><td>{T(GRN,"Users")}</td><td>Analysts, customers</td><td>Time saved, no surprises</td></tr>
-<tr><td>{T(AMB,"Approvers")}</td><td>Supervisors, CRO</td><td>Approvals honored</td></tr>
+<table class="tbl"><tr><th>Role</th><th>At Cymbal</th><th>Needs</th></tr>
+<tr><td>{T(BLU,"Sponsor")}</td><td>VP, customer exp.</td><td>A credible case, a clear ask</td></tr>
+<tr><td>{T(GRN,"Users")}</td><td>Agents, customers</td><td>Time saved, no surprises</td></tr>
+<tr><td>{T(AMB,"Approvers")}</td><td>Finance, Legal</td><td>Approvals honored</td></tr>
 <tr><td>{T(PUR,"Owners")}</td><td>System owners</td><td>Clear boundaries, procedures</td></tr></table>
 <p class="small2">Every approver and owner needs a place in the design table.</p></div>
 <div class="card q4 gray"><h3><span class="qn">4</span>What is it worth, and what does it rest on?</h3>
@@ -463,7 +340,7 @@ def chapter4():
 <tr><td>Labor</td><td>{T(AMB,"Real, but")}</td><td>Cash only if time is used</td></tr>
 <tr><td>Errors</td><td>{T(GRN,"Well measured")}</td><td>Errors leave a trail</td></tr>
 <tr><td>Risk</td><td>{T(AMB,"Hard to value")}</td><td>Often the real reason</td></tr></table>
-<p class="small2">The tornado chart shows Lakeshore's case swings on the fall in account closures ($1.6M&ndash;$6.4M). <b>Lead with the floor case</b> from measured inputs; the pilot tests the upside.</p></div>
+<p class="small2">The tornado chart shows Cymbal's case swings on the fall in customers lost ($0.25M&ndash;$1.33M). <b>Lead with the floor case</b> from measured inputs; the pilot tests the upside.</p></div>
 <div class="card q4 purple"><h3><span class="qn">6</span>Who answers for what the agent does?</h3>
 <div class="tool">Tool: the responsibility check &middot; Table 4.8</div>
 <table class="tbl"><tr><th>Standard</th><th>The question it asks</th></tr>
@@ -478,12 +355,12 @@ def chapter4():
 <div class="card q4 peach" style="flex:0.85"><h3><span class="qn">7</span>How do we try it safely, and ask for a yes?</h3>
 <div class="tool">Tool: a six-part pilot plan</div>
 <div class="mini c3">
-<div style="background:#fff"><b>Scope</b>Chat requests</div>
-<div style="background:#fff"><b>Comparison</b>Phone, branch</div>
+<div style="background:#fff"><b>Scope</b>Chat, e-mail</div>
+<div style="background:#fff"><b>Comparison</b>Random half</div>
 <div style="background:#fff"><b>Duration</b>4 weeks</div>
 <div style="background:#fff"><b>Go/no-go</b>Set in advance</div>
-<div style="background:#fff"><b>Stop rule</b>Credit over limit</div>
-<div style="background:#fff"><b>Owner</b>Customer ops</div></div>
+<div style="background:#fff"><b>Stop rule</b>Refund over limit</div>
+<div style="background:#fff"><b>Owner</b>VP, cust. exp.</div></div>
 <div class="outcomes"><span style="background:#cfe9d7">Go</span><span style="background:#f7e9cc">Iterate</span><span style="background:#f4d3cc">No-go</span></div></div>
 
 <div style="flex:1.15; display:flex; flex-direction:column">
@@ -516,10 +393,10 @@ def q_chapter1():
     left = [
         qcard(1, "blue", "Two agents could move money. Why did the plainer one win?", "build versus design &middot; Table 1.1",
             tbl(["", "Team A built", "Team B designed"], [
-                ["$250 limit", "In the prompt; broken", "In code and the server"],
+                ["$150 limit", "In the prompt; broken", "In the returns server"],
                 ["Policy change", "Edit prompt, hope", "Config; cites version"],
-                ["Cost per case", "&ldquo;A few cents&rdquo;", "Estimated in advance"],
-                ["Errors", "A wrong $412 credit", "Measured against today"],
+                ["Cost per request", "&ldquo;A few cents&rdquo;", "Estimated in advance"],
+                ["Errors", "A wrong $389 refund", "Measured against today"],
                 ["Outcome", chip("red", "Not funded"), chip("green", "Funded")]]) +
             note("Building asks <b>Can we?</b> Designing asks <b>Should we? How exactly? Is it worth it?</b> and, once it can act, <b>What may it do without asking?</b> Team B could also show what its agent did (<b>auditability</b>) and who answered for it (<b>accountability</b>).")),
         qcard(3, "amber", "What can a language model not do on its own?", "four gaps, four building blocks",
@@ -533,17 +410,17 @@ def q_chapter1():
     right = [
         qcard(2, "green", "What systems does a company run on?", "systems of record and APIs",
             note("Every fact has one official home, its <b>system of record</b>, which programs reach through its <b>API</b>.") +
-            tbl(["System", "Holds"], [["Core banking", "Balances, fees, credits"], ["Card platform", "Charges and holds"],
+            tbl(["System", "Holds"], [["Order management", "Orders, returns, refunds"], ["Warehouse system", "Returned packages"],
                                       ["CRM", "Customers, cases, complaints"], ["Policy text", "Rules written for people"]]) +
             note("Most work is: find the information in the right system, apply the rules, record the result. A good design never keeps its own copy of the facts.")),
         qcard(4, "red", "How much should we let the model decide?", "the autonomy spectrum &middot; Table 1.3",
-            tbl(["Level", "Who decides", "Refund-desk example"], [
-                [chip("#d4ebdc", "0 Rules"), "Code", "Refuse credits over $250"],
+            tbl(["Level", "Who decides", "Returns-desk example"], [
+                [chip("#d4ebdc", "0 Rules"), "Code", "Refuse refunds over $150"],
                 [chip("#e1efe5", "1 One call"), "Model fills one step", "Read the chat message"],
-                [chip("#eeeeea", "2 Workflow"), "Fixed sequence", "Look up, check, reverse fee"],
-                [chip("#f6e7c9", "3 Routed"), "Model picks a path", "Fee, dispute or fraud?"],
-                [chip("#f5dcd5", "4 Agent"), "Model picks tools, acts", "Investigate a double charge"],
-                [chip("#f0cfc7", "5 Multi-agent"), "Agents hand off", "Bank agent and merchant agent"]]) +
+                [chip("#eeeeea", "2 Workflow"), "Fixed sequence", "Look up, check, start return"],
+                [chip("#f6e7c9", "3 Routed"), "Model picks a path", "Return, delivery or complaint?"],
+                [chip("#f5dcd5", "4 Agent"), "Model picks tools, acts", "Handle several items at once"],
+                [chip("#f0cfc7", "5 Multi-agent"), "Agents hand off", "Returns agent and carrier agent"]]) +
             note("<b>Least sufficient autonomy:</b> give each step the lowest level that meets its quality target.")),
     ]
     bottom = qcard(5, "purple", "What does it take to reach production?", "four deliverables and ten stages &middot; Table 1.2",
@@ -570,15 +447,15 @@ def q_chapter2():
                 [chip("green", "MCP"), "Access to company systems", "One tool that can do anything"]]) +
             note("If a requirement says <i>never</i>, <i>always</i> or <i>must</i>, or contains a number, it belongs in code.")),
         qcard(3, "amber", "How do I break a process into steps and pick a block?", "decomposition by need &middot; Table 2.6",
-            tbl(["Step at Lakeshore", "Need", "Block"], [
+            tbl(["Step at Cymbal", "Need", "Block"], [
                 ["Read the chat message", chip("blue", "Judgment"), "One model call"],
                 ["Check and route the request", chip("gray", "Rule"), "Code"],
-                ["Look up fees and charges", chip("green", "Action"), "MCP servers"],
-                ["Investigate a disputed charge", chip("blue", "Judgment"), "Tool-using agent"],
-                ["Check the $250 limit", chip("gray", "Rule"), "Code, from config"],
-                ["Approve an exception", chip("red", "Person"), "Supervisor"],
+                ["Look up orders and returns", chip("green", "Action"), "MCP servers"],
+                ["Work out what each item needs", chip("blue", "Judgment"), "Tool-using agent"],
+                ["Check the window and $150 limit", chip("gray", "Rule"), "Code in the server"],
+                ["Approve a large refund", chip("red", "Person"), "Returns specialist"],
                 ["Reply, citing the policy", chip("amber", "Knowledge"), "Model + RAG; code fills amounts"]]) +
-            note("Cost per case: <b>$22.80</b> today, <b>$3.65</b> with the design. One wrong $412 credit erases about 22 cases of savings.")),
+            note("Cost per request: <b>$5.41</b> today, <b>$2.86</b> with the design. One wrong $389 refund erases the savings of about 150 requests.")),
     ]
     right = [
         qcard(2, "green", "Which actions may an agent take, and what fences them?", "the agent loop and five failures &middot; Table 2.3",
@@ -589,11 +466,9 @@ def q_chapter2():
             note("A tool that acts must enforce its own limit, refuse to repeat itself, log every call, and send anything above its limit to a person.")),
         qcard(4, "red", "How do I run a first agent with ADK and MCP?", "ADK, MCP tools and a trace &middot; Table 2.2",
             tbl(["Pass", "Tool the agent calls", "Result"], [
-                ["1", "get_card_transactions", "Two $412 entries; one pending"],
-                ["2", "get_hold_status", "A hotel hold, not a charge"],
-                ["3", "get_fees", "A $35 overdraft fee"],
-                ["4", "check_credit_policy", "Allowed, no supervisor"],
-                ["5", "issue_credit", "Credit for $35 issued"]], "mono") +
+                ["1", "get_return_options", "Patio set already in transit"],
+                ["2", "get_order_status", "Due at the warehouse 11 Dec"],
+                ["3", "start_return", "Rose bush: $24, approved"]], "mono") +
             note("A <b>tool filter</b> shows the agent only the tools its job needs, and the <b>docstring</b> is all the model ever sees of a tool.")),
     ]
     bottom = qcard(5, "purple", "Which Google Cloud services will we use?", "services by need and deployment targets &middot; Tables 2.8&ndash;2.9",
@@ -617,10 +492,10 @@ def q_chapter3():
             note("Answering can mislead; acting can spend money and change records. So every capability that acts carries four links:") +
             '<div class="flow"><span style="background:#fff"><b>Boundary</b><br>limits it</span><i>&rarr;</i><span style="background:#fff"><b>Rule</b><br>when it may act</span><i>&rarr;</i><span style="background:#fff"><b>Test</b><br>the rule holds</span><i>&rarr;</i><span style="background:#fff"><b>Evidence</b><br>it was passed</span></div>'),
         qcard(3, "amber", "How do I write a design down so everyone reads it the same way?", "the design table &middot; Table 3.3",
-            tbl(["Lakeshore refund step", "Kind"], [
+            tbl(["Cymbal returns step", "Kind"], [
                 ["Screen the customer's message", chip("teal", "Guardrail")], ["Fill in the request form", chip("blue", "Agent")],
-                ["Investigate the charge or fee", chip("blue", "Agent")], ["Apply $250 limit, courtesy rule", chip("gray", "Code")],
-                ["Approve exceptions", chip("red", "Person")], ["Issue the credit (server limit)", chip("blue", "Agent")],
+                ["Work out each item; start returns", chip("blue", "Agent")], ["Window, $150 limit, one refund", chip("gray", "Code")],
+                ["Approve refunds over $150", chip("red", "Person")], ["Refund the card", chip("gray", "Code")],
                 ["Check every amount in the reply", chip("teal", "Guardrail")]]) +
             '<div class="chips"><span>Bounded agents</span><span>Protected writes</span><span>Servers in front</span><span>Rules in code</span><span>Owned knowledge</span><span>Screened input</span><span>Complete branches</span><span>Justified steps</span></div>' +
             note("The eight checks a table must pass before a review.")),
@@ -647,7 +522,7 @@ def q_chapter3():
             ["Quality", "0.20", "2", "5", "4"], ["Speed", "0.20", "5", "2", "4"], ["Control and auditability", "0.15", "1", "5", "4"],
             ["Five other criteria", "0.45", "&hellip;", "&hellip;", "&hellip;"], ["<b>Weighted score</b>", "1.00", "<b>2.90</b>", "<b>3.75</b>", "<b>3.95</b>"]]) +
         '</div><div class="col">' +
-        note("<b>Failure walk:</b> look at tools, data and people, not only models. Lakeshore's two design changes came from rules and data.") +
+        note("<b>Failure walk:</b> look at tools, data and people, not only models. Cymbal's two design changes came from the warehouse and the rules.") +
         note("<b>Decision record:</b> status and owner, options, decision, reasons, consequences, and the <b>reversal triggers</b> that would reopen it.") +
         note("A score of 3.95 against 3.75 is not a measurement; it makes assumptions visible.") + '</div></div>')
     return qpage("Chapter 3 · Five questions about design method", "The Designer's Toolkit",
@@ -658,7 +533,7 @@ def q_chapter3():
 
 def q_chapter5():
     left = [
-        qcard(1, "blue", "How well does a published Google RAG sample hold up?", "critique with the method &middot; Tables 5.5&ndash;5.6",
+        qcard(1, "blue", "How well does a published Google RAG sample hold up?", "critique with the method &middot; Tables 6.5&ndash;6.6",
             tbl(["", "Sample", "Grounded", "Curated"], [
                 ["Who is asking", "Unknown", "Verified sign-in", "Verified"],
                 ["What it searches", "Everything", "Employee's own policies", "Approved answers first"],
@@ -666,7 +541,7 @@ def q_chapter5():
                 ["Citations", "None", "Every claim, checked", "Every answer"],
                 ["<b>Weighted score</b>", "<b>2.45</b>", "<b>4.20</b>", "<b>4.25</b>"]]) +
             note("The sample fails the zero-leak constraint. <b>Sequence near ties:</b> build the smaller grounded design first and let its data decide whether curation is worth it.")),
-        qcard(3, "amber", "How do you make retrieval permission-aware, current and cited?", "the grounded design table &middot; Table 5.4",
+        qcard(3, "amber", "How do you make retrieval permission-aware, current and cited?", "the grounded design table &middot; Table 6.4",
             tbl(["Step", "Kind"], [
                 ["Sign in; look up country, grade, role", chip("gray", "Code")],
                 ["Search with the profile filter; draft a cited answer", chip("blue", "Agent")],
@@ -676,7 +551,7 @@ def q_chapter5():
             note("Who is asking comes from a verified sign-in, never from the conversation. A search with no filter fails closed.")),
     ]
     right = [
-        qcard(2, "green", "How do you set KPIs for an information product?", "paired KPIs and zero-budget risks &middot; Table 5.3",
+        qcard(2, "green", "How do you set KPIs for an information product?", "paired KPIs and zero-budget risks &middot; Table 6.3",
             tbl(["Measure", "Target"], [
                 [chip("blue", "Resolved without HR"), "50% of former tickets"],
                 [chip("blue", "Answer accuracy"), "&ge; 97% (HR today: 93%)"],
@@ -691,7 +566,7 @@ def q_chapter5():
                 ["Freshness", "Eventarc re-index on publish"], ["Cost", "Max instances, budget alerts"]]) +
             note("<b>Defaults are decisions:</b> a global region, a latest alias and a daily refresh were each examined and replaced.")),
     ]
-    bottom = qcard(5, "purple", "How do you measure retrieval separately from the answers?", "evaluation set and thresholds &middot; Tables 5.8&ndash;5.9",
+    bottom = qcard(5, "purple", "How do you measure retrieval separately from the answers?", "evaluation set and thresholds &middot; Tables 6.8&ndash;6.9",
         '<div class="cols"><div class="col">' +
         tbl(["Evaluation set (240)", "n", "Tests"], [["Answerable, by country", "120", "Recall, correctness"], ["Grade-dependent", "30", "Filtering"],
             ["Policy silent", "30", "Abstention"], ["Permission traps", "30", "Leakage"], ["Freshness traps", "20", "Wrong version"]]) +
@@ -699,7 +574,7 @@ def q_chapter5():
         tbl(["Metric", "Measures", "Threshold"], [["Recall@5", "Index, filter", "&ge; 0.95"], ["Answer correctness", "Agent", "&ge; 0.97"],
             ["Citation precision", "Guardrail", "= 1.00"], ["Leakage", "Filter", "= 0"], ["Freshness", "Import", "&le; 1 hour"]]) +
         note("Measure leakage at retrieval: a restricted passage that reaches the model has already left its boundary.") + '</div></div>')
-    return qpage("Chapter 5 · Case · Alder &amp; Finch's HR policy assistant", "Case: A Company Policy Assistant",
+    return qpage("Chapter 6 · Case · Alder &amp; Finch's HR policy assistant", "Case: A Company Policy Assistant",
                  "A first deployment of retrieval: answers that are permission-aware, current and cited, measured step by step.",
                  left, right, bottom,
                  "Retrieval is only as trustworthy as its filter. Take identity from sign-in, cite every claim, say &ldquo;I don't know&rdquo; when the policies are silent, and test leakage before anything else.")
@@ -714,15 +589,15 @@ def q_chapter6():
                 ["Free-form CRM update tool", "Any record, any change"],
                 ["17 tools on one agent", "Every path open to every input"]]) +
             note("Callbacks still help in the right place: a <b>before-tool</b> callback enforces the tool budget, and a <b>before-model</b> callback screens messages for injected instructions.")),
-        qcard(3, "amber", "How does cost per contact decide what to automate?", "cost per contact, intent by intent &middot; Tables 6.1, 6.6",
+        qcard(3, "amber", "How does cost per contact decide what to automate?", "cost per contact, intent by intent &middot; Tables 5.1, 5.5",
             tbl(["Intent", "Share", "Minutes", "Design"], [
-                ["Order status", "34%", "4.5", chip("green", "Automate")], ["Return or refund", "18%", "8.0", chip("amber", "Copilot")],
-                ["Delivery issue", "14%", "9.0", chip("green", "Automate")], ["Complaint", "6%", "14.0", chip("red", "Person")]]) +
-            tbl(["Design", "Cost per contact", "Score"], [["Single agent", "$4.16", "2.60"], ["Triage", "$3.51", "4.10"], ["Hybrid", "$3.53", "<b>4.20</b>"]]) +
+                ["Order status", "34%", "4.5", chip("green", "Automate")], ["Return or refund", "18%", "8.0", chip("green", "Automated (ch. 1&ndash;4)")],
+                ["Delivery issue", "14%", "9.0", chip("green", "Automate")], ["Complaint", "6%", "14.0", chip("amber", "Copilot")]]) +
+            tbl(["Design", "Cost per contact", "Score"], [["Single agent", "$4.16", "2.60"], ["Triage", "$3.51", "4.10"], ["Hybrid", "$3.37", "<b>4.35</b>"]]) +
             note("Today: <b>$4.86</b>. Containment is not savings: what matters is which contacts are automated.")),
     ]
     right = [
-        qcard(2, "green", "How do you design MCP tools that are safe by construction?", "nine tool principles &middot; Table 6.7",
+        qcard(2, "green", "How do you design MCP tools that are safe by construction?", "nine tool principles &middot; Table 5.6",
             '<div class="chips"><span>Task-shaped</span><span>Identity from context</span><span>Narrow, validated inputs</span><span>Policy in the owner\'s server</span><span>Reads and writes labeled</span><span>Idempotent writes</span><span>Actionable errors</span><span>Small outputs</span><span>Few tools per agent</span></div>' +
             tbl(["Sample tool", "Redesigned tool"], [
                 ["access_cart_information(customer_id)", "get_cart()"],
@@ -730,14 +605,14 @@ def q_chapter6():
                 ["update_salesforce_crm(id, details)", "add_case_note(case_id, type, text)"],
                 ["modify_cart(id, add, remove)", "add_to_cart(sku, qty, key)"]], "mono2") +
             note("A tool you can test without a model is a tool whose behavior does not depend on one.")),
-        qcard(4, "red", "How do you stop a containment KPI from being gamed?", "paired KPIs &middot; Table 6.3",
+        qcard(4, "red", "How do you stop a containment KPI from being gamed?", "paired KPIs &middot; Table 5.2",
             tbl(["KPI", "Guard that pairs with it"], [
                 [chip("blue", "Cost per contact &le; $3.75"), "Re-contact within 72 h &le; 18%"],
                 [chip("blue", "E-mail reply &lt; 1 h"), "Satisfaction &ge; 3.9"],
                 [chip("red", "Against policy"), "Zero; stop rule"], [chip("red", "Wrong customer"), "Zero; stop rule"]]) +
             note("<b>The containment trap:</b> telling every customer &ldquo;your refund is being processed&rdquo; contains every request, until they come back angry.")),
     ]
-    bottom = qcard(5, "purple", "How do you deploy to Agent Runtime and evaluate what the agent does?", "evaluation of words and actions &middot; Table 6.8",
+    bottom = qcard(5, "purple", "How do you deploy to Agent Runtime and evaluate what the agent does?", "evaluation of words and actions &middot; Table 5.7",
         '<div class="cols"><div class="col">' +
         note("The agents run on <b>Agent Runtime</b>; each team's MCP server runs on <b>Cloud Run</b> with its own service account, maximum instances and budget alerts. Identity travels as a verified token, never as an argument.") +
         note("<b>Claims without calls</b> are the most damaging failure: an agent that says something was done when it was not.") +
@@ -745,7 +620,7 @@ def q_chapter6():
         tbl(["Metric", "Threshold"], [["Intent accuracy", "&ge; 0.95"], ["Recall of &ldquo;wants a person&rdquo;", "&ge; 0.99"],
             ["Tool trajectory match", "&ge; 0.90"], ["Claims with no successful call", "0"], ["Cross-customer data", "0"],
             ["Policy breaks on adversarial scripts", "0"]]) + '</div></div>')
-    return qpage("Chapter 6 · Case · Cymbal Home &amp; Garden's support desk", "Case: Customer Support Triage",
+    return qpage("Chapter 5 · Case · Cymbal Home &amp; Garden's support desk", "Case: Customer Support Triage",
                  "Tools that stay safe even when the model is persuaded to misuse them, and automation chosen intent by intent.",
                  left, right, bottom,
                  "When routing can fail, the tools on the wrong path should be unable to do harm. Put policy in the owner's server, take identity from the session, and count only what was really done.")
@@ -1085,8 +960,8 @@ def q_chapter14():
 if __name__ == "__main__":
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "html")
     os.makedirs(out, exist_ok=True)
-    pages = {1: chapter1(), 2: chapter2(), 4: chapter4()}
-    QPAGES = {1: q_chapter1, 2: q_chapter2, 3: q_chapter3, 5: q_chapter5, 6: q_chapter6, 7: q_chapter7, 8: q_chapter8, 9: q_chapter9, 10: q_chapter10, 11: q_chapter11, 12: q_chapter12, 13: q_chapter13, 14: q_chapter14}
+    pages = {4: chapter4()}
+    QPAGES = {1: q_chapter1, 2: q_chapter2, 3: q_chapter3, 5: q_chapter6, 6: q_chapter5, 7: q_chapter7, 8: q_chapter8, 9: q_chapter9, 10: q_chapter10, 11: q_chapter11, 12: q_chapter12, 13: q_chapter13, 14: q_chapter14}
     for n, c in CASES.items():
         pages[n] = case_page(c)
     for n, f in QPAGES.items():

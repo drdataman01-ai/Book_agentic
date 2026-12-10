@@ -17,7 +17,7 @@ Each case goes deep on one stage, its \textbf{technical focus}, and briefly appl
 
 \begin{quickcheck}
 Look at Figure~\ref{fig:lifecycle}. Which stages had Team A reached on the Friday afternoon, and which stage did they skip?
-\answer{Team A had reached the local build (stage~2) and had connected tools (stage~3), although not through MCP servers owned by the teams behind each system. They skipped stage~1, design, which is where the chief risk officer's questions would have been answered. Everything from evaluation onward was still ahead of them, which is why nobody knew how often the agent was wrong.}
+\answer{Team A had reached the local build (stage~2) and had connected tools (stage~3), although not through MCP servers owned by the teams behind each system. They skipped stage~1, design, which is where the controller's questions would have been answered. Everything from evaluation onward was still ahead of them, which is why nobody knew how often the agent was wrong.}
 \end{quickcheck}
 
 \begin{figure}[htbp]
@@ -59,9 +59,9 @@ Look at Figure~\ref{fig:lifecycle}. Which stages had Team A reached on the Frida
 
 \paragraph{Do I need to be a programmer?} The \textbf{design track}---the business brief, design tables, trade-offs and business case---needs no programming. The \textbf{build track} adds the ADK implementation and Google Cloud deployment. MBA and executive-education readers can follow the design track alone and treat the build sections as demonstrations. Computer science, data science and information systems readers should do both.
 
-\paragraph{How is each case organized?} Chapters~\ref{ch:case-policy} to~\ref{ch:case-loan} share the same nine sections: business brief and current process; stakeholders, KPIs and value hypothesis\index{value hypothesis}; alternative designs; trade-offs; build; deploy; evaluate; business case and rollout; and a changed-requirement exercise. Once you have worked through one case you will know where to find everything in the next.
+\paragraph{How is each case organized?} Chapters~\ref{ch:case-support} to~\ref{ch:case-loan} share the same nine sections: business brief and current process; stakeholders, KPIs and value hypothesis\index{value hypothesis}; alternative designs; trade-offs; build; deploy; evaluate; business case and rollout; and a changed-requirement exercise. Once you have worked through one case you will know where to find everything in the next.
 
-\paragraph{How do the cases get harder?} Part~II holds all ten cases. In the first four (Chapters~\ref{ch:case-policy}--\ref{ch:case-incident}) each case starts from a published Google ADK sample, pinned to a fixed version. Your first alternative design is the sample as it stands, and your job is to critique it and redesign it for a specific business. In the next five (Chapters~\ref{ch:case-fraud}--\ref{ch:case-loan}) you design from a blank page. The tenth (Chapter~\ref{ch:capstone}) is an order desk that joins several designs across departments.
+\paragraph{How do the cases get harder?} Part~II holds all ten cases. In the first four (Chapters~\ref{ch:case-support}--\ref{ch:case-incident}) each case starts from a published Google ADK sample, pinned to a fixed version. Your first alternative design is the sample as it stands, and your job is to critique it and redesign it for a specific business. In the next five (Chapters~\ref{ch:case-fraud}--\ref{ch:case-loan}) you design from a blank page. The tenth (Chapter~\ref{ch:capstone}) is an order desk that joins several designs across departments.
 
 \begin{youmightask}{Do I have to read the chapters in order?}
 Read Chapters~\ref{ch:foundations} to~\ref{ch:business} first and in order, because they are the foundations that every case relies on. After that, the first nine cases share one template, so you can choose among them to suit your interests or your course. We do recommend working through at least one of the first four cases, which start from a Google sample, before any of Chapters~\ref{ch:case-fraud} to~\ref{ch:case-loan}, because critiquing a working design is the best preparation for designing one from a blank page.
@@ -113,11 +113,11 @@ Read Chapters~\ref{ch:foundations} to~\ref{ch:business} first and in order, beca
 \rowcolor{coHead} Word & What it means \\
 \midrule
 \endhead
-Sponsor\index{sponsor} & The executive who owns the business problem, pays for the solution and decides whether it goes ahead. At Lakeshore, the head of customer operations is the sponsor. \\
+Sponsor\index{sponsor} & The executive who owns the business problem, pays for the solution and decides whether it goes ahead. At Cymbal, the vice president of customer experience is the sponsor. \\
 Stakeholder\index{stakeholder} & Anyone affected by the solution or able to block it, such as the people who do the work today, their managers, finance, risk, security and the customers. \\
-KPI\index{key performance indicator (KPI)} & A \emph{key performance indicator} is a number the business already watches to judge whether things are getting better, such as the days a customer waits for a refund. \\
+KPI\index{key performance indicator (KPI)} & A \emph{key performance indicator} is a number the business already watches to judge whether things are getting better, such as the hours a customer waits for an answer about a refund. \\
 Margin\index{margin} & The difference between what a product sells for and what it costs, usually given as a percentage of the price. A large discount can push the margin too low. \\
-Unit economics\index{unit economics} & The cost and benefit of handling one unit of work, such as one refund request, one invoice or one customer contact. \\
+Unit economics\index{unit economics} & The cost and benefit of handling one unit of work, such as one return request, one invoice or one customer contact. \\
 Cost of an error\index{cost of an error} & What a mistake costs the business. Different mistakes usually cost very different amounts, and good designs take this into account. \\
 False positive and false negative\index{false positive}\index{false negative} & The two directions a yes-or-no decision can go wrong. A \emph{false positive} raises an alarm that was not needed; a \emph{false negative} misses something that should have been caught. \\
 Latency\index{latency} & How long the system takes to respond. \\
@@ -140,7 +140,7 @@ The chapter opened with five questions. Here are their answers in brief.
 
 \begin{description}[style=nextline, leftmargin=0pt, itemsep=6pt]
   \item[Two agents could both move money. Why did the smaller, plainer one win funding?] Because Team B had designed a solution and fenced its agent's actions with code, while Team A had built an agent. Team B could also show what its agent did and why, and it could say who answered for the result; these two properties, auditability and accountability, are the core of responsible AI. Building has become cheap, but designing has not, and closing this \textbf{design gap} takes five skills: decomposition, boundaries, trade-offs, production and business justification. Every case produces a design table, a trade-off table, a working deployment and a one-page memo.
-  \item[What systems does a company run on, and how do programs talk to one another?] Facts live in systems of record such as core banking, the ERP and the CRM, and programs reach them by sending requests to their APIs. Some requests only read; others change a record.
+  \item[What systems does a company run on, and how do programs talk to one another?] Facts live in systems of record such as order management, the ERP and the CRM, and programs reach them by sending requests to their APIs. Some requests only read; others change a record.
   \item[What can a language model do on its own, and what can it not do without help?] It can read, summarize, follow instructions and write. On its own it does not know the company, cannot act, has no standard way to reach company systems and cannot guarantee rules or arithmetic. RAG, agents with tools, MCP and plain code fill these four gaps, and Chapter~\ref{ch:blocks} explains each of them.
   \item[How much should we let the model decide?] Autonomy is a spectrum that runs from rules only to multi-agent systems. Choose the least autonomy that meets each step's quality target, and make the higher level earn its place, above all when a step can change a system of record.
   \item[What does it take to reach production, and how is this book organized?] A demo stops after two or three of the ten stages of the production lifecycle, while a production system needs all ten. Each case goes deep on one stage and applies the others briefly. Read Chapters~\ref{ch:foundations} to~\ref{ch:business} first; after that, every case follows the same nine-section template, with a design track that needs no programming and a build track that adds code and deployment.
@@ -150,7 +150,7 @@ The chapter opened with five questions. Here are their answers in brief.
 \addcontentsline{toc}{section}{Review Questions}
 
 \begin{enumerate}[itemsep=2pt]
-  \item In your own words, what is the difference between building an agent and designing a solution? Both teams' agents could issue credits on their own. Why did Team B's design win funding?
+  \item In your own words, what is the difference between building an agent and designing a solution? Both teams' agents could refund customers on their own. Why did Team B's design win funding?
   \item Define an agent as this book uses the term. Is a pipeline that always retrieves five documents and then asks a model to summarize them an agent? Explain.
   \item State the principle of least sufficient autonomy. Give one situation where moving a step from a fixed workflow to a tool-using agent is justified, and say what evidence you would want first.
   \item Name three stages of the production lifecycle that a demo usually skips, and say what can go wrong in production without each of them.
@@ -161,7 +161,7 @@ The chapter opened with five questions. Here are their answers in brief.
 
 \begin{enumerate}[itemsep=2pt]
   \item \textbf{Critique Team A.} Draw Team A's design as a sketch in the style of Figure~\ref{fig:refund-sketch}. List three failure points that Team B's design removes, and one way in which Team A's design is genuinely better.
-  \item \textbf{Find the design gap.} Choose an AI demo you have seen, at work or online, in which software takes an action on its own. Write the three questions that Lakeshore's chief risk officer would ask about it, and say which of them the demo answers and which it leaves open.
+  \item \textbf{Find the design gap.} Choose an AI demo you have seen, at work or online, in which software takes an action on its own. Write the three questions that Cymbal's controller would ask about it, and say which of them the demo answers and which it leaves open.
 \end{enumerate}
 
 % ----------------------------------------------------------------------

@@ -17,16 +17,16 @@
 \newlabel{fig:rag-pipeline}{{2.1}{24}{How retrieval-augmented generation works. Documents are split, turned into embeddings and indexed ahead of time. When a question arrives, the closest passages that the user is allowed to read are placed in the prompt, and the model answers from them and cites them}{figure.2.1}{}}
 \@writefile{toc}{\contentsline {paragraph}{What is an embedding?}{24}{section*.33}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{What does the model actually see?}{24}{section*.34}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {2.2}{\ignorespaces Embeddings place texts with similar meanings near one another. The question lands beside the policy sentences about fee reversals, although it shares few words with them, so a search for the nearest points finds the right passage. Real embeddings have hundreds of dimensions; two are shown for illustration.}}{25}{figure.2.2}\protected@file@percent }
-\newlabel{fig:embedding}{{2.2}{25}{Embeddings place texts with similar meanings near one another. The question lands beside the policy sentences about fee reversals, although it shares few words with them, so a search for the nearest points finds the right passage. Real embeddings have hundreds of dimensions; two are shown for illustration}{figure.2.2}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {2.3}{\ignorespaces The prompt the model receives in Lakeshore's RAG component. The two passages were found by semantic search. The model's job is reduced to reading them and answering with a citation: \emph  {A courtesy reversal is limited to one per account in any twelve months [Fee Policy, \S  3.1, v2026-Q3].} Whether \emph  {this} customer has already had one is a fact about her account, which must come from a tool, not from the documents.}}{25}{figure.2.3}\protected@file@percent }
-\newlabel{fig:rag-prompt}{{2.3}{25}{The prompt the model receives in Lakeshore's RAG component. The two passages were found by semantic search. The model's job is reduced to reading them and answering with a citation: \emph {A courtesy reversal is limited to one per account in any twelve months [Fee Policy, \S 3.1, v2026-Q3].} Whether \emph {this} customer has already had one is a fact about her account, which must come from a tool, not from the documents}{figure.2.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2.2}{\ignorespaces Embeddings place texts with similar meanings near one another. The question lands beside the policy sentences about returns, although it shares few words with them, so a search for the nearest points finds the right passage. Real embeddings have hundreds of dimensions; two are shown for illustration.}}{25}{figure.2.2}\protected@file@percent }
+\newlabel{fig:embedding}{{2.2}{25}{Embeddings place texts with similar meanings near one another. The question lands beside the policy sentences about returns, although it shares few words with them, so a search for the nearest points finds the right passage. Real embeddings have hundreds of dimensions; two are shown for illustration}{figure.2.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2.3}{\ignorespaces The prompt the model receives in Cymbal's RAG component. The two passages were found by semantic search. The model's job is reduced to reading them and answering with a citation: \emph  {Items may be returned within 90 days of delivery [Return Policy, \S  2.1, v2026-Q3].} Whether \emph  {this} trimmer was delivered within the last 90 days is a fact about her order, which must come from a tool, not from the documents.}}{25}{figure.2.3}\protected@file@percent }
+\newlabel{fig:rag-prompt}{{2.3}{25}{The prompt the model receives in Cymbal's RAG component. The two passages were found by semantic search. The model's job is reduced to reading them and answering with a citation: \emph {Items may be returned within 90 days of delivery [Return Policy, \S 2.1, v2026-Q3].} Whether \emph {this} trimmer was delivered within the last 90 days is a fact about her order, which must come from a tool, not from the documents}{figure.2.3}{}}
 \gdef \LT@vi {\LT@entry 
     {1}{153.95424pt}\LT@entry 
     {1}{315.80078pt}}
 \@writefile{toc}{\contentsline {paragraph}{When is RAG the right block?}{26}{section*.35}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {2.1}{A checklist for designing a RAG component, with Lakeshore's answers.}}{26}{table.2.1}\protected@file@percent }
-\newlabel{tab:rag-checklist}{{2.1}{26}{A checklist for designing a RAG component, with Lakeshore's answers}{table.2.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2.1}{A checklist for designing a RAG component, with Cymbal's answers.}}{26}{table.2.1}\protected@file@percent }
+\newlabel{tab:rag-checklist}{{2.1}{26}{A checklist for designing a RAG component, with Cymbal's answers}{table.2.1}{}}
 \citation{yao2023react}
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.1.3}The agent: how can a model ask for actions?}{27}{subsection.2.1.3}\protected@file@percent }
 \newlabel{sec:block-agent}{{2.1.3}{27}{The agent: how can a model ask for actions?}{subsection.2.1.3}{}}
@@ -40,8 +40,8 @@
     {3}{161.95413pt}}
 \@writefile{lof}{\contentsline {figure}{\numberline {2.4}{\ignorespaces The agent loop. The numbered circles refer to the numbered parts of Table~\ref {tab:agent-trace}, which follows one request around the loop. The loop starts with the goal (1), and the model decides the next step (2). If the model requests a tool, the framework runs it (3) and adds the result to the conversation (4), and the model decides again. When the model decides it is done, it gives the final answer (5). Step and cost limits end the loop if the model does not.}}{28}{figure.2.4}\protected@file@percent }
 \newlabel{fig:agent-loop}{{2.4}{28}{The agent loop. The numbered circles refer to the numbered parts of Table~\ref {tab:agent-trace}, which follows one request around the loop. The loop starts with the goal (1), and the model decides the next step (2). If the model requests a tool, the framework runs it (3) and adds the result to the conversation (4), and the model decides again. When the model decides it is done, it gives the final answer (5). Step and cost limits end the loop if the model does not}{figure.2.4}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {2.2}{A trace of Lakeshore's agent at work. Each row is one pass around the agent loop, and the numbered columns match the steps in Figure~\ref {fig:agent-loop}: the model decides (2), the framework runs the tool (3), and the result is added to the conversation (4). The fifth pass is a real action.}}{28}{table.2.2}\protected@file@percent }
-\newlabel{tab:agent-trace}{{2.2}{28}{A trace of Lakeshore's agent at work. Each row is one pass around the agent loop, and the numbered columns match the steps in Figure~\ref {fig:agent-loop}: the model decides (2), the framework runs the tool (3), and the result is added to the conversation (4). The fifth pass is a real action}{table.2.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2.2}{A trace of Cymbal's returns agent at work. Each row is one pass around the agent loop, and the numbered columns match the steps in Figure~\ref {fig:agent-loop}: the model decides (2), the framework runs the tool (3), and the result is added to the conversation (4). The third pass is a real action.}}{28}{table.2.2}\protected@file@percent }
+\newlabel{tab:agent-trace}{{2.2}{28}{A trace of Cymbal's returns agent at work. Each row is one pass around the agent loop, and the numbered columns match the steps in Figure~\ref {fig:agent-loop}: the model decides (2), the framework runs the tool (3), and the result is added to the conversation (4). The third pass is a real action}{table.2.2}{}}
 \gdef \LT@viii {\LT@entry 
     {1}{82.82234pt}\LT@entry 
     {1}{196.46634pt}\LT@entry 
@@ -60,7 +60,6 @@
 \newlabel{fig:mcp-nm}{{2.5}{31}{The problem MCP solves. Without a standard, every AI application needs its own connection to every company system. With MCP, each system is wrapped once by a server, each application contains a client, and any client can use any server}{figure.2.5}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {2.6}{\ignorespaces The parts of an MCP connection. The host is the application in which the model runs. It contains one client per server. Each server wraps one company system, is owned by the team that owns that system, and is the only way the model can reach it.}}{31}{figure.2.6}\protected@file@percent }
 \newlabel{fig:mcp-arch}{{2.6}{31}{The parts of an MCP connection. The host is the application in which the model runs. It contains one client per server. Each server wraps one company system, is owned by the team that owns that system, and is the only way the model can reach it}{figure.2.6}{}}
-\@writefile{toc}{\contentsline {paragraph}{Why is MCP better than hand-built connections?}{31}{section*.44}\protected@file@percent }
 \citation{greshake2023injection}
 \gdef \LT@ix {\LT@entry 
     {1}{60.06006pt}\LT@entry 
@@ -68,6 +67,7 @@
     {1}{97.35826pt}\LT@entry 
     {1}{153.16835pt}}
 \citation{mcp2026spec}
+\@writefile{toc}{\contentsline {paragraph}{Why is MCP better than hand-built connections?}{32}{section*.44}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Is an MCP server an agent?}{32}{section*.45}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{What can an MCP server offer?}{32}{section*.46}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {2.4}{The three kinds of capability an MCP server can offer.}}{32}{table.2.4}\protected@file@percent }
@@ -82,47 +82,47 @@
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.1.5}Which block should I choose?}{33}{subsection.2.1.5}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {2.5}{The four building blocks of an agentic solution.}}{33}{table.2.5}\protected@file@percent }
 \newlabel{tab:blocks}{{2.5}{33}{The four building blocks of an agentic solution}{table.2.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1.6}How do the blocks work together?}{34}{subsection.2.1.6}\protected@file@percent }
+\newlabel{sec:blocks-together}{{2.1.6}{34}{How do the blocks work together?}{subsection.2.1.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {2.2}How Do We Break a Process into Steps?}{34}{section.2.2}\protected@file@percent }
+\newlabel{sec:decompose}{{2.2}{34}{How Do We Break a Process into Steps?}{section.2.2}{}}
 \gdef \LT@xi {\LT@entry 
     {1}{14.333pt}\LT@entry 
     {1}{191.99031pt}\LT@entry 
     {1}{77.44142pt}\LT@entry 
     {1}{185.99031pt}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.1.6}How do the blocks work together?}{34}{subsection.2.1.6}\protected@file@percent }
-\newlabel{sec:blocks-together}{{2.1.6}{34}{How do the blocks work together?}{subsection.2.1.6}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {2.2}How Do We Break a Process into Steps?}{34}{section.2.2}\protected@file@percent }
-\newlabel{sec:decompose}{{2.2}{34}{How Do We Break a Process into Steps?}{section.2.2}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {2.6}{Decomposing Lakeshore's refund process. The ``needs'' column drives the choice of block.}}{34}{table.2.6}\protected@file@percent }
-\newlabel{tab:refund-decomp}{{2.6}{34}{Decomposing Lakeshore's refund process. The ``needs'' column drives the choice of block}{table.2.6}{}}
-\gdef \LT@xii {\LT@entry 
-    {1}{217.20485pt}\LT@entry 
-    {1}{60.36958pt}\LT@entry 
-    {1}{66.06006pt}\LT@entry 
-    {1}{71.75095pt}\LT@entry 
-    {1}{54.36958pt}}
+\@writefile{lot}{\contentsline {table}{\numberline {2.6}{Decomposing Cymbal's returns process. The ``needs'' column drives the choice of block.}}{35}{table.2.6}\protected@file@percent }
+\newlabel{tab:refund-decomp}{{2.6}{35}{Decomposing Cymbal's returns process. The ``needs'' column drives the choice of block}{table.2.6}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.2.1}What questions are still open?}{36}{subsection.2.2.1}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {2.7}{The cost of resolving one refund request, with an analyst's minute at \$1.20. Supervisor minutes are averaged over all cases.}}{36}{table.2.7}\protected@file@percent }
-\newlabel{tab:case-cost}{{2.7}{36}{The cost of resolving one refund request, with an analyst's minute at \$1.20. Supervisor minutes are averaged over all cases}{table.2.7}{}}
+\gdef \LT@xii {\LT@entry 
+    {1}{228.58575pt}\LT@entry 
+    {1}{57.52458pt}\LT@entry 
+    {1}{63.21504pt}\LT@entry 
+    {1}{66.06006pt}\LT@entry 
+    {1}{54.36958pt}}
 \citation{adkdocs}
+\@writefile{lot}{\contentsline {table}{\numberline {2.7}{The cost of resolving one return request, with a person's minute at \$0.62 and \$0.45 of software for every request a person handles. People's minutes are averaged over all requests.}}{37}{table.2.7}\protected@file@percent }
+\newlabel{tab:case-cost}{{2.7}{37}{The cost of resolving one return request, with a person's minute at \$0.62 and \$0.45 of software for every request a person handles. People's minutes are averaged over all requests}{table.2.7}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {2.3}How Do We Build an Agent with ADK?}{37}{section.2.3}\protected@file@percent }
 \newlabel{sec:adk}{{2.3}{37}{How Do We Build an Agent with ADK?}{section.2.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.3.1}What does an ADK project look like?}{37}{subsection.2.3.1}\protected@file@percent }
-\newlabel{lst:layout}{{2.1}{37}{Layout of the refund agent project}{lstlisting.2.1}{}}
-\@writefile{lol}{\contentsline {lstlisting}{\numberline {2.1}Layout of the refund agent project.}{37}{lstlisting.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3.1}What does an ADK project look like?}{38}{subsection.2.3.1}\protected@file@percent }
+\newlabel{lst:layout}{{2.1}{38}{Layout of the returns agent project}{lstlisting.2.1}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {2.1}Layout of the returns agent project.}{38}{lstlisting.2.1}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.3.2}How do we give an agent a tool?}{38}{subsection.2.3.2}\protected@file@percent }
-\newlabel{lst:agent}{{2.2}{38}{A minimal ADK agent with one function tool (\texttt {refund\_desk/agent.py}, first version)}{lstlisting.2.2}{}}
-\@writefile{lol}{\contentsline {lstlisting}{\numberline {2.2}A minimal ADK agent with one function tool (\texttt  {refund\_desk/agent.py}, first version).}{38}{lstlisting.2.2}\protected@file@percent }
+\newlabel{lst:agent}{{2.2}{38}{A minimal ADK agent with one function tool (\texttt {returns\_desk/agent.py}, first version)}{lstlisting.2.2}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {2.2}A minimal ADK agent with one function tool (\texttt  {returns\_desk/agent.py}, first version).}{38}{lstlisting.2.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{What makes a good docstring?}{39}{section*.49}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.3.3}How does the agent connect to an MCP server that can act?}{39}{subsection.2.3.3}\protected@file@percent }
-\newlabel{lst:server}{{2.3}{39}{A small MCP server with one tool that reads and one that acts (\texttt {core\_banking\_server/server.py})}{lstlisting.2.3}{}}
-\@writefile{lol}{\contentsline {lstlisting}{\numberline {2.3}A small MCP server with one tool that reads and one that acts (\texttt  {core\_banking\_server/server.py}).}{39}{lstlisting.2.3}\protected@file@percent }
-\newlabel{lst:mcpagent}{{2.4}{41}{The agent using tools from the MCP server over stdio. \texttt {Agent}, \texttt {MODEL} and \texttt {check\_credit\_policy} are as in Listing~\ref {lst:agent}; \texttt {INSTRUCTION} holds the instruction text}{lstlisting.2.4}{}}
-\@writefile{lol}{\contentsline {lstlisting}{\numberline {2.4}The agent using tools from the MCP server over stdio. \texttt  {Agent}, \texttt  {MODEL} and \texttt  {check\_credit\_policy} are as in Listing~\ref {lst:agent}; \texttt  {INSTRUCTION} holds the instruction text.}{41}{lstlisting.2.4}\protected@file@percent }
+\newlabel{lst:server}{{2.3}{40}{The tool that acts, from Cymbal's returns MCP server (\texttt {ch05/code/returns\_server.py}; the whole server is Listing~\ref {lst:returns-server} in Chapter~\ref {ch:case-support})}{lstlisting.2.3}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {2.3}The tool that acts, from Cymbal's returns MCP server (\texttt  {ch05/code/returns\_server.py}; the whole server is Listing~\ref {lst:returns-server} in Chapter~\ref {ch:case-support}).}{40}{lstlisting.2.3}\protected@file@percent }
+\newlabel{lst:mcpagent}{{2.4}{41}{The agent using tools from the returns MCP server over stdio. \texttt {Agent} and \texttt {MODEL} are as in Listing~\ref {lst:agent}; \texttt {INSTRUCTION} holds the instruction text}{lstlisting.2.4}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {2.4}The agent using tools from the returns MCP server over stdio. \texttt  {Agent} and \texttt  {MODEL} are as in Listing~\ref {lst:agent}; \texttt  {INSTRUCTION} holds the instruction text.}{41}{lstlisting.2.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3.4}What else does ADK offer?}{41}{subsection.2.3.4}\protected@file@percent }
 \citation{gcpnames2026}
 \gdef \LT@xiii {\LT@entry 
     {1}{79.97733pt}\LT@entry 
     {1}{321.18173pt}\LT@entry 
     {1}{68.59596pt}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.3.4}What else does ADK offer?}{42}{subsection.2.3.4}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {2.4}Where Will Our Agents Run?}{42}{section.2.4}\protected@file@percent }
 \newlabel{sec:gcp}{{2.4}{42}{Where Will Our Agents Run?}{section.2.4}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {2.8}{Google Cloud services used in this book, by need.}}{42}{table.2.8}\protected@file@percent }
@@ -134,19 +134,19 @@
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.4.1}Where can an agent run?}{43}{subsection.2.4.1}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {2.9}{Choosing a deployment target. Chapter~\ref {ch:case-loan} returns to this choice with full cost figures.}}{43}{table.2.9}\protected@file@percent }
 \newlabel{tab:targets}{{2.9}{43}{Choosing a deployment target. Chapter~\ref {ch:case-loan} returns to this choice with full cost figures}{table.2.9}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.4.2}How do we keep the cloud bill under control?}{44}{subsection.2.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.4.2}How do we keep the cloud bill under control?}{43}{subsection.2.4.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{Chapter Summary}{44}{section*.50}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{Review Questions}{44}{section*.51}\protected@file@percent }
 \citation{yao2023react}
-\@writefile{toc}{\contentsline {section}{Review Questions}{45}{section*.51}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{Exercises}{45}{section*.52}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Design track}{45}{section*.53}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Build track}{45}{section*.54}\protected@file@percent }
 \citation{lewis2020rag}
 \citation{mcp2026spec}
 \citation{adkdocs}
-\@writefile{toc}{\contentsline {section}{Further Reading}{46}{section*.55}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{Exercises}{45}{section*.52}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Design track}{45}{section*.53}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Build track}{45}{section*.54}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{Further Reading}{45}{section*.55}\protected@file@percent }
 \@setckpt{ch02/ch02}{
-\setcounter{page}{47}
+\setcounter{page}{46}
 \setcounter{equation}{0}
 \setcounter{enumi}{5}
 \setcounter{enumii}{0}

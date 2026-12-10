@@ -1,4 +1,4 @@
-"""Trade-off scores and weight sensitivity for the policy assistant (Chapter 4)."""
+"""Trade-off scores and weight sensitivity for the policy assistant (Chapter 6)."""
 import numpy as np
 
 criteria = ["quality", "cost", "speed", "reliability", "security",

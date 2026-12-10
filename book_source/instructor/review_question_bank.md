@@ -9,7 +9,7 @@ In total there are 109 questions: 60 in the book and 49 for the companion and th
 
 ## Chapter 1: From Building Agents to Designing Solutions
 
-1. In your own words, what is the difference between building an agent and designing a solution? Both teams' agents could issue credits on their own. Why did Team B's design win funding? — *In the book*
+1. In your own words, what is the difference between building an agent and designing a solution? Both teams' agents could refund customers on their own. Why did Team B's design win funding? — *In the book*
 2. What is a system of record? Why should an AI solution read facts from it rather than keep its own copy? — *Companion and instructor's guide*
 3. Name the four things a language model cannot do on its own, and the building block that fills each gap. — *Companion and instructor's guide*
 4. Define an agent as this book uses the term. Is a pipeline that always retrieves five documents and then asks a model to summarize them an agent? Explain. — *In the book*
@@ -18,42 +18,55 @@ In total there are 109 questions: 60 in the book and 49 for the companion and th
 
 ## Chapter 2: The Building Blocks: Code, RAG, Agents and MCP
 
-1. Why is it a design error to place the $250 credit limit in a system prompt? What should the prompt say about the limit instead, and why does Team B's design enforce the limit in two places? — *In the book*
-2. Describe the two phases of a RAG component. Why does Lakeshore not simply paste every policy document into every prompt? — *Companion and instructor's guide*
+1. Why is it a design error to place the $150 refund limit in a system prompt? What should the prompt say about the limit instead, and why does Team B's design enforce it in the returns server rather than in the agent? — *In the book*
+2. Describe the two phases of a RAG component. Why does Cymbal not simply paste every policy document into every prompt? — *Companion and instructor's guide*
 3. When is semantic retrieval the wrong way to obtain a fact? Give an example from a domain you know. — *In the book*
 4. In the agent loop, who runs a tool: the model or the framework? Why does the answer matter for security? — *Companion and instructor's guide*
-5. Explain the difference between a tool that reads and a tool that acts. Name the four protections that every action tool in this book carries, and say which of them would have stopped Team A's $412 credit. — *In the book*
-6. What problem does MCP solve? Explain the roles of the host, the client and the server, using Lakeshore's refund agent as the example. — *Companion and instructor's guide*
-7. Distinguish MCP tools, resources and prompts. For each, give an example from Lakeshore's servicing desk that is not used in this chapter. — *Companion and instructor's guide*
-8. In Lakeshore's design, two groups of people remain in the loop for different reasons. Name them and their reasons. Why is no person needed for a $35 fee reversal? — *Companion and instructor's guide*
-9. Using Table 2.7, explain why the model's cost is unlikely to decide Lakeshore's business case, and name the two things that are more likely to. Why does the cost of errors weigh more heavily for an agent that moves money than for one that writes drafts? — *In the book*
-10. Compare Agent Runtime and Cloud Run as deployment targets for a four-week pilot. Which would you choose for Lakeshore, and why? — *In the book*
+5. Explain the difference between a tool that reads and a tool that acts. Name the four protections that every action tool in this book carries, and say which of them would have stopped Team A's $389 refund. — *In the book*
+6. What problem does MCP solve? Explain the roles of the host, the client and the server, using Cymbal's returns agent as the example. — *Companion and instructor's guide*
+7. Distinguish MCP tools, resources and prompts. For each, give an example from Cymbal's returns desk that is not used in this chapter. — *Companion and instructor's guide*
+8. In Cymbal's design, two groups of people remain in the loop for different reasons. Name them and their reasons. Why is no person needed for a $35 fee reversal? — *Companion and instructor's guide*
+9. Using Table 2.7, explain why the model's cost is unlikely to decide Cymbal's business case, and name the two things that are more likely to. Why does the cost of errors weigh more heavily for an agent that moves money than for one that writes drafts? — *In the book*
+10. Compare Agent Runtime and Cloud Run as deployment targets for a four-week pilot. Which would you choose for Cymbal, and why? — *In the book*
 
 ## Chapter 3: The Designer's Toolkit
 
-1. Two versions of Lakeshore's refund agent issue the same correct $35 credit. The first checks the courtesy rule in code and issues the credit through the `issue_credit` tool that the design table allows. The second skips the policy check and writes the credit straight into the core banking database. Name two ways in which the second path could lead to a larger failure later, even though its answer was right. — *In the book*
+1. Two versions of Cymbal's returns agent issue the same correct $24 refund. The first starts the return through the `start_return` tool that the design table allows, which checks the policy in code. The second skips the policy check and writes the refund straight into the order-management database. Name two ways in which the second path could lead to a larger failure later, even though its answer was right. — *In the book*
 2. Why does the design method postpone the question “what should the agent do?” until step 3? — *Companion and instructor's guide*
 3. Why does a design table list only the tools that a solution may use, rather than every tool that a server offers? — *Companion and instructor's guide*
 4. Which of the eight checks does Team A's design from Chapter 1 fail? Give one sentence for each. — *In the book*
-5. At Lakeshore, why is policy eligibility treated as a rule even though analysts got it wrong about 5% of the time? — *In the book*
+5. At Cymbal, why is policy eligibility treated as a rule even though support agents got it wrong 2.2% of the time? — *In the book*
 6. When is an approval gate the wrong choice, and what would you use instead? — *In the book*
 7. What is the difference between a constraint and a criterion, and why are constraints checked first? — *Companion and instructor's guide*
 8. What is a reversal trigger, and why are reversal triggers especially important for AI systems? — *Companion and instructor's guide*
 
 ## Chapter 4: The Business of AI Solutions
 
-1. Why does Lakeshore's process map change the designer's priorities, even though the analysts' work takes only 18 minutes? — *Companion and instructor's guide*
-2. Name the four stakeholder roles in Lakeshore's case. Where does each of them appear in the design table? — *Companion and instructor's guide*
+1. Why does Cymbal's process map change the designer's priorities, even though people's work takes only 8 minutes? — *Companion and instructor's guide*
+2. Name the four stakeholder roles in Cymbal's case. Where does each of them appear in the design table? — *Companion and instructor's guide*
 3. Give an example of an unpaired KPI for an AI solution and explain how the solution could improve it while making the business worse. — *In the book*
 4. What is the difference between labor capacity and cash savings? What decision turns one into the other? — *Companion and instructor's guide*
-5. In Lakeshore's tornado analysis, why does model cost barely matter? Describe a business where it would dominate. — *In the book*
-6. Explain Equation (4.2) in words. Why should the threshold for sending credits to a supervisor differ from the accuracy-maximizing threshold? — *In the book*
+5. In Cymbal's tornado analysis, why does model cost barely matter? Describe a business where it would dominate. — *In the book*
+6. Explain Equation (4.2) in words. Why should the threshold for sending refunds to a specialist differ from the accuracy-maximizing threshold? — *In the book*
 7. What is an error budget, and how does one become a go/no-go criterion? — *Companion and instructor's guide*
-8. Why does the pilot need a comparison group? What could mislead Lakeshore without one? — *In the book*
+8. Why does the pilot need a comparison group? What could mislead Cymbal without one? — *In the book*
 9. Why does the memo avoid words like **agent** and **MCP**? — *Companion and instructor's guide*
-10. A pilot ends with mixed results: resolution time and analyst time pass, adoption reaches only 55%. What should the owner decide, and what information would help? — *In the book*
+10. A pilot ends with mixed results: answer time and people's time pass, adoption reaches only 55%. What should the owner decide, and what information would help? — *In the book*
 
-## Chapter 5: Case: A Company Policy Assistant
+## Chapter 5: Case: Customer Support Triage
+
+1. Name three things the sample does well and three gaps it leaves for a support deployment. — *Companion and instructor's guide*
+2. Why does removing `customer_id` from every tool's parameters make the design safer than validating it in a callback? — *In the book*
+3. The sample's discount limit appears in three places. What principle does this violate, and what goes wrong over time? — *Companion and instructor's guide*
+4. The single-agent design contains 50% of contacts but saves only 14% of cost. Explain each reason. — *In the book*
+5. Why is order status implemented as a workflow rather than given to an agent? — *In the book*
+6. How did per-intent economics lead to the hybrid design? What exactly did the comparison of the triage design and the hybrid design measure? — *Companion and instructor's guide*
+7. What is an idempotency key, and which failure does it prevent? — *Companion and instructor's guide*
+8. Explain the difference between the caller identity and the customer identity on a tool call. Why are both needed? — *In the book*
+9. What is a “claim without a call,” and how is it detected? — *Companion and instructor's guide*
+10. This pilot and the returns pilot of Chapter 4 are both randomized. What does randomizing protect against that a before-and-after comparison does not? — *In the book*
+
+## Chapter 6: Case: A Company Policy Assistant
 
 1. List the six open decisions in the sample. Which one removes the sample design from consideration, and why is it a constraint rather than a criterion? — *Companion and instructor's guide*
 2. Why is the seven-day rule in the definition of “Resolved without HR” necessary? What failure would deflection alone hide? — *In the book*
@@ -65,19 +78,6 @@ In total there are 109 questions: 60 in the book and 49 for the companion and th
 8. Why is the model name pinned to a specific version in deployment? — *Companion and instructor's guide*
 9. Most of the run cost is staff. What does that imply for how the team should present the cost to the sponsor? — *In the book*
 10. Which stakeholder introduced a constraint on evaluation, and how did the design respond? — *Companion and instructor's guide*
-
-## Chapter 6: Case: Customer Support Triage
-
-1. Name three things the sample does well and three gaps it leaves for a support deployment. — *Companion and instructor's guide*
-2. Why does removing `customer_id` from every tool's parameters make the design safer than validating it in a callback? — *In the book*
-3. The sample's discount limit appears in three places. What principle does this violate, and what goes wrong over time? — *Companion and instructor's guide*
-4. The single-agent design contains 50% of contacts but saves only 14% of cost. Explain each reason. — *In the book*
-5. Why is order status implemented as a workflow rather than given to an agent? — *In the book*
-6. How did per-intent economics lead to the hybrid design? What exactly did the comparison of the triage design and the hybrid design measure? — *Companion and instructor's guide*
-7. What is an idempotency key, and which failure does it prevent? — *Companion and instructor's guide*
-8. Explain the difference between the caller identity and the customer identity on a tool call. Why are both needed? — *In the book*
-9. What is a “claim without a call,” and how is it detected? — *Companion and instructor's guide*
-10. Why does this case use a randomized pilot when Lakeshore's refund pilot did not? — *In the book*
 
 ## Chapter 7: Case: Invoice to Payment
 

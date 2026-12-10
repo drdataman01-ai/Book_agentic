@@ -1,4 +1,4 @@
-"""Annual value case for Alder & Finch's policy assistant (Chapter 4)."""
+"""Annual value case for Alder & Finch's policy assistant (Chapter 6)."""
 P = dict(
     tickets=2_600 * 12,      # policy-question tickets per year today (measured)
     deflect=0.50,            # share answered without a ticket (assumed; pilot tests)

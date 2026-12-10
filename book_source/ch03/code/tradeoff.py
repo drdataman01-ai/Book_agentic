@@ -1,4 +1,4 @@
-"""Weighted trade-off scores and a weight-sensitivity check for Lakeshore's three refund designs (Chapter 3)."""
+"""Weighted trade-off scores and a weight-sensitivity check for Cymbal's three returns designs (Chapter 3)."""
 import numpy as np
 
 criteria = ["quality", "cost", "speed", "reliability", "security",

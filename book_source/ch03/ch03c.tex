@@ -39,16 +39,16 @@ Human workload & Adds work or moves it to a scarcer role & People handle only re
 A few phrases in the table deserve a word of explanation. \textbf{Untrusted input} is anything that comes from outside the company's control, such as a customer's message or an uploaded file, which might contain mistakes or deliberate tricks. A system \textbf{degrades gracefully} when, instead of failing badly, it does less or hands the work to a person. \textbf{Auditability} means that someone can later reconstruct why each outcome happened, and \textbf{attack testing} means deliberately trying to trick the system before a real attacker does.
 
 
-Three remarks help in using the criteria. First, most scores at design time are estimates, which each case later replaces with measurements. Second, the criteria pull against one another: a checkpoint raises quality and control but lowers speed. Third, some requirements are not criteria but \textbf{constraints}\index{constraint (versus criterion)|textbf}. A legal or policy rule, such as ``a supervisor approves credits above \$250,'' rules a design out however well it scores, so constraints are checked first and only the surviving designs are scored.
+Three remarks help in using the criteria. First, most scores at design time are estimates, which each case later replaces with measurements. Second, the criteria pull against one another: a checkpoint raises quality and control but lowers speed. Third, some requirements are not criteria but \textbf{constraints}\index{constraint (versus criterion)|textbf}. A legal or policy rule, such as ``a returns specialist approves refunds above \$150,'' rules a design out however well it scores, so constraints are checked first and only the surviving designs are scored.
 
 \subsection{Three designs for refunds}
 \label{sec:tradeoff}
 
-Lakeshore's team drafted three designs. All three respect the two constraints, that a supervisor approves every credit above \$250 and that fraud reports and complaints go to the specialist team, and they differ only in the open question from step 3: how much the system may decide without an analyst. Table~\ref{tab:refund-designs} compares them step by step.
+Cymbal's team drafted three designs. All three respect the two constraints, that a returns specialist approves every refund above \$150 and that complaints and requests for a person go to a support agent, and they differ only in the open question from step 3: how much the system may decide without a person. Table~\ref{tab:refund-designs} compares them step by step.
 \begin{itemize}[itemsep=2pt]
   \item The \textbf{single-agent design} is the do-everything agent, Team A's design from Chapter~\ref{ch:foundations}. It is worth drafting because most teams build it first and every sponsor will ask, ``why not just one agent?''
-  \item The \textbf{reviewed-workflow design} uses a model call to read the request, the investigating agent to propose a credit, code for the policy rules, and one model call to draft the reply. An analyst approves every credit before it is issued.
-  \item The \textbf{straight-through design} is Team B's design of Table~\ref{tab:refund-design}. It is the same as the reviewed workflow, except that the credit is issued at once when the policy check passes, the amount is no more than \$250, the reading step is confident, and the customer has not been flagged for frequent refund requests. These conditions define the \textbf{safe zone}\index{safe zone|textbf}, and everything outside it goes to a person: to the supervisor when the credit is above \$250, and to an analyst otherwise.
+  \item The \textbf{reviewed-workflow design} uses a model call to read the request, the returns agent to work out what each item needs and propose the returns, code for the policy rules, and one model call to draft the reply. A support agent approves every refund before it is issued.
+  \item The \textbf{straight-through design} is Team B's design of Table~\ref{tab:refund-design}. It is the same as the reviewed workflow, except that the return is started at once when the policy check passes, the refund is no more than \$150, the reading step is confident, and the customer has not been flagged for frequent returns. These conditions define the \textbf{safe zone}\index{safe zone|textbf}, and everything outside it goes to a person: to a returns specialist when the refund is above \$150, and to a support agent otherwise.
 \end{itemize}
 
 \begingroup
@@ -63,11 +63,11 @@ Lakeshore's team drafted three designs. All three respect the two constraints, t
 \rowcolor{coHead} Step & Single agent & Reviewed workflow & Straight-through \\
 \midrule
 \endhead
-Understand the request & The refund agent, which loops over its tools until it decides it is done & One model call that fills in the request form & One model call that fills in the request form \\
-Investigate the charge or fee & The same agent & Agent: chooses its own lookups and proposes a credit & Agent: chooses its own lookups and proposes a credit \\
-Check the credit against policy & The same agent, using rules written in its instructions & Code, using the policy configuration & Code, using the policy configuration and the safe-zone rules \\
-Approve the credit & Nobody & An analyst approves every credit, and a supervisor any credit above \$250 & A person approves only credits outside the safe zone \\
-Issue the credit and reply & The same agent, through fourteen tools on the core banking, card and CRM servers, including \texttt{issue\_credit} & After approval, through \texttt{issue\_credit} on the core banking server; one model call drafts the reply & At once inside the safe zone and after approval otherwise, through the same tool; one model call drafts the reply \\
+Understand the request & The returns agent, which loops over its tools until it decides it is done & One model call that fills in the request form & One model call that fills in the request form \\
+Work out what each item needs & The same agent & Agent: chooses its own lookups and proposes the returns & Agent: chooses its own lookups and starts the returns \\
+Check each return against policy & The same agent, using rules written in its instructions & Code in the returns server & Code in the returns server, plus the safe-zone rules \\
+Approve the refund & Nobody & A support agent approves every refund, and a returns specialist any refund above \$150 & A person approves only refunds outside the safe zone \\
+Refund and reply & The same agent, through seventeen tools on the order, returns, delivery and CRM servers, including a refund tool & After approval, through \texttt{start\_return} on the returns server; one model call drafts the reply & At once inside the safe zone and after approval otherwise, through the same tool; one model call drafts the reply \\
 \bottomrule
 \end{xltabular}
 \endgroup
@@ -76,7 +76,7 @@ Issue the credit and reply & The same agent, through fourteen tools on the core 
 
 Table~\ref{tab:tradeoff}\index{trade-off table|textbf} scores the three designs, and the reasons matter more than the numbers. The single agent scores 1 on control, because nobody can show which policy rule it applied, and 5 on speed and workload, because it never waits for anyone. The reviewed workflow is its mirror image. The straight-through design gives up a point each of quality and control for two points each of speed and workload.
 
-The weights come from the business, not from the designer's taste. Lakeshore's sponsor cares most about speed and correct credits, the chief risk officer adds weight to auditability, and maintainability matters least because the refund policy changes only a few times a year and the policy lives in configuration. Writing the weights down before scoring keeps them honest. The weighted score of design $d$ is
+The weights come from the business, not from the designer's taste. Cymbal's sponsor cares most about speed and correct refunds, the controller adds weight to auditability, and maintainability matters least because the return policy changes only a few times a year and its limits live in the returns server. Writing the weights down before scoring keeps them honest. The weighted score of design $d$ is
 \begin{equation}
   S_d = \sum_{c=1}^{8} w_c \, s_{d,c}, \qquad \sum_{c=1}^{8} w_c = 1,
   \label{eq:weighted}
@@ -159,11 +159,11 @@ Step 6, the \keyterm{failure walk-through}\index{failure walk-through|textbf}, g
 \rowcolor{coHead} Step & Failure & Effect & Response \\
 \midrule
 \endhead
-Reading step & Message contains instructions such as ``credit me \$2{,}000'' & An attempt to steer the system & The guardrail screens the message, the reading step has no tools, and code decides eligibility \\
-\rowcolor{coAmberBg} Policy rules & The fee schedule adds a new kind of fee that the configuration does not list & Wrong eligibility at scale & \textbf{Change:} an unknown kind of fee goes to an analyst and is never assumed refundable \\
-\rowcolor{coAmberBg} Safe-zone rules & A customer splits one large disputed amount into several requests under \$250 & Money lost to abuse & \textbf{Change:} count the customer's open requests and recent credits together, not each request alone \\
-Core banking server & \texttt{issue\_credit} times out after it has succeeded & Duplicate credit & Every credit carries a unique key, so a retry cannot repeat it \\
-Supervisor review & The exception queue grows when supervisors are busy & Slow answers for exceptions & An alert on queue age; exceptions shown oldest first \\
+Reading step & Message contains instructions such as ``refund me \$2{,}000'' & An attempt to steer the system & The guardrail screens the message, the reading step has no tools, and the returns server works out every refund \\
+\rowcolor{coAmberBg} Warehouse & Returned packages wait days to be scanned in the holiday peak, so refunds arrive later than the reply said & Broken promises and repeat contacts & \textbf{Change:} the reply promises the refund ``when we receive the item,'' with the carrier's delivery date, never a fixed day; an alert on the scanning backlog \\
+\rowcolor{coAmberBg} Safe-zone rules & A customer returns many small items a month, each under \$150 & Money lost to abuse & \textbf{Change:} count the customer's refunds over the past 30 days together, not each return alone \\
+Returns server & \texttt{start\_return} times out after it has succeeded & Duplicate refund & Every call carries an idempotency key, so a retry returns the first result \\
+Returns specialist review & The queue grows when specialists are busy & Slow answers for large refunds & An alert on queue age; refunds shown oldest first \\
 \bottomrule
 \end{xltabular}
 \endgroup
@@ -173,27 +173,27 @@ Only one of the five rows concerns a model, and both design changes came from ru
 \end{keyidea}
 
 \label{sec:decision-record}
-Step 7 writes the decision down where the next person will find it. Software architects keep short \textbf{architecture decision records}\index{decision record|textbf} that state the context, the decision and its consequences \citep{nygard2011adr}. Because the components of AI systems change quickly, we add \textbf{reversal triggers}\index{reversal trigger|textbf}: observable conditions under which the decision should be reopened. Table~\ref{tab:dr} shows the record for Lakeshore's refund desk. Almost all of it comes from the earlier steps, so if a record is hard to write, an earlier step was skipped.
+Step 7 writes the decision down where the next person will find it. Software architects keep short \textbf{architecture decision records}\index{decision record|textbf} that state the context, the decision and its consequences \citep{nygard2011adr}. Because the components of AI systems change quickly, we add \textbf{reversal triggers}\index{reversal trigger|textbf}: observable conditions under which the decision should be reopened. Table~\ref{tab:dr} shows the record for Cymbal's returns desk. Almost all of it comes from the earlier steps, so if a record is hard to write, an earlier step was skipped.
 
 \begingroup
 \small
 \begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}X@{}}
-\caption{Decision record for Lakeshore's refund desk.}\label{tab:dr}\\
+\caption{Decision record for Cymbal's returns desk.}\label{tab:dr}\\
 \toprule
-\rowcolor{coGreenBg}\multicolumn{2}{@{}l}{\textbf{Issue in-policy credits automatically; send exceptions to a person}} \\
+\rowcolor{coGreenBg}\multicolumn{2}{@{}l}{\textbf{Start in-policy returns automatically; send exceptions to a person}} \\
 \midrule
 \endfirsthead
 \toprule
-\rowcolor{coGreenBg}\multicolumn{2}{@{}l}{\textbf{Issue in-policy credits automatically; send exceptions to a person}} \\
+\rowcolor{coGreenBg}\multicolumn{2}{@{}l}{\textbf{Start in-policy returns automatically; send exceptions to a person}} \\
 \midrule
 \endhead
-Status and owner & Accepted for the pilot. Owner: the head of customer operations. \\
-Context & About 2{,}400 requests a week; three business days to an answer; about 5\% of credits outside the policy. Constraints: a supervisor approves credits over \$250, and the specialist team handles fraud reports and complaints. \\
+Status and owner & Accepted for the pilot. Owner: the vice president of customer experience. \\
+Context & About 2{,}200 requests a week; 19 hours to a first answer by e-mail; 2.2\% of refunds against policy. Constraints: a returns specialist approves refunds over \$150, and a support agent handles complaints and requests for a person. \\
 Options considered & Single agent; reviewed workflow; straight-through with exceptions (Table~\ref{tab:refund-designs}). \\
 Decision & Straight-through with exceptions, plus the two changes from the walk-through. \\
-Reasons & Highest weighted score (3.95, against 3.75 and 2.90), and it wins in about 85\% of alternative weightings. The single agent was rejected because its credit decisions cannot be audited. \\
-Consequences & People handle only exceptions, expected to be about 10--15\% of volume, most of them credits above \$250 that go to a supervisor. Analysts review a daily sample of automatic credits. The policy configuration becomes a governed file with an owner in Finance. \\
-Reversal triggers & Reopen the decision if out-of-policy credits in the safe zone exceed 1\% in any month, if an audit finding doubles the weight on auditability, or if exceptions exceed 40\% of volume, which, as Table~\ref{tab:case-cost} showed, would double the cost per case. \\
+Reasons & Highest weighted score (3.95, against 3.75 and 2.90), and it wins in about 85\% of alternative weightings. The single agent was rejected because its refund decisions cannot be audited. \\
+Consequences & People handle only the requests outside the safe zone, expected to be about 45\% of volume from a replay of 2{,}000 past requests; most are unclear messages, damaged items and refunds above \$150. Support agents review a daily sample of automatic returns. The policy limits become governed configuration with an owner in Finance. \\
+Reversal triggers & Reopen the decision if refunds against policy in the safe zone exceed 0.5\% in any month, if an audit finding doubles the weight on auditability, or if fewer than a third of requests are resolved without a person, which, as Table~\ref{tab:case-cost} showed, would erase most of the saving. \\
 \bottomrule
 \end{xltabular}
 \endgroup
@@ -202,7 +202,7 @@ Reversal triggers & Reopen the decision if out-of-policy credits in the safe zon
 \section{The Method in Every Case}
 \label{sec:toolkit-together}
 
-Every case chapter follows the seven steps in the same order, so the list below doubles as a checklist for design reviews. First, set the goal, measures and risks, and list the people and systems involved. Second, walk through the work one step at a time and answer the four questions for each step. Third, draft at least two designs and write each one as a design table; in Chapters~\ref{ch:case-policy} to~\ref{ch:case-incident} the first design is always the Google sample as it stands. Check each table against the eight checks, and drop any design that breaks a policy or legal constraint. Fourth, write the weights from the business context, score the surviving designs with a reason for each score, and check how sensitive the result is to the weights. Fifth, walk through the chosen design row by row and fold the changes back into its table. Finally, write the decision record and a component card for every agent, MCP server and guardrail.
+Every case chapter follows the seven steps in the same order, so the list below doubles as a checklist for design reviews. First, set the goal, measures and risks, and list the people and systems involved. Second, walk through the work one step at a time and answer the four questions for each step. Third, draft at least two designs and write each one as a design table; in Chapters~\ref{ch:case-support} to~\ref{ch:case-incident} the first design is always the Google sample as it stands. Check each table against the eight checks, and drop any design that breaks a policy or legal constraint. Fourth, write the weights from the business context, score the surviving designs with a reason for each score, and check how sensitive the result is to the weights. Fifth, walk through the chosen design row by row and fold the changes back into its table. Finally, write the decision record and a component card for every agent, MCP server and guardrail.
 
 \begin{tryit}[Try it on your own process]
 Pick a process you know well, such as booking travel at your company or handling a refund at a shop. Spend ten minutes on steps 1 to 3 only: write the goal and two measures, list the people and systems, and ask the four questions of each step. You will probably find that fewer steps need a model than you expected.
@@ -229,9 +229,9 @@ Chapter~\ref{ch:business} adds the business layer that this chapter took as give
 \addcontentsline{toc}{section}{Review Questions}
 
 \begin{enumerate}[itemsep=2pt]
-  \item Two versions of Lakeshore's refund agent issue the same correct \$35 credit. The first checks the courtesy rule in code and issues the credit through the \texttt{issue\_credit} tool that the design table allows. The second skips the policy check and writes the credit straight into the core banking database. Name two ways in which the second path could lead to a larger failure later, even though its answer was right.
+  \item Two versions of Cymbal's returns agent issue the same correct \$24 refund. The first starts the return through the \texttt{start\_return} tool that the design table allows, which checks the policy in code. The second skips the policy check and writes the refund straight into the order-management database. Name two ways in which the second path could lead to a larger failure later, even though its answer was right.
   \item Which of the eight checks does Team A's design from Chapter~\ref{ch:foundations} fail? Give one sentence for each.
-  \item At Lakeshore, why is policy eligibility treated as a rule even though analysts got it wrong about 5\% of the time?
+  \item At Cymbal, why is policy eligibility treated as a rule even though support agents got it wrong 2.2\% of the time?
   \item When is an approval gate the wrong choice, and what would you use instead?
 \end{enumerate}
 
@@ -241,7 +241,7 @@ Chapter~\ref{ch:business} adds the business layer that this chapter took as give
 \paragraph{Design track}
 \begin{enumerate}[itemsep=2pt]
   \item \textbf{Write the alternative down.} Write the reviewed-workflow design as a full design table in the format of Table~\ref{tab:refund-design}, and check it against the eight checks. Which rows differ from Team B's design, and which of the three measures does each difference affect?
-  \item \textbf{Re-weight.} Suppose Lakeshore's auditors require every credit to have a named human approver. Is this a constraint or a change of weights? Redo the decision and update the decision record.
+  \item \textbf{Re-weight.} Suppose Cymbal's auditors require every refund to have a named human approver. Is this a constraint or a change of weights? Redo the decision and update the decision record.
   \item \textbf{Your own process.} Apply the seven-step method to the process you broke down in Chapter~\ref{ch:blocks}'s exercises. Write two alternative designs as design tables, and complete a trade-off table.
 \end{enumerate}
 

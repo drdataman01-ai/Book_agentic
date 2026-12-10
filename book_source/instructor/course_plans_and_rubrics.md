@@ -18,8 +18,8 @@ track** (no programming), or both, with mixed teams.
 | 1    | 1 From building to designing; 2 The building blocks                | Appendix A setup; building-blocks exercises |
 | 2    | 3 The designer’s toolkit                                           | Decomposition exercise and trade-off table  |
 | 3    | 4 The business of AI solutions                                     | Value case exercise                         |
-| 4    | 5 Policy assistant                                                 | Lab 5: first deployment                     |
-| 5    | 6 Support triage                                                   | Lab 6: MCP tool design                      |
+| 4    | 5 Support triage                                                   | Lab 5: MCP tool design and tests            |
+| 5    | 6 Policy assistant                                                 | Lab 6: Cloud Run deployment                 |
 | 6    | 7 Invoice to payment                                               | Lab 7: checkpoint                           |
 | 7    | 8 Incident response                                                | Lab 8; capstone teams formed                |
 | 8    | Midterm review; capstone proposals                                 | Capstone brief and process map              |
@@ -57,8 +57,8 @@ project (see the 8-week table below).
 | 1    | 1 From building to designing; 2 The building blocks   | Appendix A setup; free-trial sign-up               |
 | 2    | 3 The designer’s toolkit                              | Solution graph and trade-off table for returns     |
 | 3    | 4 The business of AI solutions                        | Value case and one-page memo                       |
-| 4    | 5 Policy assistant                                    | Lab 5: first deployment                            |
-| 5    | 6 Support triage                                      | Lab 6: MCP tool design; project teams formed       |
+| 4    | 5 Support triage                                      | Lab 5: MCP tool design and tests                   |
+| 5    | 6 Policy assistant                                    | Lab 6: Cloud Run deployment; project teams formed  |
 | 6    | 7 Invoice to payment                                  | Lab 7: checkpoint; project proposal                |
 | 7    | One elective case (9, 10 or 8), or project work       | Project solution graph and trade-off table         |
 | 8    | Presentations; Chapter 14 rollout sections as reading | Memo, deployment (build track), evaluation summary |

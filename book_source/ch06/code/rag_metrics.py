@@ -1,4 +1,4 @@
-"""Retrieval and answer metrics for a policy assistant (Chapter 4)."""
+"""Retrieval and answer metrics for a policy assistant (Chapter 6)."""
 from dataclasses import dataclass, field
 
 @dataclass
