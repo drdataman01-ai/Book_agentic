@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.3.29)  11 DEC 2026 12:10
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.3.29)  11 DEC 2026 16:23
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1410,17 +1410,17 @@ pdfTeX warning (ext4): destination with the same identifier (name{table.1.4}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.132 \end{xltabular}
+l.130 \end{xltabular}
                      
 pdfTeX warning (ext4): destination with the same identifier (name{table.1.5}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.132 \end{xltabular}
+l.130 \end{xltabular}
                      ]
 
 Package enumitem Warning: Negative labelwidth. This does not make much
-(enumitem)                sense, on input line 141.
+(enumitem)                sense, on input line 139.
 
 [20])) [21]
 <infographic/infographic01.pdf, id=2416, 614.295pt x 794.97pt>
@@ -1644,51 +1644,45 @@ as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.110 \end{xltabular}
-                     ] [52] [53] [54
+                     ] [52] [53]) (./ch03/ch03b.tex [54] [55
 pdfTeX warning (ext4): destination with the same identifier (name{table.3.2}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.200 
-      ]) (./ch03/ch03b.tex [55] [56
+l.53 \end{xltabular}
+                    ] [56] [57]) (./ch03/ch03c.tex [58
 pdfTeX warning (ext4): destination with the same identifier (name{table.3.3}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.53 \end{xltabular}
-                    ] [57] [58]) (./ch03/ch03c.tex [59
-pdfTeX warning (ext4): destination with the same identifier (name{table.3.4}) h
-as been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
 l.36 \end{xltabular}
-                    ] [60] [61
-pdfTeX warning (ext4): destination with the same identifier (name{table.3.5}) h
+                    ] [59] [60
+pdfTeX warning (ext4): destination with the same identifier (name{table.3.4}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.109 \end{longtable}
                      {/usr/local/texlive/2024/texmf-dist/fonts/enc/dvips/lm/lm-
 mathex.enc}
-pdfTeX warning (ext4): destination with the same identifier (name{table.3.6}) h
+pdfTeX warning (ext4): destination with the same identifier (name{table.3.5}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.109 \end{longtable}
+                     ] [61
+pdfTeX warning (ext4): destination with the same identifier (name{table.3.6}) h
+as been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.168 \end{xltabular}
                      ] [62
 pdfTeX warning (ext4): destination with the same identifier (name{table.3.7}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.168 \end{xltabular}
-                     ] [63
-pdfTeX warning (ext4): destination with the same identifier (name{table.3.8}) h
-as been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
 l.198 \end{xltabular}
-                     ] [64] [65])) [66]
-<infographic/infographic03.pdf, id=3652, 614.295pt x 794.97pt>
+                     ] [63])) [64]
+<infographic/infographic03.pdf, id=3641, 614.295pt x 794.97pt>
 File: infographic/infographic03.pdf Graphic file (type pdf)
 <use infographic/infographic03.pdf>
 Package pdftex.def Info: infographic/infographic03.pdf  used on input line 109.
@@ -1699,7 +1693,7 @@ File: infographic/infographic03.pdf Graphic file (type pdf)
 Package pdftex.def Info: infographic/infographic03.pdf  used on input line 109.
 
 (pdftex.def)             Requested size: 614.29349pt x 794.96806pt.
-<infographic/infographic03.pdf, id=3655, page=1, 614.295pt x 794.97pt>
+<infographic/infographic03.pdf, id=3644, page=1, 614.295pt x 794.97pt>
 File: infographic/infographic03.pdf Graphic file (type pdf)
 <use infographic/infographic03.pdf, page 1>
 Package pdftex.def Info: infographic/infographic03.pdf , page1 used on input li
@@ -1725,7 +1719,7 @@ File: infographic/infographic03.pdf Graphic file (type pdf)
 Package pdftex.def Info: infographic/infographic03.pdf , page1 used on input li
 ne 109.
 (pdftex.def)             Requested size: 614.58406pt x 795.3441pt.
- [67
+ [65
 
 
 
@@ -1735,7 +1729,7 @@ ne 109.
 
 (./ch04/ch04.tex (./ch04/ch04a.tex
 Chapter 4.
-[68
+[66
 
 
 
@@ -1744,38 +1738,38 @@ as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.50 
-     ] [69]
+     ] [67]
 Underfull \hbox (badness 1939) in paragraph at lines 102--102
  []\T1/lmr/m/n/8 (+20) median, all steps
  []
 
-[70
+[68
 pdfTeX warning (ext4): destination with the same identifier (name{table.4.2}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.125   \item \emph
                    {Prefer system timestamps to estimates.} People underesti...
-] [71
+] [69
 pdfTeX warning (ext4): destination with the same identifier (name{table.4.3}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.161 \end{xltabular}
-                     ] [72]) (./ch04/ch04b.tex [73
+                     ] [70]) (./ch04/ch04b.tex [71
 pdfTeX warning (ext4): destination with the same identifier (name{table.4.4}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.15 \end{keyidea}
-                  ] (./ch04/code/value_case.py [74
+                  ] (./ch04/code/value_case.py [72
 pdfTeX warning (ext4): destination with the same identifier (name{table.4.5}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.11  
          redeploy_share=0.75,    # share of freed time that turns into money]
-[75])
+[73])
 Underfull \hbox (badness 3323) in paragraph at lines 103--103
  [][]\T1/lmr/bx/n/9 (+20) Fall in cus-tomers lost
  []
@@ -1820,13 +1814,13 @@ Underfull \hbox (badness 2096) in paragraph at lines 103--103
  [][]\T1/lmr/bx/n/9 (+20) Model cost per re-quest
  []
 
-[76
+[74
 pdfTeX warning (ext4): destination with the same identifier (name{table.4.6}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.118 \end{itemize}
-                   ] [77] [78]
+                   ] [75] [76]
 Underfull \hbox (badness 6204) in paragraph at lines 198--198
  [][]\T1/lmr/bx/n/9 (+20) False pos-i-tive
  []
@@ -1846,7 +1840,7 @@ Underfull \hbox (badness 2635) in paragraph at lines 201--201
  \T1/lmr/m/n/8 (+20) skipped the spe-cial-ist
  []
 
-[79]
+[77]
 Overfull \hbox (2.24179pt too wide) in paragraph at lines 256--256
 []|[]|  
  []
@@ -1861,45 +1855,45 @@ Overfull \hbox (9.07924pt too wide) in paragraph at lines 256--256
 []|[]|  
  []
 
-[80] [81
+[78] [79
 pdfTeX warning (ext4): destination with the same identifier (name{table.4.7}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.278 
-      ] [82
+l.276 
+      ] [80
 pdfTeX warning (ext4): destination with the same identifier (name{table.4.8}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.311 
-      ] [83] [84
+l.313   \item t
+               he documents and records the solution read, with their versio...
+] [81] [82
 pdfTeX warning (ext4): destination with the same identifier (name{table.4.9}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.369 \end{xltabular}
-                     ] [85]) (./ch04/ch04c.tex [86
+l.367 \end{xltabular}
+                     ] [83
 pdfTeX warning (ext4): destination with the same identifier (name{table.4.10}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.42 
-     
+l.397 \end{xltabular}
+                     ]) (./ch04/ch04c.tex [84
 pdfTeX warning (ext4): destination with the same identifier (name{table.4.11}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.42 
-     ] [87] [88
+l.49 \end{thinkabout}
+                     ] [85
 pdfTeX warning (ext4): destination with the same identifier (name{table.4.12}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.141   \item S
-               ection 1, \emph{business brief and current process}: the proc...
-] [89] [90] [91])) [92]
-<infographic/infographic04.pdf, id=4274, 614.295pt x 794.97pt>
+l.82 \end{xltabular}
+                    ] [86] [87] [88])) [89]
+<infographic/infographic04.pdf, id=4259, 614.295pt x 794.97pt>
 File: infographic/infographic04.pdf Graphic file (type pdf)
 <use infographic/infographic04.pdf>
 Package pdftex.def Info: infographic/infographic04.pdf  used on input line 111.
@@ -1910,7 +1904,7 @@ File: infographic/infographic04.pdf Graphic file (type pdf)
 Package pdftex.def Info: infographic/infographic04.pdf  used on input line 111.
 
 (pdftex.def)             Requested size: 614.29349pt x 794.96806pt.
-<infographic/infographic04.pdf, id=4277, page=1, 614.295pt x 794.97pt>
+<infographic/infographic04.pdf, id=4262, page=1, 614.295pt x 794.97pt>
 File: infographic/infographic04.pdf Graphic file (type pdf)
 <use infographic/infographic04.pdf, page 1>
 Package pdftex.def Info: infographic/infographic04.pdf , page1 used on input li
@@ -1936,80 +1930,79 @@ File: infographic/infographic04.pdf Graphic file (type pdf)
 Package pdftex.def Info: infographic/infographic04.pdf , page1 used on input li
 ne 111.
 (pdftex.def)             Requested size: 614.58406pt x 795.3441pt.
- [93
+ [90
 
 
 
- <./infographic/infographic04.pdf>] [94
+ <./infographic/infographic04.pdf>] [91
 
 ]
 \openout2 = `ch05/ch05.aux'.
 
-
-(./ch05/ch05.tex (./ch05/ch05a.tex
+ (./ch05/ch05.tex (./ch05/ch05a.tex
 Chapter 5.
-[95
+[92
 
 
-] [96] [97
+] [93] [94
 pdfTeX warning (ext4): destination with the same identifier (name{table.5.1}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.112 
-      ]) (./ch05/ch05b.tex [98
+      ]) (./ch05/ch05b.tex [95
 pdfTeX warning (ext4): destination with the same identifier (name{table.5.2}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.13 
-     ] [99] [100
+     ] [96] [97
 pdfTeX warning (ext4): destination with the same identifier (name{table.5.3}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.72 \end{xltabular}
-                    ] [101
+                    ] [98
 pdfTeX warning (ext4): destination with the same identifier (name{table.5.4}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.102 \end{xltabular}
-                     ] (./ch05/code/unit_economics.py) [102] [103])
-(./ch05/ch05c.tex [104
+                     ] (./ch05/code/unit_economics.py) [99] [100])
+(./ch05/ch05c.tex [101
 pdfTeX warning (ext4): destination with the same identifier (name{table.5.5}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.4 
-    ] [105] [106
+    ] [102] [103
 pdfTeX warning (ext4): destination with the same identifier (name{table.5.6}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.60 ...ver}, firstline=7]{code/returns_server.py}
                                                   ]
-(./ch05/code/returns_server.py [107]) [108] [109]
+(./ch05/code/returns_server.py [104]) [105] [106]
 (/usr/local/texlive/2024/texmf-dist/tex/latex/listings/lstlang1.sty
 File: lstlang1.sty 2024/02/21 1.10 listings language file
 )
 (/usr/local/texlive/2024/texmf-dist/tex/latex/listings/lstlang1.sty
 File: lstlang1.sty 2024/02/21 1.10 listings language file
-) [110
+) [107
 pdfTeX warning (ext4): destination with the same identifier (name{table.5.7}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.130 \end{xltabular}
-                     ]) (./ch05/ch05d.tex [111] [112] [113
+                     ]) (./ch05/ch05d.tex [108] [109] [110
 pdfTeX warning (ext4): destination with the same identifier (name{table.5.8}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.99   \item \textbf
                     {Cheaper people.} Cymbal renegotiates its outsourcing co...
-] [114] [115])) [116]
-<infographic/infographic05.pdf, id=5045, 614.295pt x 794.97pt>
+] [111] [112])) [113]
+<infographic/infographic05.pdf, id=5030, 614.295pt x 794.97pt>
 File: infographic/infographic05.pdf Graphic file (type pdf)
 <use infographic/infographic05.pdf>
 Package pdftex.def Info: infographic/infographic05.pdf  used on input line 115.
@@ -2020,7 +2013,7 @@ File: infographic/infographic05.pdf Graphic file (type pdf)
 Package pdftex.def Info: infographic/infographic05.pdf  used on input line 115.
 
 (pdftex.def)             Requested size: 614.29349pt x 794.96806pt.
-<infographic/infographic05.pdf, id=5048, page=1, 614.295pt x 794.97pt>
+<infographic/infographic05.pdf, id=5033, page=1, 614.295pt x 794.97pt>
 File: infographic/infographic05.pdf Graphic file (type pdf)
 <use infographic/infographic05.pdf, page 1>
 Package pdftex.def Info: infographic/infographic05.pdf , page1 used on input li
@@ -2046,7 +2039,7 @@ File: infographic/infographic05.pdf Graphic file (type pdf)
 Package pdftex.def Info: infographic/infographic05.pdf , page1 used on input li
 ne 115.
 (pdftex.def)             Requested size: 614.58406pt x 795.3441pt.
- [117
+ [114
 
 
 
@@ -2056,39 +2049,39 @@ ne 115.
  (./ch06/ch06.tex
 (./ch06/ch06a.tex
 Chapter 6.
-[118
+[115
 
 
-] [119] [120
+] [116] [117
 pdfTeX warning (ext4): destination with the same identifier (name{table.6.1}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.124 \end{xltabular}
-                     ] [121
+                     ] [118
 pdfTeX warning (ext4): destination with the same identifier (name{table.6.2}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.167 \end{xltabular}
-                     ]) (./ch06/ch06b.tex [122
+                     ]) (./ch06/ch06b.tex [119
 pdfTeX warning (ext4): destination with the same identifier (name{table.6.3}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.15 instruction 
-                 = (] [123]
+                 = (] [120]
 Overfull \hbox (5.97305pt too wide) in paragraph at lines 84--84
 []|[] 
  []
 
-[124
+[121
 pdfTeX warning (ext4): destination with the same identifier (name{table.6.4}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.84 \end{xltabular}
-                    ] [125] [126
+                    ] [122] [123
 pdfTeX warning (ext4): destination with the same identifier (name{table.6.5}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
@@ -2100,39 +2093,41 @@ as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.159 \begin{enumerate}[itemsep=1pt]
-                                    ] [127
+                                    ] [124
 pdfTeX warning (ext4): destination with the same identifier (name{table.6.7}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.200 \end{xltabular}
-                     ]) (./ch06/ch06c.tex [128] [129] [130] [131] [132]
-(./ch06/code/rag_metrics.py [133]) [134
+                     ]) (./ch06/ch06c.tex [125] [126] [127] [128] [129]
+(./ch06/code/rag_metrics.py) [130] [131
 pdfTeX warning (ext4): destination with the same identifier (name{table.6.8}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.236 
-      ]) (./ch06/ch06d.tex [135
+l.253 \end{longtable}
+                     ]) (./ch06/ch06d.tex [132
 pdfTeX warning (ext4): destination with the same identifier (name{table.6.9}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.35 \end{xltabular}
-                    
+l.41   \item \emph
+                  {The case swings on one assumed rate.} At a 30\% resolutio...
+
 pdfTeX warning (ext4): destination with the same identifier (name{table.6.10}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.35 \end{xltabular}
-                    ] [136
+l.41   \item \emph
+                  {The case swings on one assumed rate.} At a 30\% resolutio...
+] [133
 pdfTeX warning (ext4): destination with the same identifier (name{table.6.11}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.100 
-      ] [137] [138] [139])) [140]
-<infographic/infographic06.pdf, id=5714, 614.295pt x 794.97pt>
+      ] [134] [135] [136])) [137]
+<infographic/infographic06.pdf, id=5699, 614.295pt x 794.97pt>
 File: infographic/infographic06.pdf Graphic file (type pdf)
 <use infographic/infographic06.pdf>
 Package pdftex.def Info: infographic/infographic06.pdf  used on input line 117.
@@ -2143,7 +2138,7 @@ File: infographic/infographic06.pdf Graphic file (type pdf)
 Package pdftex.def Info: infographic/infographic06.pdf  used on input line 117.
 
 (pdftex.def)             Requested size: 614.29349pt x 794.96806pt.
-<infographic/infographic06.pdf, id=5717, page=1, 614.295pt x 794.97pt>
+<infographic/infographic06.pdf, id=5702, page=1, 614.295pt x 794.97pt>
 File: infographic/infographic06.pdf Graphic file (type pdf)
 <use infographic/infographic06.pdf, page 1>
 Package pdftex.def Info: infographic/infographic06.pdf , page1 used on input li
@@ -2169,7 +2164,7 @@ File: infographic/infographic06.pdf Graphic file (type pdf)
 Package pdftex.def Info: infographic/infographic06.pdf , page1 used on input li
 ne 117.
 (pdftex.def)             Requested size: 614.58406pt x 795.3441pt.
- [141
+ [138
 
 
 
@@ -2179,16 +2174,16 @@ ne 117.
 
 (./ch07/ch07.tex (./ch07/ch07a.tex
 Chapter 7.
-[142
+[139
 
 
-] [143
+] [140
 pdfTeX warning (ext4): destination with the same identifier (name{table.7.1}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.79 \end{xltabular}
-                    ] [144
+                    ] [141
 pdfTeX warning (ext4): destination with the same identifier (name{table.7.2}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
@@ -2200,34 +2195,34 @@ as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.143 \end{keyidea}
-                   ] [145] [146
+                   ] [142] [143
 pdfTeX warning (ext4): destination with the same identifier (name{table.7.4}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.217 \end{xltabular}
-                     ] (./ch07/code/review_policy.py [147]) [148
+                     ] (./ch07/code/review_policy.py [144]) [145
 pdfTeX warning (ext4): destination with the same identifier (name{table.7.5}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.270 \end{itemize}
-                   ]) (./ch07/ch07b.tex [149
+                   ]) (./ch07/ch07b.tex [146
 pdfTeX warning (ext4): destination with the same identifier (name{table.7.6}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.19  
-         """Run the deterministic controls and choose the route."""] [150]
-(./ch07/code/decision.py [151]) [152] [153
+         """Run the deterministic controls and choose the route."""] [147]
+(./ch07/code/decision.py [148]) [149] [150
 pdfTeX warning (ext4): destination with the same identifier (name{table.7.7}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.163   \item \emph
                    {Partial (four weeks).} The touchless path is enabled for...
-] [154] [155])) [156]
-<infographic/infographic07.pdf, id=6271, 614.295pt x 794.97pt>
+] [151] [152])) [153]
+<infographic/infographic07.pdf, id=6256, 614.295pt x 794.97pt>
 File: infographic/infographic07.pdf Graphic file (type pdf)
 <use infographic/infographic07.pdf>
 Package pdftex.def Info: infographic/infographic07.pdf  used on input line 119.
@@ -2238,7 +2233,7 @@ File: infographic/infographic07.pdf Graphic file (type pdf)
 Package pdftex.def Info: infographic/infographic07.pdf  used on input line 119.
 
 (pdftex.def)             Requested size: 614.29349pt x 794.96806pt.
-<infographic/infographic07.pdf, id=6274, page=1, 614.295pt x 794.97pt>
+<infographic/infographic07.pdf, id=6259, page=1, 614.295pt x 794.97pt>
 File: infographic/infographic07.pdf Graphic file (type pdf)
 <use infographic/infographic07.pdf, page 1>
 Package pdftex.def Info: infographic/infographic07.pdf , page1 used on input li
@@ -2264,7 +2259,7 @@ File: infographic/infographic07.pdf Graphic file (type pdf)
 Package pdftex.def Info: infographic/infographic07.pdf , page1 used on input li
 ne 119.
 (pdftex.def)             Requested size: 614.58406pt x 795.3441pt.
- [157
+ [154
 
 
 
@@ -2274,16 +2269,16 @@ ne 119.
  (./ch08/ch08.tex
 (./ch08/ch08a.tex
 Chapter 8.
-[158
+[155
 
 
-] [159
+] [156
 pdfTeX warning (ext4): destination with the same identifier (name{table.8.1}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.76 \end{thinkabout}
-                     ] [160
+                     ] [157
 pdfTeX warning (ext4): destination with the same identifier (name{table.8.2}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
@@ -2295,7 +2290,7 @@ as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.135 \end{keyidea}
-                   ] [161]
+                   ] [158]
 Overfull \hbox (6.80186pt too wide) in paragraph at lines 192--192
 []|[]|  
  []
@@ -2310,27 +2305,27 @@ Overfull \hbox (6.80186pt too wide) in paragraph at lines 192--192
 []|[] 
  []
 
-[162
+[159
 pdfTeX warning (ext4): destination with the same identifier (name{table.8.4}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.198 
-      ] (./ch08/code/downtime.py) [163
+      ] (./ch08/code/downtime.py) [160
 pdfTeX warning (ext4): destination with the same identifier (name{table.8.5}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.231 \end{thinkabout}
-                      ]) (./ch08/ch08b.tex [164] (./ch08/code/catalog.py)
-[165] [166] [167
+                      ]) (./ch08/ch08b.tex [161] (./ch08/code/catalog.py)
+[162] [163] [164
 pdfTeX warning (ext4): destination with the same identifier (name{table.8.6}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.101 
-      ] [168] [169])) [170]
-<infographic/infographic08.pdf, id=6788, 614.295pt x 794.97pt>
+      ] [165] [166])) [167]
+<infographic/infographic08.pdf, id=6773, 614.295pt x 794.97pt>
 File: infographic/infographic08.pdf Graphic file (type pdf)
 <use infographic/infographic08.pdf>
 Package pdftex.def Info: infographic/infographic08.pdf  used on input line 121.
@@ -2341,7 +2336,7 @@ File: infographic/infographic08.pdf Graphic file (type pdf)
 Package pdftex.def Info: infographic/infographic08.pdf  used on input line 121.
 
 (pdftex.def)             Requested size: 614.29349pt x 794.96806pt.
-<infographic/infographic08.pdf, id=6791, page=1, 614.295pt x 794.97pt>
+<infographic/infographic08.pdf, id=6776, page=1, 614.295pt x 794.97pt>
 File: infographic/infographic08.pdf Graphic file (type pdf)
 <use infographic/infographic08.pdf, page 1>
 Package pdftex.def Info: infographic/infographic08.pdf , page1 used on input li
@@ -2367,7 +2362,7 @@ File: infographic/infographic08.pdf Graphic file (type pdf)
 Package pdftex.def Info: infographic/infographic08.pdf , page1 used on input li
 ne 121.
 (pdftex.def)             Requested size: 614.58406pt x 795.3441pt.
- [171
+ [168
 
 
 
@@ -2377,10 +2372,10 @@ ne 121.
 
 (./ch09/ch09.tex (./ch09/ch09a.tex
 Chapter 9.
-[172
+[169
 
 
-] [173] [174
+] [170] [171
 pdfTeX warning (ext4): destination with the same identifier (name{table.9.1}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
@@ -2392,27 +2387,27 @@ as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.131 
-      ] [175
+      ] [172
 pdfTeX warning (ext4): destination with the same identifier (name{table.9.3}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.163 \end{xltabular}
-                     ] (./ch09/code/fraud_policy.py [176
+                     ] (./ch09/code/fraud_policy.py [173
 pdfTeX warning (ext4): destination with the same identifier (name{table.9.4}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.15 LOSS_SHARE 
                 = 1.0          # issuer bears the loss on missed card-not-pr...
-]) [177]) (./ch09/ch09b.tex [178
+]) [174]) (./ch09/ch09b.tex [175
 pdfTeX warning (ext4): destination with the same identifier (name{table.9.5}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.17 
-     ] (./ch09/code/faithfulness.py) [179] [180] [181] [182] [183])) [184]
-<infographic/infographic09.pdf, id=7267, 614.295pt x 794.97pt>
+     ] (./ch09/code/faithfulness.py) [176] [177] [178] [179] [180])) [181]
+<infographic/infographic09.pdf, id=7251, 614.295pt x 794.97pt>
 File: infographic/infographic09.pdf Graphic file (type pdf)
 <use infographic/infographic09.pdf>
 Package pdftex.def Info: infographic/infographic09.pdf  used on input line 124.
@@ -2423,7 +2418,7 @@ File: infographic/infographic09.pdf Graphic file (type pdf)
 Package pdftex.def Info: infographic/infographic09.pdf  used on input line 124.
 
 (pdftex.def)             Requested size: 614.29349pt x 794.96806pt.
-<infographic/infographic09.pdf, id=7270, page=1, 614.295pt x 794.97pt>
+<infographic/infographic09.pdf, id=7254, page=1, 614.295pt x 794.97pt>
 File: infographic/infographic09.pdf Graphic file (type pdf)
 <use infographic/infographic09.pdf, page 1>
 Package pdftex.def Info: infographic/infographic09.pdf , page1 used on input li
@@ -2450,7 +2445,7 @@ Package pdftex.def Info: infographic/infographic09.pdf , page1 used on input li
 ne 124.
 (pdftex.def)             Requested size: 614.58406pt x 795.3441pt.
 
-[185
+[182
 
 
 
@@ -2459,41 +2454,41 @@ ne 124.
 
  (./ch10/ch10.tex (./ch10/ch10a.tex
 Chapter 10.
-[186
+[183
 
 
-] [187] [188
+] [184
 pdfTeX warning (ext4): destination with the same identifier (name{table.10.1}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.145 
-      
+l.81 \end{longtable}
+                    ] [185
 pdfTeX warning (ext4): destination with the same identifier (name{table.10.2}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.145 
+l.143 
       
 pdfTeX warning (ext4): destination with the same identifier (name{table.10.3}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.145 
-      ] [189
+l.143 
+      ] [186
 pdfTeX warning (ext4): destination with the same identifier (name{table.10.4}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.177 \end{xltabular}
-                     ] (./ch10/code/surge.py [190
+l.175 \end{xltabular}
+                     ] (./ch10/code/surge.py [187
 pdfTeX warning (ext4): destination with the same identifier (name{table.10.5}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.12  
-         # log-space sums for numerical stability]) [191]) (./ch10/ch10b.tex
-[192
+l.20 PASSENGERS 
+                = 9_600        # passengers on cancelled flights]) [188])
+(./ch10/ch10b.tex [189
 pdfTeX warning (ext4): destination with the same identifier (name{table.10.6}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
@@ -2505,15 +2500,16 @@ has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.34 \end{xltabular}
-                    ] (./ch10/code/case.py [193]) (./ch10/code/eu261.py
-[194]) [195] [196
+                    ] (./ch10/code/case.py [190]) (./ch10/code/eu261.py
+[191]) [192] [193
 pdfTeX warning (ext4): destination with the same identifier (name{table.10.8}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.154 
-      ] [197])) [198]
-<infographic/infographic10.pdf, id=7786, 614.295pt x 794.97pt>
+l.161   \item \textbf
+                     {A new passenger-rights rule.} A rule change requires t...
+] [194])) [195]
+<infographic/infographic10.pdf, id=7771, 614.295pt x 794.97pt>
 File: infographic/infographic10.pdf Graphic file (type pdf)
 <use infographic/infographic10.pdf>
 Package pdftex.def Info: infographic/infographic10.pdf  used on input line 126.
@@ -2524,7 +2520,7 @@ File: infographic/infographic10.pdf Graphic file (type pdf)
 Package pdftex.def Info: infographic/infographic10.pdf  used on input line 126.
 
 (pdftex.def)             Requested size: 614.29349pt x 794.96806pt.
-<infographic/infographic10.pdf, id=7789, page=1, 614.295pt x 794.97pt>
+<infographic/infographic10.pdf, id=7774, page=1, 614.295pt x 794.97pt>
 File: infographic/infographic10.pdf Graphic file (type pdf)
 <use infographic/infographic10.pdf, page 1>
 Package pdftex.def Info: infographic/infographic10.pdf , page1 used on input li
@@ -2550,7 +2546,7 @@ File: infographic/infographic10.pdf Graphic file (type pdf)
 Package pdftex.def Info: infographic/infographic10.pdf , page1 used on input li
 ne 126.
 (pdftex.def)             Requested size: 614.58406pt x 795.3441pt.
- [199
+ [196
 
 
 
@@ -2560,10 +2556,10 @@ ne 126.
  (./ch11/ch11.tex
 (./ch11/ch11a.tex
 Chapter 11.
-[200
+[197
 
 
-] [201] [202
+] [198] [199
 pdfTeX warning (ext4): destination with the same identifier (name{table.11.1}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
@@ -2587,44 +2583,44 @@ Overfull \hbox (6.6652pt too wide) in paragraph at lines 158--158
 []|[]|  
  []
 
-[203
+[200
 pdfTeX warning (ext4): destination with the same identifier (name{table.11.3}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.158 \end{xltabular}
-                     ] [204
+                     ] [201
 pdfTeX warning (ext4): destination with the same identifier (name{table.11.4}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.206 \end{longtable}
-                     ]) (./ch11/ch11b.tex [205
+                     ]) (./ch11/ch11b.tex [202
 pdfTeX warning (ext4): destination with the same identifier (name{table.11.5}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.37 
-     ] (./ch11/code/audit_log.py [206
+     ] (./ch11/code/audit_log.py [203
 pdfTeX warning (ext4): destination with the same identifier (name{table.11.6}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.10 GENESIS 
-             = "0" * 64]) [207
+             = "0" * 64]) [204
 pdfTeX warning (ext4): destination with the same identifier (name{table.11.7}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.115 \end{xltabular}
-                     ] [208] [209
+                     ] [205] [206
 pdfTeX warning (ext4): destination with the same identifier (name{table.11.8}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.197 
-      ] [210] [211])) [212]
-<infographic/infographic11.pdf, id=8238, 614.295pt x 794.97pt>
+      ] [207] [208])) [209]
+<infographic/infographic11.pdf, id=8223, 614.295pt x 794.97pt>
 File: infographic/infographic11.pdf Graphic file (type pdf)
 <use infographic/infographic11.pdf>
 Package pdftex.def Info: infographic/infographic11.pdf  used on input line 128.
@@ -2635,7 +2631,7 @@ File: infographic/infographic11.pdf Graphic file (type pdf)
 Package pdftex.def Info: infographic/infographic11.pdf  used on input line 128.
 
 (pdftex.def)             Requested size: 614.29349pt x 794.96806pt.
-<infographic/infographic11.pdf, id=8241, page=1, 614.295pt x 794.97pt>
+<infographic/infographic11.pdf, id=8226, page=1, 614.295pt x 794.97pt>
 File: infographic/infographic11.pdf Graphic file (type pdf)
 <use infographic/infographic11.pdf, page 1>
 Package pdftex.def Info: infographic/infographic11.pdf , page1 used on input li
@@ -2661,7 +2657,7 @@ File: infographic/infographic11.pdf Graphic file (type pdf)
 Package pdftex.def Info: infographic/infographic11.pdf , page1 used on input li
 ne 128.
 (pdftex.def)             Requested size: 614.58406pt x 795.3441pt.
- [213
+ [210
 
 
 
@@ -2671,44 +2667,44 @@ ne 128.
 
 (./ch12/ch12.tex (./ch12/ch12a.tex
 Chapter 12.
-[214
+[211
 
 
-] [215] [216
+] [212
 pdfTeX warning (ext4): destination with the same identifier (name{table.12.1}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.127   \item \textbf
-                     {Code} computes each order from the forecast's quantile...
-
+l.81 \end{xltabular}
+                    ] [213
 pdfTeX warning (ext4): destination with the same identifier (name{table.12.2}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.127   \item \textbf
-                     {Code} computes each order from the forecast's quantile...
-] [217
+l.128   \item \textbf
+                     {Code} flags \emph{exceptions}: series with a promotion...
+] [214
 pdfTeX warning (ext4): destination with the same identifier (name{table.12.3}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.159 
-      ] (./ch12/code/replenish.py [218
+l.177 \end{xltabular}
+                     ] (./ch12/code/replenish.py [215
 pdfTeX warning (ext4): destination with the same identifier (name{table.12.4}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.16  
-         sold = np.minimum(order, demand)]) [219]) (./ch12/ch12b.tex [220
+l.23 print(
+           f"order = forecast mean      profit/day ${profit(np.round(mean)):...
+]) [216]) (./ch12/ch12b.tex [217
 pdfTeX warning (ext4): destination with the same identifier (name{table.12.5}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.12   \item \texttt
-                    {get\_forecast(store, product, horizon\_days)} returns t...
-] [221] [222] [223] [224])) [225]
-<infographic/infographic12.pdf, id=8675, 614.295pt x 794.97pt>
+l.14   \item \texttt
+                    {similar\_items(store, product, k)} returns up to five p...
+] [218] [219] [220])) [221]
+<infographic/infographic12.pdf, id=8655, 614.295pt x 794.97pt>
 File: infographic/infographic12.pdf Graphic file (type pdf)
 <use infographic/infographic12.pdf>
 Package pdftex.def Info: infographic/infographic12.pdf  used on input line 130.
@@ -2719,7 +2715,7 @@ File: infographic/infographic12.pdf Graphic file (type pdf)
 Package pdftex.def Info: infographic/infographic12.pdf  used on input line 130.
 
 (pdftex.def)             Requested size: 614.29349pt x 794.96806pt.
-<infographic/infographic12.pdf, id=8678, page=1, 614.295pt x 794.97pt>
+<infographic/infographic12.pdf, id=8658, page=1, 614.295pt x 794.97pt>
 File: infographic/infographic12.pdf Graphic file (type pdf)
 <use infographic/infographic12.pdf, page 1>
 Package pdftex.def Info: infographic/infographic12.pdf , page1 used on input li
@@ -2745,7 +2741,7 @@ File: infographic/infographic12.pdf Graphic file (type pdf)
 Package pdftex.def Info: infographic/infographic12.pdf , page1 used on input li
 ne 130.
 (pdftex.def)             Requested size: 614.58406pt x 795.3441pt.
- [226
+ [222
 
 
 
@@ -2755,10 +2751,10 @@ ne 130.
 
 (./ch13/ch13.tex (./ch13/ch13a.tex
 Chapter 13.
-[227
+[223
 
 
-] [228] [229
+] [224] [225
 pdfTeX warning (ext4): destination with the same identifier (name{table.13.1}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
@@ -2772,32 +2768,32 @@ has been already used, duplicate ignored
                                                   \__shipout_drop_firstpage_...
 l.128   \item \emph
                    {Drafting}: a planner agent reads the memo template and t...
-] [230
+] [226
 pdfTeX warning (ext4): destination with the same identifier (name{table.13.3}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.161 
-      ] (./ch13/code/tco.py) [231
+      ] (./ch13/code/tco.py) [227
 pdfTeX warning (ext4): destination with the same identifier (name{table.13.4}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.191 ...}, firstline=5, lastline=19]{code/tco.py}
-                                                  ] [232
+                                                  ] [228
 pdfTeX warning (ext4): destination with the same identifier (name{table.13.5}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.249 \end{longtable}
-                     ]) (./ch13/ch13b.tex [233] [234
+                     ]) (./ch13/ch13b.tex [229] [230
 pdfTeX warning (ext4): destination with the same identifier (name{table.13.6}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.76 \begin{itemize}[itemsep=1pt]
-                                 ] [235] [236])) [237]
-<infographic/infographic13.pdf, id=9100, 614.295pt x 794.97pt>
+                                 ] [231] [232])) [233]
+<infographic/infographic13.pdf, id=9080, 614.295pt x 794.97pt>
 File: infographic/infographic13.pdf Graphic file (type pdf)
 <use infographic/infographic13.pdf>
 Package pdftex.def Info: infographic/infographic13.pdf  used on input line 132.
@@ -2808,7 +2804,7 @@ File: infographic/infographic13.pdf Graphic file (type pdf)
 Package pdftex.def Info: infographic/infographic13.pdf  used on input line 132.
 
 (pdftex.def)             Requested size: 614.29349pt x 794.96806pt.
-<infographic/infographic13.pdf, id=9103, page=1, 614.295pt x 794.97pt>
+<infographic/infographic13.pdf, id=9083, page=1, 614.295pt x 794.97pt>
 File: infographic/infographic13.pdf Graphic file (type pdf)
 <use infographic/infographic13.pdf, page 1>
 Package pdftex.def Info: infographic/infographic13.pdf , page1 used on input li
@@ -2834,7 +2830,7 @@ File: infographic/infographic13.pdf Graphic file (type pdf)
 Package pdftex.def Info: infographic/infographic13.pdf , page1 used on input li
 ne 132.
 (pdftex.def)             Requested size: 614.58406pt x 795.3441pt.
- [238
+ [234
 
 
 
@@ -2843,57 +2839,57 @@ ne 132.
 
  (./ch14/ch14.tex
 Chapter 14.
-[239
+[235
 
 
-] [240] [241] [242
+] [236] [237] [238
 pdfTeX warning (ext4): destination with the same identifier (name{table.14.1}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.136 {
-       
+l.139  
+        "version": "3.2.0",
 pdfTeX warning (ext4): destination with the same identifier (name{table.14.2}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.136 {
-       ] [243] (./ch14/code/release_gate.py [244])
+l.139  
+        "version": "3.2.0",] [239] (./ch14/code/release_gate.py [240])
 Package microtype Info: Character `texttrademark ' is missing
 (microtype)             in font `TS1/lmtt/m/n/8'.
 (microtype)             Ignoring protrusion settings for this character.
- [245] [246
+ [241
 pdfTeX warning (ext4): destination with the same identifier (name{table.14.3}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.321 \end{xltabular}
-                     
+l.237 \end{xltabular}
+                     ] [242
 pdfTeX warning (ext4): destination with the same identifier (name{table.14.4}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.321 \end{xltabular}
-                     ] [247
+                     ] [243
 pdfTeX warning (ext4): destination with the same identifier (name{table.14.5}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.402 \end{longtable}
-                     ] [248
+                     ] [244
 pdfTeX warning (ext4): destination with the same identifier (name{table.14.6}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.443 
-      ] [249] [250] [251] [252
+l.474 
+      ] [245] [246] [247] [248
 pdfTeX warning (ext4): destination with the same identifier (name{table.14.7}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.554 \end{keyidea}
-                   ] [253] [254] [255]) [256]
-<infographic/infographic14.pdf, id=9652, 614.295pt x 794.97pt>
+l.557 
+      ] [249] [250] [251]) [252]
+<infographic/infographic14.pdf, id=9632, 614.295pt x 794.97pt>
 File: infographic/infographic14.pdf Graphic file (type pdf)
 <use infographic/infographic14.pdf>
 Package pdftex.def Info: infographic/infographic14.pdf  used on input line 135.
@@ -2904,7 +2900,7 @@ File: infographic/infographic14.pdf Graphic file (type pdf)
 Package pdftex.def Info: infographic/infographic14.pdf  used on input line 135.
 
 (pdftex.def)             Requested size: 614.29349pt x 794.96806pt.
-<infographic/infographic14.pdf, id=9655, page=1, 614.295pt x 794.97pt>
+<infographic/infographic14.pdf, id=9635, page=1, 614.295pt x 794.97pt>
 File: infographic/infographic14.pdf Graphic file (type pdf)
 <use infographic/infographic14.pdf, page 1>
 Package pdftex.def Info: infographic/infographic14.pdf , page1 used on input li
@@ -2930,30 +2926,31 @@ File: infographic/infographic14.pdf Graphic file (type pdf)
 Package pdftex.def Info: infographic/infographic14.pdf , page1 used on input li
 ne 135.
 (pdftex.def)             Requested size: 614.58406pt x 795.3441pt.
- [257
+ [253
 
 
 
  <./infographic/infographic14.pdf>]
 \openout2 = `appendix/appA.aux'.
 
- (./appendix/appA.tex
+
+(./appendix/appA.tex
 Appendix A.
-[258
+[254
 
 
-] [259] [260
+] [255] [256
 pdfTeX warning (ext4): destination with the same identifier (name{table.A.1}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.123 \end{xltabular}
-                     ] [261]) [262]
+                     ] [257]) [258]
 \openout2 = `appendix/appB.aux'.
 
  (./appendix/appB.tex
 Appendix B.
-[263
+[259
 
 
 
@@ -2964,7 +2961,7 @@ as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.45   \item \textbf
-                    {MCP servers} move unchanged.]) [264]
+                    {MCP servers} move unchanged.]) [260]
 \openout2 = `appendix/appC.aux'.
 
  (./appendix/appC.tex
@@ -2974,40 +2971,91 @@ Underfull \hbox (badness 2005) in paragraph at lines 41--41
 []|\T1/lmr/bx/n/10 (+20) Cost and la-tency
  []
 
-[265
+[261
 
 
 
 
-] [266]) [267] (./main.bbl [268
+] [262]) [263] (./main.bbl [264
 
 
 
 
-]) [269]
+]) [265]
 runsystem(makeindex main.idx)...executed safely (allowed).
 
- (./main.ind [270
+ (./main.ind [266
 
 
-]) [271]
-(./main.aux (./preface.aux) (./ch01/ch01.aux) (./ch02/ch02.aux)
-(./ch03/ch03.aux) (./ch04/ch04.aux) (./ch05/ch05.aux) (./ch06/ch06.aux)
-(./ch07/ch07.aux) (./ch08/ch08.aux) (./ch09/ch09.aux) (./ch10/ch10.aux)
-(./ch11/ch11.aux) (./ch12/ch12.aux) (./ch13/ch13.aux) (./ch14/ch14.aux)
-(./appendix/appA.aux) (./appendix/appB.aux) (./appendix/appC.aux))
+])
+<../cover/Designing_Agentic_AI_Solutions_back_cover.pdf, id=10313, 542.025pt x 
+668.4975pt>
+File: ../cover/Designing_Agentic_AI_Solutions_back_cover.pdf Graphic file (type
+ pdf)
+<use ../cover/Designing_Agentic_AI_Solutions_back_cover.pdf>
+Package pdftex.def Info: ../cover/Designing_Agentic_AI_Solutions_back_cover.pdf
+  used on input line 154.
+(pdftex.def)             Requested size: 542.02367pt x 668.49586pt.
+File: ../cover/Designing_Agentic_AI_Solutions_back_cover.pdf Graphic file (type
+ pdf)
+<use ../cover/Designing_Agentic_AI_Solutions_back_cover.pdf>
+Package pdftex.def Info: ../cover/Designing_Agentic_AI_Solutions_back_cover.pdf
+  used on input line 154.
+(pdftex.def)             Requested size: 542.02367pt x 668.49586pt.
+<../cover/Designing_Agentic_AI_Solutions_back_cover.pdf, id=10316, page=1, 542.
+025pt x 668.4975pt>
+File: ../cover/Designing_Agentic_AI_Solutions_back_cover.pdf Graphic file (type
+ pdf)
+<use ../cover/Designing_Agentic_AI_Solutions_back_cover.pdf, page 1>
+Package pdftex.def Info: ../cover/Designing_Agentic_AI_Solutions_back_cover.pdf
+ , page1 used on input line 154.
+(pdftex.def)             Requested size: 542.02367pt x 668.49586pt.
+File: ../cover/Designing_Agentic_AI_Solutions_back_cover.pdf Graphic file (type
+ pdf)
+<use ../cover/Designing_Agentic_AI_Solutions_back_cover.pdf, page 1>
+Package pdftex.def Info: ../cover/Designing_Agentic_AI_Solutions_back_cover.pdf
+ , page1 used on input line 154.
+(pdftex.def)             Requested size: 542.02367pt x 668.49586pt.
+ [267]
+File: ../cover/Designing_Agentic_AI_Solutions_back_cover.pdf Graphic file (type
+ pdf)
+<use ../cover/Designing_Agentic_AI_Solutions_back_cover.pdf, page 1>
+Package pdftex.def Info: ../cover/Designing_Agentic_AI_Solutions_back_cover.pdf
+ , page1 used on input line 154.
+(pdftex.def)             Requested size: 542.02367pt x 668.49586pt.
+File: ../cover/Designing_Agentic_AI_Solutions_back_cover.pdf Graphic file (type
+ pdf)
+<use ../cover/Designing_Agentic_AI_Solutions_back_cover.pdf, page 1>
+Package pdftex.def Info: ../cover/Designing_Agentic_AI_Solutions_back_cover.pdf
+ , page1 used on input line 154.
+(pdftex.def)             Requested size: 542.02367pt x 668.49586pt.
+File: ../cover/Designing_Agentic_AI_Solutions_back_cover.pdf Graphic file (type
+ pdf)
+<use ../cover/Designing_Agentic_AI_Solutions_back_cover.pdf, page 1>
+Package pdftex.def Info: ../cover/Designing_Agentic_AI_Solutions_back_cover.pdf
+ , page1 used on input line 154.
+(pdftex.def)             Requested size: 542.02367pt x 668.49586pt.
+ [268
+
+ <../cover/Designing_Agentic_AI_Solutions_back_cover.pdf>] (./main.aux (./prefa
+ce.aux) (./ch01/ch01.aux) (./ch02/ch02.aux) (./ch03/ch03.aux) (./ch04/ch04.aux)
+
+(./ch05/ch05.aux) (./ch06/ch06.aux) (./ch07/ch07.aux) (./ch08/ch08.aux)
+(./ch09/ch09.aux) (./ch10/ch10.aux) (./ch11/ch11.aux) (./ch12/ch12.aux)
+(./ch13/ch13.aux) (./ch14/ch14.aux) (./appendix/appA.aux) (./appendix/appB.aux)
+(./appendix/appC.aux))
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-02-20>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 898EC798508A44E92CA6AFD01F151F15;86307.
+(rerunfilecheck)             Checksum: 4D2C3B2C961133CC1B5D56B55A462A39;86308.
  ) 
 Here is how much of TeX's memory you used:
- 43011 strings out of 474116
- 824668 string characters out of 5743682
+ 43002 strings out of 474116
+ 825188 string characters out of 5743682
  2292187 words of memory out of 5000000
- 61338 multiletter control sequences out of 15000+600000
+ 61337 multiletter control sequences out of 15000+600000
  727653 words of font info for 442 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  91i,25n,114p,1297b,2280s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -3039,10 +3087,10 @@ onts/type1/public/lm/lmtt10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1
 lmtt9.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/lm/lmtti10.pfb
 ></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10
 .pfb>
-Output written on main.pdf (287 pages, 4152169 bytes).
+Output written on main.pdf (284 pages, 4292027 bytes).
 PDF statistics:
- 10993 PDF objects out of 12825 (max. 8388607)
- 6620 compressed objects within 67 object streams
- 2405 named destinations out of 2487 (max. 500000)
- 95262 words of extra memory for PDF output out of 106986 (max. 10000000)
+ 11020 PDF objects out of 12825 (max. 8388607)
+ 6625 compressed objects within 67 object streams
+ 2397 named destinations out of 2487 (max. 500000)
+ 95282 words of extra memory for PDF output out of 106986 (max. 10000000)
 

@@ -136,14 +136,7 @@ Good designs start from the business and work inward. Why not start with ``what 
 The steps fall into three natural groups, as Figure~\ref{fig:roadmap} shows. Steps 1 to 3 are about understanding, and they are covered in Section~\ref{sec:understand}. Step 4 is about drafting, and Section~\ref{sec:design-table} introduces the design table while Section~\ref{sec:patterns} offers proven arrangements to draft from. Steps 5 to 7 are about choosing, and they are covered in Sections~\ref{sec:criteria} and~\ref{sec:failure-walk}. Chapter~\ref{ch:business} then adds the business numbers that steps 1 and 5 depend on.
 
 \begin{runningexample}[Running example: the returns desk at Cymbal Home \& Garden]
-We run the method on the process that Chapters~\ref{ch:foundations} and~\ref{ch:blocks} sketched informally, Cymbal's handling of returns and refunds.
-\begin{enumerate}[leftmargin=*,itemsep=2pt]
-\item About 2{,}200 customers a week write to Cymbal's support team about a return or a refund, by chat or by e-mail.
-\item A support agent reads the request, finds the order, checks the delivery dates and any return already under way, applies the return policy and, when the policy allows it, starts the return. Order management then refunds the customer's card, at once for an item she keeps and, for an item she sends back, when the warehouse receives it.
-\item An item may be returned within 90 days of delivery, a refund is never more than the price paid, an item can be refunded only once, and any refund above \$150 needs a returns specialist's approval. Complaints, and any customer who asks for a person, go to a support agent.
-\item People spend a median of 8 minutes on each request, and an e-mail waits a median of 19 hours for its first answer.
-\item An audit of 400 contacts that ended in a return, refund or goodwill credit found that 2.2\% were granted against policy, mostly items outside the window and second refunds for items whose return was already under way, and that 0.8\% were applied to the wrong order. Agents had missed an open return on the order screen or read the order date as the delivery date.
-\end{enumerate}
+We run the method on the returns desk that Chapters~\ref{ch:foundations} and~\ref{ch:blocks} sketched informally: about 2{,}200 requests a week, the four-rule return policy of Section~\ref{sec:two-demos}, and a median wait of 19 hours for an e-mail answer. One new fact matters here. An audit of 400 contacts that ended in a return, refund or goodwill credit found that 2.2\% were granted against policy, mostly items outside the window and second refunds for items whose return was already under way, and that 0.8\% were applied to the wrong order. Agents had missed an open return on the order screen or read the order date as the delivery date.
 \end{runningexample}
 
 \section{Steps 1 to 3: What Is the Work, Really?}
@@ -166,35 +159,9 @@ Why bother writing the list down? Making the list is what brought the warehouse 
   \item \emph{Which systems are read or changed?} Each read or change becomes a tool on an MCP server\index{Model Context Protocol (MCP)!server}. List only the tasks the solution needs, not every function the system offers.
   \item \emph{Who must decide?} A decision that policy assigns to a person, or that would be costly to get wrong, becomes a human checkpoint\index{human checkpoint}.
 \end{enumerate}
-\begin{tryit}
-Before reading Table~\ref{tab:refund-steps}, ask the four questions of the six steps of the returns desk yourself: understand the request, find the order and the items, work out what each item needs, check each return against policy, start the return, and tell the customer and record the case. Which steps would you give to a model?
-\end{tryit}
+Have you seen these questions before? You have, in a lighter form. Section~\ref{sec:decompose} already walked Cymbal's returns desk through them, and Table~\ref{tab:refund-decomp} records the answers: which steps need judgment, which are rules, what must be looked up, and where a person decides. Step~3 asks you to do the same work for every case, with these four questions as the checklist, so we do not repeat the table here. Instead, look at what its answers tell a designer.
 
-Table~\ref{tab:refund-steps} shows the answers. Read across a row to see what a step needs, and down a column to see how much of each kind of component the design will contain.
-
-\begingroup
-\small
-\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{2.2cm}@{}}
-\caption{The four questions answered for each step of Cymbal's returns process.}\label{tab:refund-steps}\\
-\toprule
-\rowcolor{coHead} Step of the work & Judgment or rule? & What must be known & Systems read or changed & Who must decide \\
-\midrule
-\endfirsthead
-\toprule
-\rowcolor{coHead} Step of the work & Judgment or rule? & What must be known & Systems read or changed & Who must decide \\
-\midrule
-\endhead
-Understand the request & \tagJudgment\ The request is free text and may mention several items or orders & Nothing beyond the message & None & A support agent, if it is a complaint or a request for a person \\
-Find the order and the items & \tagRule\ Match the signed-in customer, the order and its lines & Nothing beyond the order & Order management (read) & Nobody \\
-Work out what each item needs & \tagJudgment\ Which lookups to make depends on what each one shows: an open return, a delivery date outside the window, an item not yet delivered & The procedures for damaged deliveries & Order management and the warehouse system (read) & Nobody \\
-Check each return against policy & \tagRule\ The policy, which agents misapplied but which is not ambiguous & The policy, kept as configuration & Order management (read delivery dates and open returns) & Nobody \\
-Start the return & \tagRule\ The refund follows from the order line & Nothing more & Order management (create the return) & A returns specialist, above \$150; open question: a person for every refund? \\
-Tell the customer and record the case & \tagJudgment\ The words, though not the amounts or dates & The policy section and version that applied & CRM (record the case) & Nobody \\
-\bottomrule
-\end{xltabular}
-\endgroup
-
-The table shows the shape of the design before any design is drafted. Where is a model needed? It is needed in only three places: to read the request, to work out what each item needs, and to word the reply. Policy eligibility looks like judgment because agents got it wrong 2.2\% of the time. But the audit traced the errors to a missed open return or a misread date rather than to any ambiguity in the policy. It is therefore a rule for code, and the policy's limits are configuration rather than knowledge.
+Table~\ref{tab:refund-decomp} shows the shape of the design before any design is drafted. Where is a model needed? It is needed in only three places: to read the request (step~1), to work out what each item needs (step~4), and to word the reply (step~8). Policy eligibility looks like judgment because agents got it wrong 2.2\% of the time. But the audit traced the errors to a missed open return or a misread date rather than to any ambiguity in the policy. It is therefore a rule for code, and the policy's limits are configuration rather than knowledge.
 
 The systems group into MCP servers by owner: a returns server and an orders server, both owned by the order-management team, and a CRM server owned by support operations. Two decisions belong to people by policy, the returns specialist's approval of large refunds and a support agent's handling of complaints and requests for a person. One decision is still open: should a person approve every refund before it is issued? That open question is the real design choice, and the rest of the chapter settles it.
 

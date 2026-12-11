@@ -51,7 +51,7 @@ From this chapter on, cases are designed from a blank page. There is no sample t
 \section{Business Brief: What Is Going Wrong Today?}
 \label{sec:fr-brief}
 
-Northgate issues credit cards to 3.2 million cardholders. About 600{,}000 card-not-present transactions---online and in-app purchases---arrive each day. How fast must Northgate answer? When a merchant asks it to authorize one, Northgate must answer within about 100 milliseconds. A fraud-scoring model, trained on years of labeled transactions, gives each one a score. Rules then approve, decline, or approve and place the transaction in a queue for analysts to review after the fact.
+Northgate issues credit cards to 3.2 million cardholders, and about 600{,}000 card-not-present transactions arrive each day. How fast must Northgate answer? It must answer each authorization within about 100 milliseconds, so the scoring model and rules described above make every decision at the moment of payment, and analysts see only what the rules put in the queue.
 
 Fourteen fraud analysts work each shift. What does an analyst do with a queued transaction? She opens the cardholder's history, compares the transaction with the cardholder's usual behavior, checks the merchant, and decides. If fraud is likely, she blocks the card and arranges a new one. A review takes about six minutes. Can the analysts keep up? The queue is always longer than their capacity, and transactions not reached before the end of the shift are released unreviewed.
 

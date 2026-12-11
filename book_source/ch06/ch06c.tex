@@ -100,10 +100,6 @@ Four details in this listing are design decisions, not coding style:
   \item The tool records which documents it returned. The citation guardrail needs that list, and so does the evaluation.
 \end{itemize}
 
-\begin{keyidea}
-Who is asking comes from a verified sign-in, never from the conversation. If the model or the user could supply the country, the filter would be only as trustworthy as the prompt.
-\end{keyidea}
-
 \subsection{The citation guardrail}
 
 Listing~\ref{lst:cite-guard} runs after each model response. If the response is a final answer, it checks that the answer cites at least one source and that every cited document was retrieved in this conversation. Otherwise it replaces the answer with the offer to open an HR ticket.
@@ -179,7 +175,7 @@ A retrieval-augmented system can fail in two places: retrieval can miss the righ
   \item[Mean reciprocal rank (MRR)] The average of $1/\text{rank}$ of the first correct document. A falling MRR with steady recall means right documents are slipping down the list, often a sign of competing near-duplicates.
   \item[Citation precision] The share of citations that refer to retrieved documents. The guardrail should hold this at 1.0; if it does not, the guardrail is broken.
   \item[Abstention] On questions the policies do not answer, the share where the assistant abstained (abstention recall, for \risk{Silent policy}); on answerable questions, the share where it abstained anyway (false abstention, which costs \kpi{Resolved without HR}).
-  \item[Leakage] The number of cases in which any document the employee may not see was retrieved. Not answered---\emph{retrieved}. A restricted passage that reaches the model has already left its boundary, whatever the model does with it.
+  \item[Leakage] The number of cases in which any document the employee may not see was \emph{retrieved}, whether or not it was used in the answer.
 \end{description}
 
 Listing~\ref{lst:rag-metrics} computes these from evaluation records.

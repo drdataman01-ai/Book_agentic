@@ -39,13 +39,13 @@ Every chapter supports two tracks. The \textbf{design track}---the business brie
 
 \section*{How the book is organized}
 
-The book has fourteen chapters in four parts.
+The book has fourteen chapters in two parts.
 
 \emph{Part~I, Foundations}, establishes the way of working. Chapter~\ref{ch:foundations} introduces the design gap and the autonomy spectrum, and Chapter~\ref{ch:blocks} explains the four building blocks of every solution: plain code, RAG, the agent and MCP. Chapter~\ref{ch:toolkit} presents the designer's toolkit: the solution-graph notation, a seven-step design method, the essential patterns and anti-patterns, the evaluation criteria and the trade-off table. Chapter~\ref{ch:business} adds the business layer: process maps, stakeholders, KPIs, value cases, unit economics, the cost of errors and the one-page memo.
 
 \emph{Part~II, Ten Business Cases} (Chapters~\ref{ch:case-support}--\ref{ch:capstone}), applies the method to ten cases that grow harder as you go. The first four start from published Google sample agents, each pinned to a fixed version: a company policy assistant, customer support triage, invoice-to-payment processing and IT incident response. Your first alternative design is always the sample as it stands; your task is to critique it and redesign it for a specific business. Critiquing a working design is easier than inventing one, and it trains the eye. The next five remove the starting point, and you design from a blank page for credit card fraud review, airline flight-disruption rebooking, customer onboarding under know-your-customer and anti-money-laundering rules, demand forecasting and replenishment, and commercial loan underwriting. The tenth case, Harbor's cross-department order desk, joins several designs across departments, with agents that coordinate through the Agent2Agent protocol, a staged rollout, and the operating model and change management that adoption requires.
 
-The first nine cases (Chapters~\ref{ch:case-support}--\ref{ch:case-loan}) follow the same nine sections: the business brief and current process; stakeholders, KPIs and the value hypothesis; alternative designs; trade-offs; build; deploy; evaluate; business case and rollout; and a changed-requirement exercise, in which a new regulation, ten times the traffic or a smaller budget sends you back to redo the design. Once you have worked through one case, you know where to find everything in the next, and your instructor knows what to grade. The tenth case, in Chapter~\ref{ch:capstone}, follows the problems that arise between solutions rather than this template. Each case also goes deep on one stage of the production lifecycle---design, local build, tools via MCP, knowledge, evaluation, deployment, state and memory, security, observability and operations, the stage of the tenth case---so that by the last chapter you have practiced every stage in depth once and in summary many times.
+The first nine cases share one nine-section template, and each case goes deep on one stage of the production lifecycle; Sections~\ref{sec:lifecycle} and~\ref{sec:how-to-use} describe both. Once you have worked through one case, you know where to find everything in the next, and your instructor knows what to grade.
 
 The appendices cover setup and cost control on Google Cloud (Appendix~A), a mapping from the book's concepts to other agent frameworks (Appendix~B), and templates for the solution graph, trade-off table, decision record and memo (Appendix~C). Course plans and grading rubrics for instructors are on the book's website, together with the labs.
 
@@ -58,6 +58,10 @@ All cases are built with Google's open-source Agent Development Kit (ADK) and de
 The companion GitHub repository contains runnable code for every case, with dependencies and Google samples pinned to fixed versions, sample data, and setup and cleanup scripts. The printed listings are excerpts chosen to show design decisions; when a listing and the repository disagree, the repository is correct.
 
 A free AI design coach reviews your solution graphs and trade-off tables against the book's notation, well-formedness rules and rubrics, and points you back to the relevant section. Instructors can request a kit with slides, rubrics, sample solutions and exam questions.
+
+\section*{A note on versions}
+
+Agent frameworks, model names and cloud services change several times a year. This book was written against the ADK~2.x line, the MCP revision dated 2026-07-28, and the Google Cloud service names introduced in April 2026, giving the earlier name the first time a renamed service appears. Model identifiers are read from configuration rather than written into code, and you should do the same in your own work.
 
 \section*{Acknowledgments}
 

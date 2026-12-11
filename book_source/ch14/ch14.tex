@@ -33,7 +33,7 @@ By the end of this chapter you will be able to answer these questions:
 \end{beforeyoustart}
 
 
-The nine cases so far each designed one solution for one process. What happens after a company succeeds with its first solution? It soon has five, then twenty, built by different teams on different schedules. New problems appear between the solutions: agents that need each other, releases that break neighbors, costs that nobody owns, and people whose jobs change in ways nobody planned.
+What happens when a company that succeeded with its first solution has five, then twenty, built by different teams on different schedules? New problems appear between the solutions: agents that need each other, releases that break neighbors, costs that nobody owns, and people whose jobs change in ways nobody planned.
 
 This chapter presents the book's tenth case, and the first that crosses department boundaries: Harbor's order desk, where the agents of sales, operations, finance and logistics must work together on one customer's urgent order. Why does it not follow the nine-section template of Chapters~\ref{ch:case-support} to~\ref{ch:case-loan}? It does not, because its problems lie between solutions rather than inside one. It goes deep instead on the last stage of the production lifecycle, operations: how agent systems are connected, released, owned and adopted. A capstone project for courses, which applies the whole method to a solution of the students' own, is on the book's website.
 
@@ -105,7 +105,7 @@ Call a tool when you need a function. Ask an agent when you need the owning team
 
 \subsection{Harbor's order desk: the tenth case}
 
-The order desk is the tenth case, and its business brief is the emergency that opened this section: Delta Water needs 400 valves at three sites within 48 hours and a quote by noon. Can any single department answer? None can. Sales prepares the quote, operations decides whether scarce stock goes to Delta or to other customers, finance checks Delta's credit, and logistics confirms delivery. Applying the rule to Delta's emergency order gives the design in Table~\ref{tab:cap-order}.
+The order desk is the tenth case, and its business brief is Delta Water's emergency order from the start of this section. Applying the rule to that order gives the design in Table~\ref{tab:cap-order}.
 
 Who does what? The sales \textbf{order-desk agent} coordinates. Credit is a function---a limit check and, above the limit, a request for approval---so finance exposes it as an MCP tool. Allocation needs operations' judgment about other customers and suppliers, and sometimes a planner, so operations exposes an A2A agent. Logistics is a function of the carrier systems, exposed as an MCP tool. The quote itself is built by the existing quote workflow, which the order-desk agent calls as a sub-agent because sales owns both.
 

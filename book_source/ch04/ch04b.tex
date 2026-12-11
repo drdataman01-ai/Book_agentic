@@ -268,13 +268,11 @@ Two risks in the table have nothing to do with models: adoption and the business
 Six months after launch, the controller finds a \$260 refund that went out with no returns specialist's approval, although Cymbal's limit is \$150. What would you need in order to explain to her exactly how that happened, and who should she call first? Write down both answers before you read on.
 \end{thinkabout}
 
-Chapter~\ref{ch:foundations} ended its opening story with two questions that every agent that acts must be able to answer. Can we show what the agent did and why? And does a named person answer for the result and have the power to change it? Chapter~\ref{ch:toolkit} turned those questions into a chain of responsibility for each action: a boundary, a rule, a test and the evidence that the test was passed.
-
-This section looks at the same questions from the sponsor's side of the table. What is a sponsor accepting when she funds an agent that can act? She is also accepting responsibility for what it does, and the approvers in Table~\ref{tab:stakeholders} will not sign until they see how that responsibility is carried. The risk register you have just built names an owner for every risk. This section makes sure the design gives each of those owners the evidence and the authority they need.
+Chapter~\ref{ch:foundations} asked two questions of every agent that acts: can we show what it did and why, and does a named person answer for the result? Chapter~\ref{ch:toolkit} turned them into a chain of responsibility for each action. This section looks at the same questions from the sponsor's side of the table. What is a sponsor accepting when she funds an agent that can act? She is also accepting responsibility for what it does, and the approvers in Table~\ref{tab:stakeholders} will not sign until they see how that responsibility is carried. The risk register you have just built names an owner for every risk. This section makes sure the design gives each of those owners the evidence and the authority they need.
 
 \subsection{Standards and mechanisms}
 
-Discussions of \keyterm{responsible AI}\index{responsible AI|textbf} often produce long lists of principles, and many of them sound alike. How can such a list be made usable? It becomes much easier to use once it is sorted into two layers. The first layer contains the \keyterm{standards}\index{responsible AI!standards|textbf}, which describe what a good system looks like. The second layer contains the \keyterm{mechanisms}\index{responsible AI!mechanisms|textbf}, which make sure the standards are checked and enforced. Table~\ref{tab:rai-standards} lists the standards, the question each one asks, and where this book teaches you to meet it. You will notice that most of them are already criteria in the trade-off table of Chapter~\ref{ch:toolkit}.
+Discussions of responsible AI\index{responsible AI} often produce long lists of principles, and many of them sound alike. How can such a list be made usable? It becomes much easier to use once it is sorted into two layers. The first layer contains the \keyterm{standards}\index{responsible AI!standards|textbf}, which describe what a good system looks like. The second layer contains the \keyterm{mechanisms}\index{responsible AI!mechanisms|textbf}, which make sure the standards are checked and enforced. Table~\ref{tab:rai-standards} lists the standards, the question each one asks, and where this book teaches you to meet it. You will notice that most of them are already criteria in the trade-off table of Chapter~\ref{ch:toolkit}.
 
 \begingroup
 \small
@@ -297,7 +295,7 @@ Discussions of \keyterm{responsible AI}\index{responsible AI|textbf} often produ
 \end{xltabular}
 \endgroup
 
-The mechanisms are the two ideas from Chapter~\ref{ch:foundations}. \keyterm{Auditability}\index{auditability|textbf} provides the evidence, which is a complete record of what the system did, so that anyone reviewing it can check whether the standards were met. \keyterm{Accountability}\index{accountability|textbf} provides the ownership, which is a named person who must answer for the system and has the authority to change it.
+The mechanisms are the two ideas from Section~\ref{sec:who-answers}: auditability\index{auditability} supplies the evidence that the standards were met, and accountability\index{accountability} supplies a named owner with the authority to act on it.
 
 Can one layer work without the other? It cannot. A system can be fully auditable and clearly owned and still be unfair, because its records would document every unfair decision perfectly. A system that meets every standard on the day it launches can also drift without anyone noticing if nobody reads its records or owns its results.
 
