@@ -8,7 +8,9 @@
 
 \subsection{Numbers from tools, words from models}
 
-The rule Team B's refund design followed in Chapter~\ref{ch:blocks}---the model writes the words, code supplies the numbers---matters even more in a credit memo, which may contain several hundred figures. Section agents are instructed to obtain every figure from the calculation server and to write it as a reference, for example \texttt{\{calc:dscr\_fy2025\}}, which the rendering step replaces with the value and its source. The numbers-trace guardrail\index{guardrail} then checks the rendered memo: every number in the text must match a value returned by the calculation server for this deal, or appear verbatim in a cited document. A number that matches neither blocks the draft.
+The rule Team B's refund design followed in Chapter~\ref{ch:blocks}---the model writes the words, code supplies the numbers---matters even more in a credit memo, which may contain several hundred figures. How is the rule enforced? Section agents are instructed to obtain every figure from the calculation server and to write it as a reference, for example \texttt{\{calc:dscr\_fy2025\}}, which the rendering step replaces with the value and its source.
+
+The numbers-trace guardrail\index{guardrail} then checks the rendered memo. Every number in the text must match a value returned by the calculation server for this deal, or appear verbatim in a cited document. And a number that matches neither? It blocks the draft.
 
 \begin{keyidea}
 The model writes the words; tools supply the numbers; a guardrail checks that every number came from a tool.
@@ -16,11 +18,13 @@ The model writes the words; tools supply the numbers; a guardrail checks that ev
 
 \subsection{Long-running work}
 
-Generating a full draft takes ten to twenty minutes: dozens of retrievals, tens of calculations, six section agents and up to two critic rounds. Nobody waits for that in a chat window. The workflow is started when the analyst confirms the spread, runs in the background, records progress per section in the case, and notifies the analyst when the draft is ready. A failure in one section is retried or marked for the analyst; it does not discard the others. This long-running, resumable shape is one of the main inputs to the deployment decision below.
+Generating a full draft takes ten to twenty minutes: dozens of retrievals, tens of calculations, six section agents and up to two critic rounds. Would anyone wait for that in a chat window? Nobody would. The workflow is started when the analyst confirms the spread, runs in the background, records progress per section in the case, and notifies the analyst when the draft is ready. What if one section fails? It is retried or marked for the analyst, and it does not discard the others. This long-running, resumable shape is one of the main inputs to the deployment decision below.
 
 \subsection{Bounded reflection}
 
-The critic agent checks the draft against a checklist derived from the credit policy: does the financial section address each year presented, each covenant, the borrower's largest customers and suppliers; does the risk section pair each risk with a mitigant; is collateral described with its valuation date. It returns specific gaps, each tied to a checklist item, and section agents revise at most twice. The checklist is the critic's instruction and its evaluation rubric at once, which keeps the reflection loop from drifting into general polishing. Gaps remaining after two rounds are listed at the top of the draft for the analyst.
+The critic agent checks the draft against a checklist derived from the credit policy. Does the financial section address each year presented, each covenant, and the borrower's largest customers and suppliers? Does the risk section pair each risk with a mitigant? Is collateral described with its valuation date? The critic returns specific gaps, each tied to a checklist item, and section agents revise at most twice.
+
+What keeps the reflection loop from drifting into general polishing? The checklist is the critic's instruction and its evaluation rubric at once. Gaps remaining after two rounds are listed at the top of the draft for the analyst.
 
 % ----------------------------------------------------------------------
 \section{Deploy: Where Should Each Part Run?}
@@ -58,7 +62,7 @@ No single target is best for every component, and the decision reflects that:
   \item \textbf{GKE} is not used. It would be the right choice if the bank already ran a large Kubernetes platform with a team to operate it, or needed hardware or networking that the managed services cannot provide.
 \end{itemize}
 
-Portability is addressed at the boundaries rather than by choosing the most portable runtime for everything: the agents' tools are MCP servers in containers, and the agents themselves are ADK code that can be redeployed to Cloud Run if needed. The bank accepts some platform dependence for the agents in exchange for lower operations cost, and keeps its business logic---the calculations, the templates, the policy checklist---in components it can move.
+How is portability handled? It is addressed at the boundaries rather than by choosing the most portable runtime for everything. The agents' tools are MCP servers in containers, and the agents themselves are ADK code that can be redeployed to Cloud Run if needed. The bank accepts some platform dependence for the agents in exchange for lower operations cost, and keeps its business logic---the calculations, the templates, the policy checklist---in components it can move.
 
 \begin{principle}[Choose targets per component]
 Different components of one solution have different shapes. Choose each component's runtime by its shape---long-running agent, stateless tool, batch job---and keep business logic in the components that are easiest to move.
@@ -87,7 +91,7 @@ The evaluation set is kept for regression: every change to a model, instruction,
 \section{Business Case: Is It Worth It?}
 \label{sec:loan-business}
 
-Two days saved on each of 1{,}400 new-loan memos, and about a day on each of 3{,}000 annual reviews, frees roughly 5{,}800 analyst days a year---more than half of the analyst team's capacity. Summit plans to use it to grow lending without growing the team and to shorten decision times from twelve days to five, which relationship managers expect to win deals they currently lose to faster lenders. Against a three-year TCO of about \$1.3 million, the case is strong even if only a fraction of the freed time is redeployed.
+What is the time saving worth? Two days saved on each of 1{,}400 new-loan memos, and about a day on each of 3{,}000 annual reviews, frees roughly 5{,}800 analyst days a year---more than half of the analyst team's capacity. How will Summit use it? It plans to grow lending without growing the team and to shorten decision times from twelve days to five, which relationship managers expect to win deals they currently lose to faster lenders. Against a three-year TCO of about \$1.3 million, the case is strong even if only a fraction of the freed time is redeployed.
 
 The rollout follows the build in phases: spreading and calculation first (useful on their own, and the gate for the build-or-buy condition); drafting for annual reviews next, where formats are stable and risk is lower; new-loan memos last.
 

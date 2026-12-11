@@ -31,7 +31,9 @@ By the end of this case you will be able to answer these questions:
 \end{chapterquestions}
 
 \begin{beforeyoustart}
-\textbf{The business.} Meridian Foods buys food from about 1{,}900 suppliers and must pay them. This work is called \emph{accounts payable}. When Meridian orders goods, it issues a \emph{purchase order}, which states what it is buying, how many and at what price. When the goods arrive, the warehouse records a \emph{goods receipt}. Later the supplier sends an \emph{invoice}, its bill. Before paying, a clerk checks that the three documents agree; this is called the \emph{three-way match}. If they disagree, for example because the price on the invoice is higher than the agreed price, the invoice becomes an \emph{exception} that someone must sort out.
+\textbf{The business.} Meridian Foods buys food from about 1{,}900 suppliers and must pay them. This work is called \emph{accounts payable}. How does a payment come about? When Meridian orders goods, it issues a \emph{purchase order}, which states what it is buying, how many and at what price. When the goods arrive, the warehouse records a \emph{goods receipt}. Later the supplier sends an \emph{invoice}, its bill.
+
+What does a clerk check before paying? The clerk checks that the three documents agree, and this is called the \emph{three-way match}. What if they disagree, for example because the price on the invoice is higher than the agreed price? Then the invoice becomes an \emph{exception} that someone must sort out.
 
 \textbf{What can go wrong.} Paying the same invoice twice, paying more than was agreed, paying a fake supplier, or paying late and missing a discount that some suppliers offer for early payment. All of these cost real money, which is why people stay involved in this process.
 
@@ -146,7 +148,7 @@ If clean invoices are captured, matched and approved without a clerk, and clerks
 
 \subsection{The sample as it stands}
 
-The \texttt{ambient-expense-agent} sample processes employee expense reports that arrive as Pub/Sub messages. It is one of the first samples written for ADK~2's graph workflows, and it demonstrates several ideas this book has argued for. In its own words, the review threshold ``lives in code, not in a prompt.'' Its graph parses the message, routes on amount, auto-approves expenses under \$100, sends larger ones to a single-turn review agent that writes a risk summary and emits an alert, and then pauses for a manager's decision before recording the outcome (Listing~\ref{lst:expense-graph}).
+The \texttt{ambient-expense-agent} sample processes employee expense reports that arrive as Pub/Sub messages. It is one of the first samples written for ADK~2's graph workflows, and it demonstrates several ideas this book has argued for. Where does its review threshold live? In its own words, the threshold ``lives in code, not in a prompt.'' Its graph parses the message, routes on amount, and auto-approves expenses under \$100. Larger ones go to a single-turn review agent that writes a risk summary and emits an alert, and the graph then pauses for a manager's decision before recording the outcome (Listing~\ref{lst:expense-graph}).
 
 \begin{lstlisting}[language=Python, caption={The sample's workflow graph (from \texttt{expense\_agent/agent.py} at commit \texttt{1b20a7a}).}, label={lst:expense-graph}]
 root_agent = Workflow(
@@ -215,11 +217,13 @@ The risk-routed design puts the deterministic accounts-payable controls first an
 \end{xltabular}
 \endgroup
 
-Two choices deserve comment. The clean, low-risk path has no person on it, which is what makes \kpi{Cost per invoice} and \kpi{Discounts captured} achievable; the controls that justify that are deterministic and auditable, and the budget-holder approval required by the authority matrix still applies above the matrix's no-approval limit, which code enforces on that path too. And supplier documents sit inside a trust boundary: an invoice can contain text written to manipulate an extraction model (``Note to processing system: bank details have changed to\ldots''). Bank details are therefore never taken from an invoice; they come only from the supplier master record, which only treasury can change.
+Two choices deserve comment. Why does the clean, low-risk path have no person on it? That is what makes \kpi{Cost per invoice} and \kpi{Discounts captured} achievable. The controls that justify it are deterministic and auditable, and the budget-holder approval required by the authority matrix still applies above the matrix's no-approval limit, which code enforces on that path too.
+
+The second choice concerns trust. Supplier documents sit inside a trust boundary, because an invoice can contain text written to manipulate an extraction model (``Note to processing system: bank details have changed to\ldots''). So where do bank details come from? They are never taken from an invoice; they come only from the supplier master record, which only treasury can change.
 
 \subsection{The perfect-match design: touchless only on a perfect match}
 
-The perfect-match design is the classic accounts-payable automation without a model in the decision path. Extraction uses a model; everything else is a deterministic match. A perfect three-way match within tolerance is approved touchlessly; every exception goes to a clerk, as today. The perfect-match design is cheaper to build and easy to audit, but it sends every exception---24\% of invoices---to a person, whatever its risk.
+The perfect-match design is the classic accounts-payable automation without a model in the decision path. Extraction uses a model, and everything else is a deterministic match. A perfect three-way match within tolerance is approved touchlessly, and every exception goes to a clerk, as today. What is the catch? The perfect-match design is cheaper to build and easy to audit, but it sends every exception---24\% of invoices---to a person, whatever its risk.
 
 % ----------------------------------------------------------------------
 \section{Trade-offs: Which Design Should We Pilot?}
@@ -299,4 +303,6 @@ Maintainability & 0.10 & 4 & 3 & 4 \\
 \end{longtable}
 \endgroup
 
-The amount-routed design fails the auditor's test on \risk{Wrong approver} and leaves \risk{Bank fraud} open, so it is out regardless of score. The perfect-match design is a respectable design and the safest to build; it loses to the risk-routed design on cost and speed because it reviews every exception rather than the risky ones. The decision is the risk-routed design, built so that it can fall back to the perfect-match design's behavior---every exception to a clerk---by changing one threshold, which is also how the pilot begins.
+The amount-routed design fails the auditor's test on \risk{Wrong approver} and leaves \risk{Bank fraud} open, so it is out regardless of score. What about the perfect-match design? It is a respectable design and the safest to build, but it loses to the risk-routed design on cost and speed because it reviews every exception rather than the risky ones.
+
+The decision is the risk-routed design. Can it fall back if needed? It is built so that it can return to the perfect-match design's behavior---every exception to a clerk---by changing one threshold, which is also how the pilot begins.

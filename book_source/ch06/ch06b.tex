@@ -7,7 +7,7 @@
 
 \subsection{The sample design: Google's sample as it stands}
 
-Google's \texttt{rag-agent-search} sample is a starter retrieval agent that answers questions from documents indexed in Agent Search (Google's managed search service, built on what was called Discovery Engine). Documents are placed in a Cloud Storage bucket; a data connector imports them into a search data store; and the agent queries the store through ADK's built-in search tool. Terraform scripts create the bucket, connector and search engine. The sample ships with a two-file demonstration corpus about a fictional robot maker.\footnote{The sample replaced the older \texttt{RAG} sample, which used Vertex AI RAG Engine and was removed from the repository in July 2026. The pinned commit used here is \texttt{ede41c7}, the last change to the sample's folder as of this writing.}
+Google's \texttt{rag-agent-search} sample is a starter retrieval agent that answers questions from documents indexed in Agent Search (Google's managed search service, built on what was called Discovery Engine). How does it work? Documents are placed in a Cloud Storage bucket, a data connector imports them into a search data store, and the agent queries the store through ADK's built-in search tool. Terraform scripts create the bucket, connector and search engine. The sample ships with a two-file demonstration corpus about a fictional robot maker.\footnote{The sample replaced the older \texttt{RAG} sample, which used Vertex AI RAG Engine and was removed from the repository in July 2026. The pinned commit used here is \texttt{ede41c7}, the last change to the sample's folder as of this writing.}
 
 The core of the agent is a few lines (abridged):
 
@@ -28,7 +28,7 @@ root_agent = Agent(
 )
 \end{lstlisting}
 
-As a starting point the sample does several things well, and a fair critique says so first. It is small enough to read in five minutes. Infrastructure is code, so the same setup can be recreated in another project. Ingestion needs no custom pipeline. Model calls retry on transient errors. Tests mock the search tool so that the agent can be checked without a live index. And it deploys through ADK's own commands to Cloud Run or Agent Runtime.
+What does the sample do well? As a starting point it does several things well, and a fair critique says so first. It is small enough to read in five minutes. Infrastructure is code, so the same setup can be recreated in another project. Ingestion needs no custom pipeline. Model calls retry on transient errors. Tests mock the search tool so that the agent can be checked without a live index. And it deploys through ADK's own commands to Cloud Run or Agent Runtime.
 
 \begin{thinkabout}
 Before reading the critique, look again at Listing~\ref{lst:sample-rag}. If this agent were answering Alder \& Finch's employees tomorrow, what is the first thing that would go wrong?
@@ -37,12 +37,12 @@ Before reading the critique, look again at Listing~\ref{lst:sample-rag}. If this
 Measured against Alder \& Finch's needs and the eight checks of Chapter~\ref{ch:toolkit}, it falls short in six places:
 
 \begin{enumerate}[itemsep=2pt]
-  \item \emph{It may answer from the model's own knowledge.} The last sentence of the instruction invites the model to skip retrieval when it thinks it knows the answer. For a policy assistant this is the wrong default: the model's general knowledge of ``annual leave'' is a blend of many countries and companies, and nothing in it is Alder \& Finch's policy. This directly invites \risk{Wrong version} and \risk{Silent policy}.
+  \item \emph{It may answer from the model's own knowledge.} The last sentence of the instruction invites the model to skip retrieval when it thinks it knows the answer. Why is that the wrong default for a policy assistant? The model's general knowledge of ``annual leave'' is a blend of many countries and companies, and nothing in it is Alder \& Finch's policy. This directly invites \risk{Wrong version} and \risk{Silent policy}.
   \item \emph{It does not require citations.} An employee cannot check an answer, and an auditor cannot see which document version it came from.
   \item \emph{It does not know who is asking.} The agent has no notion of the user's country, grade or role, so it cannot choose the right version of a policy. Retrieval returns whatever is most similar to the question, which for ``how much annual leave do I get?'' may be any of three countries' policies.
   \item \emph{Everyone can retrieve everything.} The data connector imports files as unstructured content (\texttt{data\_schema = "content"} by default), so documents carry no fields such as country or audience to filter on. A manager-only document is as retrievable as the holiday calendar. This violates the zero-tolerance constraint \risk{Restricted leak}, which removes the sample design from consideration before any scoring.
   \item \emph{The index is refreshed daily.} The connector's default refresh interval is 86{,}400 seconds. A policy changed in the morning can be answered in its old form until the next day. For a policy library where changes often take effect on a stated date, the freshness target should be stated, not inherited.
-  \item \emph{Evaluation does not test what matters.} The bundled evaluation set has two cases---a greeting and ``What information do you have in your knowledge base?''---scored by a model-judged response-quality metric. There are no expected answers, no retrieval metrics, and no tests for abstention or access control. The model is also named by an environment variable whose default is a moving alias (\texttt{gemini-flash-latest}), so the model under the agent can change without any change to the code.
+  \item \emph{Evaluation does not test what matters.} The bundled evaluation set has two cases---a greeting and ``What information do you have in your knowledge base?''---scored by a model-judged response-quality metric. What is missing? There are no expected answers, no retrieval metrics, and no tests for abstention or access control. The model is also named by an environment variable whose default is a moving alias (\texttt{gemini-flash-latest}), so the model under the agent can change without any change to the code.
 \end{enumerate}
 
 None of these is a bug in the sample. The sample's job is to show the shortest path from documents to a working agent, and it does that. Each item is a \emph{design decision left open} that a real deployment must close. Table~\ref{tab:policy-designs}, at the end of this section, sets the sample beside the two redesigns, so its gaps are visible at a glance.
@@ -84,11 +84,13 @@ The grounded design keeps the sample's skeleton---one agent, one search service-
 \end{xltabular}
 \endgroup
 
-Two choices in the grounded design deserve a comment. The agent is Level~4 rather than Level~1 because good policy answers often need two searches: one for the general rule and one for an exception (``Can I carry over leave?'' needs the leave policy and the year-end memo). The limit of three searches and the explicit stop condition keep that autonomy bounded. And the ticket is created only after the employee confirms, which satisfies the protected-writes check of Chapter~\ref{ch:toolkit} for the one write action in the design and also respects the employee: a question about the disciplinary procedure, for example, is not something every employee wants turned into a ticket automatically.
+Two choices in the grounded design deserve a comment. Why is the agent Level~4 rather than Level~1? Good policy answers often need two searches: one for the general rule and one for an exception (``Can I carry over leave?'' needs the leave policy and the year-end memo). The limit of three searches and the explicit stop condition keep that autonomy bounded.
+
+And why is the ticket created only after the employee confirms? That satisfies the protected-writes check of Chapter~\ref{ch:toolkit} for the one write action in the design, and it also respects the employee. A question about the disciplinary procedure, for example, is not something every employee wants turned into a ticket automatically.
 
 \subsection{The curated design: approved answers first}
 
-The curated design adds a layer in front of the grounded design. HR writes and approves answers to the most frequent questions, one per country where the answer differs---about 150 questions and 330 answers. A code step compares each incoming question with the curated questions; if the similarity exceeds a threshold and a curated answer exists for the employee's country, the curated answer is returned with its policy citation. Otherwise the question goes down the grounded design's path. Table~\ref{tab:policy-designs} compares all three designs.
+The curated design adds a layer in front of the grounded design. HR writes and approves answers to the most frequent questions, one per country where the answer differs---about 150 questions and 330 answers. How does a question reach a curated answer? A code step compares each incoming question with the curated questions. If the similarity exceeds a threshold and a curated answer exists for the employee's country, the curated answer is returned with its policy citation. Otherwise the question goes down the grounded design's path. Table~\ref{tab:policy-designs} compares all three designs.
 
 The attraction is quality: for the questions that make up most of the volume, the answer is one HR wrote and approved. The cost is maintenance: every policy change must be checked against every curated answer that cites it, and a curated answer that is not updated is a confident wrong answer with HR's name on it.
 
@@ -153,7 +155,7 @@ Human workload & 0.15 & 3 & 4 & 3 \\
 
 \subsection{A near tie}
 
-The grounded design and the curated design are separated by 0.05 points. The sensitivity check from Chapter~\ref{ch:toolkit}, run on the two viable designs, finds the curated design ahead in about 65\% of perturbed weightings and the grounded design in about 35\%. That is not a decision the numbers can make. When a trade-off table\index{trade-off table} produces a near tie, three further questions usually settle it:
+The grounded design and the curated design are separated by 0.05 points. Can the numbers decide between them? The sensitivity check from Chapter~\ref{ch:toolkit}, run on the two viable designs, finds the curated design ahead in about 65\% of perturbed weightings and the grounded design in about 35\%. That is not a decision the numbers can make. When a trade-off table\index{trade-off table} produces a near tie, three further questions usually settle it:
 \begin{enumerate}[itemsep=1pt]
   \item \emph{Is one option a superset of the other?} Here, yes: the curated design is the grounded design plus a front layer. Building the grounded design first loses nothing; the curated layer can be added later without rework.
   \item \emph{Which option teaches us more?} The curated design needs HR to choose 150 questions and write answers for them now, on the basis of guesses about which questions matter. The grounded design in pilot produces the data to make that choice: which questions are asked most, and which are answered worst.
@@ -198,7 +200,7 @@ HR ticketing & Ticket created twice & Duplicate work & Duplicate check & Idempot
 \end{xltabular}
 \endgroup
 
-The fifth row records a known limit rather than a fix. The citation check verifies that each cited document was retrieved, not that it supports the specific claim. A claim-level check (a second model judging whether each passage supports each sentence) is possible, but it adds cost and latency and its own errors. The decision is to measure the problem in the pilot before paying for a solution.
+The fifth row records a known limit rather than a fix. What does the citation check actually verify? It verifies that each cited document was retrieved, not that it supports the specific claim. A claim-level check (a second model judging whether each passage supports each sentence) is possible, but it adds cost and latency and its own errors. The decision is to measure the problem in the pilot before paying for a solution.
 
 \subsection{Decision record}
 

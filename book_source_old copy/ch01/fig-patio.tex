@@ -1,0 +1,89 @@
+% Figure: line art of the patio-set request (Chapter 1, Section 1.1).
+% Placed after the paragraph in which the controller points at the open return,
+% before \input{fig-team-a}.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  line/.style={draw=black, line width=0.6pt, line join=round, line cap=round},
+  thin/.style={draw=black, line width=0.4pt},
+  lab/.style={font=\footnotesize, align=center, text width=3.6cm, anchor=north},
+  stepno/.style={circle, draw=black, line width=0.6pt, inner sep=1.2pt, font=\scriptsize\bfseries},
+  arr/.style={-{Stealth[length=2mm]}, line width=0.6pt}
+]
+% ---------------- Panel 1: the carrier's truck with the returned package ----------------
+\begin{scope}[shift={(0,0)}]
+  % cargo box and cab
+  \draw[line] (0.0,1.05) rectangle (2.3,3.05);
+  \draw[line] (2.3,1.05) -- (3.3,1.05) -- (3.3,2.05) -- (2.95,2.55) -- (2.3,2.55);
+  \draw[thin] (2.45,1.95) -- (2.45,2.4) -- (2.9,2.4) -- (3.15,2.05) -- cycle;
+  \draw[thin] (2.75,1.6) -- (2.95,1.6);
+  % wheels and road
+  \foreach \x in {0.6,2.75} { \draw[line, fill=white] (\x,1.05) circle (0.28); \draw[thin] (\x,1.05) circle (0.1); }
+  \draw[line] (-0.2,0.77) -- (3.6,0.77);
+  % the parcel, seen through the open side
+  \draw[line] (0.35,1.4) rectangle (1.95,2.65);
+  \draw[thin] (0.35,2.45) -- (1.95,2.45);
+  \node[font=\tiny\bfseries] at (1.15,2.0) {RETURN};
+  \node[font=\tiny] at (1.15,1.7) {patio set};
+  \node[stepno] at (0.1,3.4) {1};
+  \node[lab] at (1.6,0.45) {Six days ago the customer started a return on the website. The carrier now has the patio chair set.};
+\end{scope}
+
+% ---------------- Panel 2: the customer's chat ----------------
+\begin{scope}[shift={(4.7,0)}]
+  \draw[line, rounded corners=6pt] (0.2,0.55) rectangle (3.0,4.75);
+  \draw[thin] (0.2,1.0) -- (3.0,1.0) (0.2,4.3) -- (3.0,4.3);
+  \draw[thin] (1.4,4.52) -- (1.8,4.52);
+  \draw[thin] (1.6,0.77) circle (0.13);
+  \node[font=\tiny\bfseries, anchor=west] at (0.35,4.05) {Order A20417};
+  % order lines
+  \foreach \y/\what/\amt/\note in {3.55/Patio set/\$389/return in transit, 2.75/Roses\,$\times$\,2/\$24 ea./delivered, 1.95/Shears/\$19/delivered} {
+    \node[font=\tiny, anchor=west] at (0.35,\y) {\what};
+    \node[font=\tiny\bfseries, anchor=east] at (2.85,\y) {\amt};
+    \node[font=\tiny\itshape, anchor=west, text=black!60] at (0.35,\y-0.3) {\note};
+    \draw[thin, black!30] (0.35,\y-0.5) -- (2.85,\y-0.5);
+  }
+  % the open return, marked
+  \draw[line, dashed, rounded corners=3pt] (0.28,3.1) rectangle (2.92,3.77);
+  % speech bubble
+  \draw[line, rounded corners=4pt] (2.45,5.0) rectangle (4.55,5.9);
+  \draw[line] (2.85,5.0) -- (2.6,4.75) -- (3.15,5.0);
+  \node[font=\scriptsize, align=center] at (3.5,5.45) {``Refund me\\for both!''};
+  \node[stepno] at (0.1,4.95) {2};
+  \node[lab] at (1.6,0.1) {In the chat she asks for both refunds. The patio set's return is already open.};
+\end{scope}
+
+% ---------------- Panel 3: the store ----------------
+\begin{scope}[shift={(9.4,0)}]
+  % sign
+  \draw[line] (0.2,3.55) rectangle (3.2,4.35);
+  \node[font=\scriptsize\bfseries, align=center, inner sep=0pt] at (1.7,3.95) {CYMBAL\\[-1pt]{\tiny HOME \& GARDEN}};
+  % building
+  \draw[line] (0.2,0.6) rectangle (3.2,3.55);
+  % striped awning
+  \draw[line] (0.1,2.75) -- (3.3,2.75) -- (3.1,2.35) -- (0.3,2.35) -- cycle;
+  \foreach \x in {0.7,1.2,1.7,2.2,2.7} { \draw[thin] (\x-0.05,2.75) -- (\x-0.03,2.35); }
+  % window and door
+  \draw[thin] (0.45,1.05) rectangle (1.45,2.15);
+  \draw[thin] (0.95,1.05) -- (0.95,2.15);
+  \draw[line] (1.95,0.6) rectangle (2.7,2.15);
+  \fill (2.58,1.35) circle (0.03);
+  % plant pots in front
+  \foreach \x in {0.55,1.35} {
+    \draw[line] (\x-0.17,0.6) -- (\x-0.12,0.88) -- (\x+0.12,0.88) -- (\x+0.17,0.6);
+    \draw[thin] (\x,0.88) -- (\x,1.02);
+    \draw[thin] (\x,1.08) circle (0.09);
+    \draw[thin] (\x-0.13,1.0) circle (0.07) (\x+0.13,1.0) circle (0.07);
+  }
+  \draw[line] (-0.15,0.6) -- (3.55,0.6);
+  \node[stepno] at (0.0,4.7) {3};
+  \node[lab] at (1.7,0.1) {Cymbal owes her \$24 for one rose bush. The \$389 is already on its way; paying it again pays twice.};
+\end{scope}
+
+% ---------------- arrows between the panels ----------------
+\draw[arr] (3.5,2.6) -- node[above, font=\scriptsize] {refund} node[below, font=\scriptsize] {due} (4.75,2.6);
+\draw[arr] (7.85,2.6) -- node[above, font=\scriptsize] {request} node[below, font=\scriptsize] {in chat} (9.25,2.6);
+\end{tikzpicture}
+\caption{The patio-set request in three pictures. The customer had already started a return for the patio chair set, and its \$389 refund would be paid as soon as the warehouse received the package. Only the \$24 for one rose bush was owed now. Team A's agent read the request as two missing refunds and paid \$413; Team B's agent saw the open return and started a return for the rose bush alone.}
+\label{fig:patio-story}
+\end{figure}

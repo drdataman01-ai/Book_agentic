@@ -1,0 +1,198 @@
+% ======================================================================
+% Chapter 4 -- Part C: money in the trade-off table, rollout, memo,
+% end matter
+% ======================================================================
+
+\section{Can We Put Dollars on the Trade-off?}
+\label{sec:money-tradeoff}
+
+Chapter~\ref{ch:toolkit} scored designs on a 1--5 scale for all eight criteria\index{evaluation criteria}. With the tools of this chapter, three of the criteria can usually be replaced by money per transaction: \textbf{cost} becomes the run-cost term of Equation~\eqref{eq:unit}, \textbf{human workload} becomes the human-time term, and much of \textbf{quality} becomes the expected-error-cost term. The other five---speed, reliability, security and privacy, control and auditability, maintainability---usually stay as scores, because their value is either already inside a KPI (speed drives Cymbal's re-contacts and lost customers) or shows up mainly as risk.
+
+A mixed table, with a dollar row and score rows, is more honest than an all-score table. It shows the sponsor exactly what money is at stake, and keeps the judgment calls visible as judgment calls. Table~\ref{tab:money} applies the idea to Team~A's and Team~B's returns designs from Chapter~\ref{ch:foundations}.
+
+\begingroup
+\small
+\begin{longtable}{@{}lrr@{}}
+\caption{Team A's and Team B's returns designs with money per request. Error rates for Team A are estimates from a replay of 2{,}000 past requests; people's time comes from the time log and Table~\ref{tab:case-cost}. Fixed platform and support costs, about \$1.03 per request for either design, are left out because they do not differ.}\label{tab:money}\\
+\toprule
+\rowcolor{coHead} Per request & \cellcolor{coRedBg}Team A (single agent) & \cellcolor{coGreenBg}Team B (straight-through) \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{coHead} Per request & \cellcolor{coRedBg}Team A (single agent) & \cellcolor{coGreenBg}Team B (straight-through) \\
+\midrule
+\endhead
+Model and tool calls & \$0.02 & \$0.01 \\
+People's time and software & \$3.49 & \$2.85 \\
+Expected error cost, refunds against policy & \$4.05 & \$0.20 \\
+Expected error cost, valid returns wrongly refused & \$1.20 & \$0.48 \\
+\midrule
+\rowcolor{coAmberBg} Total cost per request & \$8.76 & \textbf{\$3.54} \\
+\midrule
+Speed (score) & 5 & 4 \\
+Control and auditability (score) & 1 & 4 \\
+Security and privacy (score) & 2 & 4 \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+Team A's design costs twice as much in model calls, and it resolves fewer requests on its own, 45\% against 55\% in the replay, because its single agent gives up more often on messages about several items. Neither is the main reason it loses: run cost is still a few cents next to people's time and error cost. It loses because its error cost is many times higher---a policy in a prompt is broken more often than a policy in code, and a return already in transit, missed, becomes money paid out twice---and because no one can audit why it refunded what it did. The dollar rows make the first point; the score rows make the second.
+
+% ----------------------------------------------------------------------
+\section{How Do We Try It Safely?}
+\label{sec:rollout}
+
+\begin{thinkabout}
+Imagine the pilot ends and the numbers look wonderful. What could make those wonderful numbers misleading? List two possibilities before you read the six parts of a good pilot plan.
+\end{thinkabout}
+
+No sponsor should be asked to approve a full launch on the strength of a design document. The usual request is for a \keyterm{pilot}\index{pilot|textbf}: a limited, time-boxed trial with a decision at the end. A good pilot plan has six parts.
+
+\begin{enumerate}[itemsep=2pt]
+  \item \emph{Scope.} Who and what is in the pilot, and who is not. Cymbal: return and refund requests by chat and e-mail from signed-in customers, for items bought online; a daily cap of \$3{,}000 on the total refunded without a person, after which automatic refunds stop until the next day.
+  \item \emph{Comparison.} What the pilot results will be compared against. Cymbal: requests are assigned at random, by the last digit of the conversation number, either to the new design or to today's process, over the same four weeks. Randomizing makes the two groups alike in everything the team did not think to measure, such as the mix of items and the weather that sends gardeners back to the store. Without any comparison group, a seasonal fall in re-contacts would be credited to the AI.
+  \item \emph{Duration.} Long enough to measure the most uncertain benefit, or at least to say plainly that it cannot be measured yet. Four weeks gives roughly 4{,}500 pilot requests, which is plenty to measure time to an answer, people's minutes and refunds against policy, and enough to detect a moderate change in re-contacts, but far too short to see customers lost, which shows over months. The plan says so: the pilot can confirm the floor case, and the repeat purchases of pilot customers will be tracked for six months afterward to test the growth case.
+  \item \emph{Go/no-go criteria.}\index{go/no-go criteria|textbf} Stated in advance, measurable, and tied to KPIs and error budgets (Table~\ref{tab:gonogo}). Criteria agreed after the results are known are not criteria.
+  \item \emph{Stop rules.}\index{stop rule|textbf} Conditions that halt the pilot at once, before the scheduled decision: any refund above \$150 issued without a returns specialist's approval; any action on another customer's order; any customer data exposure.
+  \item \emph{Owner.} One named person who makes the go/no-go call and owns the solution afterward. Committees review; owners decide.
+\end{enumerate}
+
+\begingroup
+\small
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{3.2cm}@{}}
+\caption{Go/no-go criteria for Cymbal's four-week pilot.}\label{tab:gonogo}\\
+\toprule
+\rowcolor{coHead} Criterion & Baseline & Go if \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{coHead} Criterion & Baseline & Go if \\
+\midrule
+\endhead
+Median time to an answer & 19 h (e-mail) & $\le$ 30 min (target 15 min) \\
+People's minutes per request & 8 min & $\le$ 5 min \\
+Re-contacts within 72 hours, pilot vs.\ comparison & 18\% & No worse than comparison \\
+Refunds above \$150 without approval & --- & 0 (stop rule) \\
+Refunds against policy & 2.2\% & $\le$ 0.3\% \\
+Share of eligible requests resolved without a person & --- & $\ge$ 50\% by week 3 \\
+Agent satisfaction (weekly 1--5 pulse) & --- & $\ge$ 3.8 \\
+\bottomrule
+\end{xltabular}
+\endgroup
+
+\begin{watchout}[Watch out: the easy-requests pilot]
+Note the adoption criterion in Table~\ref{tab:gonogo}. A pilot in which only the easy requests, such as single items well inside the window, go through the system while agents quietly take every message about several items will show excellent numbers that will not survive a full launch.
+\end{watchout}
+
+After the pilot, the decision has three outcomes, not two: \cotag{coGreen}{Go} means expand on a stated schedule, \cotag{coAmber}{Iterate} means fix named problems and repeat a shorter pilot, and \cotag{coRed}{No-go} means stop and record why. Planning for all three in advance keeps the pilot from drifting into a permanent half-launched state, which is the most common fate of AI pilots that have no owner.
+
+% ----------------------------------------------------------------------
+\section{How Do We Ask for a Yes?}
+\label{sec:memo}
+
+Every case in this book ends with a memo to the executive sponsor, and every memo follows the same outline.\index{one-page memo|textbf} The limit of one page is a discipline, not a formatting rule: if the case cannot be made in a page, it is not yet clear, and an executive will not read the second page anyway. Figure~\ref{fig:memo} is Cymbal's.
+
+\begin{figure}[htbp]
+\begin{tcolorbox}[colback=white, colframe=black!60, boxrule=0.6pt, arc=1pt, left=10pt, right=10pt, top=8pt, bottom=8pt, fontupper=\small]
+\textbf{To:} Vice President, Customer Experience \hfill \textbf{From:} Returns Design Team\\
+\textbf{Re:} Returns in minutes, within firm limits --- pilot request \hfill \textbf{Decision needed by:} 14 March
+
+\smallskip\hrule\smallskip
+
+\textbf{Recommendation.} Approve a four-week pilot of the redesigned returns process for chat and e-mail requests from signed-in customers, at a build cost of \$150{,}000.
+
+\textbf{The problem.} Return requests by e-mail wait a median of 19 hours for a first answer, almost all of it in the queue. About 2.2\% of refunds break our policy, and 0.8\% are applied to the wrong order. Slow answers about refunds bring customers back to us again and again, and some stop buying from us.
+
+\textbf{What changes.} Requests are read and handled automatically; the return policy and the \$150 limit are applied by tested rules in the system that starts returns, which also refuses a second refund for any item. Returns within the policy are started at once, and every reply cites the policy that applied. Returns specialists see only refunds above \$150, with the reason stated, and complaints and anyone who asks for a person still reach a support agent.
+
+\textbf{Value.} \emph{Floor case, from measured inputs and our outsourcing contract:} about \$185{,}000 a year from fewer refunds that we do not owe, less software and fewer outsourced hours, net of run costs; payback in about ten months. \emph{Upside, to be decided and tested:} about \$65{,}000 a year more if half of our own agents' freed time is put to use, and about \$540{,}000 a year for each point by which the share of these customers we lose falls.
+
+\textbf{Risks and safeguards.} No refund above \$150 is made without a specialist; any breach stops the pilot, and a daily cap limits the total refunded. The assistant acts only on the signed-in customer's own orders. Adoption by agents and customers is the main risk; the pilot measures it directly.
+
+\textbf{Pilot and decision.} Requests assigned at random to the new process or today's. Go if the median time to an answer is 30 minutes or less, people's time is 5 minutes or less per request, refunds against policy are 0.3\% or less, re-contacts are no worse than in the comparison group, and at least half of eligible requests are resolved without a person. Decision owner: vice president of customer experience. Expansion to the rest of support would follow in one quarter.
+
+\textbf{What we need from you.} Approval of the budget; two support team leads as pilot leads; a decision on what our own agents' freed time will be used for.
+\end{tcolorbox}
+\caption{Cymbal's one-page memo to the executive sponsor. The template is in Appendix~C.}
+\label{fig:memo}
+\end{figure}
+
+\begin{tryit}
+Read the memo in Figure~\ref{fig:memo} as the vice president would, in under two minutes. Can you say what she is being asked to approve, what it costs, what she gets, and what could go wrong? If you can, the memo works.
+\end{tryit}
+
+Five features of the memo are deliberate and should be copied:
+\begin{itemize}[itemsep=1pt]
+  \item The \emph{recommendation comes first}, with the money and the decision requested.
+  \item The \emph{problem is stated in the sponsor's numbers}, from the process map.
+  \item \emph{What changes} is described in business terms. Words like \textbf{agent}, \textbf{RAG\index{retrieval-augmented generation (RAG)}} and \textbf{MCP\index{Model Context Protocol (MCP)}} do not appear; the design table is an attachment for those who want it.
+  \item The \emph{value is split into floor and upside}, with the source of each.
+  \item The memo \emph{ends with what the sponsor must do}, including the decision that only she can make: what to do with the freed capacity, without which the labor benefit stays on paper.
+\end{itemize}
+
+% ----------------------------------------------------------------------
+\section{The Business Layer in Every Case}
+\label{sec:business-in-cases}
+
+From Chapter~\ref{ch:case-support} onward, each case applies this chapter in the same places of the chapter template:
+\begin{itemize}[itemsep=1pt]
+  \item Section 1, \emph{business brief and current process}: the process map with times, costs and error points.
+  \item Section 2, \emph{stakeholders, KPIs and value hypothesis}: the four stakeholder roles, a KPI tree, and the hypothesis in one sentence.
+  \item Section 4, \emph{trade-offs}: unit economics per design, with money rows where they can be measured.
+  \item Section 8, \emph{business case and rollout}: the value case with its tornado analysis, error budgets, the responsibility check, the pilot plan and the memo, whose ``Risks and safeguards'' paragraph summarizes the check for the sponsor.
+\end{itemize}
+Each case also has a \textbf{business skill} it emphasizes. Chapter~\ref{ch:case-support} focuses on unit economics at high volume; Chapter~\ref{ch:case-policy} on defining KPIs for a solution whose output is information rather than transactions; and so on through the book.
+
+% ----------------------------------------------------------------------
+\section*{Chapter Summary}
+\addcontentsline{toc}{section}{Chapter Summary}
+
+\begin{itemize}[itemsep=2pt]
+  \item A current-process map with one row per step and its touch times, wait times and error points is the baseline for every claim a design makes. Measure it before the pilot; it cannot be measured afterward.
+  \item Sponsors, users, approvers and owners each need different things; each approver appears in the design table as a person who decides or as a constraint, and each owner is named next to what they own.
+  \item Good KPIs are business-facing, measured today, movable by the design, paired with a quality guard, and few. A KPI tree links them to the metrics of individual steps in the design.
+  \item A value case separates growth, labor capacity, error reduction and risk reduction. Lead with the floor case built from measured inputs; use tornado analysis to find the assumption the case rests on, and design the pilot to test it.
+  \item Unit economics (Equation~\ref{eq:unit}) give a cost per transaction by design and by path, including expected error cost. Model cost is often the smallest term.
+  \item When error costs are asymmetric, choose thresholds that minimize expected cost, not error count; where a rule can decide exactly, prefer the rule. Error budgets turn quality hopes into commitments.
+  \item Responsible AI has two layers: standards (validity, safety, security, fairness and privacy) and the mechanisms that enforce them, auditability and accountability. An agentic solution needs an audit trail of the whole chain, linked by one trace identifier, and a named owner for the solution and each of its parts; Chapter~\ref{ch:case-kyc} builds such a trail in its lab. The responsibility check confirms both before a design goes to the sponsor.
+  \item A pilot needs scope, a comparison group, enough duration, go/no-go criteria agreed in advance, stop rules and a single owner. The one-page memo makes the case to the sponsor in the sponsor's terms.
+\end{itemize}
+
+\section*{Review Questions}
+\addcontentsline{toc}{section}{Review Questions}
+
+\begin{enumerate}[itemsep=2pt]
+  \item Give an example of an unpaired KPI for an AI solution and explain how the solution could improve it while making the business worse.
+  \item In Cymbal's tornado analysis, why does model cost barely matter? Describe a business where it would dominate.
+  \item Explain Equation~\eqref{eq:threshold} in words. Why should the threshold for sending refunds to a specialist differ from the accuracy-maximizing threshold?
+  \item Why does the pilot need a comparison group? What could mislead Cymbal without one?
+  \item A system can be fully auditable and clearly owned and still be irresponsible. Explain how, and say which part of the responsibility check would catch the problem.
+  \item A pilot ends with mixed results: answer time and people's time pass, adoption reaches only 55\%. What should the owner decide, and what information would help?
+\end{enumerate}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\paragraph{Design track}
+\begin{enumerate}[itemsep=2pt]
+  \item \textbf{Map a process.} For the process you have used in earlier exercises, build a current-process map with touch times, wait times and at least two error points. State how you would measure each number.
+  \item \textbf{KPI tree.} Build a KPI tree for the reviewed-workflow design of Chapter~\ref{ch:toolkit}, in which a person approves every refund. Which technical metrics change from Table~\ref{tab:kpi-tree}, and which KPI is most at risk?
+  \item \textbf{Price the errors.} For the returns case, estimate $L_k$ separately for a refund after the window, a second refund for an item already in transit and a valid return wrongly refused, and state your assumptions. Which is most expensive, and what does that imply for the safe-zone rules?
+  \item \textbf{Write the memo.} Write the one-page memo for the reviewed-workflow returns design, with a floor case and an upside, and compare it with Figure~\ref{fig:memo}. Which design would you rather defend to the vice president?
+\end{enumerate}
+
+\paragraph{Build track}
+\begin{enumerate}[resume, itemsep=2pt]
+  \item \textbf{Probabilistic value case.} Replace the one-at-a-time sensitivity in Listing~\ref{lst:value} with a Monte Carlo simulation in which each uncertain input is drawn from a distribution you justify. Report the probability that net annual value is below the \$150{,}000 build cost.
+  \item \textbf{Threshold under asymmetric costs.} Using the synthetic routing scores in the repository, plot $E(\tau)$ from Equation~\eqref{eq:threshold} for $L_{\text{FN}}/L_{\text{FP}} \in \{1, 10, 100\}$ and report the optimal threshold for each ratio.
+\end{enumerate}
+
+% ----------------------------------------------------------------------
+\section*{Further Reading}
+\addcontentsline{toc}{section}{Further Reading}
+
+\begin{itemize}[itemsep=2pt]
+  \item \citet{kohavi2020trustworthy} is the standard practical guide to controlled experiments; read its chapters on choosing metrics and on guardrail metrics before designing a pilot comparison.
+  \item \citet{provost2013datascience} explains expected-value thinking for decisions under uncertainty, including cost-sensitive thresholds, in business language.
+  \item \citet{parmenter2019kpi} covers the selection and use of KPIs in organizations, with many examples of KPIs that backfired.
+\end{itemize}

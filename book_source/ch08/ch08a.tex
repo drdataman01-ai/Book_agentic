@@ -31,7 +31,7 @@ By the end of this case you will be able to answer these questions:
 \end{chapterquestions}
 
 \begin{beforeyoustart}
-\textbf{The business.} Parcelpoint runs parcel lockers, and every locker depends on software that runs in the cloud, called the \emph{platform}. When part of the platform breaks or slows down, lockers stop working. Such an event is called an \emph{incident}. The platform is watched by \emph{monitoring}, which raises an \emph{alert} when a measurement looks wrong. Engineers called \emph{site-reliability engineers} (SREs) take turns being \emph{on call}, meaning they must respond to alerts at any hour.
+\textbf{The business.} Parcelpoint runs parcel lockers, and every locker depends on software that runs in the cloud, called the \emph{platform}. What happens when part of the platform breaks or slows down? Lockers stop working. Such an event is called an \emph{incident}. The platform is watched by \emph{monitoring}, which raises an \emph{alert} when a measurement looks wrong. Who answers the alerts? Engineers called \emph{site-reliability engineers} (SREs) take turns being \emph{on call}, meaning they must respond to alerts at any hour.
 
 \textbf{How an incident unfolds.} Every incident passes through the same phases: someone notices (\emph{detect}), an engineer takes charge (\emph{acknowledge}), the cause is found (\emph{diagnose}), the damage is stopped, for example by undoing a recent change (\emph{mitigate}), and the fix is confirmed (\emph{verify}). Incidents are ranked by severity: a \emph{P1} affects the whole platform, a \emph{P2} affects one part of it.
 
@@ -140,7 +140,7 @@ If every incident opens with a correlated alert group, a brief that states the l
 
 \subsection{The sample as it stands}
 
-The \texttt{software-bug-assistant} sample is a conversational assistant for IT support staff and developers. It searches an internal ticket database, finds similar tickets using vector search\index{vector index} in Cloud SQL, reads GitHub issues and pull requests through GitHub's remote MCP server\index{Model Context Protocol (MCP)!server}, and searches the web and Stack Overflow. Its ticket tools are defined declaratively in MCP\index{Model Context Protocol (MCP)} Toolbox for Databases: each tool is a named, parameterized SQL statement---\texttt{search-tickets}, \texttt{get-ticket-by-id}, \texttt{update-ticket-status}, \texttt{create-new-ticket} and five others.
+The \texttt{software-bug-assistant} sample is a conversational assistant for IT support staff and developers. What can it do? It searches an internal ticket database, finds similar tickets using vector search\index{vector index} in Cloud SQL, reads GitHub issues and pull requests through GitHub's remote MCP server\index{Model Context Protocol (MCP)!server}, and searches the web and Stack Overflow. How are its ticket tools defined? They are defined declaratively in MCP\index{Model Context Protocol (MCP)} Toolbox for Databases: each tool is a named, parameterized SQL statement---\texttt{search-tickets}, \texttt{get-ticket-by-id}, \texttt{update-ticket-status}, \texttt{create-new-ticket} and five others.
 
 Its strengths: declarative database tools are close to the task-shaped tools of Chapter~\ref{ch:case-support}---each does one thing with typed parameters, and the SQL is reviewable by a database owner. Similar-ticket search uses retrieval for what retrieval is good at. The GitHub toolset uses a tool filter. And the README documents local and Cloud Run deployment clearly.
 
@@ -164,7 +164,7 @@ The chat design keeps the sample's conversational shape and adds read-only tools
 The triage design starts from the alert. Table~\ref{tab:inc-d2} writes it down as a design table\index{design table}.
 \begin{itemize}[itemsep=1pt]
   \item Cloud Monitoring publishes alerts to Pub/Sub. \textbf{Code} groups related alerts into one incident (same service, overlapping window, shared dependency), suppresses flapping alerts and pages the on-call engineer once.
-  \item A \textbf{triage agent} (Level~4, bounded to three minutes and twenty tool calls\index{tool call}) investigates with read-only, task-shaped tools: error rate and latency for a service and window, recent deployments and configuration changes, log search limited to one service and window, and a runbook and past-incident index. It posts an \textbf{incident brief} to the incident channel: what is affected, up to three hypotheses ranked by evidence, with links to the graphs and log lines behind each, and the runbook steps that apply.
+  \item A \textbf{triage agent} (Level~4, bounded to three minutes and twenty tool calls\index{tool call}) investigates with read-only, task-shaped tools: error rate and latency for a service and window, recent deployments and configuration changes, log search limited to one service and window, and a runbook and past-incident index. What does it produce? It posts an \textbf{incident brief} to the incident channel: what is affected, up to three hypotheses ranked by evidence, with links to the graphs and log lines behind each, and the runbook steps that apply.
   \item The brief lists \textbf{proposed actions} from a \textbf{safe-action catalog} (Section~\ref{sec:inc-build}). Tier~1 actions---reversible, with a small blast radius---run automatically when their preconditions hold. Tier~2 actions need the on-call engineer's click. Tier~3 actions are never available to the agent.
   \item After resolution, a \textbf{postmortem agent} drafts the timeline from the incident channel, alerts and actions for the team to complete.
 \end{itemize}
@@ -242,11 +242,13 @@ Auto-remediate saving if a wrong action is more likely or more harmful:
   p_wrong=0.25, +90 min  saving $  152,610/month
 \end{lstlisting}
 
-The chat design helps little: it shortens diagnosis somewhat but leaves acknowledgment and mitigation alone, because it waits to be asked and cannot act. The triage design saves about \$212{,}000 a month and brings median P1 MTTR under the 50-minute target. The auto-fix design saves more \emph{if} its wrong actions are rare and mild---but its error rate is the one number in the model that cannot be measured until the auto-fix design is running in production, and the bottom rows show how quickly the advantage erodes if that number is worse than hoped.
+How much does the chat design help? It helps little. It shortens diagnosis somewhat but leaves acknowledgment and mitigation alone, because it waits to be asked and cannot act. The triage design saves about \$212{,}000 a month and brings median P1 MTTR under the 50-minute target.
+
+And the auto-fix design? It saves more \emph{if} its wrong actions are rare and mild. But its error rate is the one number in the model that cannot be measured until the auto-fix design is running in production, and the bottom rows show how quickly the advantage erodes if that number is worse than hoped.
 
 \subsection{Decision}
 
-Expected value alone favors the auto-fix design. Three considerations reverse that for now. First, the auto-fix design's advantage rests on an unmeasured parameter, while the triage design's rests mostly on measured ones. Second, the auto-fix design's losses are concentrated: a wrong failover can turn a P2 into a P1, the kind of event that ends retailer contracts, which an average does not capture. Third, the triage design is a step toward the auto-fix design, not a fork: actions move from Tier~2 to Tier~1 one at a time as their record justifies it. The decision record\index{decision record} therefore chooses the triage design with an explicit promotion rule.
+Expected value alone favors the auto-fix design. Why not choose it, then? Three considerations reverse that for now. First, the auto-fix design's advantage rests on an unmeasured parameter, while the triage design's rests mostly on measured ones. Second, the auto-fix design's losses are concentrated: a wrong failover can turn a P2 into a P1, the kind of event that ends retailer contracts, which an average does not capture. Third, the triage design is a step toward the auto-fix design, not a fork, because actions move from Tier~2 to Tier~1 one at a time as their record justifies it. The decision record\index{decision record} therefore chooses the triage design with an explicit promotion rule.
 
 \begin{keyidea}
 When one design's advantage rests on an error rate nobody has measured, choose the design that measures it, and give the system more autonomy as the evidence comes in.

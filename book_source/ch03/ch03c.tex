@@ -10,7 +10,7 @@
 Before any scoring, look at the three refund designs in Table~\ref{tab:refund-designs} and pick the one you would fund, with one reason. At the end of the section, check whether the scores agree with you, and if they do not, ask which of you is wrong.
 \end{thinkabout}
 
-Step 5 compares the drafted designs, and a fair comparison needs fixed yardsticks. Every case uses the same eight criteria\index{evaluation criteria|textbf}, so that nobody quietly drops the one on which a favorite design looks worst. Table~\ref{tab:criteria} defines each criterion by what a score of 1 and a score of 5 look like, and by how it will eventually be measured.
+Step 5 compares the drafted designs. What does a fair comparison need? It needs fixed yardsticks. Every case uses the same eight criteria\index{evaluation criteria|textbf}, so that nobody quietly drops the one on which a favorite design looks worst. Table~\ref{tab:criteria} defines each criterion by what a score of 1 and a score of 5 look like, and by how it will eventually be measured.
 
 \begingroup
 \small
@@ -36,10 +36,10 @@ Human workload & Adds work or moves it to a scarcer role & People handle only re
 \end{xltabular}
 \endgroup
 
-A few phrases in the table deserve a word of explanation. \textbf{Untrusted input} is anything that comes from outside the company's control, such as a customer's message or an uploaded file, which might contain mistakes or deliberate tricks. A system \textbf{degrades gracefully} when, instead of failing badly, it does less or hands the work to a person. \textbf{Auditability} means that someone can later reconstruct why each outcome happened, and \textbf{attack testing} means deliberately trying to trick the system before a real attacker does.
+A few phrases in the table deserve a word of explanation. What is \textbf{untrusted input}? It is anything that comes from outside the company's control, such as a customer's message or an uploaded file, which might contain mistakes or deliberate tricks. A system \textbf{degrades gracefully} when, instead of failing badly, it does less or hands the work to a person. \textbf{Auditability} means that someone can later reconstruct why each outcome happened, and \textbf{attack testing} means deliberately trying to trick the system before a real attacker does.
 
 
-Three remarks help in using the criteria. First, most scores at design time are estimates, which each case later replaces with measurements. Second, the criteria pull against one another: a checkpoint raises quality and control but lowers speed. Third, some requirements are not criteria but \textbf{constraints}\index{constraint (versus criterion)|textbf}. A legal or policy rule, such as ``a returns specialist approves refunds above \$150,'' rules a design out however well it scores, so constraints are checked first and only the surviving designs are scored.
+Three remarks help in using the criteria. First, most scores at design time are estimates, which each case later replaces with measurements. Second, the criteria pull against one another: a checkpoint raises quality and control but lowers speed. Third, are all requirements criteria? Some are \textbf{constraints}\index{constraint (versus criterion)|textbf} instead. A legal or policy rule, such as ``a returns specialist approves refunds above \$150,'' rules a design out however well it scores, so constraints are checked first and only the surviving designs are scored.
 
 \subsection{Three designs for refunds}
 \label{sec:tradeoff}
@@ -48,7 +48,7 @@ Cymbal's team drafted three designs. All three respect the two constraints, that
 \begin{itemize}[itemsep=2pt]
   \item The \textbf{single-agent design} is the do-everything agent, Team A's design from Chapter~\ref{ch:foundations}. It is worth drafting because most teams build it first and every sponsor will ask, ``why not just one agent?''
   \item The \textbf{reviewed-workflow design} uses a model call to read the request, the returns agent to work out what each item needs and propose the returns, code for the policy rules, and one model call to draft the reply. A support agent approves every refund before it is issued.
-  \item The \textbf{straight-through design} is Team B's design of Table~\ref{tab:refund-design}. It is the same as the reviewed workflow, except that the return is started at once when the policy check passes, the refund is no more than \$150, the reading step is confident, and the customer has not been flagged for frequent returns. These conditions define the \textbf{safe zone}\index{safe zone|textbf}, and everything outside it goes to a person: to a returns specialist when the refund is above \$150, and to a support agent otherwise.
+  \item The \textbf{straight-through design} is Team B's design of Table~\ref{tab:refund-design}. It is the same as the reviewed workflow, except that the return is started at once when the policy check passes, the refund is no more than \$150, the reading step is confident, and the customer has not been flagged for frequent returns. These conditions define the \textbf{safe zone}\index{safe zone|textbf}. What happens outside it? Everything outside it goes to a person: to a returns specialist when the refund is above \$150, and to a support agent otherwise.
 \end{itemize}
 
 \begingroup
@@ -74,9 +74,9 @@ Refund and reply & The same agent, through seventeen tools on the order, returns
 
 \subsection{Scoring, weighting and checking the result}
 
-Table~\ref{tab:tradeoff}\index{trade-off table|textbf} scores the three designs, and the reasons matter more than the numbers. The single agent scores 1 on control, because nobody can show which policy rule it applied, and 5 on speed and workload, because it never waits for anyone. The reviewed workflow is its mirror image. The straight-through design gives up a point each of quality and control for two points each of speed and workload.
+Table~\ref{tab:tradeoff}\index{trade-off table|textbf} scores the three designs, and the reasons matter more than the numbers. Why does the single agent score 1 on control? Nobody can show which policy rule it applied. It scores 5 on speed and workload, because it never waits for anyone. The reviewed workflow is its mirror image. The straight-through design gives up a point each of quality and control for two points each of speed and workload.
 
-The weights come from the business, not from the designer's taste. Cymbal's sponsor cares most about speed and correct refunds, the controller adds weight to auditability, and maintainability matters least because the return policy changes only a few times a year and its limits live in the returns server. Writing the weights down before scoring keeps them honest. The weighted score of design $d$ is
+Where do the weights come from? They come from the business, not from the designer's taste. Cymbal's sponsor cares most about speed and correct refunds, the controller adds weight to auditability, and maintainability matters least because the return policy changes only a few times a year and its limits live in the returns server. Writing the weights down before scoring keeps them honest. The weighted score of design $d$ is
 \begin{equation}
   S_d = \sum_{c=1}^{8} w_c \, s_{d,c}, \qquad \sum_{c=1}^{8} w_c = 1,
   \label{eq:weighted}
@@ -109,7 +109,7 @@ Human workload & 0.10 & 5 & 2 & 4 \\
 \end{longtable}
 \endgroup
 
-The straight-through design leads by only 0.20 points, and every score is an estimate, so ask how wrong the weights would have to be to change the answer. The script \texttt{ch03/tradeoff.py} draws ten thousand sets of weights around the chosen ones and counts the winners: the straight-through design wins about 85\% of the time, the reviewed workflow about 15\%, and the single agent never. The reviewed workflow would take the lead if the weight on control doubled from 0.15 to 0.30, or if the weight on quality rose from 0.20 to 0.34, and these conditions go into the decision record. Figure~\ref{fig:scores} shows both results.
+The straight-through design leads by only 0.20 points, and every score is an estimate. So how wrong would the weights have to be to change the answer? The script \texttt{ch03/tradeoff.py} draws ten thousand sets of weights around the chosen ones and counts the winners. The straight-through design wins about 85\% of the time, the reviewed workflow about 15\%, and the single agent never. The reviewed workflow would take the lead if the weight on control doubled from 0.15 to 0.30, or if the weight on quality rose from 0.20 to 0.34, and these conditions go into the decision record. Figure~\ref{fig:scores} shows both results.
 
 \begin{figure}[htbp]
 \centering
@@ -145,7 +145,7 @@ Resist false precision. A score of 3.95 against 3.75 is not a measurement but a 
 \section{Steps 6 and 7: What Could Go Wrong, and What Did We Decide?}
 \label{sec:failure-walk}
 
-Step 6, the \keyterm{failure walk-through}\index{failure walk-through|textbf}, goes down the chosen design's table row by row and asks four questions of each row: how can this step fail, what would that do to the business, how would we notice, and what would limit the damage? Table~\ref{tab:failwalk} shows the walk-through for the straight-through design. Two of its rows changed the design, which is the point of the exercise.
+Step 6, the \keyterm{failure walk-through}\index{failure walk-through|textbf}, goes down the chosen design's table row by row and asks four questions of each row. How can this step fail? What would that do to the business? How would we notice? And what would limit the damage? Table~\ref{tab:failwalk} shows the walk-through for the straight-through design. Two of its rows changed the design, which is the point of the exercise.
 
 \begingroup
 \small
@@ -173,7 +173,7 @@ Only one of the five rows concerns a model, and both design changes came from ru
 \end{keyidea}
 
 \label{sec:decision-record}
-Step 7 writes the decision down where the next person will find it. Software architects keep short \textbf{architecture decision records}\index{decision record|textbf} that state the context, the decision and its consequences \citep{nygard2011adr}. Because the components of AI systems change quickly, we add \textbf{reversal triggers}\index{reversal trigger|textbf}: observable conditions under which the decision should be reopened. Table~\ref{tab:dr} shows the record for Cymbal's returns desk. Almost all of it comes from the earlier steps, so if a record is hard to write, an earlier step was skipped.
+Step 7 writes the decision down where the next person will find it. Software architects keep short \textbf{architecture decision records}\index{decision record|textbf} that state the context, the decision and its consequences \citep{nygard2011adr}. What do AI systems need in addition? Because their components change quickly, we add \textbf{reversal triggers}\index{reversal trigger|textbf}: observable conditions under which the decision should be reopened. Table~\ref{tab:dr} shows the record for Cymbal's returns desk. Almost all of it comes from the earlier steps, so if a record is hard to write, an earlier step was skipped.
 
 \begingroup
 \small
@@ -202,10 +202,12 @@ Reversal triggers & Reopen the decision if refunds against policy in the safe zo
 \section{The Method in Every Case}
 \label{sec:toolkit-together}
 
-Every case chapter follows the seven steps in the same order, so the list below doubles as a checklist for design reviews. First, set the goal, measures and risks, and list the people and systems involved. Second, walk through the work one step at a time and answer the four questions for each step. Third, draft at least two designs and write each one as a design table; in Chapters~\ref{ch:case-support} to~\ref{ch:case-incident} the first design is always the Google sample as it stands. Check each table against the eight checks, and drop any design that breaks a policy or legal constraint. Fourth, write the weights from the business context, score the surviving designs with a reason for each score, and check how sensitive the result is to the weights. Fifth, walk through the chosen design row by row and fold the changes back into its table. Finally, write the decision record and a component card for every agent, MCP server and guardrail.
+Every case chapter follows the seven steps in the same order, so the list below doubles as a checklist for design reviews. Where do you begin? First, set the goal, measures and risks, and list the people and systems involved. Second, walk through the work one step at a time and answer the four questions for each step. Third, draft at least two designs and write each one as a design table; in Chapters~\ref{ch:case-support} to~\ref{ch:case-incident} the first design is always the Google sample as it stands. Check each table against the eight checks, and drop any design that breaks a policy or legal constraint.
+
+Fourth, write the weights from the business context, score the surviving designs with a reason for each score, and check how sensitive the result is to the weights. Fifth, walk through the chosen design row by row and fold the changes back into its table. Finally, write the decision record and a component card for every agent, MCP server and guardrail.
 
 \begin{tryit}[Try it on your own process]
-Pick a process you know well, such as booking travel at your company or handling a refund at a shop. Spend ten minutes on steps 1 to 3 only: write the goal and two measures, list the people and systems, and ask the four questions of each step. You will probably find that fewer steps need a model than you expected.
+Pick a process you know well, such as booking travel at your company or handling a refund at a shop. Spend ten minutes on steps 1 to 3 only: write the goal and two measures, list the people and systems, and ask the four questions of each step. How many steps really needed a model? You will probably find that fewer did than you expected.
 \end{tryit}
 
 Chapter~\ref{ch:business} adds the business layer that this chapter took as given: where the business measures come from, how to estimate the value of moving them, and how to put the cost of errors into money, so that several of the scores in a trade-off table can be replaced by dollars.

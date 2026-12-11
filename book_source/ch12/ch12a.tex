@@ -33,7 +33,7 @@ By the end of this case you will be able to answer these questions:
 \begin{beforeyoustart}
 \textbf{The business.} Greenleaf Grocers runs 80 supermarkets. Every night, its systems decide how much of each product each store should receive the next day. This is called \emph{replenishment}. To decide, the system needs a \emph{forecast}: an estimate of how much of each product each store will sell. Each store--product pair is a separate \emph{series} of daily sales, and there are about 480{,}000 of them.
 
-\textbf{Why fresh food is hard.} Strawberries, bread and milk spoil within days. Order too much and the excess is thrown away, which is called \emph{waste} or a \emph{write-off}. Order too little and the shelf is empty, which is called being \emph{out of stock}. Today's system uses a simple \emph{moving average} of recent sales plus some \emph{safety stock}, which is extra stock to cover surprises. Human \emph{planners} correct the orders for holidays, promotions and weather.
+\textbf{Why fresh food is hard.} Strawberries, bread and milk spoil within days. What happens if a store orders too much? The excess is thrown away, which is called \emph{waste} or a \emph{write-off}. And too little? The shelf is empty, which is called being \emph{out of stock}. Today's system uses a simple \emph{moving average} of recent sales plus some \emph{safety stock}, which is extra stock to cover surprises. Human \emph{planners} correct the orders for holidays, promotions and weather.
 
 \textbf{Words in this chapter.}
 \pw{Time-series foundation model.} A large forecasting model trained on many kinds of data recorded over time, which can forecast a new series without being trained on it first.
@@ -49,9 +49,9 @@ By the end of this case you will be able to answer these questions:
 \section{Business Brief: What Is Going Wrong Today?}
 \label{sec:fc-brief}
 
-Greenleaf Grocers sells about 6{,}000 products in each of its 80 stores. Every night, the replenishment system computes an order for each product in each store---about 480{,}000 store--product combinations, or \textbf{series}---and sends the orders to Greenleaf's distribution centre and direct-delivery suppliers by 4~a.m. For most products, the system uses a moving average of recent sales with safety stock. Twelve planners review exceptions and override orders for promotions, holidays, weather and new products; they spend most of their day doing so.
+Greenleaf Grocers sells about 6{,}000 products in each of its 80 stores. What happens every night? The replenishment system computes an order for each product in each store---about 480{,}000 store--product combinations, or \textbf{series}---and sends the orders to Greenleaf's distribution centre and direct-delivery suppliers by 4~a.m. For most products, the system uses a moving average of recent sales with safety stock. Twelve planners review exceptions and override orders for promotions, holidays, weather and new products, and they spend most of their day doing so.
 
-The results are worst where they cost most. Fresh produce, bakery and dairy are perishable: too much is thrown away, too little leaves empty shelves. Fresh waste runs at 6.8\% of fresh sales, and fresh items are out of stock at the time of a customer's visit about 7.5\% of the time. Both numbers are measured: waste from store write-offs, availability from shelf audits and sales gaps.
+Where are the results worst? They are worst where they cost most. Fresh produce, bakery and dairy are perishable: too much is thrown away, and too little leaves empty shelves. Fresh waste runs at 6.8\% of fresh sales, and fresh items are out of stock at the time of a customer's visit about 7.5\% of the time. Are these numbers guesses? Both are measured: waste from store write-offs, availability from shelf audits and sales gaps.
 
 \begin{thinkabout}
 A grocer expects to sell 40 trays of strawberries tomorrow. Should it order 40? When would it be right to order fewer, and when more?
@@ -117,7 +117,7 @@ If every series gets a probabilistic forecast and an order set by the economics 
 
 \subsection{The agent-forecaster design: an agent that forecasts and orders}
 
-An agent reads each series' recent sales, the promotion calendar and the weather, and decides an order. It is easy to describe and wrong on three counts. Language models are not good numerical forecasters of large numbers of series compared with methods built for the job. At 480{,}000 series a night, the cost would be prohibitive (Section~\ref{sec:fc-tradeoffs}). And its errors would be hard to bound or audit.
+In the agent design, an agent reads each series' recent sales, the promotion calendar and the weather, and decides an order. It is easy to describe, so why is it wrong? It is wrong on three counts. Language models are not good numerical forecasters of large numbers of series compared with methods built for the job. At 480{,}000 series a night, the cost would be prohibitive (Section~\ref{sec:fc-tradeoffs}). And its errors would be hard to bound or audit.
 
 \subsection{The foundation-model design: batch forecasts, rules for orders, an agent for exceptions}
 
@@ -183,7 +183,7 @@ Run cost per year (est.) & Over \$2 million & About \$0.1 million & About \$0.05
 
 \subsection{Inventory economics: order a quantile, not the mean}
 
-The business skill of this case is inventory economics, and its central result is old and still widely ignored. For a perishable item, each unit ordered beyond demand costs the purchase price minus any salvage value ($c_o$, the cost of over-ordering); each unit of demand not met costs the lost margin ($c_u$, the cost of under-ordering). The order that maximizes expected profit is the quantile of the demand distribution at the \textbf{critical ratio}:
+The business skill of this case is inventory economics, and its central result is old and still widely ignored. What does each wrong unit cost? For a perishable item, each unit ordered beyond demand costs the purchase price minus any salvage value ($c_o$, the cost of over-ordering), and each unit of demand not met costs the lost margin ($c_u$, the cost of under-ordering). The order that maximizes expected profit is the quantile of the demand distribution at the \textbf{critical ratio}:
 \begin{equation}
   q^\ast = F^{-1}\!\left(\frac{c_u}{c_u + c_o}\right),
   \label{eq:newsvendor}
@@ -201,7 +201,7 @@ order = 37% quantile      profit/day $ 29.16
 order = 90% quantile       profit/day $ -4.33
 \end{lstlisting}
 
-For this item, the critical ratio is 0.37: because waste costs more than a lost sale, the best order is \emph{below} the median expected demand. Ordering the mean leaves about 9\% of the item's profit on the table; ordering the 90th percentile ``to be safe'' loses money. The right quantile differs by product---for a high-margin item with low waste cost, it is well above the median---which is why orders are computed by code from each product's economics rather than set by a blanket policy or a model's intuition.
+For this item, the critical ratio is 0.37. What does that mean for the order? Because waste costs more than a lost sale, the best order is \emph{below} the median expected demand. Ordering the mean leaves about 9\% of the item's profit on the table, and ordering the 90th percentile ``to be safe'' loses money. Is the right quantile the same for every product? It differs by product---for a high-margin item with low waste cost, it is well above the median---which is why orders are computed by code from each product's economics rather than set by a blanket policy or a model's intuition.
 
 \begin{quickcheck}
 A high-margin item rarely spoils. Should its order be above or below the median expected demand?
@@ -217,7 +217,7 @@ agent reviews 100% of series: $    5,760/night, $   2,102,400/year
 agent reviews   2% of series: $      115/night, $      42,048/year
 \end{lstlisting}
 
-At the assumed throughput and price, forecasting every series with a foundation model in a batch costs about a dollar a night. Asking an agent to review every series would cost about \$2.1 million a year---and, at a few seconds per series, would not finish before the trucks leave. Restricting the agent to the 2\% of series flagged as exceptions brings its cost to about \$42{,}000 a year and its run time to minutes when parallelized. The general lesson fits in one line.
+At the assumed throughput and price, forecasting every series with a foundation model in a batch costs about a dollar a night. What would it cost to have an agent review every series? About \$2.1 million a year, and at a few seconds per series it would not finish before the trucks leave. Restricting the agent to the 2\% of series flagged as exceptions brings its cost to about \$42{,}000 a year and its run time to minutes when parallelized. The general lesson fits in one line.
 
 \begin{keyidea}
 Batch the predictable; reserve agents for the exceptional.
@@ -225,7 +225,7 @@ Batch the predictable; reserve agents for the exceptional.
 
  The throughput and price figures are assumptions to be replaced with measurements on Greenleaf's hardware, but the ratio between the lines is robust to any reasonable values.
 
-Latency shapes the design as much as cost. The nightly window runs from the close of sales data at 10~p.m. to order submission at 4~a.m. Batch forecasting must finish first; exception investigation next; planner review last, with a hard fallback at 3~a.m. The forecast server's \texttt{get\_forecast} tool therefore reads stored results---milliseconds---while \texttt{what\_if}, which runs the model with a changed covariate, is limited to flagged series and counted against the agent's budget.
+Latency shapes the design as much as cost. How long is the night? The nightly window runs from the close of sales data at 10~p.m. to order submission at 4~a.m. Batch forecasting must finish first, exception investigation next and planner review last, with a hard fallback at 3~a.m. The forecast server's \texttt{get\_forecast} tool therefore reads stored results in milliseconds, while \texttt{what\_if}, which runs the model with a changed covariate, is limited to flagged series and counted against the agent's budget.
 
 \subsection{Scores and decision}
 
@@ -254,4 +254,4 @@ Maintainability & 0.20 & 2 & 3 & 4 \\
 \end{longtable}
 \endgroup
 
-The foundation-model design leads on the provisional scores, but its quality advantage over the statistical design is an assumption until it is measured on Greenleaf's own data. The decision record\index{decision record} makes that explicit: the foundation-model design is chosen \emph{on condition} that the foundation model beats the statistical design's models in the backtest by a stated margin; if it does not, Greenleaf builds the statistical design with the foundation-model design's exception agent added, which is still a large improvement on moving averages.
+The foundation-model design leads on the provisional scores, but is its quality advantage real? Until it is measured on Greenleaf's own data, the advantage over the statistical design is an assumption. The decision record\index{decision record} makes that explicit. The foundation-model design is chosen \emph{on condition} that the foundation model beats the statistical design's models in the backtest by a stated margin. And if it does not? Greenleaf builds the statistical design with the foundation-model design's exception agent added, which is still a large improvement on moving averages.

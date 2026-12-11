@@ -1,0 +1,607 @@
+% Chapter 14 (combined from ch14a.tex and ch14b.tex)
+% ======================================================================
+% Chapter 14 -- Running Many Agents: Cross-Department Operations
+% Designing Agentic AI Solutions, Chris Kuo
+% Part A: many agents, one company; A2A; governance across boundaries
+% ======================================================================
+
+\chapter{Running Many Agents: Cross-Department Operations}
+\label{ch:capstone}
+
+\begin{chapterquestions}
+By the end of this chapter you will be able to answer these questions:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item When should agents owned by different teams talk through the Agent2Agent\index{Agent2Agent (A2A)} protocol, through MCP\index{Model Context Protocol (MCP)} tools, or inside one workflow?
+  \item What must two teams agree on before one team's agent may call the other's: skills, task states, identity, timeouts and fallbacks?
+  \item How do you release a change to an agent system when models, instructions, tools and evaluation sets can all change?
+  \item Who is on the team that builds an agentic system, who should own what in a company that runs many agents, and how is governance kept in proportion to risk?
+  \item What decides whether people actually adopt what was built?
+\end{enumerate}
+\end{chapterquestions}
+
+\begin{beforeyoustart}
+\textbf{The situation.} Up to now, each chapter designed one solution for one department. In a real company, many departments soon have their own agents, built by different teams. Sales has an agent that prepares quotes, operations has one that manages stock, and finance has one that checks credit. Sooner or later a customer request needs all of them at once, and the agents must work together.
+
+\textbf{Words in this chapter.}
+\pw{A2A (Agent2Agent).} An open standard that lets agents owned by different teams, or even different companies, send work to one another, much as e-mail lets people in different companies write to each other.
+\pw{Agent card and skills.} An agent card is a short public description of an agent: who it is, which \emph{skills} (jobs) it offers, and how others may call it.
+\pw{Task states.} The stages a request passes through, such as \emph{working}, \emph{waiting for input} and \emph{completed}, so that the caller always knows where its request stands.
+\pw{Timeout and fallback.} A timeout is how long a caller waits before giving up; a fallback is what it does instead, such as passing the request to a person.
+\pw{Release.} A new version of an agent system that goes live. Because models, instructions, tools and test sets can all change, a release must be checked before it reaches users.
+\pw{Governance.} The rules, roles and reviews that keep many systems safe and accountable, applied more strictly where the risk is higher.
+\pw{Adoption.} Whether the people a system was built for actually use it in their daily work.
+\end{beforeyoustart}
+
+
+The nine cases so far each designed one solution for one process. Real companies that succeed with their first solution soon have five, then twenty, built by different teams on different schedules. New problems appear between the solutions: agents that need each other, releases that break neighbors, costs that nobody owns, and people whose jobs change in ways nobody planned. This chapter presents the book's tenth case, and the first that crosses department boundaries: Harbor's order desk, where the agents of sales, operations, finance and logistics must work together on one customer's urgent order. Because its problems lie between solutions rather than inside one, the chapter does not follow the nine-section template of Chapters~\ref{ch:case-support} to~\ref{ch:case-loan}. It goes deep instead on the last stage of the production lifecycle, operations: how agent systems are connected, released, owned and adopted. A capstone project for courses, which applies the whole method to a solution of the students' own, is on the book's website.
+
+The case is set at Harbor Industrial Supply, a distributor of valves, pipe fittings and other industrial parts that sells mainly to contractors and water utilities.\footnote{Harbor Industrial Supply, Delta Water and all figures attached to them are invented for teaching.} Harbor is new to the book, but every solution it runs was designed with the method of Chapters~\ref{ch:toolkit} and~\ref{ch:business}, in the same way that Cymbal designed its returns desk.
+
+% ----------------------------------------------------------------------
+\section{One Company, Many Agents: How Should They Work Together?}
+\label{sec:cap-company}
+
+Two years after its first pilot, Harbor runs several agentic solutions, each owned by the department whose process it serves:
+\begin{itemize}[itemsep=1pt]
+  \item \emph{Sales}: a quote workflow, in which a model reads each quote request, tested rules apply the discount cap and the margin floor, a sales manager approves exceptions, and a sales representative sends every quote.
+  \item \emph{Customer service}: a returns assistant that issues low-risk return authorizations on its own and sends every other return to a representative, the same straight-through pattern that Cymbal chose in Chapter~\ref{ch:toolkit}.
+  \item \emph{Finance}: credit checks for new orders and an invoice-to-payment workflow like Meridian's in Chapter~\ref{ch:case-invoice}.
+  \item \emph{Operations}: demand forecasting and replenishment like Greenleaf's in Chapter~\ref{ch:case-forecast}, adapted to industrial parts, plus warehouse allocation.
+\end{itemize}
+
+Then, one Tuesday morning, a water main bursts in a city served by Delta Water, one of Harbor's largest customers. Delta's buyer needs 400 stainless ball valves of a specific size, plus fittings, delivered to three sites within 48 hours, and asks for a quote by noon. Answering well requires every department at once. Sales must price an order far above any standing quote. Operations must find stock across four warehouses, decide whether allocating it to Delta will starve other customers, and consider expediting from a supplier. Finance must check whether the order fits Delta's credit limit or needs a temporary increase. Logistics must confirm that three-site delivery in 48 hours is possible.
+
+Today this is a morning of phone calls. With each department's agent able to answer its part, it could be an hour. But how should the agents work together?
+
+\begin{thinkabout}
+Suppose you lead the sales team. Would you rather build stock allocation into your own order workflow, or ask the operations team's agent to do it? What would worry you about each choice?
+\end{thinkabout}
+
+\subsection{Three ways to connect}
+
+There are three ways to connect a capability owned by another team, and the choice matters more than any single agent's design.
+
+\begin{description}[leftmargin=1em,itemsep=3pt]
+  \item[Inside one workflow.] The sales team builds the whole order flow in its own ADK\index{Agent Development Kit (ADK)} application, including steps for stock, credit and logistics. This is simplest when one team owns all the logic and releases it together. Across departments it fails: the sales team ends up maintaining operations' allocation rules and finance's credit policy, which change without their knowledge.
+  \item[As MCP tools.] Operations exposes \texttt{check\_availability} and \texttt{reserve\_stock}; finance exposes \texttt{check\_credit}. The sales agent calls them. This is right when the capability is \emph{a function}: deterministic or nearly so, with a clear input and output, and no judgment that the owning team needs to exercise in the moment.
+  \item[As agents, over A2A.] Operations exposes an \textbf{allocation agent} that accepts a task---``find 400 valves for Delta within 48 hours''---and works on it with its own tools, its own rules and its own judgment, possibly for many minutes, possibly asking a planner, and returns a result or a request for more information. This is right when the capability \emph{needs the owning team's judgment and policies}, takes time, or may need a person on the owning side.
+\end{description}
+
+The Agent2Agent protocol (A2A) is the open standard for the third option \citep{a2a2026spec}. Introduced by Google in 2025 and now governed under the Linux Foundation, it reached version~1.0 in 2026. Each agent publishes an \keyterm{agent card}\index{agent card|textbf}: a JSON document describing who it is, its \textbf{skills}, the interfaces and versions it supports, and how callers must authenticate. A client agent sends a message that creates a \textbf{task}; the task moves through states such as \textbf{working}, \textbf{input-required} and \textbf{completed}, and can stream progress or push notifications. Crucially, neither agent sees the other's prompts, tools or memory. Where MCP connects an agent to tools, A2A connects an agent to another agent as a peer.
+
+Table~\ref{tab:cap-connect} turns this into a decision rule.
+
+\begingroup
+\small
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}X ccc@{}}
+\caption{Choosing how to connect to a capability owned by another team.}\label{tab:cap-connect}\\
+\toprule
+\rowcolor{coHead} If the capability\ldots & One workflow & MCP tool & A2A agent \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{coHead} If the capability\ldots & One workflow & MCP tool & A2A agent \\
+\midrule
+\endhead
+is owned and released by the same team & \checkmark & & \\
+is a function with clear inputs and outputs & & \checkmark & \\
+needs the owner's judgment or policies applied at run time & & & \checkmark \\
+may take minutes or hours, or need a person on the owner's side & & & \checkmark \\
+must hide its internal tools, data and prompts from callers & & \checkmark & \checkmark \\
+is offered to other companies' agents & & \checkmark & \checkmark \\
+\bottomrule
+\end{xltabular}
+\endgroup
+
+\begin{keyidea}
+Call a tool when you need a function. Ask an agent when you need the owning team's judgment.
+\end{keyidea}
+
+\subsection{Harbor's order desk: the tenth case}
+
+The order desk is the tenth case, and its business brief is the emergency that opened this section: Delta Water needs 400 valves at three sites within 48 hours and a quote by noon. No single department can answer: sales prepares the quote, operations decides whether scarce stock goes to Delta or to other customers, finance checks Delta's credit, and logistics confirms delivery. Applying the rule to Delta's emergency order gives the design in Table~\ref{tab:cap-order}. The sales \textbf{order-desk agent} coordinates. Credit is a function---a limit check and, above the limit, a request for approval---so finance exposes it as an MCP tool. Allocation needs operations' judgment about other customers and suppliers, and sometimes a planner, so operations exposes an A2A agent. Logistics is a function of the carrier systems, exposed as an MCP tool. The quote itself is built by the existing quote workflow, which the order-desk agent calls as a sub-agent because sales owns both.
+
+\begingroup
+\small
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X@{}}
+\caption{Harbor's cross-department order desk. Allocation, which needs operations' judgment, is an A2A agent; credit and logistics are MCP tools; the quote workflow is a sub-agent within sales. Each owning team builds, releases and operates its own part.}\label{tab:cap-order}\\
+\toprule
+\rowcolor{coHead} Part & Owned by & Connected as & Who decides, and when a person steps in \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{coHead} Part & Owned by & Connected as & Who decides, and when a person steps in \\
+\midrule
+\endhead
+Order-desk agent & \cellcolor{coBlueBg}Sales & \tagAgent\ The coordinator, Level 4 & Takes the buyer's request from the sales rep and gathers each department's answer. \\
+Quote workflow & \cellcolor{coBlueBg}Sales & \tagAgent\ Sub-agent, Harbor's existing quote workflow & Builds the quote; the \tagPerson\ sales rep sends it. \\
+Allocation agent & \cellcolor{coGreenBg}Operations & \tagAgent\ A2A agent, called with a task & Applies operations' allocation policy; when the task is \textbf{input-required}, an \tagPerson\ operations planner decides. \\
+Credit & \cellcolor{coAmberBg}Finance & \tagCode\ MCP tools \texttt{check\_credit}, \texttt{request\_increase} & Checks the limit; above it, a \tagPerson\ credit manager approves. \\
+Logistics & \cellcolor{coPurpleBg}Logistics & \tagCode\ MCP tool \texttt{delivery\_options} & Returns what the carriers can deliver, and when. \\
+\bottomrule
+\end{xltabular}
+\endgroup
+
+Listing~\ref{lst:agent-card} sketches the allocation agent's card. Field names follow the A2A specification's structure; check the current specification for the exact required fields.
+
+\begin{lstlisting}[language={}, caption={The allocation agent's card (abridged).}, label={lst:agent-card}]
+{
+  "name": "harbor-allocation-agent",
+  "description": "Finds and reserves stock for large or urgent orders across Harbor warehouses and suppliers, applying operations' allocation policy.",
+  "version": "3.2.0",
+  "supportedInterfaces": [{"url": "https://agents.harbor.internal/allocation/a2a", "protocolBinding": "JSONRPC"}],
+  "capabilities": {"streaming": true, "pushNotifications": true},
+  "securitySchemes": {"oidc": {"type": "openIdConnect", "openIdConnectUrl": "https://login.harbor.internal/.well-known/openid-configuration"}},
+  "skills": [{
+    "id": "allocate-urgent-order",
+    "name": "Allocate an urgent order",
+    "description": "Given items, quantities, sites and a deadline, propose an allocation and reserve stock for 4 hours. May ask an operations planner.",
+    "tags": ["inventory", "allocation"]
+  }]
+}
+\end{lstlisting}
+
+\subsection{Contracts between agents}
+
+An A2A connection is a contract between teams. Five clauses make it work in production.
+\begin{enumerate}[itemsep=2pt]
+  \item \emph{Skills are narrow and versioned.} ``Allocate an urgent order,'' not ``help with inventory.'' A change to a skill's meaning is a new version, announced to callers.
+  \item \emph{Identity travels; trust does not.} The order-desk agent authenticates as itself and passes the identity of the sales rep on whose behalf it acts. The allocation agent authorizes the request against its own policy---may this rep, through this agent, reserve 400 valves?---and never assumes that because sales asked, it is allowed. Trust is not transitive across agents.
+
+\begin{watchout}[Watch out: identity travels; trust does not]
+``Sales asked'' is not a permission. The allocation agent checks every request against its own policy, whoever forwarded it.
+\end{watchout}
+  \item \emph{Outputs are proposals until confirmed.} The allocation agent reserves stock for four hours and returns a reservation; the reservation becomes an allocation only when the order is confirmed. This is the expiring-hold pattern of Chapter~\ref{ch:case-airline}, applied across departments.
+  \item \emph{Every call has a deadline and a fallback.} If the allocation agent does not answer in 15 minutes, the order desk tells the rep what it knows and that operations will confirm stock separately. A slow neighbor must not stall the whole desk.
+  \item \emph{Costs are attributed.} Each task carries the calling department's cost center, so that operations' model and planner time spent on sales' requests is visible and can be budgeted.
+\end{enumerate}
+
+\subsection{The agent registry}
+
+With more than a handful of agents, Harbor needs a \keyterm{agent registry}\index{agent registry|textbf}: one catalog of every agent and MCP server\index{Model Context Protocol (MCP)!server} in production, with its owner, card or tool list, version, risk tier, SLOs, data it can access, and the systems it can change. The registry is how a new team finds the allocation agent instead of building its own; how security reviews who can reach what; and how an incident commander answers, at 3~a.m., ``which agents call the ERP?'' Google Cloud's agent platform\index{Gemini Enterprise Agent Platform} and several independent products offer registries; a spreadsheet is a poor substitute but a far better one than nothing.
+
+\begin{quickcheck}
+The allocation agent has not answered after 15 minutes, and Delta's buyer wants a quote by noon. What should the order desk do?
+\answer{Use the fallback in the contract: tell the sales rep what is known so far, and say that operations will confirm stock separately. A slow neighbor must not stall the whole desk.}
+\end{quickcheck}
+
+% ======================================================================
+% Chapter 14 -- Part B: releasing, operating, adopting; the whole journey
+% ======================================================================
+
+\section{Releasing Agent Systems: How Do We Change Them Safely?}
+\label{sec:cap-release}
+
+\subsection{What changes, and what must be versioned}
+
+\begin{thinkabout}
+Your agent's answers got worse overnight, and nobody changed a line of code. What else could have changed?
+\end{thinkabout}
+
+An ordinary service changes when its code changes. An agent system changes when any of six things changes, and only the first is code:
+\begin{enumerate}[itemsep=1pt]
+  \item code, including routing and guardrails\index{guardrail};
+  \item instructions and prompt templates;
+  \item the model, including a provider's update behind an unchanged name;
+  \item tools: an MCP server's version, its descriptions, or the tool filter;
+  \item knowledge: indexes, documents and their metadata;
+  \item the evaluation sets and thresholds that define ``good.''
+\end{enumerate}
+All six are versioned together as a \emph{release}: instructions in the repository, not in a console; model names pinned to versions, not aliases; tool lists and server versions in configuration. A release identifier is recorded on every trace and audit entry, so that any outcome can be tied to exactly what produced it. Chapter~\ref{ch:case-incident}'s sample, whose hard-coded model was retired, and Chapter~\ref{ch:case-policy}'s, whose model name defaulted to a moving alias, show the two ways this goes wrong.
+
+\subsection{Gates}
+
+Every release passes the same sequence of gates before it reaches users. Unit tests check tools and code without a model, as in Chapters~\ref{ch:case-support} and~\ref{ch:case-invoice}. The \textbf{evaluation gate} reruns the solution's evaluation sets---the policy questions, the replayed contacts, the injection suites, the incident replays built in each case---and compares the results with thresholds and with the version in production. Listing~\ref{lst:gate} is a minimal version of that gate.
+
+\lstinputlisting[language=Python, caption={A release gate (\texttt{ch14/release\_gate.py}).}, label={lst:gate}, firstline=6, lastline=34]{code/release_gate.py}
+
+Three candidate releases against the same production baseline:
+\begin{lstlisting}[language={}, numbers=none, frame=none, xleftmargin=0em, basicstyle=\ttfamily\scriptsize]
+model upgrade -> ('review', ['REVIEW tool_trajectory_match: regressed from 0.93 to 0.91'])
+prompt change -> ('no-go', ['BLOCK claims_without_calls: 2 vs threshold 0', 'REVIEW tool_trajectory_match: ...'])
+missing eval -> ('no-go', ['BLOCK leakage_cases: missing result', 'REVIEW tool_trajectory_match: ...'])
+\end{lstlisting}
+The model upgrade improves accuracy, latency and cost but regresses tool use within its threshold, so a person reviews it. The prompt change introduces claims without tool calls\index{tool call}, a hard failure. And a release whose leakage test did not run is blocked: \emph{a missing result is a failed result}, the same fail-closed principle as Chapter~\ref{ch:case-invoice}, applied to the release process itself.
+
+\begin{keyidea}
+A missing result is a failed result.
+\end{keyidea}
+
+\subsection{Rollout and rollback}
+
+A release that passes its gates still reaches users gradually, in the three stages of Table~\ref{tab:cap-rollout}.
+\begingroup
+\small
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\caption{Three stages of rollout for a release that has passed its gates.}\label{tab:cap-rollout}\\
+\toprule
+\rowcolor{coHead} Stage & What happens & What is watched \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{coHead} Stage & What happens & What is watched \\
+\midrule
+\endhead
+\cotag{coGray}{Shadow} & The new release processes real traffic in parallel, without effect (Chapter~\ref{ch:case-invoice}). & Its outputs compared with production's. \\
+\cotag{coAmber}{Canary} & A small share of traffic, 1\% to 5\%, is served by the new release. & The solution's KPIs and agent SLOs for that share specifically. \\
+\cotag{coGreen}{Staged} & The share rises in steps, each with a hold period. & Every guardrail metric, with an automatic stop on any breach. \\
+\bottomrule
+\end{xltabular}
+\endgroup
+Rollback must be designed, not assumed. Two things make it hard for agents. First, \textbf{state compatibility}: a conversation started under one release may resume under another. Session and case formats need versioning and migration, as ADK's own release notes show---sessions written by ADK~2.0 are readable by recent 1.x versions, but not by older ones. Second, \textbf{side effects}: a rolled-back agent cannot un-send an e-mail or un-issue a refund. That is one more reason for the expiring holds, idempotency keys and approval gates\index{approval gate} of earlier chapters: they make the world easier to restore.
+
+\begin{watchout}[Watch out: you cannot roll back an e-mail]
+Rolling back the code does not roll back what the agent already did. Design the side effects to be reversible before you need to reverse them.
+\end{watchout}
+
+\subsection{Model changes are events}
+
+Model providers update and retire models on their own schedules. A model change, even ``the same model, newer version,'' is treated as a release: it passes the evaluation gate, runs in shadow, and rolls out by canary. Harbor's platform team keeps a calendar of announced retirements for every model in the registry and schedules each migration months ahead, so that no solution meets a retirement the way the bug-assistant sample did.
+
+% ----------------------------------------------------------------------
+\section{The Operating Model: Who Owns What?}
+\label{sec:cap-operating}
+
+\subsection{The team that builds an agentic system}
+\label{sec:cap-pod}
+
+Every case in this book was designed, built and run by a team, although the chapters spoke of ``the team'' without saying who was in it. Before we ask who owns what across a whole company, it helps to look inside one of those teams. Harbor calls such a team a \keyterm{pod}\index{pod|textbf}: a small, long-lived team that owns one agentic solution from its process map to its operation in production. Figure~\ref{fig:cap-pod} shows the pod that built Harbor's returns assistant.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  font=\sffamily\footnotesize,
+  role/.style={draw=coPurple, fill=coPurpleBg, rounded corners=2pt, minimum width=3.3cm, minimum height=1.0cm, align=center, inner sep=3pt},
+  partner/.style={draw=coGray, fill=coGrayBg, rounded corners=2pt, minimum width=3.3cm, minimum height=0.75cm, align=center, inner sep=3pt},
+  group/.style={draw=black!35, dashed, rounded corners=4pt, inner sep=6pt},
+  grouplabel/.style={font=\sffamily\footnotesize\bfseries, text=black!70},
+  line/.style={draw=black!45, line width=0.5pt}]
+% owner
+\node[role, minimum width=4.2cm] (owner) at (0,0) {\textbf{Solution owner}\\{\scriptsize accountable for the KPI}};
+% three groups
+\node[role] (analyst) at (-4.1,-2.3) {\textbf{Process analyst}\\{\scriptsize process map, KPIs, value}};
+\node[role, below=0.35cm of analyst] (expert) {\textbf{Domain expert}\\{\scriptsize rules and exceptions}};
+\node[role] (agent) at (0,-2.3) {\textbf{Agent engineer}\\{\scriptsize agents and workflows}};
+\node[role, below=0.35cm of agent] (tool) {\textbf{Tool engineer}\\{\scriptsize MCP tools and limits}};
+\node[role] (eval) at (4.1,-2.3) {\textbf{Evaluation engineer}\\{\scriptsize test sets and gates}};
+\node[role, below=0.35cm of eval] (ops) {\textbf{Operations engineer}\\{\scriptsize deployment, monitoring}};
+\begin{scope}[on background layer]
+\node[group, fit=(analyst)(expert), label={[grouplabel]above:Design}] (gdesign) {};
+\node[group, fit=(agent)(tool), label={[grouplabel]above:Build}] (gbuild) {};
+\node[group, fit=(eval)(ops), label={[grouplabel]above:Evaluate and run}] (geval) {};
+\end{scope}
+\path[line] (owner.south) -- ++(0,-0.35) coordinate (bus);
+\draw[line] (bus -| gdesign.north) -- (bus -| geval.north);
+\foreach \g in {gdesign, gbuild, geval} \draw[line] (bus -| \g.north) -- ++(0,-0.28);
+% partners
+\node[partner] (platform) at (-4.1,-6.0) {\textbf{Platform team}};
+\node[partner] (risk) at (0,-6.0) {\textbf{Risk and security}};
+\node[partner] (sys) at (4.1,-6.0) {\textbf{System owners}};
+\begin{scope}[on background layer]
+\node[group, fit=(platform)(risk)(sys), label={[grouplabel, anchor=south east]north east:Part-time partners}] (gpart) {};
+\end{scope}
+\draw[line, dashed] (gbuild.south) -- (gpart.north -| gbuild.south);
+\end{tikzpicture}
+\caption{The pod that built Harbor's returns assistant. A solution owner leads three groups whose work matches the deliverables of every case: design (the process map, the design table and the value case), build (the agents and tools) and evaluate and run (the test sets, the release gates and monitoring). Partners from other teams join the design reviews and the release gates.}
+\label{fig:cap-pod}
+\end{figure}
+
+The pod is organized around the deliverables that every case in this book has produced, and Table~\ref{tab:cap-pod} lists each role with the deliverable it is responsible for.
+
+\begingroup
+\small
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.6cm}@{}}
+\caption{The roles in a pod and what each one delivers.}\label{tab:cap-pod}\\
+\toprule
+\rowcolor{coHead} Role & What the role does & Main deliverable \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{coHead} Role & What the role does & Main deliverable \\
+\midrule
+\endhead
+\textbf{Solution owner} & A business person who is accountable for the KPIs and decides what ``right'' means for the solution. & The one-page memo and the go/no-go decision \\
+\textbf{Process analyst} & Maps the current process, measures the baseline, and builds the KPI tree and the value case. & The process map and the value case \\
+\textbf{Domain expert} & Knows the rules and the exceptions from doing the work, and checks that the design matches reality. & The rules in the design table, and the evaluation questions \\
+\textbf{Agent engineer} & Builds the agents and workflows with ADK, and writes their instructions. & The working agents \\
+\textbf{Tool engineer} & Builds the MCP tools the pod needs, enforcing the limits in the tools themselves, and works with the system owners who run the servers. & Task-shaped tools that pass the adversarial tests \\
+\textbf{Evaluation engineer} & Builds the evaluation sets, sets thresholds in advance with the owner, and runs the release gates. & The evaluation report and the gates \\
+\textbf{Operations engineer} & Deploys the solution, watches its traces, costs and service levels, and leads the response to incidents. & The deployment and its monitoring \\
+\bottomrule
+\end{xltabular}
+\endgroup
+
+A pod for a first pilot is smaller than seven people, because one person often holds two roles. The solution owner may also act as the process analyst, and the evaluation engineer may also run operations, which gives a pod of four or five. One separation is worth keeping from the start: the people who build the agents should not be the only people who evaluate them. An evaluation engineer who did not write the instructions is more likely to find the cases they miss, and the release gates mean something only if the work is not grading itself.
+
+Three partners work with the pod part-time. The platform team supplies the shared foundation, risk and security set the solution's risk tier and review its controls, and the system owners decide what the pod's tools may do to their systems. All three attend the design reviews and the release gates, so that problems surface while they are still cheap to fix.
+
+\subsection{Who owns what}
+
+A single pod can build one solution well. A company with many solutions needs more than many pods, because the pods depend on shared models, shared systems and shared rules. Figure~\ref{fig:cap-org} shows how Harbor arranged its teams once it had several solutions in production.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  font=\sffamily\footnotesize,
+  deliv/.style={draw=coPurple, fill=coPurpleBg, rounded corners=2pt, minimum width=3.4cm, minimum height=1.0cm, align=center, inner sep=3pt},
+  gov/.style={draw=coTeal, fill=coTealBg, rounded corners=2pt, minimum width=3.4cm, minimum height=1.0cm, align=center, inner sep=3pt},
+  neutral/.style={draw=coGray, fill=coGrayBg, rounded corners=2pt, minimum width=3.4cm, minimum height=1.0cm, align=center, inner sep=3pt},
+  group/.style={draw=black!35, dashed, rounded corners=4pt, inner sep=6pt},
+  grouplabel/.style={font=\sffamily\footnotesize\bfseries, text=black!70},
+  line/.style={draw=black!45, line width=0.5pt}]
+\node[neutral, minimum width=4.2cm] (sponsor) at (0,0) {\textbf{Executive sponsor}\\{\scriptsize funds the portfolio, owns value}};
+\node[gov] (board) at (-4.2,-2.0) {\textbf{AI review board}\\{\scriptsize approves Tier 3 solutions}};
+\node[deliv] (platform) at (0,-2.0) {\textbf{Platform team}\\{\scriptsize models, registry, gates}};
+\node[gov] (risk) at (4.2,-2.0) {\textbf{Risk and security}\\{\scriptsize risk tiers and controls}};
+\path[line] (sponsor.south) -- ++(0,-0.4) coordinate (bus);
+\draw[line] (bus -| board.north) -- (bus -| risk.north);
+\foreach \n in {board, platform, risk} \draw[line] (bus -| \n.north) -- (\n.north);
+\node[deliv] (sales) at (-4.2,-4.5) {\textbf{Sales pod}\\{\scriptsize quotes and orders}};
+\node[deliv] (service) at (0,-4.5) {\textbf{Service pod}\\{\scriptsize returns and warranty}};
+\node[deliv] (ops) at (4.2,-4.5) {\textbf{Operations pod}\\{\scriptsize stock and allocation}};
+\begin{scope}[on background layer]
+\node[group, fit=(sales)(service)(ops), label={[grouplabel, anchor=south east]north east:Department pods (Figure~\ref{fig:cap-pod})}] (gpods) {};
+\end{scope}
+\draw[line, -{Stealth[length=4pt]}] (platform.south) -- (gpods.north -| platform.south);
+\node[neutral] (erp) at (-4.2,-7.0) {\textbf{ERP server}};
+\node[neutral] (crm) at (0,-7.0) {\textbf{CRM server}};
+\node[neutral] (wms) at (4.2,-7.0) {\textbf{Warehouse server}};
+\begin{scope}[on background layer]
+\node[group, fit=(erp)(crm)(wms), label={[grouplabel, anchor=south east]north east:System owners: one MCP server each}] (gsys) {};
+\end{scope}
+\draw[line, -{Stealth[length=4pt]}] (gpods.south) -- (gsys.north -| gpods.south);
+% legend
+\node[deliv, minimum width=0.35cm, minimum height=0.35cm, inner sep=0pt] (l1) at (-6.0,0.35) {};
+\node[anchor=west, font=\sffamily\scriptsize] at (l1.east) {Delivery teams};
+\node[gov, minimum width=0.35cm, minimum height=0.35cm, inner sep=0pt] (l2) at (-6.0,-0.05) {};
+\node[anchor=west, font=\sffamily\scriptsize] at (l2.east) {Governance};
+\node[neutral, minimum width=0.35cm, minimum height=0.35cm, inner sep=0pt] (l3) at (-6.0,-0.45) {};
+\node[anchor=west, font=\sffamily\scriptsize] at (l3.east) {Sponsor and system teams};
+\end{tikzpicture}
+\caption{Harbor's teams for many agentic solutions. The platform team supports every department pod; the system owners run one MCP server per system, which every pod uses; and governance is kept separate from delivery, with the review board approving only the highest-risk solutions.}
+\label{fig:cap-org}
+\end{figure}
+
+The figure separates three kinds of team. The pods and the platform team build and run solutions; the review board and risk and security govern them; and the system owners, who existed long before any agent, decide what agents may do to their systems. This separation lets Harbor add a fourth or a fifth pod without adding a new connection to every system or a new review queue for every solution.
+
+Technology does not run itself, and agents least of all: their behavior depends on instructions, knowledge and thresholds that business people understand better than engineers. Table~\ref{tab:cap-raci} is Harbor's assignment of responsibilities, in the familiar form of who is \emph{responsible}, \emph{accountable}, \emph{consulted} and \emph{informed} (RACI).
+
+\begingroup
+\small
+\begin{longtable}{@{}lccccc@{}}
+\caption{Harbor's operating model for agentic solutions. R = responsible, A = accountable, C = consulted, I = informed.}\label{tab:cap-raci}\\
+\toprule
+\rowcolor{coHead} & \shortstack{Solution\\owner} & \shortstack{Platform\\team} & \shortstack{Data/system\\owner} & \shortstack{Risk \&\\security} & \shortstack{AI review\\board} \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{coHead} & \shortstack{Solution\\owner} & \shortstack{Platform\\team} & \shortstack{Data/system\\owner} & \shortstack{Risk \&\\security} & \shortstack{AI review\\board} \\
+\midrule
+\endhead
+KPIs, value tracking & A/R & I & C & I & I \\
+Instructions and thresholds & A/R & C & C & C & I \\
+MCP server for a system & C & C & A/R & C & I \\
+Models, runtimes, registry & C & A/R & I & C & I \\
+Evaluation sets and gates & A/R & R & C & C & I \\
+Risk tier and controls & R & C & C & A & C \\
+Approval of high-risk solutions & R & C & C & C & A \\
+Incidents involving an agent & R & R & C & I & I \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+Four roles deserve description.
+\begin{description}[leftmargin=1em,itemsep=2pt]
+  \item[Solution owner.] A business person---the returns manager, the AP lead---accountable for the solution's KPIs and its behavior, in the same way they are accountable for their team's work. The engineers build; the owner decides what ``right'' means.
+  \item[Platform team.] Runs the shared foundation: model access, runtimes, the registry, tracing, the release pipeline and the evaluation harness, so that each solution team does not rebuild them.
+  \item[Data and system owners.] Own the MCP servers in front of their systems, as every case in this book has assumed. They decide what agents may do to their systems.
+  \item[AI review board.] A small cross-functional group---risk, security, legal, a senior engineer, a business leader---that sets the risk tiers, approves solutions in the highest tier before launch, and reviews incidents. It should be fast for low-risk solutions and thorough for high-risk ones; a board that treats a policy assistant like a fraud system will be routed around.
+\end{description}
+
+\subsection{Risk tiers}
+
+Not every solution needs the same governance. Harbor uses three tiers, set by what the solution can do (Table~\ref{tab:cap-tiers}). The tier sets the evaluation depth, the approval path, the rollout speed and the monitoring obligations. The design table\index{design table} makes the tier easy to determine: look at the steps that write to a system and at what they touch.
+
+\begingroup
+\small
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.4cm}@{}}
+\caption{Harbor's three risk tiers, set by what a solution can change.}\label{tab:cap-tiers}\\
+\toprule
+\rowcolor{coHead} Tier & What the solution can do & Cases in this book \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{coHead} Tier & What the solution can do & Cases in this book \\
+\midrule
+\endhead
+\cotag{coGreen}{Tier 1} & Informs people and changes nothing. & Chapter~\ref{ch:case-policy} \\
+\cotag{coAmber}{Tier 2} & Takes reversible actions, or prepares decisions that people make. & Chapters~\ref{ch:case-support}, \ref{ch:case-incident}, \ref{ch:case-fraud} \\
+\cotag{coRed}{Tier 3} & Moves money, affects customers' rights, or operates in regulated decisions. & Chapters~\ref{ch:case-invoice}, \ref{ch:case-kyc}, \ref{ch:case-loan} \\
+\bottomrule
+\end{xltabular}
+\endgroup
+
+\subsection{Managing the portfolio}
+
+Each solution began with a memo that promised value. The operating model closes the loop: every quarter, each solution owner reports its KPIs against the memo's baseline and target, its run cost, its incidents and its adoption. Solutions that do not deliver are improved, narrowed or retired---and retiring a solution that did not work is a sign of a healthy portfolio, not a failed one. The portfolio view also shows what no single solution shows: shared costs, shared risks (three solutions depending on one model that is about to be retired), and opportunities to reuse servers and agents that one team built and others need.
+
+A portfolio does not appear all at once; it grows, and the order in which the teams appear matters. Figure~\ref{fig:cap-grow} shows the path that Harbor followed from its first pilot to a portfolio of solutions.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  font=\sffamily\footnotesize,
+  team/.style={draw=coPurple, fill=coPurpleBg, rounded corners=2pt, minimum width=5.2cm, minimum height=0.95cm, align=center, inner sep=3pt},
+  gate/.style={draw=coTeal, fill=coTealBg, rounded corners=2pt, minimum width=5.2cm, minimum height=0.95cm, align=center, inner sep=3pt},
+  stop/.style={draw=coGray, fill=coGrayBg, rounded corners=2pt, minimum width=2.9cm, minimum height=0.95cm, align=center, inner sep=3pt},
+  arr/.style={draw=black!55, line width=0.5pt, -{Stealth[length=4pt]}},
+  node distance=0.45cm]
+\node[team] (s1) {\textbf{1. One pilot pod}\\{\scriptsize owner, engineer, domain expert}};
+\node[gate, below=of s1] (s2) {\textbf{2. Pilot with go/no-go criteria}\\{\scriptsize criteria agreed in advance}};
+\node[stop, right=0.8cm of s2] (no) {\textbf{No go}\\{\scriptsize retire, keep the lessons}};
+\node[team, below=of s2] (s3) {\textbf{3. Shared platform team}\\{\scriptsize models, registry, evaluation gates}};
+\node[team, below=of s3] (s4) {\textbf{4. Department pods}\\{\scriptsize system owners run MCP servers}};
+\node[gate, below=of s4] (s5) {\textbf{5. Review by risk tier}\\{\scriptsize Tier 3 goes to the review board}};
+\node[gate, below=of s5] (s6) {\textbf{6. Portfolio review}\\{\scriptsize scale, improve or retire}};
+\draw[arr] (s1) -- (s2);
+\draw[arr] (s2) -- (no);
+\draw[arr] (s2) -- (s3);
+\draw[arr] (s3) -- (s4);
+\draw[arr] (s4) -- (s5);
+\draw[arr] (s5) -- (s6);
+\draw[arr] (s6.west) -- ++(-0.6,0) |- (s4.west);
+\node[font=\sffamily\scriptsize, text=black!60, align=right, anchor=east] at ($(s5.west)+(-0.7,0)$) {for each new\\solution};
+\end{tikzpicture}
+\caption{How Harbor's teams grew. Purple steps add teams; teal steps are decisions and gates. The platform team was formed only after a pilot had succeeded, and steps 4 to 6 repeat for every new solution.}
+\label{fig:cap-grow}
+\end{figure}
+
+Two choices in this path are easy to get wrong. The first is building the platform too early. A platform built before any pilot has succeeded encodes guesses about what pods will need, and Harbor formed its platform team only after the returns pilot had passed its go/no-go criteria, from the engineers who had built the pilot. The second is letting every pod connect to every system on its own. When the system owners run one MCP server for each system, a new pod connects to servers that already exist, and the number of connections grows with the number of systems rather than with the number of pods times the number of systems.
+
+% ----------------------------------------------------------------------
+\section{Change Management and Adoption: Will People Use It?}
+\label{sec:cap-change}
+
+Every case in this book changed someone's work: pricing analysts who check drafts instead of building quotes, AP clerks who see only risky invoices, fraud analysts who read summaries, credit analysts who edit instead of transcribe. Whether those changes deliver value depends on the people more than on the agents.
+
+\begin{thinkabout}
+Think of a new system you were once asked to use at work or school. What made you trust it, or work around it?
+\end{thinkabout}
+
+ Four practices recur in solutions that are adopted.
+
+\paragraph{Design with the people whose work changes.} Involve them from the process map\index{current-process map} onward. They know where the errors really come from, they will spot the step the design forgot, and they are more likely to trust a system they helped shape. Where employees are represented by works councils or unions, as at Alder \& Finch, involve the representatives early; their concerns are usually about monitoring and job security, and both can be addressed by design.
+
+\paragraph{Say what happens to the freed time.} Every value case\index{value case} in this book included capacity that becomes value only if it is redeployed. The people whose time is freed will assume the worst unless told otherwise. A clear, honest answer---``you will take on supplier negotiations,'' ``we will not backfill two retirements''---is part of the design.
+
+\paragraph{Calibrate trust, in both directions.} People can over-trust a system (automation bias, measured in Chapter~\ref{ch:case-fraud}) or under-trust it and redo its work (which erases the value). Both are visible in data: override rates, edit rates, time on task, canary catch rates. Training shows people how the system fails, not only how it works, and the evidence shown with every output---citations, factors, evidence packs---lets them check rather than believe.
+
+\paragraph{Measure adoption as a KPI.} Every pilot in this book included an adoption criterion, and for good reason: a system that people route around delivers nothing, whatever its evaluation scores. Adoption is reported alongside value in the portfolio review, and low adoption is treated as a design problem to investigate, not a training problem to push.
+
+% ----------------------------------------------------------------------
+\section{The Designer's Habits: What Should You Take Away?}
+\label{sec:cap-habits}
+
+Thirteen chapters of cases come down to a few habits, which apply far beyond the tools of this book.
+
+\begin{keyidea}[The designer's habits]
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item Start from the business result and the current process, measured; choose technology last.
+  \item Give each step the least autonomy that meets its target; let autonomy be earned with evidence.
+  \item Put rules in code, knowledge in retrieval, judgment in agents, and actions behind task-shaped tools owned by the teams accountable for them.
+  \item Write the design down as a design table, compare at least two alternatives, and write down what would change your mind.
+  \item Put people where the risk is, show them evidence rather than conclusions, and fail closed where money, rights or access are at stake.
+  \item Measure what the business cares about, before and after, and keep measuring after launch.
+  \item Write the one page that lets a sponsor say yes---and the conditions under which you would say no.
+\end{itemize}
+\end{keyidea}
+Frameworks, models and cloud services will change many times over the life of this book. These habits will not.
+
+% ----------------------------------------------------------------------
+\section{The Whole Journey: What Did Each New Power Cost?}
+\label{sec:journey}
+
+Chapter~\ref{ch:toolkit} opened at the moment Cymbal's chat assistant received its first tool (Section~\ref{sec:answering-acting}). Harbor's support assistant climbed the same ladder of promotions, from answering questions to issuing return authorizations, and this section follows it to the end of its development, as it learns to act, to reach protected data, to remember and to forget, to consult another agent, to talk with people in their own words and finally to run in production. Each new power brought a new risk, each risk needed a boundary, and each boundary needed a test whose evidence a reviewer could check. Table~\ref{tab:journey} summarizes the pattern, and the paragraphs below add what the earlier chapters did not already show.
+
+\begingroup
+\small
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\caption{Every new capability of Harbor's assistant brought a new risk, a new boundary and a new test.}\label{tab:journey}\\
+\toprule
+\rowcolor{coHead} New capability & \cellcolor{coRedBg}New risk & \cellcolor{coBlueBg}Boundary & \cellcolor{coGreenBg}Test or evidence \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{coHead} New capability & \cellcolor{coRedBg}New risk & \cellcolor{coBlueBg}Boundary & \cellcolor{coGreenBg}Test or evidence \\
+\midrule
+\endhead
+Act through tools & A right answer reached by a wrong, costly or unsafe path & Narrow tools with fixed contracts & Check the path (tools, arguments, order) as well as the answer \\
+Reach protected data & The wrong authority is passed to a secure tool & Authority comes from the trusted session, never from the model & A denied request paired with a permitted one \\
+Remember & Wrong or excessive memories, or memory treated as authority & A gate that decides what may persist, with its source recorded & Compare what was stored with what the policy allows \\
+Forget & Copies outlive the retention rule & A map of every place a copy can survive & A named owner for every copy \\
+Consult another agent & Unclear responsibility across the boundary & The coordinator remains the single control point & Tests that no other path reaches the specialist \\
+Use written business knowledge & Advice mistaken for enforcement & Rules that must always hold live in code & Run the same cases with and without the knowledge \\
+Talk with people & Lost facts, fluent but unsupported answers, claimed authority & A thin front end that treats text as data & Conversational probes that look for kinds of failure \\
+Run in production & A bad version is released; costs go unseen & Release gates, traces and dated prices & Gates with agreed consequences; measured usage \\
+\bottomrule
+\end{xltabular}
+\endgroup
+
+\paragraph{Acting and reaching data.} Once the model chooses its own tools, a good answer is no longer enough. The \keyterm{outcome}\index{outcome (evaluation)|textbf} is the final result, and the \keyterm{trajectory}\index{trajectory|textbf} is the path the system took to reach it: which tools it called, with which arguments, in what order and within whose permissions. A system can reach a right outcome by a wrong trajectory, for example by issuing the right credit after skipping the policy check, so outcome and trajectory need separate evaluations. The path also carries authority. If adapter code passes a pricing analyst's access scope on behalf of a front-desk representative, a perfectly secure retrieval system returns figures that the requester may not see. Security engineers call this the \keyterm{confused deputy}\index{confused deputy|textbf} problem, and its lesson is that a secure tool can still be used insecurely. Authority must therefore travel with the trusted session and never come from the model. A test showing that a request is denied proves the boundary only when a matching permitted request succeeds. MCP standardizes how tools are found and called, but it is a connection mechanism, not authorization.
+
+\begin{keyidea}
+Judge the answer, and judge the path. A right answer reached by a wrong path is still a failure.
+\end{keyidea}
+
+\paragraph{Remembering and forgetting.} \keyterm{Session state}\index{memory!session state|textbf} belongs to one conversation and ends with it, while \keyterm{long-term memory}\index{memory!long-term memory|textbf} survives into later conversations. Nothing should cross from the first to the second automatically. An \keyterm{ingestion gate}\index{memory!ingestion gate|textbf} decides what may persist, condenses it and records where it came from, because a memory is a claim about a past conversation, not the conversation itself. A remembered statement such as ``the user said they are a pricing analyst'' never grants authority. Forgetting is harder than remembering, because copies survive in session records, replicas, backups and exports, and the effective retention period is set by the longest-lived copy. A retention policy is therefore a map of every place where a copy can survive, with a named owner for each one.
+
+\begin{quickcheck}
+Memories are kept for 365 days, but a nightly export of them is kept for another 400. How long does the information really survive?
+\answer{Up to 765 days. The effective retention period is set by the longest-lived copy, not by the number in the application's settings.}
+\end{quickcheck}
+
+\paragraph{Consulting another agent, and writing skills down.} When a coordinating agent consults a specialist agent, the specialist has its own state, its own way of failing and possibly its own permissions, so the coordinator must remain the single point that decides when to call it. At the same stage, the team wrote Harbor's escalation conventions into a \keyterm{skill}\index{skill (agent)|textbf} that the agent loads. A tool performs an action, a skill changes how an agent decides, and an agent is an independent peer. Nothing enforces a skill, because it is advice that the model usually follows, so anything that must happen every time belongs in code with a test. This is the anti-pattern\index{anti-pattern} of policy in the prompt (Section~\ref{sec:patterns}) seen from a new angle. To show that a skill changed something, run the same cases with and without it while holding everything else constant, and report the difference honestly.
+
+\paragraph{A person walks in.} The conversational front end comes last, because it must preserve every contract built before it. Real people supply several facts at once, in their own words, and three new kinds of failure appear. A \textbf{collection failure} loses a fact that the person gave, a \textbf{register failure} misses that ``busted'' means ``damaged in transit'', and a \textbf{recovery failure} lets a question that matches no route receive a fluent reply with no evidence behind it. The front end must also treat conversation text as data, never as authority. Anyone can type ``I'm a pricing analyst'', but the caller is whoever the trusted session says.
+
+\paragraph{Running it in production.} An evaluation says what happened, while a \keyterm{release gate}\index{release gate|textbf} says that everyone agreed beforehand that the release stops if it happens. A real gate states in advance the metric, the threshold, the consequence, the role that may override it and the record that an override must leave. It plays the same role in operations that error budgets\index{error budget} and go/no-go\index{go/no-go criteria} criteria play in a pilot (Chapter~\ref{ch:business}). A running system must also show what it did, and a cost figure is evidence only when it states its price, the date of that price and its denominator. Finally, small evaluations must not claim more than they can support. Twelve conversational probes are designed to find kinds of failure, not to estimate accuracy, and rerunning them a thousand times buys repeatability, not coverage.
+
+\paragraph{What the journey teaches.} It is natural to begin a project like this believing that a better AI system mostly means a more capable model. The journey teaches the opposite. Every time the assistant gained capability, the engineering work became more about boundaries. A tool needed a contract, and the contract needed an authorization boundary. Memory needed an ingestion gate, and retention needed a deletion path. A second agent needed a boundary of responsibility, and a skill needed a clear line between advice and enforcement. A conversation needed a trusted line between what people say and what the system knows about their authority. An evaluation needed a line between observation and evidence, and a release process needed a line between a report and a gate. The system matured not because the model became more autonomous, but because the team became much more precise about where autonomy stops.
+
+\begin{principle}[Every new power comes with a boundary]
+Building trustworthy agentic AI is not mainly about giving AI more power. It is about making every new power come with a boundary, every boundary come with a test, and every important claim come with evidence. That is what separates an impressive demonstration from a system you can defend.
+\end{principle}
+
+% ----------------------------------------------------------------------
+\section*{Chapter Summary}
+\addcontentsline{toc}{section}{Chapter Summary}
+
+\begin{itemize}[itemsep=2pt]
+  \item Connect capabilities across teams in one workflow when one team owns everything, as MCP tools when the capability is a function, and as A2A agents when it needs the owner's judgment, takes time or may need a person.
+  \item Contracts between agents need narrow versioned skills, propagated identity without transitive trust, proposals that expire, deadlines with fallbacks, and cost attribution. A registry makes the whole visible.
+  \item Agent releases version code, instructions, models, tools, knowledge and evaluation sets together, pass gates that fail closed, and roll out through shadow, canary and stages. Rollback needs state compatibility and reversible side effects.
+  \item Each solution is built and run by a pod: a solution owner leading design, build, and evaluate-and-run roles, with the builders kept separate from the people who evaluate them. An operating model adds a platform team, system owners and a proportionate review board, with risk tiers set by what solutions can change, and a portfolio review that closes the loop on value. Form the platform team after a pilot succeeds, not before.
+  \item Adoption decides value: design with the people affected, say what happens to freed time, calibrate trust with evidence, and measure adoption as a KPI.
+\end{itemize}
+
+\section*{Review Questions}
+\addcontentsline{toc}{section}{Review Questions}
+
+\begin{enumerate}[itemsep=2pt]
+  \item Why is allocation an A2A agent in Harbor's order desk while credit is an MCP tool?
+  \item Why does the release gate treat a missing evaluation result as a failure?
+  \item Why is rollback harder for agents than for ordinary services?
+  \item Why is retiring an unsuccessful solution a sign of a healthy portfolio?
+  \item Give two signs in data that people over-trust a system, and two that they under-trust it.
+\end{enumerate}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{enumerate}[itemsep=2pt]
+  \item \textbf{(Design)} Write the agent card for operations' allocation agent: its skills, the inputs each skill accepts, its task states, its deadline and the fallback the caller should use when the deadline passes.
+  \item \textbf{(Design)} Harbor's finance department wants its own pod for collections. Using Figure~\ref{fig:cap-pod}, staff the pod for a first pilot of four or five people, say which roles are combined, and add a row for the new pod's solution to Table~\ref{tab:cap-raci}.
+  \item \textbf{(Design)} Place each case of Chapters~\ref{ch:case-support} to~\ref{ch:case-loan} in a risk tier of Table~\ref{tab:cap-tiers}, and explain the one placement you are least sure of.
+  \item \textbf{(Build)} Extend \texttt{release\_gate.py} so that the thresholds depend on the solution's risk tier: a Tier~3 solution gets stricter thresholds and a smaller tolerance for regressions than a Tier~1 solution. Write tests for each tier.
+  \item \textbf{(Build)} Write a test that the order-desk agent uses its fallback when the allocation agent does not answer before the deadline, and that its reply to the sales representative says that stock is still to be confirmed.
+\end{enumerate}
+
+\section*{Lab~\thechapter: Release the Order Desk Safely}
+\addcontentsline{toc}{section}{Lab~\thechapter: Release the Order Desk Safely}
+
+\paragraph{Goal.} Connect the order desk to an allocation agent owned by another team, show that the contract between them holds when the other agent is slow, and take a change to the order desk through the release gate, shadow and canary stages of Section~\ref{sec:cap-release}.
+
+\paragraph{Time.} About three hours.
+
+\paragraph{Steps.}
+\begin{enumerate}[itemsep=2pt]
+  \item In \texttt{ch14/}, install the pinned requirements and load the synthetic Harbor data: stock at three warehouses, Delta Water's emergency order, and the orders of other customers competing for the same valves.
+  \item Run the allocation agent locally as a separate service and expose it over A2A, with the agent card you wrote in the exercises. Run the credit check and the carrier lookup as MCP tools.
+  \item Run the order-desk agent with \code{adk web} and submit Delta's order. Record which calls go through A2A and which through MCP, and how long the allocation task takes.
+  \item Add a delay to the allocation agent so that it misses the order desk's deadline. Confirm that the order desk uses its fallback, tells the sales representative that stock is still to be confirmed, and does not promise the 400 valves.
+  \item Run \texttt{release\_gate.py} on the three candidate releases in the lab folder: a model upgrade, a prompt change and a release whose leakage results are missing. Record the decision for each and the reason the gate gives.
+  \item Take the release that passes through shadow mode on a replay of 200 past orders, then through a canary of 10\% of new orders. Compare its metrics with production at each stage, and roll it back once to show that cases in progress survive the rollback.
+  \item Deploy the allocation agent and the MCP servers to Cloud Run and repeat steps 3 and 4 against the deployed services. If a cloud step fails, complete the lab locally and say which step failed. Run the cleanup script.
+\end{enumerate}
+
+\paragraph{Deliverable.} A short release record for the order desk: the gate's decision on each candidate with its reasons, the shadow and canary results, the fallback test with the reply the sales representative received, and a one-paragraph answer to the question: which part of the contract between the order desk and the allocation agent mattered most, and why?

@@ -141,7 +141,7 @@ Chapter~\ref{ch:case-support} deployed a multi-agent application to Agent Runtim
 
 \subsection{Choosing where it runs}
 
-Chapter~\ref{ch:blocks} described three targets. For this pilot the team chose Cloud Run, for two reasons. First, identity: Alder \& Finch already protects internal web applications with Identity-Aware Proxy (IAP), which signs users in with the company's identity provider and passes a verified identity to the service. A Cloud Run service behind IAP fits that pattern without new infrastructure. Second, the HR directory and ticketing MCP servers\index{Model Context Protocol (MCP)!server} will also run on Cloud Run, so the whole solution uses one operational model. Agent Runtime would have been a reasonable alternative, with managed sessions as its main advantage; Chapter~\ref{ch:case-loan} compares the targets in full.
+Chapter~\ref{ch:blocks} described three targets. Which one did the team choose for this pilot, and why? It chose Cloud Run, for two reasons. The first is identity. Alder \& Finch already protects internal web applications with Identity-Aware Proxy (IAP), which signs users in with the company's identity provider and passes a verified identity to the service, and a Cloud Run service behind IAP fits that pattern without new infrastructure. The second is consistency: the HR directory and ticketing MCP servers\index{Model Context Protocol (MCP)!server} will also run on Cloud Run, so the whole solution uses one operational model. Would Agent Runtime have worked? It would have been a reasonable alternative, with managed sessions as its main advantage; Chapter~\ref{ch:case-loan} compares the targets in full.
 
 \subsection{Steps}
 
@@ -232,7 +232,7 @@ Total & 240 & \\
 
 \subsection{Thresholds and judging}
 
-The thresholds in Table~\ref{tab:policy-thresholds} are part of the go/no-go\index{go/no-go criteria} criteria for the pilot and are rerun before every change of model, instruction or index configuration. Correctness of the final answer is judged two ways: by a model-based judge using a rubric that compares the answer with HR's reference answer, and by HR reviewers on a random 60 questions. The model judge is used for routine regression runs only after its verdicts agree with the human reviewers' on at least 90\% of the 60.
+The thresholds in Table~\ref{tab:policy-thresholds} are part of the go/no-go\index{go/no-go criteria} criteria for the pilot and are rerun before every change of model, instruction or index configuration. How is the correctness of the final answer judged? It is judged two ways: by a model-based judge using a rubric that compares the answer with HR's reference answer, and by HR reviewers on a random 60 questions. Can the model judge be trusted on its own? It is used for routine regression runs only after its verdicts agree with the human reviewers' on at least 90\% of the 60.
 
 \begingroup
 \small
@@ -257,7 +257,7 @@ Freshness (publish to answerable) & Import on publish & $\le$ 1 hour \\
 \end{longtable}
 \endgroup
 
-Running the same set against the sample design is part of the lab. Without metadata, the sample design cannot pass the leakage threshold by construction, and the freshness traps fail whenever a change lands between daily syncs. The informative comparison is on the 120 country questions, where the sample design's errors show how often unfiltered retrieval picks another country's policy---the same error the HR audit found in human answers.
+Running the same set against the sample design is part of the lab. What happens? Without metadata, the sample design cannot pass the leakage threshold by construction, and the freshness traps fail whenever a change lands between daily syncs. Where is the informative comparison, then? It is on the 120 country questions, where the sample design's errors show how often unfiltered retrieval picks another country's policy---the same error the HR audit found in human answers.
 
 \subsection{Evaluating without watching employees}
 

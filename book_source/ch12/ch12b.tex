@@ -17,7 +17,9 @@ The nightly batch itself is not an agent or an MCP\index{Model Context Protocol 
 
 \subsection{The exception agent}
 
-The exception agent receives one flagged series at a time with its flag reason and the computed order. Its instruction asks for four things: what is different about this series tonight, what evidence supports an adjustment, a proposed order, and a one-sentence rationale a planner can check in ten seconds. It has ten tool calls per series and no write tools. Its proposal passes a bounds guardrail\index{guardrail} in code (the adjusted order must be within $\pm$40\% of the computed order and within shelf capacity) and lands in the planner's queue sorted by the money at stake: the difference in expected profit between the computed and the proposed order, estimated from the forecast quantiles.
+The exception agent receives one flagged series at a time with its flag reason and the computed order. What does its instruction ask for? It asks for four things: what is different about this series tonight, what evidence supports an adjustment, a proposed order, and a one-sentence rationale a planner can check in ten seconds. It has ten tool calls per series and no write tools.
+
+What happens to its proposal? It passes a bounds guardrail\index{guardrail} in code (the adjusted order must be within $\pm$40\% of the computed order and within shelf capacity). It then lands in the planner's queue sorted by the money at stake: the difference in expected profit between the computed and the proposed order, estimated from the forecast quantiles.
 
 \subsection{The order calculation}
 
@@ -29,7 +31,7 @@ The newsvendor rule (Equation~\eqref{eq:newsvendor}) is implemented in the reple
 
 \paragraph{Batch on accelerators, serving on Cloud Run.} The nightly batch runs as a scheduled job on accelerator-equipped compute sized to finish in under an hour; the forecast server and the agent run on Cloud Run. Model weights are pinned by version and stored in Artifact Registry, so that the batch uses exactly the validated model.
 
-\paragraph{The nightly timeline as an SLO.} Each stage has a deadline: sales data closed by 10:00~p.m., batch complete by 11:30~p.m., orders computed by midnight, exceptions investigated by 1:00~a.m., planner review by 3:00~a.m., submission by 4:00~a.m. Monitoring alerts on any stage that misses its deadline, and every stage has a fallback: if the batch fails, yesterday's forecasts shifted by one day are used; if the agent fails, exceptions go to planners unannotated; if planners do not act, computed orders are submitted.
+\paragraph{The nightly timeline as an SLO.} Each stage has a deadline: sales data closed by 10:00~p.m., batch complete by 11:30~p.m., orders computed by midnight, exceptions investigated by 1:00~a.m., planner review by 3:00~a.m., submission by 4:00~a.m. Monitoring alerts on any stage that misses its deadline. And what if a stage fails? Every stage has a fallback. If the batch fails, yesterday's forecasts shifted by one day are used; if the agent fails, exceptions go to planners unannotated; if planners do not act, computed orders are submitted.
 
 \paragraph{Cost controls.} The batch has a fixed size; the variable costs are \texttt{what\_if} calls and agent model calls. Both are budgeted per night, and the agent stops investigating new series when the budget is reached, leaving the rest to planners unannotated.
 
@@ -43,21 +45,25 @@ The newsvendor rule (Equation~\eqref{eq:newsvendor}) is implemented in the reple
 Foundation models for time series are new and improving fast, and published benchmarks do not tell you how a model will do on your products.
 \end{watchout} Greenleaf therefore runs a \keyterm{backtest}\index{backtest|textbf}: for each of the last 52 weeks, it forecasts as if it were that week, using only data available then, and compares the forecasts with what actually sold. Three forecasters are compared: today's moving average, the statistical design's models, and the foundation-model design's foundation model.
 
-Metrics are chosen for the decision the forecast drives. Because orders use quantiles, the main metric is the \textbf{pinball loss} at each product's critical ratio, which measures the quality of exactly the quantile that will be ordered. Supporting metrics are a scaled error such as MASE for comparability across products, and, most directly, the \emph{simulated waste and availability} that would have resulted from ordering with each forecaster through the newsvendor rule. The decision rule, written before the backtest is run: the foundation model is adopted if it improves simulated profit on fresh items by at least 2\% over the statistical design's models, with no product category worse by more than 1\%.
+Metrics are chosen for the decision the forecast drives. Because orders use quantiles, the main metric is the \textbf{pinball loss} at each product's critical ratio, which measures the quality of exactly the quantile that will be ordered. Supporting metrics are a scaled error such as MASE for comparability across products, and, most directly, the \emph{simulated waste and availability} that would have resulted from ordering with each forecaster through the newsvendor rule.
+
+When is the decision rule written? It is written before the backtest is run. The foundation model is adopted if it improves simulated profit on fresh items by at least 2\% over the statistical design's models, with no product category worse by more than 1\%.
 
 \subsection{Exceptions and the agent}
 
-The exception agent is evaluated on last year's flagged series: for each, would its proposed adjustment have improved the outcome compared with the computed order? The metric is the share of adjustments that moved the order in the right direction, weighted by money, and the profit gained or lost in total. Planners' approvals and edits during the pilot provide a second measure: an agent whose proposals are mostly edited is not saving much planner time.
+The exception agent is evaluated on last year's flagged series. For each one, would its proposed adjustment have improved the outcome compared with the computed order? The metric is the share of adjustments that moved the order in the right direction, weighted by money, and the profit gained or lost in total. Planners' approvals and edits during the pilot provide a second measure, because an agent whose proposals are mostly edited is not saving much planner time.
 
 \subsection{Monitoring for drift}
 
-Forecast quality is monitored weekly by category with the same pinball loss, against the backtest's level, and with a simple check that each night's forecast distribution is not wildly different from the previous night's for the same series. A systematic error (\risk{Systematic error})---for example, a data feed that drops a store's sales---shows up first as a sudden shift in many series at once; the batch stage refuses to publish forecasts that move more than a set share of series beyond a threshold, and alerts the analytics team instead.
+Forecast quality is monitored weekly by category with the same pinball loss, against the backtest's level, and with a simple check that each night's forecast distribution is not wildly different from the previous night's for the same series. How does a systematic error (\risk{Systematic error}) show itself? A data feed that drops a store's sales, for example, shows up first as a sudden shift in many series at once. The batch stage therefore refuses to publish forecasts that move more than a set share of series beyond a threshold, and alerts the analytics team instead.
 
 % ----------------------------------------------------------------------
 \section{Business Case: Is It Worth It?}
 \label{sec:fc-business}
 
-Greenleaf's fresh sales are about \$310 million a year. Cutting waste from 6.8\% to 4.5\% of fresh sales removes about \$7 million a year of waste at retail value, roughly \$4.6 million at cost; raising availability from 92.5\% to 96\% recovers sales that, at fresh margins, are worth a few million dollars more. The ordering rule alone, applied to better forecasts, produces most of this; the exception agent's main contribution is planner time and better handling of promotions and holidays, where the largest single-day errors occur. Run costs, including the batch, the agent and engineering, are a few hundred thousand dollars a year.
+Greenleaf's fresh sales are about \$310 million a year. What is a cut in waste worth? Cutting waste from 6.8\% to 4.5\% of fresh sales removes about \$7 million a year of waste at retail value, roughly \$4.6 million at cost. Raising availability from 92.5\% to 96\% recovers sales that, at fresh margins, are worth a few million dollars more.
+
+Which part of the design produces most of this? The ordering rule alone, applied to better forecasts, does. The exception agent's main contribution is planner time and better handling of promotions and holidays, where the largest single-day errors occur. Run costs, including the batch, the agent and engineering, are a few hundred thousand dollars a year.
 
 The pilot runs in 10 stores for eight weeks, with 10 matched stores as the comparison, and starts only after the backtest decision. Go if fresh waste falls by at least 1.5 percentage points with availability no lower than in the comparison stores, every nightly deadline is met, and planners accept at least 60\% of the agent's proposals with no or minor edits.
 

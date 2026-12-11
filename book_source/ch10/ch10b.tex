@@ -6,11 +6,11 @@
 \section{Build: Where Does Each Piece of State Live?}
 \label{sec:air-build}
 
-The technical focus of this case is state: what the system remembers, where, for how long, and who may change it. Multi-agent designs live or die on this question. When three agents and a person work on the same passenger's problem over an evening, the passenger must never have to repeat themselves, no two parties may act on the case at once, and nothing may be remembered longer than it should be.
+The technical focus of this case is state: what the system remembers, where, for how long, and who may change it. Why does it matter so much? Multi-agent designs live or die on this question. When three agents and a person work on the same passenger's problem over an evening, the passenger must never have to repeat themselves, no two parties may act on the case at once, and nothing may be remembered longer than it should be.
 
 \subsection{Where each piece of state lives}
 
-ADK\index{Agent Development Kit (ADK)} distinguishes state by scope, using prefixes on state keys: keys without a prefix belong to the current conversation (session); \texttt{user:} keys persist across a user's sessions; \texttt{app:} keys are shared across the application; and \texttt{temp:} keys last only for the current invocation. Beyond session state\index{memory!session state}, Agent Platform\index{Gemini Enterprise Agent Platform}'s Memory Bank can hold longer-term memories across sessions. These are tools, not a design; Table~\ref{tab:air-state} is the design.
+How does ADK\index{Agent Development Kit (ADK)} organize state? It distinguishes state by scope, using prefixes on state keys. Keys without a prefix belong to the current conversation (session); \texttt{user:} keys persist across a user's sessions; \texttt{app:} keys are shared across the application; and \texttt{temp:} keys last only for the current invocation. Beyond session state\index{memory!session state}, Agent Platform\index{Gemini Enterprise Agent Platform}'s Memory Bank can hold longer-term memories across sessions. Are these a design? They are tools, not a design; Table~\ref{tab:air-state} is the design.
 
 \begingroup
 \small
@@ -38,7 +38,7 @@ Disruption-wide facts (cancelled flights, hotel allocation) & \texttt{app:} stat
 The case is not in the session. Sessions hold conversations; the case lives in a system of record that every channel and every person can see.
 \end{keyidea}
 
-The most important decision in the table is the first. A session belongs to a conversation, and a passenger may start in the app, continue on the phone with a person, and come back to the app later. If the case lived in the app's session, the contact-centre agent could not see it. The case store is a system of record; sessions point to it.
+The most important decision in the table is the first. Why? A session belongs to a conversation, and a passenger may start in the app, continue on the phone with a person, and come back to the app later. If the case lived in the app's session, could the contact-centre agent see it? It could not. The case store is therefore a system of record, and sessions point to it.
 
 \subsection{The handoff contract}
 
@@ -56,7 +56,9 @@ The history field gives the next owner---agent or person---the reason for each h
 
 \subsection{Holding scarce seats}
 
-In a disruption, seats on the next flights are the scarcest thing in the system, and thousands of passengers want them at once. The reservation server's \texttt{hold\_seats} tool places a hold that expires after ten minutes, returns a hold ID, and is idempotent per case: a repeated call returns the existing hold. \texttt{reissue} accepts only a live hold ID. The rebooking agent never ``promises'' a seat: it says the seat is held until a stated time, and the reissue either succeeds or the agent offers the next option. This turns \risk{Seat not issued} from a model behavior into an inventory rule: agents describe holds; they never promise seats.
+In a disruption, seats on the next flights are the scarcest thing in the system, and thousands of passengers want them at once. How does the design keep two passengers from getting the same seat? The reservation server's \texttt{hold\_seats} tool places a hold that expires after ten minutes, returns a hold ID, and is idempotent per case: a repeated call returns the existing hold. \texttt{reissue} accepts only a live hold ID.
+
+Does the rebooking agent ever promise a seat? It never does. It says the seat is held until a stated time, and the reissue either succeeds or the agent offers the next option. This turns \risk{Seat not issued} from a model behavior into an inventory rule: agents describe holds; they never promise seats.
 
 \subsection{Compensation in code}
 
@@ -92,7 +94,7 @@ The agents run on Agent Runtime, whose managed sessions suit long, interrupted c
 \section{Evaluate: How Do We Know It Works?}
 \label{sec:air-evaluate}
 
-A disruption cannot be scheduled for testing, so the handoff design is evaluated by simulation. The harness replays last February's storm: 9{,}600 synthetic passengers drawn from the real bookings' profile, each with a persona (constraints, special needs, patience, language), interact with the handoff design through a simulated app while the harness plays the reservation system with real inventory constraints. Persona simulators are themselves language models; their behavior is checked against a sample of real disruption transcripts before the results are trusted.
+A disruption cannot be scheduled for testing, so how is the handoff design evaluated? It is evaluated by simulation. The harness replays last February's storm: 9{,}600 synthetic passengers drawn from the real bookings' profile, each with a persona (constraints, special needs, patience, language), interact with the handoff design through a simulated app while the harness plays the reservation system with real inventory constraints. Can the simulated passengers be trusted? Persona simulators are themselves language models, so their behavior is checked against a sample of real disruption transcripts before the results are trusted.
 
 \begingroup
 \small
@@ -127,7 +129,9 @@ What counts as passing the chaos test?
 \section{Business Case: Is It Worth It?}
 \label{sec:air-business}
 
-The value lies mostly in the bad days. Coral Air has about eight major disruptions a year and many smaller ones. On a major day, moving self-service above the break-even turns hours of queueing into minutes; the airline estimates the cost of a poorly handled disruption day---abandoned bookings, overtime, hotel costs from late rebooking, compensation paid in error and lost repeat business---at about \$1.1 million, and that of a well-handled one at about half. Compensation paid in error alone (4\% of 2{,}300 claims, at an average of \$350) is about \$32{,}000 per major disruption. With build costs estimated at \$900{,}000 and run costs dominated by the contact-centre platform team's time, payback is expected within the first winter.
+Where does the value lie? It lies mostly in the bad days. Coral Air has about eight major disruptions a year and many smaller ones. On a major day, moving self-service above the break-even turns hours of queueing into minutes. The airline estimates the cost of a poorly handled disruption day---abandoned bookings, overtime, hotel costs from late rebooking, compensation paid in error and lost repeat business---at about \$1.1 million, and that of a well-handled one at about half.
+
+How much is compensation paid in error alone? At 4\% of 2{,}300 claims and an average of \$350, it is about \$32{,}000 per major disruption. With build costs estimated at \$900{,}000 and run costs dominated by the contact-centre platform team's time, payback is expected within the first winter.
 
 The rollout uses small disruptions, which happen weekly: first the push notification and self-service list (the self-service design's part), then the conversation for one hub, then all hubs before the winter season. Each stage is evaluated on real disruptions against the thresholds above.
 

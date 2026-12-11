@@ -31,7 +31,7 @@ By the end of this case you will be able to answer these questions:
 \end{chapterquestions}
 
 \begin{beforeyoustart}
-\textbf{The business.} Northgate is a \emph{card issuer}: the bank that gives customers their credit cards. Every time a card is used online, the shop asks Northgate, within about a tenth of a second, whether to accept the payment. This request is called an \emph{authorization}. Purchases made online or in an app, where the physical card is not shown, are called \emph{card-not-present} transactions, and they are where most card fraud happens.
+\textbf{The business.} Northgate is a \emph{card issuer}: the bank that gives customers their credit cards. What happens every time a card is used online? The shop asks Northgate, within about a tenth of a second, whether to accept the payment. This request is called an \emph{authorization}. Purchases made online or in an app, where the physical card is not shown, are called \emph{card-not-present} transactions. Why do they matter here? They are where most card fraud happens.
 
 \textbf{How fraud is caught today.} A statistical \emph{fraud-scoring model}, trained on years of past transactions, gives each payment a score for how suspicious it looks. Rules then accept the payment, decline it, or accept it and put it in a \emph{queue} for a human \emph{fraud analyst} to check afterward. There are always more suspicious payments than analysts can check.
 
@@ -51,9 +51,9 @@ From this chapter on, cases are designed from a blank page. There is no sample t
 \section{Business Brief: What Is Going Wrong Today?}
 \label{sec:fr-brief}
 
-Northgate issues credit cards to 3.2 million cardholders. About 600{,}000 card-not-present transactions---online and in-app purchases---arrive each day. When a merchant asks Northgate to authorize one, Northgate must answer within about 100 milliseconds. A fraud-scoring model, trained on years of labeled transactions, gives each one a score; rules then approve, decline, or approve and place the transaction in a queue for analysts to review after the fact.
+Northgate issues credit cards to 3.2 million cardholders. About 600{,}000 card-not-present transactions---online and in-app purchases---arrive each day. How fast must Northgate answer? When a merchant asks it to authorize one, Northgate must answer within about 100 milliseconds. A fraud-scoring model, trained on years of labeled transactions, gives each one a score. Rules then approve, decline, or approve and place the transaction in a queue for analysts to review after the fact.
 
-Fourteen fraud analysts work each shift. For each queued transaction, an analyst opens the cardholder's history, compares the transaction with the cardholder's usual behavior, checks the merchant, decides, and, if fraud is likely, blocks the card and arranges a new one. A review takes about six minutes. The queue is always longer than the analysts' capacity; transactions not reached before the end of the shift are released unreviewed.
+Fourteen fraud analysts work each shift. What does an analyst do with a queued transaction? She opens the cardholder's history, compares the transaction with the cardholder's usual behavior, checks the merchant, and decides. If fraud is likely, she blocks the card and arranges a new one. A review takes about six minutes. Can the analysts keep up? The queue is always longer than their capacity, and transactions not reached before the end of the shift are released unreviewed.
 
 \begin{thinkabout}
 Which mistake would you rather make: block a good customer's card, or let a fraudulent purchase through? How many good customers would you be willing to block to stop one fraud?
@@ -127,7 +127,9 @@ If analysts receive each flagged transaction with a faithful summary of why the 
 
 \subsection{The agent-judge design: an agent that judges each transaction}
 
-The design a team new to agents often proposes is to give a model each flagged transaction, the cardholder's history and some tools, and ask it whether the transaction is fraud. It fails step~3 of the design method\index{design method} on two of its four questions, judgment or rule and what must be known: the judgment ``is this fraud?'' is exactly what a statistical model trained on millions of labeled transactions does well, and what a language model reading a few dozen does poorly and expensively. If the agent-judge design is placed in the authorization path it also violates \risk{Model in hot path}: authorization needs an answer in 100 milliseconds, every time, which no agent loop\index{agent loop} can promise. We score the agent-judge design for completeness.
+What design does a team new to agents often propose? It gives a model each flagged transaction, the cardholder's history and some tools, and asks it whether the transaction is fraud. Why does that fail? It fails step~3 of the design method\index{design method} on two of its four questions, judgment or rule and what must be known. The judgment ``is this fraud?'' is exactly what a statistical model trained on millions of labeled transactions does well, and what a language model reading a few dozen does poorly and expensively.
+
+And what if the agent-judge design is placed in the authorization path? Then it also violates \risk{Model in hot path}: authorization needs an answer in 100 milliseconds, every time, which no agent loop\index{agent loop} can promise. We score the agent-judge design for completeness.
 
 \subsection{The assistant design: the model scores, the agent assists the analyst}
 
@@ -163,7 +165,9 @@ The assistant design assigns each block to what it does best. Table~\ref{tab:fr-
 
 \subsection{The verification design: ask the cardholder}
 
-The verification design adds a step to the assistant design: for transactions in a middle band, the system asks the cardholder through the bank's own app, with a push notification, ``Did you make this purchase?'' A ``yes'' clears the transaction without an analyst; a ``no'' blocks the card at once. The verification message is a fixed template sent through the authenticated app channel---never free text written by a model, and never by SMS or e-mail, which fraudsters imitate. The verification design needs compliance approval for customer contact and engineering work by the mobile team. Table~\ref{tab:fr-designs} compares the three designs.
+The verification design adds a step to the assistant design. For transactions in a middle band, the system asks the cardholder through the bank's own app, with a push notification, ``Did you make this purchase?'' A ``yes'' clears the transaction without an analyst, and a ``no'' blocks the card at once.
+
+Who writes the message? The verification message is a fixed template sent through the authenticated app channel---never free text written by a model, and never by SMS or e-mail, which fraudsters imitate. What does this design need from others? It needs compliance approval for customer contact and engineering work by the mobile team. Table~\ref{tab:fr-designs} compares the three designs.
 
 \begingroup
 \small
@@ -191,7 +195,7 @@ Customer contact & None & None & A fixed push message in the bank's own app \\
 
 \subsection{Thresholds under asymmetric costs and limited capacity}
 
-The business skill of this case is choosing thresholds when errors cost different amounts and the review budget is fixed. Listing~\ref{lst:fraud-policy} simulates a day of card-not-present transactions with a realistic, imperfect score, and searches for the block and review thresholds that minimize total daily cost: missed fraud, wrongly blocked customers and analyst time. Analysts work the review queue from the highest score down until their capacity runs out.
+The business skill of this case is choosing thresholds when errors cost different amounts and the review budget is fixed. How do you find the best thresholds? Listing~\ref{lst:fraud-policy} simulates a day of card-not-present transactions with a realistic, imperfect score, and searches for the block and review thresholds that minimize total daily cost: missed fraud, wrongly blocked customers and analyst time. Analysts work the review queue from the highest score down until their capacity runs out.
 
 \lstinputlisting[language=Python, caption={Block and review thresholds under capacity (\texttt{ch09/fraud\_policy.py}, core).}, label={lst:fraud-policy}, firstline=6, lastline=36]{code/fraud_policy.py}
 
@@ -246,4 +250,4 @@ Maintainability & 0.10 & 3 & 4 & 3 \\
 \end{longtable}
 \endgroup
 
-The verification design catches more fraud, because many mid-band transactions are resolved by the cardholder in seconds. It scores lower on privacy and control because it introduces a new customer-facing channel with its own failure modes, and it depends on another team and on compliance approval. The decision is the assistant design now, with the verification design as a separate project once the assistant design's evaluation establishes the baseline it would improve on.
+The verification design catches more fraud, because many mid-band transactions are resolved by the cardholder in seconds. Why does it score lower on privacy and control, then? It introduces a new customer-facing channel with its own failure modes, and it depends on another team and on compliance approval. The decision is the assistant design now, with the verification design as a separate project once the assistant design's evaluation establishes the baseline it would improve on.

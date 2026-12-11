@@ -33,7 +33,7 @@ By the end of this case you will be able to answer these questions:
 \begin{beforeyoustart}
 \textbf{The business.} Summit Regional Bank lends money to mid-sized companies. Deciding whether to lend, and on what terms, is called \emph{underwriting}. The decision rests on a long document called the \emph{credit memo}, written by a \emph{credit analyst} and approved by a \emph{credit officer}. The \emph{relationship manager} is the banker who looks after the borrower and wants a fast answer.
 
-\textbf{What goes into a credit memo.} The analyst first \emph{spreads} the borrower's financial statements, which means re-typing them into the bank's standard template. From these figures the analyst computes \emph{ratios}, such as how many times the company's earnings cover its interest payments, and checks the loan's \emph{covenants}, which are promises the borrower makes, such as keeping its debt below a set level. The memo also describes the \emph{collateral}, the assets the bank could take if the loan is not repaid, and recommends a \emph{risk rating}.
+\textbf{What goes into a credit memo.} The analyst first \emph{spreads} the borrower's financial statements, which means re-typing them into the bank's standard template. What comes next? From these figures the analyst computes \emph{ratios}, such as how many times the company's earnings cover its interest payments, and checks the loan's \emph{covenants}, which are promises the borrower makes, such as keeping its debt below a set level. The memo also describes the \emph{collateral}, the assets the bank could take if the loan is not repaid, and recommends a \emph{risk rating}.
 
 \textbf{Words in this chapter.}
 \pw{Build versus buy.} Whether to build a solution in-house or buy one from a vendor.
@@ -47,9 +47,9 @@ By the end of this case you will be able to answer these questions:
 \section{Business Brief: What Is Going Wrong Today?}
 \label{sec:loan-brief}
 
-Summit Regional Bank lends to companies with revenue between \$20 million and \$500 million: manufacturers, distributors, healthcare groups. Every new loan, and every existing loan at its annual review, needs a \textbf{credit memo}: a document of 15 to 40 pages that describes the borrower, its industry, management, financial performance and projections, the loan's structure and collateral, the risks and their mitigants, and a recommended risk rating. A credit officer with sufficient lending authority approves or declines on the strength of it. About 1{,}400 new memos and 3{,}000 annual reviews are written each year.
+Summit Regional Bank lends to companies with revenue between \$20 million and \$500 million: manufacturers, distributors, healthcare groups. What does every loan need? Every new loan, and every existing loan at its annual review, needs a \textbf{credit memo}: a document of 15 to 40 pages that describes the borrower, its industry, management, financial performance and projections, the loan's structure and collateral, the risks and their mitigants, and a recommended risk rating. A credit officer with sufficient lending authority approves or declines on the strength of it. About 1{,}400 new memos and 3{,}000 annual reviews are written each year.
 
-Forty credit analysts write them. For a new loan, an analyst spends about three and a half days: a day \emph{spreading} the borrower's financial statements (re-keying them into the bank's standard template), half a day computing ratios and checking covenants, a day reading filings, industry reports and management materials, and a day writing. Relationship managers complain that deals are lost to faster lenders; analysts complain that most of their time goes to transcription.
+Forty credit analysts write them. How long does one take? For a new loan, an analyst spends about three and a half days: a day \emph{spreading} the borrower's financial statements (re-keying them into the bank's standard template), half a day computing ratios and checking covenants, a day reading filings, industry reports and management materials, and a day writing. Who is unhappy? Relationship managers complain that deals are lost to faster lenders, and analysts complain that most of their time goes to transcription.
 
 \begin{thinkabout}
 A credit memo can contain several hundred numbers. If software drafted one for you, how would you convince yourself that every number in it was right?
@@ -125,7 +125,7 @@ The workflow design is built on ADK\index{Agent Development Kit (ADK)} and Googl
 \begin{itemize}[itemsep=1pt]
   \item \textbf{Spreading}: an extraction agent (Level~1) reads financial statements into the bank's spreading template; code validates that statements balance and that totals reconcile, and an analyst confirms the spread in the existing spreading tool. Spreading is a batch job that runs when documents arrive.
   \item \emph{Calculation}: an MCP server\index{Model Context Protocol (MCP)!server} owned by credit administration computes ratios (debt-service coverage, leverage, liquidity), runs covenant tests, and compares the borrower with peers from the bank's portfolio. No number in the memo comes from anywhere else.
-  \item \emph{Drafting}: a planner agent reads the memo template and the deal's characteristics and assigns sections to section agents (business, industry, management, financial analysis, structure and collateral, risks). Each section agent retrieves from the borrower's documents and the bank's industry research, calls the calculation server for numbers, and writes its section with a citation for every claim. This is the planner--executor pattern: the set of sections and the depth of each depend on the deal.
+  \item \emph{Drafting}: a planner agent reads the memo template and the deal's characteristics and assigns sections to section agents (business, industry, management, financial analysis, structure and collateral, risks). Each section agent retrieves from the borrower's documents and the bank's industry research, calls the calculation server for numbers, and writes its section with a citation for every claim. Why a planner? This is the planner--executor pattern, used because the set of sections and the depth of each depend on the deal.
   \item \emph{Review}: a critic agent checks the draft against the credit policy's required-content checklist and against the citations, and returns specific gaps to the section agents, at most twice (the reflection pattern). Code then checks that every number in the text appears in the calculation server's output.
   \item \emph{People}: the analyst edits, assigns the risk rating and writes the recommendation; the credit officer decides.
 \end{itemize}
@@ -186,7 +186,7 @@ Three-year cost (est.) & \$1.7 million & \$1.3 million & \$0.6 million \\
 
 \subsection{Total cost of ownership}
 
-The business skill of this case is total cost of ownership (TCO): the full cost of a choice over its life, not its purchase price. For software, the life is usually taken as three to five years, and the cost includes building or licensing, integration, hosting and model usage, the people who run and change it, and the cost of leaving it. Listing~\ref{lst:tco} compares the vendor design with the workflow design on each of three deployment targets over three years.
+The business skill of this case is total cost of ownership (TCO): the full cost of a choice over its life, not its purchase price. How long is a software life, and what does it include? It is usually taken as three to five years, and the cost includes building or licensing, integration, hosting and model usage, the people who run and change it, and the cost of leaving it. Listing~\ref{lst:tco} compares the vendor design with the workflow design on each of three deployment targets over three years.
 
 \lstinputlisting[language=Python, caption={Three-year TCO (\texttt{ch13/tco.py}). Every input is a planning figure to be replaced with quotes.}, label={lst:tco}, firstline=5, lastline=19]{code/tco.py}
 
@@ -249,4 +249,6 @@ Maintainability & 0.15 & 5 & 3 & 4 \\
 \end{longtable}
 \endgroup
 
-The vendor wins on time to value and maintainability: it is ready sooner, and someone else maintains it. The workflow design wins on control, data, exit and quality, and on cost at Summit's volume. The assistant design is cheap but leaves most of the analysts' time where it is. The decision is to build the workflow design, with a stated condition: if the build's first phase (spreading and calculation) overruns its budget by more than 30\%, the bank reopens the vendor option before building the drafting stages.
+Where does the vendor win? It wins on time to value and maintainability: it is ready sooner, and someone else maintains it. The workflow design wins on control, data, exit and quality, and on cost at Summit's volume. The assistant design is cheap but leaves most of the analysts' time where it is.
+
+The decision is to build the workflow design, with a stated condition. What if the build runs over? If the build's first phase (spreading and calculation) overruns its budget by more than 30\%, the bank reopens the vendor option before building the drafting stages.

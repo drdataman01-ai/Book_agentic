@@ -31,7 +31,7 @@ By the end of this case you will be able to answer these questions:
 \end{chapterquestions}
 
 \begin{beforeyoustart}
-\textbf{The business.} Coral Air is a regional airline. When bad weather or a closed runway forces it to cancel flights, thousands of passengers suddenly need help at once. This is called a \emph{disruption}. Each passenger needs a new \emph{itinerary} (the list of flights they will take), and some need a hotel, meals or transport while they wait, which the airline must provide. Under European law, known as \emph{EU261}, many are also owed a fixed cash \emph{compensation} that depends on the distance and the reason for the cancellation.
+\textbf{The business.} Coral Air is a regional airline. What happens when bad weather or a closed runway forces it to cancel flights? Thousands of passengers suddenly need help at once. This is called a \emph{disruption}. Each passenger needs a new \emph{itinerary} (the list of flights they will take), and some need a hotel, meals or transport while they wait, which the airline must provide. Are they owed anything more? Under European law, known as \emph{EU261}, many are also owed a fixed cash \emph{compensation} that depends on the distance and the reason for the cancellation.
 
 \textbf{What happens today.} The airline's \emph{reservation system} automatically moves passengers to the next available flight, which is called \emph{re-accommodation}. The automatic choice often does not suit the passenger, so most of them contact the airline's call centre in the first few hours, and the queue becomes very long.
 
@@ -49,9 +49,9 @@ By the end of this case you will be able to answer these questions:
 \section{Business Brief: What Is Going Wrong Today?}
 \label{sec:air-brief}
 
-On a bad winter day---a storm over a hub, a closed runway---Coral Air may cancel a hundred flights or more. Last February a single storm cancelled 120 flights and disrupted about 9{,}600 passengers in an afternoon. Each needed a new itinerary; many needed a hotel, meals or ground transport; some were owed compensation under EU Regulation 261/2004 (EU261), which sets fixed amounts depending on distance and circumstances.
+How bad can a winter day get? On a bad one, such as a storm over a hub or a closed runway, Coral Air may cancel a hundred flights or more. Last February a single storm cancelled 120 flights and disrupted about 9{,}600 passengers in an afternoon. Each needed a new itinerary, many needed a hotel, meals or ground transport, and some were owed compensation under EU Regulation 261/2004 (EU261), which sets fixed amounts depending on distance and circumstances.
 
-Coral Air's reservation system already includes an automatic \textbf{re-accommodation} engine: when a flight is cancelled, it moves passengers to the next available flight according to rules. But the automatic choice often does not suit the passenger---it is the wrong day, the wrong airport, or splits a family---and about 60\% of disrupted passengers contact the airline to change it, ask about hotels, or ask about compensation. Most contact in the first two hours.
+Coral Air's reservation system already includes an automatic \textbf{re-accommodation} engine: when a flight is cancelled, it moves passengers to the next available flight according to rules. Why isn't that enough? The automatic choice often does not suit the passenger, because it is the wrong day, the wrong airport, or splits a family. About 60\% of disrupted passengers contact the airline to change it, ask about hotels, or ask about compensation, and most of them contact it in the first two hours.
 
 The contact centre can bring about 120 agents online at short notice; a disruption call takes about 11 minutes. Table~\ref{tab:air-today} summarizes last February's storm from the contact-centre and reservation logs.
 
@@ -141,7 +141,7 @@ If most disrupted passengers can accept or change their new itinerary, and get c
 
 \subsection{The single-agent design: one disruption agent}
 
-One agent with tools for bookings, flight options, seat holds, ticket reissue, hotel vouchers, meal vouchers and compensation, available in the app and on the website. It is quick to build and flexible. It also concentrates every permission in one place, mixes three jobs with different rules in one instruction, and makes it hard to say at any moment what has been decided and what remains.
+The single-agent design gives one agent tools for bookings, flight options, seat holds, ticket reissue, hotel vouchers, meal vouchers and compensation, available in the app and on the website. It is quick to build and flexible. What does that flexibility cost? It concentrates every permission in one place, mixes three jobs with different rules in one instruction, and makes it hard to say at any moment what has been decided and what remains.
 
 \subsection{The handoff design: specialized agents, one case}
 
@@ -179,7 +179,7 @@ The handoff design divides the work into the stages a good human agent goes thro
 
 \subsection{The self-service design: notification and a web page, no agents}
 
-The self-service design keeps only the first step of the handoff design and a self-service web page: passengers receive the proposal and can accept it or pick from a list of alternatives; everything else goes to the contact centre. It is cheap, predictable and fast to build. Its limit is that the passengers who need to explain a constraint---``I can fly from either airport, but I need to be there by Friday''---still call. Table~\ref{tab:air-designs} compares the three designs.
+The self-service design keeps only the first step of the handoff design and a self-service web page. Passengers receive the proposal and can accept it or pick from a list of alternatives, and everything else goes to the contact centre. It is cheap, predictable and fast to build. Where does it fall short? The passengers who need to explain a constraint---``I can fly from either airport, but I need to be there by Friday''---still call. Table~\ref{tab:air-designs} compares the three designs.
 
 \begingroup
 \small
@@ -224,7 +224,9 @@ self-service  40%: backlog after wave   937 calls, last caller waits about  4.7 
 self-service  55%: backlog after wave   376 calls, last caller waits about  2.9 h from the start
 \end{lstlisting}
 
-The output carries the most important lesson of the case. Below about 65\% self-service, demand in the first wave exceeds what 120 agents can serve, and a queue builds that takes hours to clear; the steady-state formula reports an unbounded wait, and a simple backlog calculation puts the last caller's wait between three and eighteen hours. Above it, waiting almost disappears. Value is not proportional to automation: the last ten points of self-service before the break-even are worth far more than the first ten. A design that reaches 55\% is still a bad day for passengers; one that reaches 70\% is an ordinary one.
+The output carries the most important lesson of the case. What happens below about 65\% self-service? Demand in the first wave exceeds what 120 agents can serve, and a queue builds that takes hours to clear. The steady-state formula reports an unbounded wait, and a simple backlog calculation puts the last caller's wait between three and eighteen hours. And above it? Waiting almost disappears.
+
+Is value proportional to automation, then? It is not: the last ten points of self-service before the break-even are worth far more than the first ten. A design that reaches 55\% is still a bad day for passengers, while one that reaches 70\% is an ordinary one.
 
 \begin{keyidea}
 In a surge, value is not proportional to automation. Below the break-even share, queues grow for hours; just above it, they nearly vanish.
@@ -260,4 +262,4 @@ Maintainability & 0.10 & 2 & 3 & 5 \\
 \end{longtable}
 \endgroup
 
-The single-agent design and the handoff design reach similar self-service, but the single-agent design does it with one agent holding every permission and no clear record of what has been decided, which shows in reliability and compliance. The self-service design is the most reliable and the easiest to maintain, but it falls short of the break-even. The decision is the handoff design, with the self-service design's notification as its first step: passengers who accept the engine's proposal never meet an agent at all.
+The single-agent design and the handoff design reach similar self-service. What separates them? The single-agent design does it with one agent holding every permission and no clear record of what has been decided, which shows in reliability and compliance. The self-service design is the most reliable and the easiest to maintain, but it falls short of the break-even. The decision is the handoff design, with the self-service design's notification as its first step: passengers who accept the engine's proposal never meet an agent at all.

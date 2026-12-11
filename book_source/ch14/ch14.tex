@@ -20,7 +20,7 @@ By the end of this chapter you will be able to answer these questions:
 \end{chapterquestions}
 
 \begin{beforeyoustart}
-\textbf{The situation.} Up to now, each chapter designed one solution for one department. In a real company, many departments soon have their own agents, built by different teams. Sales has an agent that prepares quotes, operations has one that manages stock, and finance has one that checks credit. Sooner or later a customer request needs all of them at once, and the agents must work together.
+\textbf{The situation.} Up to now, each chapter designed one solution for one department. What happens in a real company? Many departments soon have their own agents, built by different teams. Sales has an agent that prepares quotes, operations has one that manages stock, and finance has one that checks credit. Sooner or later a customer request needs all of them at once, and the agents must work together.
 
 \textbf{Words in this chapter.}
 \pw{A2A (Agent2Agent).} An open standard that lets agents owned by different teams, or even different companies, send work to one another, much as e-mail lets people in different companies write to each other.
@@ -33,9 +33,11 @@ By the end of this chapter you will be able to answer these questions:
 \end{beforeyoustart}
 
 
-The nine cases so far each designed one solution for one process. Real companies that succeed with their first solution soon have five, then twenty, built by different teams on different schedules. New problems appear between the solutions: agents that need each other, releases that break neighbors, costs that nobody owns, and people whose jobs change in ways nobody planned. This chapter presents the book's tenth case, and the first that crosses department boundaries: Harbor's order desk, where the agents of sales, operations, finance and logistics must work together on one customer's urgent order. Because its problems lie between solutions rather than inside one, the chapter does not follow the nine-section template of Chapters~\ref{ch:case-support} to~\ref{ch:case-loan}. It goes deep instead on the last stage of the production lifecycle, operations: how agent systems are connected, released, owned and adopted. A capstone project for courses, which applies the whole method to a solution of the students' own, is on the book's website.
+The nine cases so far each designed one solution for one process. What happens after a company succeeds with its first solution? It soon has five, then twenty, built by different teams on different schedules. New problems appear between the solutions: agents that need each other, releases that break neighbors, costs that nobody owns, and people whose jobs change in ways nobody planned.
 
-The case is set at Harbor Industrial Supply, a distributor of valves, pipe fittings and other industrial parts that sells mainly to contractors and water utilities.\footnote{Harbor Industrial Supply, Delta Water and all figures attached to them are invented for teaching.} Harbor is new to the book, but every solution it runs was designed with the method of Chapters~\ref{ch:toolkit} and~\ref{ch:business}, in the same way that Cymbal designed its returns desk.
+This chapter presents the book's tenth case, and the first that crosses department boundaries: Harbor's order desk, where the agents of sales, operations, finance and logistics must work together on one customer's urgent order. Why does it not follow the nine-section template of Chapters~\ref{ch:case-support} to~\ref{ch:case-loan}? It does not, because its problems lie between solutions rather than inside one. It goes deep instead on the last stage of the production lifecycle, operations: how agent systems are connected, released, owned and adopted. A capstone project for courses, which applies the whole method to a solution of the students' own, is on the book's website.
+
+The case is set at Harbor Industrial Supply, a distributor of valves, pipe fittings and other industrial parts that sells mainly to contractors and water utilities.\footnote{Harbor Industrial Supply, Delta Water and all figures attached to them are invented for teaching.} Harbor is new to the book, so how were its solutions designed? Every solution it runs was designed with the method of Chapters~\ref{ch:toolkit} and~\ref{ch:business}, in the same way that Cymbal designed its returns desk.
 
 % ----------------------------------------------------------------------
 \section{One Company, Many Agents: How Should They Work Together?}
@@ -49,7 +51,9 @@ Two years after its first pilot, Harbor runs several agentic solutions, each own
   \item \emph{Operations}: demand forecasting and replenishment like Greenleaf's in Chapter~\ref{ch:case-forecast}, adapted to industrial parts, plus warehouse allocation.
 \end{itemize}
 
-Then, one Tuesday morning, a water main bursts in a city served by Delta Water, one of Harbor's largest customers. Delta's buyer needs 400 stainless ball valves of a specific size, plus fittings, delivered to three sites within 48 hours, and asks for a quote by noon. Answering well requires every department at once. Sales must price an order far above any standing quote. Operations must find stock across four warehouses, decide whether allocating it to Delta will starve other customers, and consider expediting from a supplier. Finance must check whether the order fits Delta's credit limit or needs a temporary increase. Logistics must confirm that three-site delivery in 48 hours is possible.
+Then, one Tuesday morning, a water main bursts in a city served by Delta Water, one of Harbor's largest customers. Delta's buyer needs 400 stainless ball valves of a specific size, plus fittings, delivered to three sites within 48 hours, and asks for a quote by noon. Who has to answer? Every department has to answer at once.
+
+Sales must price an order far above any standing quote. Operations must find stock across four warehouses, decide whether allocating it to Delta will starve other customers, and consider expediting from a supplier. Finance must check whether the order fits Delta's credit limit or needs a temporary increase. Logistics must confirm that three-site delivery in 48 hours is possible.
 
 Today this is a morning of phone calls. With each department's agent able to answer its part, it could be an hour. But how should the agents work together?
 
@@ -64,10 +68,12 @@ There are three ways to connect a capability owned by another team, and the choi
 \begin{description}[leftmargin=1em,itemsep=3pt]
   \item[Inside one workflow.] The sales team builds the whole order flow in its own ADK\index{Agent Development Kit (ADK)} application, including steps for stock, credit and logistics. This is simplest when one team owns all the logic and releases it together. Across departments it fails: the sales team ends up maintaining operations' allocation rules and finance's credit policy, which change without their knowledge.
   \item[As MCP tools.] Operations exposes \texttt{check\_availability} and \texttt{reserve\_stock}; finance exposes \texttt{check\_credit}. The sales agent calls them. This is right when the capability is \emph{a function}: deterministic or nearly so, with a clear input and output, and no judgment that the owning team needs to exercise in the moment.
-  \item[As agents, over A2A.] Operations exposes an \textbf{allocation agent} that accepts a task---``find 400 valves for Delta within 48 hours''---and works on it with its own tools, its own rules and its own judgment, possibly for many minutes, possibly asking a planner, and returns a result or a request for more information. This is right when the capability \emph{needs the owning team's judgment and policies}, takes time, or may need a person on the owning side.
+  \item[As agents, over A2A.] Operations exposes an \textbf{allocation agent} that accepts a task---``find 400 valves for Delta within 48 hours''---and works on it with its own tools, its own rules and its own judgment, possibly for many minutes, possibly asking a planner. It returns a result or a request for more information. When is this right? It is right when the capability \emph{needs the owning team's judgment and policies}, takes time, or may need a person on the owning side.
 \end{description}
 
-The Agent2Agent protocol (A2A) is the open standard for the third option \citep{a2a2026spec}. Introduced by Google in 2025 and now governed under the Linux Foundation, it reached version~1.0 in 2026. Each agent publishes an \keyterm{agent card}\index{agent card|textbf}: a JSON document describing who it is, its \textbf{skills}, the interfaces and versions it supports, and how callers must authenticate. A client agent sends a message that creates a \textbf{task}; the task moves through states such as \textbf{working}, \textbf{input-required} and \textbf{completed}, and can stream progress or push notifications. Crucially, neither agent sees the other's prompts, tools or memory. Where MCP connects an agent to tools, A2A connects an agent to another agent as a peer.
+The Agent2Agent protocol (A2A) is the open standard for the third option \citep{a2a2026spec}. Introduced by Google in 2025 and now governed under the Linux Foundation, it reached version~1.0 in 2026. How does one agent learn about another? Each agent publishes an \keyterm{agent card}\index{agent card|textbf}: a JSON document describing who it is, its \textbf{skills}, the interfaces and versions it supports, and how callers must authenticate.
+
+A client agent sends a message that creates a \textbf{task}. The task moves through states such as \textbf{working}, \textbf{input-required} and \textbf{completed}, and can stream progress or push notifications. Does either agent see the other's internals? Crucially, neither agent sees the other's prompts, tools or memory. Where MCP connects an agent to tools, A2A connects an agent to another agent as a peer.
 
 Table~\ref{tab:cap-connect} turns this into a decision rule.
 
@@ -99,7 +105,9 @@ Call a tool when you need a function. Ask an agent when you need the owning team
 
 \subsection{Harbor's order desk: the tenth case}
 
-The order desk is the tenth case, and its business brief is the emergency that opened this section: Delta Water needs 400 valves at three sites within 48 hours and a quote by noon. No single department can answer: sales prepares the quote, operations decides whether scarce stock goes to Delta or to other customers, finance checks Delta's credit, and logistics confirms delivery. Applying the rule to Delta's emergency order gives the design in Table~\ref{tab:cap-order}. The sales \textbf{order-desk agent} coordinates. Credit is a function---a limit check and, above the limit, a request for approval---so finance exposes it as an MCP tool. Allocation needs operations' judgment about other customers and suppliers, and sometimes a planner, so operations exposes an A2A agent. Logistics is a function of the carrier systems, exposed as an MCP tool. The quote itself is built by the existing quote workflow, which the order-desk agent calls as a sub-agent because sales owns both.
+The order desk is the tenth case, and its business brief is the emergency that opened this section: Delta Water needs 400 valves at three sites within 48 hours and a quote by noon. Can any single department answer? None can. Sales prepares the quote, operations decides whether scarce stock goes to Delta or to other customers, finance checks Delta's credit, and logistics confirms delivery. Applying the rule to Delta's emergency order gives the design in Table~\ref{tab:cap-order}.
+
+Who does what? The sales \textbf{order-desk agent} coordinates. Credit is a function---a limit check and, above the limit, a request for approval---so finance exposes it as an MCP tool. Allocation needs operations' judgment about other customers and suppliers, and sometimes a planner, so operations exposes an A2A agent. Logistics is a function of the carrier systems, exposed as an MCP tool. The quote itself is built by the existing quote workflow, which the order-desk agent calls as a sub-agent because sales owns both.
 
 \begingroup
 \small
@@ -158,7 +166,7 @@ An A2A connection is a contract between teams. Five clauses make it work in prod
 
 \subsection{The agent registry}
 
-With more than a handful of agents, Harbor needs a \keyterm{agent registry}\index{agent registry|textbf}: one catalog of every agent and MCP server\index{Model Context Protocol (MCP)!server} in production, with its owner, card or tool list, version, risk tier, SLOs, data it can access, and the systems it can change. The registry is how a new team finds the allocation agent instead of building its own; how security reviews who can reach what; and how an incident commander answers, at 3~a.m., ``which agents call the ERP?'' Google Cloud's agent platform\index{Gemini Enterprise Agent Platform} and several independent products offer registries; a spreadsheet is a poor substitute but a far better one than nothing.
+With more than a handful of agents, Harbor needs a \keyterm{agent registry}\index{agent registry|textbf}: one catalog of every agent and MCP server\index{Model Context Protocol (MCP)!server} in production, with its owner, card or tool list, version, risk tier, SLOs, data it can access, and the systems it can change. What is it for? The registry is how a new team finds the allocation agent instead of building its own, how security reviews who can reach what, and how an incident commander answers, at 3~a.m., ``which agents call the ERP?'' Google Cloud's agent platform\index{Gemini Enterprise Agent Platform} and several independent products offer registries. Would a spreadsheet do? It is a poor substitute, but a far better one than nothing.
 
 \begin{quickcheck}
 The allocation agent has not answered after 15 minutes, and Delta's buyer wants a quote by noon. What should the order desk do?
@@ -187,11 +195,11 @@ An ordinary service changes when its code changes. An agent system changes when 
   \item knowledge: indexes, documents and their metadata;
   \item the evaluation sets and thresholds that define ``good.''
 \end{enumerate}
-All six are versioned together as a \emph{release}: instructions in the repository, not in a console; model names pinned to versions, not aliases; tool lists and server versions in configuration. A release identifier is recorded on every trace and audit entry, so that any outcome can be tied to exactly what produced it. Chapter~\ref{ch:case-incident}'s sample, whose hard-coded model was retired, and Chapter~\ref{ch:case-policy}'s, whose model name defaulted to a moving alias, show the two ways this goes wrong.
+All six are versioned together as a \emph{release}: instructions in the repository, not in a console; model names pinned to versions, not aliases; tool lists and server versions in configuration. Why record a release identifier on every trace and audit entry? So that any outcome can be tied to exactly what produced it. Chapter~\ref{ch:case-incident}'s sample, whose hard-coded model was retired, and Chapter~\ref{ch:case-policy}'s, whose model name defaulted to a moving alias, show the two ways this goes wrong.
 
 \subsection{Gates}
 
-Every release passes the same sequence of gates before it reaches users. Unit tests check tools and code without a model, as in Chapters~\ref{ch:case-support} and~\ref{ch:case-invoice}. The \textbf{evaluation gate} reruns the solution's evaluation sets---the policy questions, the replayed contacts, the injection suites, the incident replays built in each case---and compares the results with thresholds and with the version in production. Listing~\ref{lst:gate} is a minimal version of that gate.
+Every release passes the same sequence of gates before it reaches users. Unit tests check tools and code without a model, as in Chapters~\ref{ch:case-support} and~\ref{ch:case-invoice}. What does the \textbf{evaluation gate} add? It reruns the solution's evaluation sets---the policy questions, the replayed contacts, the injection suites, the incident replays built in each case---and compares the results with thresholds and with the version in production. Listing~\ref{lst:gate} is a minimal version of that gate.
 
 \lstinputlisting[language=Python, caption={A release gate (\texttt{ch14/release\_gate.py}).}, label={lst:gate}, firstline=6, lastline=34]{code/release_gate.py}
 
@@ -228,7 +236,9 @@ A release that passes its gates still reaches users gradually, in the three stag
 \bottomrule
 \end{xltabular}
 \endgroup
-Rollback must be designed, not assumed. Two things make it hard for agents. First, \textbf{state compatibility}: a conversation started under one release may resume under another. Session and case formats need versioning and migration, as ADK's own release notes show---sessions written by ADK~2.0 are readable by recent 1.x versions, but not by older ones. Second, \textbf{side effects}: a rolled-back agent cannot un-send an e-mail or un-issue a refund. That is one more reason for the expiring holds, idempotency keys and approval gates\index{approval gate} of earlier chapters: they make the world easier to restore.
+Rollback must be designed, not assumed. What makes it hard for agents? Two things do. The first is \textbf{state compatibility}: a conversation started under one release may resume under another. Session and case formats need versioning and migration, as ADK's own release notes show---sessions written by ADK~2.0 are readable by recent 1.x versions, but not by older ones.
+
+The second is \textbf{side effects}. Can a rolled-back agent un-send an e-mail or un-issue a refund? It cannot. That is one more reason for the expiring holds, idempotency keys and approval gates\index{approval gate} of earlier chapters: they make the world easier to restore.
 
 \begin{watchout}[Watch out: you cannot roll back an e-mail]
 Rolling back the code does not roll back what the agent already did. Design the side effects to be reversible before you need to reverse them.
@@ -236,7 +246,7 @@ Rolling back the code does not roll back what the agent already did. Design the 
 
 \subsection{Model changes are events}
 
-Model providers update and retire models on their own schedules. A model change, even ``the same model, newer version,'' is treated as a release: it passes the evaluation gate, runs in shadow, and rolls out by canary. Harbor's platform team keeps a calendar of announced retirements for every model in the registry and schedules each migration months ahead, so that no solution meets a retirement the way the bug-assistant sample did.
+Model providers update and retire models on their own schedules. Is a newer version of the same model a release? Harbor treats it as one, even when it is ``the same model, newer version'': it passes the evaluation gate, runs in shadow, and rolls out by canary. Harbor's platform team keeps a calendar of announced retirements for every model in the registry and schedules each migration months ahead, so that no solution meets a retirement the way the bug-assistant sample did.
 
 % ----------------------------------------------------------------------
 \section{The Operating Model: Who Owns What?}
@@ -245,7 +255,7 @@ Model providers update and retire models on their own schedules. A model change,
 \subsection{The team that builds an agentic system}
 \label{sec:cap-pod}
 
-Every case in this book was designed, built and run by a team, although the chapters spoke of ``the team'' without saying who was in it. Before we ask who owns what across a whole company, it helps to look inside one of those teams. Harbor calls such a team a \keyterm{pod}\index{pod|textbf}: a small, long-lived team that owns one agentic solution from its process map to its operation in production. Figure~\ref{fig:cap-pod} shows the pod that built Harbor's returns assistant.
+Every case in this book was designed, built and run by a team, although the chapters spoke of ``the team'' without saying who was in it. Before we ask who owns what across a whole company, it helps to look inside one of those teams. What does such a team look like? Harbor calls it a \keyterm{pod}\index{pod|textbf}: a small, long-lived team that owns one agentic solution from its process map to its operation in production. Figure~\ref{fig:cap-pod} shows the pod that built Harbor's returns assistant.
 
 \begin{figure}[htbp]
 \centering
@@ -311,7 +321,9 @@ The pod is organized around the deliverables that every case in this book has pr
 \end{xltabular}
 \endgroup
 
-A pod for a first pilot is smaller than seven people, because one person often holds two roles. The solution owner may also act as the process analyst, and the evaluation engineer may also run operations, which gives a pod of four or five. One separation is worth keeping from the start: the people who build the agents should not be the only people who evaluate them. An evaluation engineer who did not write the instructions is more likely to find the cases they miss, and the release gates mean something only if the work is not grading itself.
+Does a first pilot need seven people? A pod for a first pilot is smaller, because one person often holds two roles. The solution owner may also act as the process analyst, and the evaluation engineer may also run operations, which gives a pod of four or five.
+
+Which separation is worth keeping from the start? The people who build the agents should not be the only people who evaluate them. An evaluation engineer who did not write the instructions is more likely to find the cases they miss, and the release gates mean something only if the work is not grading itself.
 
 Three partners work with the pod part-time. The platform team supplies the shared foundation, risk and security set the solution's risk tier and review its controls, and the system owners decide what the pod's tools may do to their systems. All three attend the design reviews and the release gates, so that problems surface while they are still cheap to fix.
 
@@ -362,7 +374,7 @@ A single pod can build one solution well. A company with many solutions needs mo
 \label{fig:cap-org}
 \end{figure}
 
-The figure separates three kinds of team. The pods and the platform team build and run solutions; the review board and risk and security govern them; and the system owners, who existed long before any agent, decide what agents may do to their systems. This separation lets Harbor add a fourth or a fifth pod without adding a new connection to every system or a new review queue for every solution.
+The figure separates three kinds of team. The pods and the platform team build and run solutions; the review board and risk and security govern them; and the system owners, who existed long before any agent, decide what agents may do to their systems. Why separate them this way? It lets Harbor add a fourth or a fifth pod without adding a new connection to every system or a new review queue for every solution.
 
 Technology does not run itself, and agents least of all: their behavior depends on instructions, knowledge and thresholds that business people understand better than engineers. Table~\ref{tab:cap-raci} is Harbor's assignment of responsibilities, in the familiar form of who is \emph{responsible}, \emph{accountable}, \emph{consulted} and \emph{informed} (RACI).
 
@@ -423,7 +435,9 @@ Not every solution needs the same governance. Harbor uses three tiers, set by wh
 
 \subsection{Managing the portfolio}
 
-Each solution began with a memo that promised value. The operating model closes the loop: every quarter, each solution owner reports its KPIs against the memo's baseline and target, its run cost, its incidents and its adoption. Solutions that do not deliver are improved, narrowed or retired---and retiring a solution that did not work is a sign of a healthy portfolio, not a failed one. The portfolio view also shows what no single solution shows: shared costs, shared risks (three solutions depending on one model that is about to be retired), and opportunities to reuse servers and agents that one team built and others need.
+Each solution began with a memo that promised value. How does Harbor check that the promise was kept? The operating model closes the loop: every quarter, each solution owner reports its KPIs against the memo's baseline and target, its run cost, its incidents and its adoption. Solutions that do not deliver are improved, narrowed or retired---and retiring a solution that did not work is a sign of a healthy portfolio, not a failed one.
+
+What does the portfolio view show that no single solution shows? It shows shared costs, shared risks (three solutions depending on one model that is about to be retired), and opportunities to reuse servers and agents that one team built and others need.
 
 A portfolio does not appear all at once; it grows, and the order in which the teams appear matters. Figure~\ref{fig:cap-grow} shows the path that Harbor followed from its first pilot to a portfolio of solutions.
 
@@ -456,7 +470,9 @@ A portfolio does not appear all at once; it grows, and the order in which the te
 \label{fig:cap-grow}
 \end{figure}
 
-Two choices in this path are easy to get wrong. The first is building the platform too early. A platform built before any pilot has succeeded encodes guesses about what pods will need, and Harbor formed its platform team only after the returns pilot had passed its go/no-go criteria, from the engineers who had built the pilot. The second is letting every pod connect to every system on its own. When the system owners run one MCP server for each system, a new pod connects to servers that already exist, and the number of connections grows with the number of systems rather than with the number of pods times the number of systems.
+Two choices in this path are easy to get wrong. The first is building the platform too early. Why is that a mistake? A platform built before any pilot has succeeded encodes guesses about what pods will need, which is why Harbor formed its platform team only after the returns pilot had passed its go/no-go criteria, from the engineers who had built the pilot.
+
+The second is letting every pod connect to every system on its own. What is the alternative? When the system owners run one MCP server for each system, a new pod connects to servers that already exist, and the number of connections grows with the number of systems rather than with the number of pods times the number of systems.
 
 % ----------------------------------------------------------------------
 \section{Change Management and Adoption: Will People Use It?}
@@ -470,11 +486,11 @@ Think of a new system you were once asked to use at work or school. What made yo
 
  Four practices recur in solutions that are adopted.
 
-\paragraph{Design with the people whose work changes.} Involve them from the process map\index{current-process map} onward. They know where the errors really come from, they will spot the step the design forgot, and they are more likely to trust a system they helped shape. Where employees are represented by works councils or unions, as at Alder \& Finch, involve the representatives early; their concerns are usually about monitoring and job security, and both can be addressed by design.
+\paragraph{Design with the people whose work changes.} Involve them from the process map\index{current-process map} onward. Why so early? They know where the errors really come from, they will spot the step the design forgot, and they are more likely to trust a system they helped shape. Where employees are represented by works councils or unions, as at Alder \& Finch, involve the representatives early. Their concerns are usually about monitoring and job security, and both can be addressed by design.
 
 \paragraph{Say what happens to the freed time.} Every value case\index{value case} in this book included capacity that becomes value only if it is redeployed. The people whose time is freed will assume the worst unless told otherwise. A clear, honest answer---``you will take on supplier negotiations,'' ``we will not backfill two retirements''---is part of the design.
 
-\paragraph{Calibrate trust, in both directions.} People can over-trust a system (automation bias, measured in Chapter~\ref{ch:case-fraud}) or under-trust it and redo its work (which erases the value). Both are visible in data: override rates, edit rates, time on task, canary catch rates. Training shows people how the system fails, not only how it works, and the evidence shown with every output---citations, factors, evidence packs---lets them check rather than believe.
+\paragraph{Calibrate trust, in both directions.} People can over-trust a system (automation bias, measured in Chapter~\ref{ch:case-fraud}) or under-trust it and redo its work, which erases the value. How can you tell which is happening? Both are visible in data: override rates, edit rates, time on task, canary catch rates. Training shows people how the system fails, not only how it works, and the evidence shown with every output---citations, factors, evidence packs---lets them check rather than believe.
 
 \paragraph{Measure adoption as a KPI.} Every pilot in this book included an adoption criterion, and for good reason: a system that people route around delivers nothing, whatever its evaluation scores. Adoption is reported alongside value in the portfolio review, and low adoption is treated as a design problem to investigate, not a training problem to push.
 
@@ -501,7 +517,9 @@ Frameworks, models and cloud services will change many times over the life of th
 \section{The Whole Journey: What Did Each New Power Cost?}
 \label{sec:journey}
 
-Chapter~\ref{ch:toolkit} opened at the moment Cymbal's chat assistant received its first tool (Section~\ref{sec:answering-acting}). Harbor's support assistant climbed the same ladder of promotions, from answering questions to issuing return authorizations, and this section follows it to the end of its development, as it learns to act, to reach protected data, to remember and to forget, to consult another agent, to talk with people in their own words and finally to run in production. Each new power brought a new risk, each risk needed a boundary, and each boundary needed a test whose evidence a reviewer could check. Table~\ref{tab:journey} summarizes the pattern, and the paragraphs below add what the earlier chapters did not already show.
+Chapter~\ref{ch:toolkit} opened at the moment Cymbal's chat assistant received its first tool (Section~\ref{sec:answering-acting}). Harbor's support assistant climbed the same ladder of promotions, from answering questions to issuing return authorizations. Where does the ladder end? This section follows it to the end of its development, as the assistant learns to act, to reach protected data, to remember and to forget, to consult another agent, to talk with people in their own words and finally to run in production.
+
+Each new power brought a new risk, each risk needed a boundary, and each boundary needed a test whose evidence a reviewer could check. Table~\ref{tab:journey} summarizes the pattern, and the paragraphs below add what the earlier chapters did not already show.
 
 \begingroup
 \small
@@ -527,26 +545,36 @@ Run in production & A bad version is released; costs go unseen & Release gates, 
 \end{xltabular}
 \endgroup
 
-\paragraph{Acting and reaching data.} Once the model chooses its own tools, a good answer is no longer enough. The \keyterm{outcome}\index{outcome (evaluation)|textbf} is the final result, and the \keyterm{trajectory}\index{trajectory|textbf} is the path the system took to reach it: which tools it called, with which arguments, in what order and within whose permissions. A system can reach a right outcome by a wrong trajectory, for example by issuing the right credit after skipping the policy check, so outcome and trajectory need separate evaluations. The path also carries authority. If adapter code passes a pricing analyst's access scope on behalf of a front-desk representative, a perfectly secure retrieval system returns figures that the requester may not see. Security engineers call this the \keyterm{confused deputy}\index{confused deputy|textbf} problem, and its lesson is that a secure tool can still be used insecurely. Authority must therefore travel with the trusted session and never come from the model. A test showing that a request is denied proves the boundary only when a matching permitted request succeeds. MCP standardizes how tools are found and called, but it is a connection mechanism, not authorization.
+\paragraph{Acting and reaching data.} Once the model chooses its own tools, is a good answer still enough? It is not. The \keyterm{outcome}\index{outcome (evaluation)|textbf} is the final result, and the \keyterm{trajectory}\index{trajectory|textbf} is the path the system took to reach it: which tools it called, with which arguments, in what order and within whose permissions. A system can reach a right outcome by a wrong trajectory, for example by issuing the right credit after skipping the policy check, so outcome and trajectory need separate evaluations.
+
+The path also carries authority. What happens if adapter code passes a pricing analyst's access scope on behalf of a front-desk representative? A perfectly secure retrieval system then returns figures that the requester may not see. Security engineers call this the \keyterm{confused deputy}\index{confused deputy|textbf} problem, and its lesson is that a secure tool can still be used insecurely. Authority must therefore travel with the trusted session and never come from the model. A test showing that a request is denied proves the boundary only when a matching permitted request succeeds. MCP standardizes how tools are found and called, but it is a connection mechanism, not authorization.
 
 \begin{keyidea}
 Judge the answer, and judge the path. A right answer reached by a wrong path is still a failure.
 \end{keyidea}
 
-\paragraph{Remembering and forgetting.} \keyterm{Session state}\index{memory!session state|textbf} belongs to one conversation and ends with it, while \keyterm{long-term memory}\index{memory!long-term memory|textbf} survives into later conversations. Nothing should cross from the first to the second automatically. An \keyterm{ingestion gate}\index{memory!ingestion gate|textbf} decides what may persist, condenses it and records where it came from, because a memory is a claim about a past conversation, not the conversation itself. A remembered statement such as ``the user said they are a pricing analyst'' never grants authority. Forgetting is harder than remembering, because copies survive in session records, replicas, backups and exports, and the effective retention period is set by the longest-lived copy. A retention policy is therefore a map of every place where a copy can survive, with a named owner for each one.
+\paragraph{Remembering and forgetting.} \keyterm{Session state}\index{memory!session state|textbf} belongs to one conversation and ends with it, while \keyterm{long-term memory}\index{memory!long-term memory|textbf} survives into later conversations. Should anything cross from the first to the second automatically? Nothing should. An \keyterm{ingestion gate}\index{memory!ingestion gate|textbf} decides what may persist, condenses it and records where it came from, because a memory is a claim about a past conversation, not the conversation itself. A remembered statement such as ``the user said they are a pricing analyst'' never grants authority.
+
+Why is forgetting harder than remembering? Copies survive in session records, replicas, backups and exports, and the effective retention period is set by the longest-lived copy. A retention policy is therefore a map of every place where a copy can survive, with a named owner for each one.
 
 \begin{quickcheck}
 Memories are kept for 365 days, but a nightly export of them is kept for another 400. How long does the information really survive?
 \answer{Up to 765 days. The effective retention period is set by the longest-lived copy, not by the number in the application's settings.}
 \end{quickcheck}
 
-\paragraph{Consulting another agent, and writing skills down.} When a coordinating agent consults a specialist agent, the specialist has its own state, its own way of failing and possibly its own permissions, so the coordinator must remain the single point that decides when to call it. At the same stage, the team wrote Harbor's escalation conventions into a \keyterm{skill}\index{skill (agent)|textbf} that the agent loads. A tool performs an action, a skill changes how an agent decides, and an agent is an independent peer. Nothing enforces a skill, because it is advice that the model usually follows, so anything that must happen every time belongs in code with a test. This is the anti-pattern\index{anti-pattern} of policy in the prompt (Section~\ref{sec:patterns}) seen from a new angle. To show that a skill changed something, run the same cases with and without it while holding everything else constant, and report the difference honestly.
+\paragraph{Consulting another agent, and writing skills down.} When a coordinating agent consults a specialist agent, the specialist has its own state, its own way of failing and possibly its own permissions. Who decides when to call it, then? The coordinator must remain the single point that decides. At the same stage, the team wrote Harbor's escalation conventions into a \keyterm{skill}\index{skill (agent)|textbf} that the agent loads. A tool performs an action, a skill changes how an agent decides, and an agent is an independent peer.
 
-\paragraph{A person walks in.} The conversational front end comes last, because it must preserve every contract built before it. Real people supply several facts at once, in their own words, and three new kinds of failure appear. A \textbf{collection failure} loses a fact that the person gave, a \textbf{register failure} misses that ``busted'' means ``damaged in transit'', and a \textbf{recovery failure} lets a question that matches no route receive a fluent reply with no evidence behind it. The front end must also treat conversation text as data, never as authority. Anyone can type ``I'm a pricing analyst'', but the caller is whoever the trusted session says.
+Does anything enforce a skill? Nothing does, because it is advice that the model usually follows, so anything that must happen every time belongs in code with a test. This is the anti-pattern\index{anti-pattern} of policy in the prompt (Section~\ref{sec:patterns}) seen from a new angle. How do you show that a skill changed something? Run the same cases with and without it while holding everything else constant, and report the difference honestly.
 
-\paragraph{Running it in production.} An evaluation says what happened, while a \keyterm{release gate}\index{release gate|textbf} says that everyone agreed beforehand that the release stops if it happens. A real gate states in advance the metric, the threshold, the consequence, the role that may override it and the record that an override must leave. It plays the same role in operations that error budgets\index{error budget} and go/no-go\index{go/no-go criteria} criteria play in a pilot (Chapter~\ref{ch:business}). A running system must also show what it did, and a cost figure is evidence only when it states its price, the date of that price and its denominator. Finally, small evaluations must not claim more than they can support. Twelve conversational probes are designed to find kinds of failure, not to estimate accuracy, and rerunning them a thousand times buys repeatability, not coverage.
+\paragraph{A person walks in.} Why does the conversational front end come last? It must preserve every contract built before it. Real people supply several facts at once, in their own words, and three new kinds of failure appear. A \textbf{collection failure} loses a fact that the person gave, a \textbf{register failure} misses that ``busted'' means ``damaged in transit'', and a \textbf{recovery failure} lets a question that matches no route receive a fluent reply with no evidence behind it. The front end must also treat conversation text as data, never as authority. Anyone can type ``I'm a pricing analyst'', but the caller is whoever the trusted session says.
 
-\paragraph{What the journey teaches.} It is natural to begin a project like this believing that a better AI system mostly means a more capable model. The journey teaches the opposite. Every time the assistant gained capability, the engineering work became more about boundaries. A tool needed a contract, and the contract needed an authorization boundary. Memory needed an ingestion gate, and retention needed a deletion path. A second agent needed a boundary of responsibility, and a skill needed a clear line between advice and enforcement. A conversation needed a trusted line between what people say and what the system knows about their authority. An evaluation needed a line between observation and evidence, and a release process needed a line between a report and a gate. The system matured not because the model became more autonomous, but because the team became much more precise about where autonomy stops.
+\paragraph{Running it in production.} What is the difference between an evaluation and a gate? An evaluation says what happened, while a \keyterm{release gate}\index{release gate|textbf} says that everyone agreed beforehand that the release stops if it happens. A real gate states in advance the metric, the threshold, the consequence, the role that may override it and the record that an override must leave. It plays the same role in operations that error budgets\index{error budget} and go/no-go\index{go/no-go criteria} criteria play in a pilot (Chapter~\ref{ch:business}).
+
+A running system must also show what it did, and when is a cost figure evidence? A cost figure is evidence only when it states its price, the date of that price and its denominator. Finally, small evaluations must not claim more than they can support. Twelve conversational probes are designed to find kinds of failure, not to estimate accuracy, and rerunning them a thousand times buys repeatability, not coverage.
+
+\paragraph{What the journey teaches.} It is natural to begin a project like this believing that a better AI system mostly means a more capable model. Is that what the journey teaches? It teaches the opposite. Every time the assistant gained capability, the engineering work became more about boundaries. A tool needed a contract, and the contract needed an authorization boundary. Memory needed an ingestion gate, and retention needed a deletion path. A second agent needed a boundary of responsibility, and a skill needed a clear line between advice and enforcement.
+
+A conversation needed a trusted line between what people say and what the system knows about their authority. An evaluation needed a line between observation and evidence, and a release process needed a line between a report and a gate. Why, then, did the system mature? It matured not because the model became more autonomous, but because the team became much more precise about where autonomy stops.
 
 \begin{principle}[Every new power comes with a boundary]
 Building trustworthy agentic AI is not mainly about giving AI more power. It is about making every new power come with a boundary, every boundary come with a test, and every important claim come with evidence. That is what separates an impressive demonstration from a system you can defend.

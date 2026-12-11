@@ -24,26 +24,34 @@ By the end of this chapter you will be able to answer these questions:
 \section{Two Demos on a Friday Afternoon}
 \label{sec:two-demos}
 
-Cymbal Home \& Garden is a home-improvement and garden retailer with 140 stores and an online shop.\footnote{Cymbal Home \& Garden is the fictional company of a Google ADK sample; the customers, orders and figures attached to it in this book are invented for teaching. The pattern is common across retailers.} Its customer support team answers about 52{,}000 chat and e-mail messages a month, and almost a fifth of them, about 2{,}200 a week, are about returns and refunds. A customer wants to send back a plant she no longer needs, asks where the refund for a returned lawnmower has got to, or reports that a delivered item was not what she ordered. A support agent finds the order, checks the delivery date and any return already under way, applies the return policy and, when the policy allows it, starts the return, which tells the order-management system to refund the customer's card. The policy itself is short. An item may be returned within 90 days of delivery, a refund is never more than the price paid, an item can be refunded only once, and any refund above \$150 needs the approval of a returns specialist. A chat is answered within minutes, but most return requests arrive by e-mail, and the typical e-mail waits about 19 hours for an answer. Slow answers about refunds are a common complaint, and the vice president of customer experience believes that some customers stop shopping at Cymbal because of them.
+Cymbal Home \& Garden is a home-improvement and garden retailer with 140 stores and an online shop.\footnote{Cymbal Home \& Garden is the fictional company of a Google ADK sample; the customers, orders and figures attached to it in this book are invented for teaching. The pattern is common across retailers.} Its customer support team answers about 52{,}000 chat and e-mail messages a month. What do you suppose most of them are about? Almost a fifth of them, about 2{,}200 a week, are about returns and refunds. A customer wants to send back a plant she no longer needs, asks where the refund for a returned lawnmower has got to, or reports that a delivered item was not what she ordered.
 
-The vice president of customer experience asked two internal teams to show her what AI could do about the problem, and she gave each team two weeks.
+What does a support agent do with a message like that? She finds the order, checks the delivery date and any return already under way, and applies the return policy. When the policy allows it, she starts the return, which tells the order-management system to refund the customer's card. The policy itself is short enough to fit on an index card. An item may be returned within 90 days of delivery, a refund is never more than the price paid, an item can be refunded only once, and any refund above \$150 needs the approval of a returns specialist.
 
-\paragraph{Team A} built an agent. They wrote a long set of instructions for a large language model that described Cymbal's return policy, and they connected the model to seventeen tools. These included customer lookup, order search, order status, delivery claims, return options, goodwill credits, case creation, a messaging tool and, most importantly, a refund tool that sends money back to a customer's card. In the demo, a team member played a customer and typed into the chat window, ``I sent the patio chair set back last week and I still don't have my money. Also, I ordered two rose bushes and only need one. Refund me for both.'' Within a minute the agent had found the customer, found her order, refunded \$389 for the patio chair set and \$24 for one rose bush, \$413 in all, and sent her a friendly apology. No person had touched the case. The room applauded.
+So where is the problem? A chat is answered within minutes, but most return requests arrive by e-mail, and the typical e-mail waits about 19 hours for an answer. Would you keep shopping at a store that took almost a day to tell you where your money was? Slow answers about refunds are a common complaint, and the vice president of customer experience believes that some customers stop shopping at Cymbal because of them.
 
-A \textbf{large language model} is the technology behind chatbots such as Gemini, ChatGPT and Claude, and each \textbf{tool} was a small program that the model could ask the software to run for it. If other words in this story are new to you, that is expected, because this chapter and the next explain each of them from the beginning.
+Could AI shorten that 19-hour wait? The vice president of customer experience asked two internal teams to show her what AI could do about the problem, and she gave each team two weeks.
 
-Then Cymbal's controller, who answers for the company's money, asked three questions.
+\input{fig-patio}
+
+\paragraph{Team A} built an agent. They wrote a long set of instructions for a large language model that described Cymbal's return policy, and they connected the model to seventeen tools. These included customer lookup, order search, order status, delivery claims, return options, goodwill credits, case creation, a messaging tool and, most importantly, a refund tool that sends money back to a customer's card.
+
+In the demo, a team member played a customer and typed into the chat window, ``I sent the patio chair set back last week and I still don't have my money. Also, I ordered two rose bushes and only need one. Refund me for both.'' What would you expect a well-built agent to do with that? Within a minute this one had found the customer, found her order, refunded \$389 for the patio chair set and \$24 for one rose bush, \$413 in all, and sent her a friendly apology. No person had touched the case, and the room applauded.
+
+A \textbf{large language model} is the technology behind chatbots such as Gemini, ChatGPT and Claude, and each \textbf{tool} was a small program that the model could ask the software to run for it. Are other words in this story new to you? That is expected, because this chapter and the next explain each of them from the beginning.
+
+Then Cymbal's controller, the person who answers for the company's money, asked three questions. They sound simple, but would you have been ready for them?
 \begin{enumerate}
 \item What stops the agent from refunding \$413 on its own, when the policy says that a returns specialist must approve any refund above \$150?
 \item Where does the policy text come from, and what happens when the return window is extended for the holiday season?
 \item How much does each request cost to resolve, and how will we know when a refund is wrong?
 \end{enumerate}
 
-Team A had only partial answers. The limit was ``in the prompt,'' and so was the policy. The cost was ``probably a few cents.'' Nobody had measured how often the agent made mistakes, because there was nothing to compare it against.
+Team A had only partial answers. The limit was ``in the prompt,'' and so was the policy. The cost was ``probably a few cents.'' And how often did the agent make mistakes? Nobody knew, because there was nothing to compare it against.
 
-Then the controller pointed at the screen. The patio chair set was not waiting for a refund that had gone missing. Its line on the order showed a return marked \emph{in transit}, which the customer had started herself on Cymbal's website six days earlier. The carrier had the package, and the order-management system would refund the \$389 automatically as soon as the warehouse scanned it. The customer was impatient, not unpaid (Figure~\ref{fig:patio-story}). The \$24 for the rose bush was fair, because it had been delivered twelve days earlier, but the agent had also given her \$389 that Cymbal was already about to pay her, so she would be refunded twice, and nobody in the room had noticed. In a demo the mistake cost nothing. In production the same mistake, repeated across hundreds of impatient customers each week, would cost real money, and by the time anyone found it the money would already be gone.
+Then the controller pointed at the screen. Was the patio chair set really waiting for a refund that had gone missing? It was not. Its line on the order showed a return marked \emph{in transit}, which the customer had started herself on Cymbal's website six days earlier. The carrier had the package, and the order-management system would refund the \$389 automatically as soon as the warehouse scanned it. The customer was impatient, not unpaid (Figure~\ref{fig:patio-story}).
 
-\input{fig-patio}
+So what had the agent actually done? The \$24 for the rose bush was fair, because the bush had been delivered twelve days earlier. But the agent had also given her \$389 that Cymbal was already about to pay her, so she would be refunded twice, and nobody in the room had noticed. In a demo the mistake cost nothing. What would it cost in production? The same mistake, repeated across hundreds of impatient customers each week, would cost real money, and by the time anyone found it the money would already be gone.
 
 \input{fig-team-a}
 
@@ -51,9 +59,13 @@ Then the controller pointed at the screen. The patio chair set was not waiting f
 Before you read what Team B did, pause on the controller's three questions and on the \$389 refund. If you had been on Team A, how would you have answered each question? Which of them would have been the hardest to answer with a demo alone, and why did nobody in the room catch the wrong refund?
 \end{thinkabout}
 
-\paragraph{Team B} also showed a working agent, and their agent also moved money on its own. Before the demo they put up a single diagram, a version of which appears in Figure~\ref{fig:refund-sketch}. The diagram showed which steps were handled by ordinary code (the \$150 limit, the 90-day window and the rule that an item can be refunded only once), which steps used a language model (reading the customer's message, handling the return and writing the reply), which step searched the policy documents (so that every reply cited the section and version of the policy it applied), and which steps reached Cymbal's systems through a small set of tools, one of which started a return and so triggered a refund. When a refund was within policy, the agent started the return and told the customer, and no person was involved. A returns specialist approved every refund above \$150, and the server that carried out returns enforced the limit and the window, and refused a second return for an item already being returned, whatever the agent asked for.
+\paragraph{Team B} also showed a working agent, and their agent also moved money on its own. So what was different? Before the demo they put up a single diagram, a version of which appears in Figure~\ref{fig:refund-sketch}. The diagram answered one question for every step: what kind of thing should do this work? Ordinary code handled the \$150 limit, the 90-day window and the rule that an item can be refunded only once. A language model read the customer's message, handled the return and wrote the reply. A search of the policy documents made sure that every reply cited the section and version of the policy it applied. A small set of tools reached Cymbal's systems, and one of them started a return and so triggered a refund.
 
-Team B then ran the same patio-set request. Their agent asked the returns server what could still be returned on the order, saw that the patio chair set already had a return in transit, and told the customer that the \$389 would reach her card as soon as the warehouse received the package. It then started a return for one rose bush, which the server approved at once because \$24 is below the \$150 limit, and explained all of this to the customer in three sentences. Next to the diagram was a table that compared Team B's design with a single all-purpose agent like Team A's on cost, speed, risk of error and ease of audit. Below it was one page addressed to the vice president of customer experience. That page stated the target time to an answer (under fifteen minutes for most requests), the cost per request, the expected effect on repeat contacts and satisfaction, the main risks, and a four-week pilot with a daily cap on the total amount refunded without a person and clear conditions for continuing or stopping.
+Who, then, approved the refunds? When a refund was within policy, the agent started the return and told the customer, and no person was involved. A returns specialist approved every refund above \$150. The server that carried out returns enforced the limit and the window, and it refused a second return for an item already being returned, whatever the agent asked for.
+
+Then Team B ran the same patio-set request. Would their agent fall into the same trap? It asked the returns server what could still be returned on the order and saw that the patio chair set already had a return in transit. It told the customer that the \$389 would reach her card as soon as the warehouse received the package. It then started a return for one rose bush, which the server approved at once because \$24 is below the \$150 limit, and it explained all of this to the customer in three sentences.
+
+Team B had brought two more things. Next to the diagram was a table that compared their design with a single all-purpose agent like Team A's on cost, speed, risk of error and ease of audit. Below it was one page addressed to the vice president of customer experience. What does a busy executive need to see on that page? Team B's page stated the target time to an answer (under fifteen minutes for most requests), the cost per request, the expected effect on repeat contacts and satisfaction, the main risks, and a four-week pilot. The pilot came with a daily cap on the total amount refunded without a person and with clear conditions for continuing or stopping.
 
 \begin{figure}[htbp]
 \centering
@@ -147,7 +159,7 @@ Team B then ran the same patio-set request. Their agent asked the returns server
 \label{fig:refund-sketch}
 \end{figure}
 
-The vice president of customer experience funded Team B. Table~\ref{tab:two-teams} shows why, side by side.
+Which team would you have funded? The vice president of customer experience funded Team B, and Table~\ref{tab:two-teams} shows why, side by side.
 
 \begingroup
 \small
@@ -173,7 +185,7 @@ Outcome & \cellcolor{coRedBg}Not funded & \cellcolor{coGreenBg}Funded \\
 \end{xltabular}
 \endgroup
 
-Team A's engineers were at least as skilled as Team B's, and both agents could act on Cymbal's systems without a person. The difference was that Team B had \emph{designed a solution}. They had decided which actions the agent could take on its own and fenced those actions with code, they had chosen a component for each part of the work on purpose, they had compared their choice with an alternative, and they had tied the whole thing to a business result that someone could check. Team A had \emph{built an agent} and hoped that the business case would follow.
+Why did Team B win? It was not a matter of skill, because Team A's engineers were at least as skilled as Team B's, and both agents could act on Cymbal's systems without a person. The difference was that Team B had \emph{designed a solution}. They had decided which actions the agent could take on its own and fenced those actions with code. They had chosen a component for each part of the work on purpose, compared their choice with an alternative, and tied the whole thing to a business result that someone could check. Team A had \emph{built an agent} and hoped that the business case would follow.
 
 This book is about doing what Team B did, again and again, for real business problems.
 
@@ -184,11 +196,15 @@ Building an agent answers the question ``Can we?'' Designing a solution answers 
 \subsection{When an agent can act, who answers for it?}
 \label{sec:who-answers}
 
-Go back to the wrong \$389 refund for a moment. Suppose it had happened in production rather than in a demo, and suppose a customer had complained a month later that a different refund was missing. Cymbal would immediately face two questions. The first is how it would find out exactly what the agent did and why it did it: which order lines it read, which policy it applied, which refund it issued and on whose authority. The second is who at Cymbal is responsible for the mistake and has the power to fix it. The first question is about \keyterm{auditability}\index{auditability|textbf}, and the second is about \keyterm{accountability}\index{accountability|textbf}. Together they sit at the center of \keyterm{responsible AI}\index{responsible AI|textbf}, the practice of building AI systems that work as intended, treat people fairly and stay under human control.
+Go back to the wrong \$389 refund for a moment. Suppose it had happened in production rather than in a demo, and suppose a customer had complained a month later that a different refund was missing. What would Cymbal need to know?
 
-Team A could answer neither question. The limit lived in a prompt, nothing recorded why the agent believed the refund was missing, and nobody had been named to own the agent's behavior. Team B could answer both. Every reply cited the section and version of the policy it applied, the server that started returns enforced the \$150 limit and kept its own record of every request, a returns specialist approved every large refund, and the vice president of customer experience owned the result. Team B did not add these features after the demo. They were part of the design from the first diagram, because the evidence and the ownership that an auditor will ask for cannot be bolted on after the agent has already acted.
+Cymbal would immediately face two questions. The first is how it would find out exactly what the agent did and why. Which order lines did the agent read, which policy did it apply, which refund did it issue, and on whose authority? The second is who at Cymbal is responsible for the mistake and has the power to fix it. The first question is about \keyterm{auditability}\index{auditability|textbf}, and the second is about \keyterm{accountability}\index{accountability|textbf}. Together they sit at the center of \keyterm{responsible AI}\index{responsible AI|textbf}, the practice of building AI systems that work as intended, treat people fairly and stay under human control.
 
-That is why this book treats responsibility as part of design rather than as a compliance step at the end. Chapter~\ref{ch:toolkit} turns the idea into a chain of responsibility that every action must carry, and Section~\ref{sec:responsible} in Chapter~\ref{ch:business} gathers it into a responsibility check that every design must pass before it goes to the sponsor. Each case in Part~II applies that check.
+Could Team A answer either question? It could not. The limit lived in a prompt, nothing recorded why the agent believed the refund was missing, and nobody had been named to own the agent's behavior. Team B could answer both. Every reply cited the section and version of the policy it applied, the server that started returns enforced the \$150 limit and kept its own record of every request, a returns specialist approved every large refund, and the vice president of customer experience owned the result.
+
+When did Team B add these features? They did not add them after the demo. They were part of the design from the first diagram, because the evidence and the ownership that an auditor will ask for cannot be bolted on after the agent has already acted.
+
+Is responsibility, then, a compliance step to tick off at the end? This book treats it as part of design instead. Chapter~\ref{ch:toolkit} turns the idea into a chain of responsibility that every action must carry, and Section~\ref{sec:responsible} in Chapter~\ref{ch:business} gathers it into a responsibility check that every design must pass before it goes to the sponsor. Each case in Part~II applies that check.
 
 % ----------------------------------------------------------------------
 \section{Why Is Designing Harder Than Building?}
@@ -200,9 +216,9 @@ Think of a tool that became easy to use during your career, such as spreadsheets
 
 \subsection{If building is getting cheap, why is designing not?}
 
-A few years ago, it took real engineering effort to make a language model call a function, search a collection of documents, or keep working on a task until it was finished. Today a student can do all three in an afternoon. Open-source \textbf{frameworks}, which are ready-made software kits that handle the routine plumbing of a program, do most of the work; examples include Google's Agent Development Kit, LangGraph, the OpenAI Agents SDK and the Claude Agent SDK. Vendors publish sample agents that can be deployed with a single command, and coding assistants write much of the remaining code.
+A few years ago, it took real engineering effort to make a language model call a function, search a collection of documents, or keep working on a task until it was finished. Today a student can do all three in an afternoon. What changed? Open-source \textbf{frameworks}, which are ready-made software kits that handle the routine plumbing of a program, now do most of the work; examples include Google's Agent Development Kit, LangGraph, the OpenAI Agents SDK and the Claude Agent SDK. Vendors publish sample agents that can be deployed with a single command, and coding assistants write much of the remaining code.
 
-\textbf{When building becomes cheap, the difficult part of the work moves somewhere else.} Team A showed in two weeks that a system can send a customer's money back on its own. The hard questions are now about the business.
+Does that mean the hard part is gone? \textbf{When building becomes cheap, the difficult part of the work moves somewhere else.} Team A showed in two weeks that a system can send a customer's money back on its own. The hard questions are now about the business.
 \begin{itemize}
 \item Which parts of this process should a model decide at all, and which parts must never be left to a model?
 \item Where does the system's knowledge come from, who is allowed to see it, and how does it stay current?
@@ -211,7 +227,7 @@ A few years ago, it took real engineering effort to make a language model call a
 \item Once the system is running, how will we know whether it is working?
 \end{itemize}
 
-These are design questions, and courses and tutorials rarely teach them. Most teaching material covers RAG as a pipeline, agents as a loop and MCP as a protocol, each on its own. Vendor samples show \emph{one} working design, and they seldom say what the alternatives were, why this one was chosen, or whether it would pay off for your business. That is not a criticism of the samples, whose job is to show how a framework works. Your job, as a designer, is different.
+Where do people learn to answer questions like these? Courses and tutorials rarely teach them. Most teaching material covers RAG as a pipeline, agents as a loop and MCP as a protocol, each on its own. Vendor samples show \emph{one} working design, but do they tell you what the alternatives were, why this one was chosen, or whether it would pay off for your business? They seldom do. That is not a criticism of the samples, whose job is to show how a framework works. Your job, as a designer, is different.
 
 \begin{youmightask}{If coding assistants can write most of the code, why should I learn to build at all?}
 If you do not know what is hard to build, what a tool call costs and how an agent fails, your designs will promise things the software cannot deliver. This book therefore asks you to build every design you make.
@@ -219,7 +235,7 @@ If you do not know what is hard to build, what a tool call costs and how an agen
 
 \subsection{Which skills close the design gap?}
 
-We will call the distance between being able to build an agent and being able to design a solution the \keyterm{design gap}\index{design gap|textbf}. Closing the gap takes five skills, and every case in this book exercises all five. Each skill answers one plain question, as Figure~\ref{fig:five-skills} shows.
+What separates someone who can build an agent from someone who can design a solution? We will call that distance the \keyterm{design gap}\index{design gap|textbf}. Closing the gap takes five skills, and every case in this book exercises all five. Each skill answers one plain question, as Figure~\ref{fig:five-skills} shows.
 
 \begin{figure}[htbp]
 \centering
@@ -241,11 +257,11 @@ We will call the distance between being able to build an agent and being able to
 \end{figure}
 
 \begin{description}[leftmargin=1em,itemsep=3pt]
-  \item[Decomposition.] This skill breaks a business process into steps and decides, for each step, whether it needs \textbf{judgment} (a model), \textbf{knowledge} from company documents (document search), an \textbf{action} in a company system (a tool) or a \textbf{fixed rule} (ordinary code). Most poor designs go wrong right here, because they hand a model a decision that a three-line \texttt{if} statement would make more reliably. Section~\ref{sec:decompose} walks you through a first decomposition, and Chapter~\ref{ch:toolkit} turns the result into a design table\index{design table}.
-  \item[Boundaries.] This skill decides where one component ends and the next begins, which capabilities the model may use, which actions it may take on its own, and where a person must step in. You draw boundaries at the MCP server (Chapter~\ref{ch:case-support}), at the human checkpoint or approval gate\index{approval gate} (Chapter~\ref{ch:case-invoice}), and between agents (Chapter~\ref{ch:capstone}).
-  \item[Trade-offs.] This skill compares two or more designs on the same criteria, such as quality, cost, speed, security and the workload placed on people, and then records the decision and what would change it. Chapter~\ref{ch:toolkit} introduces the trade-off table\index{trade-off table}, and every case ends with a changed requirement that may reverse your decision.
+  \item[Decomposition.] This skill breaks a business process into steps and decides, for each step, whether it needs \textbf{judgment} (a model), \textbf{knowledge} from company documents (document search), an \textbf{action} in a company system (a tool) or a \textbf{fixed rule} (ordinary code). Most poor designs go wrong right here. Why hand a model a decision that a three-line \texttt{if} statement would make more reliably? Section~\ref{sec:decompose} walks you through a first decomposition, and Chapter~\ref{ch:toolkit} turns the result into a design table\index{design table}.
+  \item[Boundaries.] This skill decides where one component ends and the next begins. Which capabilities may the model use, which actions may it take on its own, and where must a person step in? You draw boundaries at the MCP server (Chapter~\ref{ch:case-support}), at the human checkpoint or approval gate\index{approval gate} (Chapter~\ref{ch:case-invoice}), and between agents (Chapter~\ref{ch:capstone}).
+  \item[Trade-offs.] This skill compares two or more designs on the same criteria, such as quality, cost, speed, security and the workload placed on people. It then records the decision and asks what would change it. Chapter~\ref{ch:toolkit} introduces the trade-off table\index{trade-off table}, and every case ends with a changed requirement that may reverse your decision.
   \item[Production.] This skill carries a design through testing, deployment, security, monitoring and daily operation. Every case ends in a working deployment, and each case goes deep on one stage of the lifecycle in Section~\ref{sec:lifecycle}.
-  \item[Business justification.] This skill ties the design to the numbers the business already watches, to the cost of each case and each error, and to a rollout plan, and then explains all of it to an executive on one page. Chapter~\ref{ch:business} teaches unit economics\index{unit economics} and the one-page memo\index{one-page memo}, and every case ends with a memo that includes go/no-go criteria\index{go/no-go criteria}.
+  \item[Business justification.] This skill ties the design to the numbers the business already watches, to the cost of each case and each error, and to a rollout plan. Can you then explain all of it to an executive on one page? Chapter~\ref{ch:business} teaches unit economics\index{unit economics} and the one-page memo\index{one-page memo}, and every case ends with a memo that includes go/no-go criteria\index{go/no-go criteria}.
 \end{description}
 
 Business terms such as KPI, unit economics and go/no-go criteria are defined in Table~\ref{tab:business-words} at the end of the chapter.
@@ -257,13 +273,13 @@ In the Friday demo, the controller asked, ``What stops the agent from refunding 
 
 \subsection{What exactly is a design?}
 
-Throughout the book we use the word \emph{design} in a specific sense.
+What exactly do we mean by a design? Throughout the book we use the word \emph{design} in a specific sense.
 
 \begin{definition}
 A \keyterm{solution design}\index{solution design|textbf} is a set of decisions about how a business process will be carried out by people, software and AI components, together with the reasons for those decisions, the alternatives that were rejected, and the measurements that will show whether the decisions were right.
 \end{definition}
 
-A design is not a diagram, although it usually includes one, and it is not code, although code carries it out. The definition has three parts on purpose. The \textbf{decisions} say what the system does. The \textbf{reasons and alternatives} let someone else check the thinking and change it later when conditions change. The \textbf{measurements} turn the design into a claim that can be tested once the system is running.
+A design is not a diagram, although it usually includes one, and it is not code, although code carries it out. Why does the definition have three parts? Each part does its own job. The \textbf{decisions} say what the system does. The \textbf{reasons and alternatives} let someone else check the thinking and change it later when conditions change. The \textbf{measurements} turn the design into a claim that can be tested once the system is running.
 
 The definition leads directly to the four deliverables you will produce for every case in this book, listed in Table~\ref{tab:deliverables}.
 
@@ -295,19 +311,23 @@ The definition leads directly to the four deliverables you will produce for ever
 Think of a shop where you buy things online. Where does it keep your order, the record of what you sent back and the history of your complaints? Is it one place or several?
 \end{thinkabout}
 
-Before we can talk about where AI fits, we need a picture of how a modern company keeps track of its work. A company is, among other things, a very large collection of \emph{records}. It keeps a record of every customer, every product and its price, every order, every invoice, every employee and every payment. The software that stores these records and lets people work with them is called an \keyterm{information system}\index{information system|textbf}. A large company does not have one information system. It has many, and each one looks after one area of the business.
+Before we can talk about where AI fits, we need a picture of how a modern company keeps track of its work. What does a company look like from the inside of its computers? It is a very large collection of \emph{records}. It keeps a record of every customer, every product and its price, every order, every invoice, every employee and every payment. The software that stores these records and lets people work with them is called an \keyterm{information system}\index{information system|textbf}. Does a large company have just one? It does not. It has many, and each one looks after one area of the business.
 
-The simplest building block of an information system is a \keyterm{database}\index{database|textbf}, an organized store of records that a computer can search and update quickly. You can think of a database as a very large and very strict spreadsheet that many people and programs can use at the same time. On top of their databases, most companies run a few large systems, and two kinds of them appear in almost every chapter of this book.
+The simplest building block of an information system is a \keyterm{database}\index{database|textbf}, an organized store of records that a computer can search and update quickly. You can think of a database as a very large and very strict spreadsheet that many people and programs can use at the same time. On top of their databases, most companies run a few large systems. Which of them matter for this book? Two kinds appear in almost every chapter.
 
-The first kind is the company's main operational system. In most companies it is called the \keyterm{ERP}\index{enterprise resource planning (ERP)|textbf}, short for enterprise resource planning system, and it holds products, prices, stock levels, purchase orders, invoices and the accounts. SAP and Oracle are well-known examples. A retailer that sells online runs a system built around this idea, called an \keyterm{order-management system}\index{order-management system|textbf}, which holds every order, its lines, its delivery dates and any returns. When Cymbal wants to know when an item was delivered or whether a return has already been started, the answer lives in order management, and when Cymbal refunds a return, the refund is recorded there. Manhattan Associates and Salesforce both sell well-known order-management systems. A retailer that ships goods also runs a \textbf{warehouse system}, which records each package from the moment it leaves the shelf, and each returned package from the moment the warehouse scans it.
+The first kind is the company's main operational system. In most companies it is called the \keyterm{ERP}\index{enterprise resource planning (ERP)|textbf}, short for enterprise resource planning system, and it holds products, prices, stock levels, purchase orders, invoices and the accounts. SAP and Oracle are well-known examples.
 
-The second kind is the \keyterm{CRM}\index{customer relationship management (CRM)|textbf}, short for customer relationship management system. It holds everything the company knows about its customers, including contacts, past conversations, open requests and complaints. Salesforce is a well-known example. At Cymbal, every support conversation is recorded as a case in the CRM.
+A retailer that sells online runs a system built around this idea, called an \keyterm{order-management system}\index{order-management system|textbf}, which holds every order, its lines, its delivery dates and any returns. When was an item delivered? Has a return already been started? At Cymbal, the answers to both questions live in order management, and when Cymbal refunds a return, the refund is recorded there too. Manhattan Associates and Salesforce both sell well-known order-management systems. A retailer that ships goods also runs a \textbf{warehouse system}, which records each package from the moment it leaves the shelf, and each returned package from the moment the warehouse scans it.
 
-Each fact a company keeps should have one official home, called its \keyterm{system of record}\index{system of record|textbf}. If two screens show different delivery dates for the same order, the date in the system of record is the correct one. A well-designed AI solution reads facts from the system of record and writes its changes back there. It never keeps its own private copy of the truth, because orders ship, returned packages reach the warehouse and refunds are paid all day, and a copy starts going out of date the moment it is made.
+The second kind is the \keyterm{CRM}\index{customer relationship management (CRM)|textbf}, short for customer relationship management system. Who is this customer, and what has she asked us before? The CRM answers questions like these, because it holds everything the company knows about its customers, including contacts, past conversations, open requests and complaints. Salesforce is a well-known example. At Cymbal, every support conversation is recorded as a case in the CRM.
 
-The work that flows through these systems is organized into business processes. A \keyterm{business process}\index{business process|textbf} is the sequence of steps that people and systems follow to get a piece of work done, such as handling a return, paying a supplier or opening a bank account. Every case in this book redesigns one business process.
+Suppose two screens show different delivery dates for the same order. Which one do you believe? Each fact a company keeps should have one official home, called its \keyterm{system of record}\index{system of record|textbf}, and the date in the system of record is the correct one. A well-designed AI solution reads facts from the system of record and writes its changes back there. Why should it never keep its own private copy of the truth? Orders ship, returned packages reach the warehouse and refunds are paid all day, so a copy starts going out of date the moment it is made.
 
-Figure~\ref{fig:bank-systems} shows the people and systems behind the patio-set request as Cymbal handles it today, before any AI is involved. The information needed to answer the customer is spread across several places. The order, its delivery dates and any return already started are in the order-management system, the warehouse system records when a returned package arrives, the conversation is in the CRM, and the return policy is a document in a shared folder. Much of the slow, manual work in the support team is simply people moving information from one of these places to another, applying Cymbal's rules along the way, and finally starting a return in the order-management system, which then refunds the customer's card.
+How does work move through all these systems? It is organized into business processes. A \keyterm{business process}\index{business process|textbf} is the sequence of steps that people and systems follow to get a piece of work done, such as handling a return, paying a supplier or opening a bank account. Every case in this book redesigns one business process.
+
+Figure~\ref{fig:bank-systems} shows the people and systems behind the patio-set request as Cymbal handles it today, before any AI is involved. How many places must a support agent visit to answer this one customer? The order, its delivery dates and any return already started are in the order-management system. The warehouse system records when a returned package arrives, the conversation is in the CRM, and the return policy is a document in a shared folder.
+
+Where, then, does the support team's time go? Much of the slow, manual work is simply people moving information from one of these places to another, applying Cymbal's rules along the way, and finally starting a return in the order-management system, which then refunds the customer's card.
 
 \begin{figure}[htbp]
 \centering
@@ -340,7 +360,7 @@ Figure~\ref{fig:bank-systems} shows the people and systems behind the patio-set 
 
 \subsection{How do programs talk to one another?}
 
-If software is going to help the support team, it must be able to ask the order-management system about an order and ask it to start a return. Programs do this by sending each other messages in an agreed format, as Figure~\ref{fig:api} shows. You do not need to know how to write these messages, but a few words come up again and again in this book.
+If software is going to help the support team, it must be able to ask the order-management system about an order and ask it to start a return. How does one program ask another for something? Programs send each other messages in an agreed format, as Figure~\ref{fig:api} shows. You do not need to know how to write these messages, but a few words come up again and again in this book.
 
 \begin{figure}[htbp]
 \centering
@@ -358,13 +378,17 @@ If software is going to help the support team, it must be able to ask the order-
 \label{fig:api}
 \end{figure}
 
-A \keyterm{server}\index{server|textbf} is a program, usually running on a computer in a data center, that waits for requests and answers them. The menu of requests that a system will accept from other programs is called its \keyterm{API}\index{application programming interface (API)|textbf}, short for application programming interface. In a restaurant you do not walk into the kitchen; you order from the menu. The API is the menu, and the system behind it is the kitchen. A program sends a \textbf{request}\index{request and response} to an API and receives a \textbf{response}, and this pair is the basic unit of conversation between programs. Some requests only read information, such as a balance. Others change it, such as a request to post a credit, and those are the requests a designer watches most closely.
+A \keyterm{server}\index{server|textbf} is a program, usually running on a computer in a data center, that waits for requests and answers them. How does another program know what it may ask for? The menu of requests that a system will accept from other programs is called its \keyterm{API}\index{application programming interface (API)|textbf}, short for application programming interface. In a restaurant you do not walk into the kitchen; you order from the menu. The API is the menu, and the system behind it is the kitchen.
 
-Requests and responses are usually written in \keyterm{JSON}\index{JSON|textbf}, a simple text format of labels and values such as \texttt{\{"account": "A-20931", "available\_balance": 1250.40\}}.
+A program sends a \textbf{request}\index{request and response} to an API and receives a \textbf{response}, and this pair is the basic unit of conversation between programs. Are all requests equally risky? Some requests only read information, such as the status of an order. Others change it, such as a request to start a return, and those are the requests a designer watches most closely.
 
-Most of the servers in this book run in \keyterm{the cloud}\index{cloud|textbf}, which means computers in someone else's data center that a company rents by the hour or by the request. To \keyterm{deploy}\index{deploy|textbf} a program is to install it on such a server so that other people and programs can use it.
+Requests and responses are usually written in \keyterm{JSON}\index{JSON|textbf}, a simple text format of labels and values such as \texttt{\{"order": "A20417", "line": "L1", "status": "in\_transit"\}}.
 
-Two more ideas keep these connections safe. Every program that connects to a company system does so under an account, and the account's \keyterm{permissions}\index{permissions|textbf} decide what it may read and what it may change. The rule of \textbf{least privilege} says that every account should have only the permissions it needs for its job, so a program that answers questions about order status has no business holding permission to start returns. A \keyterm{log}\index{log|textbf} is a running record of who asked for what, what was changed and what went wrong, and for any company that moves money it is also what an auditor asks to see.
+Where do these servers live? Most of the servers in this book run in \keyterm{the cloud}\index{cloud|textbf}, which means computers in someone else's data center that a company rents by the hour or by the request. To \keyterm{deploy}\index{deploy|textbf} a program is to install it on such a server so that other people and programs can use it.
+
+Two more ideas keep these connections safe. Every program that connects to a company system does so under an account, and the account's \keyterm{permissions}\index{permissions|textbf} decide what it may read and what it may change. How much permission should a program have? The rule of \textbf{least privilege} says that every account should have only the permissions it needs for its job. A program that answers questions about order status, for example, has no business holding permission to start returns.
+
+And when something goes wrong, how does anyone find out what happened? A \keyterm{log}\index{log|textbf} is a running record of who asked for what, what was changed and what went wrong. For any company that moves money, it is also what an auditor asks to see.
 
 \begin{keyidea}
 Most business work is about finding the right information in the right system, applying the company's rules to it, and recording the result. An AI solution helps only if it fits into this picture of systems, rules and people.
@@ -378,23 +402,27 @@ Most business work is about finding the right information in the right system, a
 Suppose you paste the message ``I sent the patio chair set back last week and I still don't have my money. Also, I ordered two rose bushes and only need one. Refund me for both'' into a general-purpose chatbot. What do you expect it to get right? What do you expect it to get wrong? Keep your guesses in mind as you read this section.
 \end{thinkabout}
 
-Every technology in this book is built around a \keyterm{large language model}\index{large language model (LLM)|textbf} (LLM), so we start there. A language model is a program that has been trained on a very large amount of text to predict what text should come next. You give it some text, called the \keyterm{prompt}\index{prompt|textbf}, and it writes a continuation. That sounds modest, but a model trained at a large enough scale learns to do many useful things through this one ability. It can read an angry chat message and pick out the merchant, the amounts and what the customer wants. It can summarize a contract, follow written instructions, answer questions, reason through a short chain of facts, and write a polite reply to a customer. It can also produce its answer in a strict format, such as a filled-in form, when asked to.
+Every technology in this book is built around a \keyterm{large language model}\index{large language model (LLM)|textbf} (LLM), so we start there. What is a language model, really? It is a program that has been trained on a very large amount of text to predict what text should come next. You give it some text, called the \keyterm{prompt}\index{prompt|textbf}, and it writes a continuation.
 
-Two facts about how a model works matter for everything that follows. The first is that a model has \textbf{no memory} between requests. Each time a program sends it a prompt, the model starts fresh, and the only information it has, beyond what it learned during training, is the text in that prompt. The space available for the prompt is called the \keyterm{context window}\index{context window|textbf}. It is large, often hundreds of pages, but it is not unlimited, and every page placed in it costs time and money. The second fact is that a model's output is produced by probability, not by rules. A model that follows an instruction correctly ninety-nine times may still break it the hundredth time, especially if the input is unusual or written to mislead it.
+That sounds modest, so why does it matter so much? A model trained at a large enough scale learns to do many useful things through this one ability. It can read an angry chat message and pick out the order, the items and what the customer wants. It can summarize a contract, follow written instructions, answer questions, reason through a short chain of facts, and write a polite reply to a customer. It can also produce its answer in a strict format, such as a filled-in form, when asked to.
 
-Each request sent to a model, together with its response, is called a \textbf{model call}, and each call costs a small amount of money and takes a second or more. Providers charge by the number of \keyterm{tokens}\index{token|textbf} that go in and come out, where a token is roughly three-quarters of a word. The part of the prompt that tells the model its role and its rules is called the \textbf{instruction} or \textbf{system prompt}.
+Two facts about how a model works matter for everything that follows. First, does a model remember what you told it a minute ago? It does not, because a model has \textbf{no memory} between requests. Each time a program sends it a prompt, the model starts fresh, and the only information it has, beyond what it learned during training, is the text in that prompt. The space available for the prompt is called the \keyterm{context window}\index{context window|textbf}. It is large, often hundreds of pages, but it is not unlimited, and every page placed in it costs time and money.
 
-These two facts explain why a language model on its own is not enough for business work. Imagine giving the patio-set message to a model with no help at all. Three things would go wrong.
+Second, will a model follow the same instruction the same way every time? It will not always do so, because a model's output is produced by probability, not by rules. A model that follows an instruction correctly ninety-nine times may still break it the hundredth time, especially if the input is unusual or written to mislead it.
 
-First, the model \emph{does not know Cymbal}. It learned from public text up to a cutoff date, and it has never seen Cymbal's return policy or this customer's orders. Asked whether the rose bush can still be returned, it will not say ``I don't know.'' It is more likely to produce a plausible answer, because producing plausible text is what it was trained to do. An answer of this kind, fluent and confident but not grounded in any real source, is called a \keyterm{hallucination}\index{hallucination|textbf}.
+What does it cost to use a model? Each request sent to a model, together with its response, is called a \textbf{model call}, and each call costs a small amount of money and takes a second or more. Providers charge by the number of \keyterm{tokens}\index{token|textbf} that go in and come out, where a token is roughly three-quarters of a word. The part of the prompt that tells the model its role and its rules is called the \textbf{instruction} or \textbf{system prompt}.
+
+Is a language model on its own enough for business work, then? These two facts explain why it is not. Imagine giving the patio-set message to a model with no help at all. What would go wrong? Three things would go wrong.
+
+First, the model \emph{does not know Cymbal}. It learned from public text up to a cutoff date, and it has never seen Cymbal's return policy or this customer's orders. So what happens when you ask it whether the rose bush can still be returned? It will not say ``I don't know.'' It is more likely to produce a plausible answer, because producing plausible text is what it was trained to do. An answer of this kind, fluent and confident but not grounded in any real source, is called a \keyterm{hallucination}\index{hallucination|textbf}.
 
 \begin{watchout}
 A hallucination does not look like an error. It looks exactly like a correct answer: the same confident tone, the same tidy format, sometimes even a made-up policy number or a made-up refund reference. That is why the designs in this book never let a model be the only source of a fact that matters.
 \end{watchout}
 
-Second, the model \emph{cannot act}. It produces text and nothing else. It cannot look up the order or see that the patio set is already on its way back, and it cannot start a return. At most, it can write a sentence saying that someone should. Worse, it can write ``I have refunded your \$24'' when nothing has happened at all, which leaves the customer believing something false.
+Second, the model \emph{cannot act}. It produces text and nothing else. Can it look up the order, see that the patio set is already on its way back, or start a return? It cannot. At most, it can write a sentence saying that someone should. Worse, it can write ``I have refunded your \$24'' when nothing has happened at all, which leaves the customer believing something false.
 
-Third, the model \emph{cannot guarantee a rule or a calculation}. If its instructions say that refunds above \$150 need a returns specialist, it will usually respect that, but ``usually'' is not good enough for a rule that protects the company's money. Arithmetic on the amount of a refund has the same problem.
+Third, the model \emph{cannot guarantee a rule or a calculation}. If its instructions say that refunds above \$150 need a returns specialist, it will usually respect that. But is ``usually'' good enough for a rule that protects the company's money? It is not, and arithmetic on the amount of a refund has the same problem.
 
 How did your guesses compare? The chatbot will usually read the message well, picking out the two items, what happened to each and what the customer wants. But it cannot tell that the patio set is already being returned, it may claim to have made a refund it cannot make, and a persuasive customer may talk it into refunding all \$413.
 
@@ -402,7 +430,7 @@ How did your guesses compare? The chatbot will usually read the message well, pi
 Newer models hallucinate less and follow instructions better, but a model that has never seen this order still cannot know that the patio set is already in transit, a model that only writes text still cannot start a return, and a model that works by probability can still break the \$150 rule on the thousandth try. Good designs improve when a better model arrives, but they do not depend on one arriving.
 \end{youmightask}
 
-Each of these gaps has a standard remedy, and together the remedies make up the building blocks of this book (Figure~\ref{fig:llm-gaps}). \textbf{Retrieval-augmented generation} supplies missing knowledge, \textbf{tools} used inside a loop let the model act (a model working this way is an \textbf{agent}), the \textbf{Model Context Protocol} connects agents to the company's many systems, and \textbf{plain code} takes over rules and calculations. Chapter~\ref{ch:blocks} explains each in turn.
+So how do we fill these gaps? Each of them has a standard remedy, and together the remedies make up the building blocks of this book (Figure~\ref{fig:llm-gaps}). \textbf{Retrieval-augmented generation} supplies missing knowledge, \textbf{tools} used inside a loop let the model act (a model working this way is an \textbf{agent}), the \textbf{Model Context Protocol} connects agents to the company's many systems, and \textbf{plain code} takes over rules and calculations. Chapter~\ref{ch:blocks} explains each in turn.
 
 \begin{figure}[htbp]
 \centering
@@ -447,7 +475,9 @@ A customer asks, ``Can I still return the hedge trimmer I bought in the spring?'
 \section{How Much Should the Model Decide?}
 \label{sec:autonomy}
 
-The word \textbf{agent} is used loosely. Marketing material calls nearly any system with a language model in it an agent, and to design well we need sharper terms. The most useful question to ask about any proposed system is a simple one: \emph{who decides what happens next?} In a traditional program, the programmer decides in advance, by writing the steps in a fixed order. In an agent, the model decides while the program is running, one step at a time, and some of those steps may change a system of record. Figure~\ref{fig:workflow-vs-agent} shows the difference on Cymbal's returns problem.
+The word \textbf{agent} is used loosely. Marketing material calls nearly any system with a language model in it an agent, and to design well we need sharper terms. What is the most useful question to ask about any proposed system? It is a simple one: \emph{who decides what happens next?}
+
+In a traditional program, the programmer decides in advance, by writing the steps in a fixed order. In an agent, the model decides while the program is running, one step at a time, and some of those steps may change a system of record. Figure~\ref{fig:workflow-vs-agent} shows the difference on Cymbal's returns problem.
 
 \begin{figure}[htbp]
 \centering
@@ -490,9 +520,9 @@ The word \textbf{agent} is used loosely. Marketing material calls nearly any sys
 An \keyterm{agent}\index{agent|textbf}, in this book, is a software component in which a language model chooses, while the program runs, which action to take next---which tool to use, with what inputs, or whether to stop---based on the goal it was given and the results of its earlier actions.
 \end{definition}
 
-A system can contain a language model without being an agent in this sense. A program that always searches for five documents and then asks a model to summarize them uses a model, but the programmer fixed the steps, so it is a \textbf{workflow}\index{workflow|textbf}. Anthropic's engineering guidance draws the same line between workflows and agents and recommends starting with the simplest option that works \citep{anthropic2024effective}.
+Does every system with a language model in it count as an agent? It does not. A program that always searches for five documents and then asks a model to summarize them uses a model, but the programmer fixed the steps, so it is a \textbf{workflow}\index{workflow|textbf}. Anthropic's engineering guidance draws the same line between workflows and agents and recommends starting with the simplest option that works \citep{anthropic2024effective}.
 
-Between a program with no model at all and a group of cooperating agents lies a range of options.\index{autonomy spectrum|textbf} Table~\ref{tab:autonomy} lays out six of them, from the least autonomous to the most. The levels are not a ranking of quality. Each step up the table buys flexibility, and pays for it with higher cost, slower responses, less predictable behavior and harder testing.
+Between a program with no model at all and a group of cooperating agents lies a range of options.\index{autonomy spectrum|textbf} Table~\ref{tab:autonomy} lays out six of them, from the least autonomous to the most. Is a higher level a better one? The levels are not a ranking of quality. Each step up the table buys flexibility, and pays for it with higher cost, slower responses, less predictable behavior and harder testing.
 
 \begingroup
 \small
@@ -516,21 +546,21 @@ Level & Name & Who decides the next step & Example at Cymbal's returns desk \\
 \end{xltabular}
 \endgroup
 
-Two observations follow from the table.
+What does the table tell a designer? Two observations follow from it.
 
-First, \emph{a real solution mixes levels}. Cymbal's returns system, as Team B designed it, is mostly a routed workflow. Inside that workflow there is a single model call to read the request, there are plain rules for the \$150 limit and the 90-day window, and a tool-using agent is reserved for the requests whose path cannot be fixed in advance, such as a message about several items, one of which may already be on its way back. That agent may start a return, and so trigger a refund, on its own, but only within limits that code sets. Asking whether the whole system is an agent is less useful than asking the question about each step.
+First, \emph{a real solution mixes levels}. At which level does Cymbal's returns system, as Team B designed it, sit? Mostly it is a routed workflow. Inside that workflow there is a single model call to read the request, and there are plain rules for the \$150 limit and the 90-day window. A tool-using agent is reserved for the requests whose path cannot be fixed in advance, such as a message about several items, one of which may already be on its way back. That agent may start a return, and so trigger a refund, on its own, but only within limits that code sets. So instead of asking whether the whole system is an agent, ask the question about each step.
 
 \begin{youmightask}{Isn't a fixed workflow just old-fashioned automation with a model bolted on?}
 In a sense it is, and that is a compliment. Old-fashioned automation is predictable, cheap and easy to test, which is exactly what a business wants from most steps, above all the steps that move money. The model handles the one or two steps that automation never could, such as reading an angry chat message.
 \end{youmightask}
 
-Second, \emph{autonomy should be earned}. We will use the following principle in every case.
+Second, \emph{autonomy should be earned}. How much should the model decide at each step? We will answer that question with the following principle in every case.
 
 \begin{principle}[Least sufficient autonomy]\index{least sufficient autonomy|textbf}
 For each step in a process, choose the lowest level of autonomy that meets the step's quality target. Move a step to a higher level only when you can name the requirement that the lower level fails to meet, and only when you can test the higher level.
 \end{principle}
 
-The principle is not a prejudice against agents. Some steps genuinely need one, because the inputs vary too much to list every path in advance or the number of steps is not known until the work is under way. \textbf{The principle simply places the burden of proof on the higher level, because the higher level is harder to test, harder to audit and usually more expensive to run.} When the step can change a system of record, as a refund does, the burden is heavier still, because a mistake is no longer a wrong answer that a person might catch but an action that has already happened.
+Does the principle mean that agents are bad? It does not. Some steps genuinely need one, because the inputs vary too much to list every path in advance or the number of steps is not known until the work is under way. \textbf{The principle simply places the burden of proof on the higher level, because the higher level is harder to test, harder to audit and usually more expensive to run.} What if the step can change a system of record, as a refund does? Then the burden is heavier still, because a mistake is no longer a wrong answer that a person might catch but an action that has already happened.
 
 \begin{quickcheck}
 Apply the principle to two steps at Cymbal. Step one checks every refund against the \$150 limit. Step two works out what a message about several items needs: which order each item is on, whether any is already being returned and which are still inside the window, which may take two lookups or six. What is the least sufficient level for each step?

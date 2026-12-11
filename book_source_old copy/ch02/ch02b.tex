@@ -1,0 +1,214 @@
+% ======================================================================
+% Chapter 2 -- Part B: ADK primer and Google Cloud primer
+% ======================================================================
+
+\section{How Do We Build an Agent with ADK?}
+\label{sec:adk}
+
+Every case in this book is built with Google's open-source \keyterm{Agent Development Kit (ADK)}\index{Agent Development Kit (ADK)|textbf}. ADK is a code-first framework: you define agents, tools and the flow between them in ordinary code, then run them locally, evaluate them, and deploy them. It is available for Python, TypeScript, Go, Java and Kotlin; this book uses Python. ADK is optimized for Google's Gemini models and Google Cloud but is not tied to them: through its LiteLLM integration an ADK agent can use models from other providers \citep{adkdocs}.
+
+If you are not a programmer, a Python \textbf{package} or \textbf{module} is simply a folder or a file of Python code, and a \textbf{terminal} is a window in which you type commands instead of clicking. You do not need to follow every line; read the explanation around each listing and the grey comments inside it. This section is a tour, not a manual, and Appendix~A covers installation and setup.
+
+\begin{versionnote}
+ADK changes quickly; the Python package has followed a roughly two-week release cycle. Version 2.0, released for general availability in May 2026, added a graph-based workflow runtime and changed parts of the agent and event APIs. The code in this book targets the ADK 2.x line. Every case in the companion repository pins exact versions of ADK, the MCP SDK and the model; when a listing in the printed book and the repository disagree, the repository is correct.
+\end{versionnote}
+
+\subsection{What does an ADK project look like?}
+
+An ADK project is a folder containing a Python package whose \texttt{agent.py} module defines a variable named \texttt{root\_agent}. For the returns agent in this chapter, the layout is:
+
+\begin{lstlisting}[language={},caption={Layout of the returns agent project.},label={lst:layout}]
+returns_desk/
+  __init__.py          # contains: from . import agent
+  agent.py             # defines root_agent
+  .env                 # model and project settings (never committed)
+ch05/code/             # the returns MCP server, built in full in Chapter 5
+  returns_server.py
+  cymbal/orders.py     # sample orders and returns
+  tests/               # tests that run the server without a model
+\end{lstlisting}
+
+Three commands make up the development loop. \texttt{adk run returns\_desk} starts a conversation in the terminal. \texttt{adk web} starts a local browser interface that shows each event the agent produces---every model call, tool call and tool result---which is the fastest way to see why an agent did what it did, and exactly when it took an action. \texttt{adk api\_server} exposes the agent as a local HTTP API, which is how you test it from other programs before deploying.
+
+\subsection{How do we give an agent a tool?}
+
+Listing~\ref{lst:agent} defines a minimal agent with one tool. In ADK a tool can be an ordinary Python function. ADK reads the function's name, the types of its inputs and its docstring, and builds from them the tool description that the model sees in every prompt (Section~\ref{sec:block-agent}).
+
+\begin{lstlisting}[language=Python,caption={A minimal ADK agent with one function tool (\texttt{returns\_desk/agent.py}, first version).},label={lst:agent}]
+import os
+from google.adk import Agent
+
+MODEL = os.getenv("RETURNS_DESK_MODEL", "gemini-3.6-flash")
+REFUND_LIMIT = 150.00  # policy, enforced in code -- not in the prompt
+
+def check_refund_policy(amount: float) -> dict:
+    """Check a proposed refund against Cymbal's return policy.
+
+    Args:
+        amount: The refund in US dollars, e.g. 24.00 for a $24 plant.
+
+    Returns:
+        A dict with 'allowed' (bool), 'needs_specialist' (bool) and 'reason'.
+    """
+    if amount <= 0:
+        return {"allowed": False, "needs_specialist": False,
+                "reason": "A refund must be a positive amount."}
+    if amount <= REFUND_LIMIT:
+        return {"allowed": True, "needs_specialist": False,
+                "reason": f"Within the ${REFUND_LIMIT:,.0f} limit."}
+    return {"allowed": True, "needs_specialist": True,
+            "reason": f"Above the ${REFUND_LIMIT:,.0f} limit; a returns specialist must approve."}
+
+root_agent = Agent(
+    name="returns_desk",
+    model=MODEL,
+    instruction=(
+        "You help Cymbal Home & Garden customers with returns and refunds. "
+        "Always call check_refund_policy before promising any refund. "
+        "Never state an amount that did not come from a tool."
+    ),
+    tools=[check_refund_policy],
+)
+\end{lstlisting}
+
+\paragraph{What makes a good docstring?} The model never sees the body of \texttt{check\_refund\_policy}; it sees only the name, the type hints and the docstring. The docstring is therefore part of the design, and it should record three decisions: what the tool does and when to use it, what each argument means including its units, and what each field of the result means. The docstring in Listing~\ref{lst:agent} records all three, in the Google style with \texttt{Args} and \texttt{Returns} sections that the book uses throughout. Compare a docstring that records none of them:
+\begin{lstlisting}[language=Python]
+# Weak: the model must guess the units and the meaning of the result.
+def check_refund_policy(a: float) -> dict:
+    """Checks refund."""
+\end{lstlisting}
+\begin{watchout}[Watch out: the \$2{,}400 rose bush]
+Many order systems record amounts in cents, so a \$24 rose bush may appear in a tool result as \texttt{2400}. With the weak docstring, the model may pass that number straight through as \texttt{check\_refund\_policy(a=2400)}. The code treats it as a \$2{,}400 refund, reports that a returns specialist must approve it, and nothing raises an error. The customer is told to wait a day for a \$24 refund, the specialists' queue fills with trivial cases, and nobody notices why. The single phrase ``in US dollars, e.g.\ 24.00'' prevents the mistake.
+\end{watchout}
+
+Notice where the limit lives. The instruction tells the model to call the tool, and the tool enforces the number. If the model ignores the instruction, the worst outcome is a missing check that an evaluation can catch, and the returns server below applies the limit anyway.
+
+\begin{tryit}
+Change \texttt{REFUND\_LIMIT} to \texttt{20.00} and ask the agent whether a \$24 rose bush can be refunded without a specialist. The agent's answer changes, but you did not touch its instructions at all. That is what it means for a rule to live in code.
+\end{tryit}
+
+Notice also that the model identifier comes from an environment variable. Model names change several times a year, and older models are retired on published schedules. Hard-coding a model name into agent code is a maintenance bug waiting to happen.
+
+\subsection{How does the agent connect to an MCP server that can act?}
+
+In a real design, the order lookups and the return itself would not live inside the agent's code. They belong to the team that owns order management, behind an MCP server, as in Figure~\ref{fig:mcp-arch}. Chapter~\ref{ch:case-support} builds that server in full with the official MCP Python SDK (version 2, in which the server class is \texttt{MCPServer}; version 1 called it \texttt{FastMCP}) and tests it without a model. Here we look only at its one tool that acts, \texttt{start\_return}, in Listing~\ref{lst:server}, and connect the agent to the server in Listing~\ref{lst:mcpagent}. The server's other tool, \texttt{get\_return\_options}, only reads.
+
+\lstinputlisting[language=Python, caption={The tool that acts, from Cymbal's returns MCP server (\texttt{ch05/code/returns\_server.py}; the whole server is Listing~\ref{lst:returns-server} in Chapter~\ref{ch:case-support}).}, label={lst:server}, firstline=67, lastline=106]{code/returns_server.py}
+
+Read \texttt{start\_return} slowly, because it is the first tool in the book that changes the world. It never takes an amount from the model: the refund is the price of a line the customer actually bought, worked out by the server. It takes the customer's identity from her verified sign-in, not from anything the model types. Before it moves any money, it returns the earlier result when it sees an \texttt{idempotency\_key} it has seen before, so a model that repeats itself cannot pay a customer twice, and it refuses a second return for an item that is already being returned, which is exactly the mistake Team A's agent made. It enforces the 90-day window, and it sends any refund above \$150 to a returns specialist, whatever the agent asks for. A tool that changes a system of record should never rely on its caller to have behaved.
+
+The docstring decisions apply unchanged on the server, where the \texttt{@server.tool()} decorator turns each function's name, type hints and docstring into the description that every client receives. The docstring of \texttt{start\_return} tells the model what the tool does, what happens above \$150, that an item cannot be returned twice and that a retry is safe. Chapter~\ref{ch:case-support} adds the rest of the server and the principles behind each line.
+
+\begin{lstlisting}[language=Python,caption={The agent using tools from the returns MCP server over stdio. \texttt{Agent} and \texttt{MODEL} are as in Listing~\ref{lst:agent}; \texttt{INSTRUCTION} holds the instruction text.},label={lst:mcpagent}]
+from google.adk.tools.mcp_tool import McpToolset
+from google.adk.tools.mcp_tool.mcp_session_manager import StdioConnectionParams
+from mcp import StdioServerParameters
+
+returns_tools = McpToolset(
+    connection_params=StdioConnectionParams(
+        server_params=StdioServerParameters(
+            command="python", args=["ch05/code/returns_server.py"]),
+    ),
+    tool_filter=["get_return_options", "start_return"],
+)
+
+root_agent = Agent(
+    name="returns_desk",
+    model=MODEL,
+    instruction=INSTRUCTION,
+    tools=[returns_tools],
+)
+\end{lstlisting}
+
+The agent no longer needs \texttt{check\_refund\_policy}: the server applies the policy at the moment the return is started, so the rule lives in one place. The \texttt{tool\_filter} argument deserves attention too. A real order-management server may expose tools that cancel orders or change delivery addresses, and the returns agent should see only the two its job requires. Least privilege starts here, at the boundary. When the server moves to a remote service, only the connection parameters change, to \texttt{StreamableHTTPConnectionParams} with the server's URL and credentials.
+
+\begin{quickcheck}
+Next month the order-management team adds a third tool to the server, \texttt{cancel\_order}, for its own staff. Can Cymbal's returns agent call it?
+\answer{No. The server announces the new tool, but the agent's \texttt{tool\_filter} lists only \texttt{get\_return\_options} and \texttt{start\_return}, so the model never sees the new tool's description and cannot ask for it.}
+\end{quickcheck}
+
+\subsection{What else does ADK offer?}
+
+The remaining parts of ADK appear as the cases need them. A brief preview:
+\begin{description}[leftmargin=1em,itemsep=2pt]
+  \item[Workflows.] ADK~2 can express a fixed flow as a graph whose nodes are agents, tools or plain functions, with edges for sequence, routing, fan-out and loops, and pauses for human input. This is how fixed and routed workflows (Levels~2 and~3 in Table~\ref{tab:autonomy}) are built without asking a model to decide the order of the steps. A sequential flow is as short as \texttt{Workflow(name="root\_agent", edges=[("START", extract, route, reply)])}. Chapter~\ref{ch:case-invoice} uses workflows with approval gates.
+  \item[Agents as tools and sub-agents.] An agent can call another agent as a tool, or delegate to sub-agents. These are the building blocks of the router, planner--executor and handoff patterns in Chapter~\ref{ch:toolkit}.
+  \item[Sessions, state and memory.] A \textbf{session} holds one conversation's events; \textbf{state} is a key--value store scoped to that session (or to a user or the whole app); \textbf{memory} holds information across sessions. Chapter~\ref{ch:case-airline} goes deep.
+  \item[Callbacks.] Functions that run before or after a model call, tool call or agent step. They are the natural home for guardrails, logging and cost limits, and for a check that stops an action tool from being called when it should not be.
+  \item[Evaluation.] ADK can replay saved conversations (\textbf{eval sets}) against an agent and score both the final response and the sequence of tool calls. For an agent that acts, the sequence matters as much as the answer: an eval can check that \texttt{start\_return} was called exactly once, and only after \texttt{get\_return\_options}. Chapter~\ref{ch:case-fraud} makes evaluation the technical focus.
+\end{description}
+
+% ----------------------------------------------------------------------
+\section{Where Will Our Agents Run?}
+\label{sec:gcp}
+
+A design is not finished until it runs somewhere real. The cases deploy on Google Cloud so that, from the first case to the last, you move from a local prototype to production on one consistent platform. The design sections stay independent of the platform; Appendix~B maps each concept to other frameworks and clouds.
+
+\begin{versionnote}
+In April 2026 Google consolidated Vertex AI into the \keyterm{Gemini Enterprise Agent Platform}\index{Gemini Enterprise Agent Platform|textbf} and renamed several services: Vertex AI Agent Engine became \textbf{Agent Runtime}, Vertex AI RAG Engine became \textbf{RAG Engine}, Vertex AI Search became \textbf{Agent Search}, and so on \citep{gcpnames2026}. Older tutorials, and some command-line flags, still use the previous names. This book uses the current names and gives the old one in parentheses the first time each appears.
+\end{versionnote}
+
+Table~\ref{tab:gcp} lists the services the cases use, grouped by the need they meet. You do not need to learn them now; return to the table when a case introduces one.
+
+\begingroup
+\small
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.2cm}@{}}
+\caption{Google Cloud services used in this book, by need.}\label{tab:gcp}\\
+\toprule
+Need & Services & First used \\
+\midrule
+\endfirsthead
+\toprule
+Need & Services & First used \\
+\midrule
+\endhead
+Models & Gemini models on Agent Platform; partner and open models through Model Garden & Ch.~\ref{ch:case-policy} \\
+Running agents & Agent Runtime (formerly Agent Engine), Cloud Run, Google Kubernetes Engine (GKE) & Ch.~\ref{ch:case-policy}, \ref{ch:case-loan} \\
+Sessions and memory & Agent Platform Sessions, Memory Bank & Ch.~\ref{ch:case-airline} \\
+Knowledge & RAG Engine, Agent Search (formerly Vertex AI Search), Vector Search, BigQuery, Cloud Storage & Ch.~\ref{ch:case-policy} \\
+Running MCP servers & Cloud Run (stateless HTTP services) & Ch.~\ref{ch:case-support} \\
+Events and schedules & Pub/Sub, Eventarc, Cloud Scheduler & Ch.~\ref{ch:case-incident} \\
+Security & IAM and service accounts, Secret Manager, VPC Service Controls & Ch.~\ref{ch:case-kyc} \\
+Observability & Cloud Logging, Cloud Trace, Cloud Monitoring & Ch.~\ref{ch:case-incident} \\
+Delivery & Cloud Build, Artifact Registry & Ch.~\ref{ch:capstone} \\
+\bottomrule
+\end{xltabular}
+\endgroup
+
+Each service is explained in plain language in the case that first uses it. Two words are worth knowing now. A \textbf{managed service} is one that the cloud provider runs and maintains for you, and a \textbf{container} packages a program with everything it needs so that it runs the same way on any computer.
+
+\subsection{Where can an agent run?}
+
+The first deployment decision in every case is where the agent runs. ADK supports three main targets, and the choice is a trade-off like any other (Table~\ref{tab:targets}). ADK's command line deploys to the first two directly: \texttt{adk deploy agent\_engine} for Agent Runtime (the command keeps the old name) and \texttt{adk deploy cloud\_run} for Cloud Run.
+
+\begingroup
+\small
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\caption{Choosing a deployment target. Chapter~\ref{ch:case-loan} returns to this choice with full cost figures.}\label{tab:targets}\\
+\toprule
+Target & Strengths & Costs and limits \\
+\midrule
+\endfirsthead
+\toprule
+Target & Strengths & Costs and limits \\
+\midrule
+\endhead
+Agent Runtime & Managed runtime built for agents; sessions and memory included; least operations work & Less control over the serving stack; pricing tied to the platform \\
+Cloud Run & Any container; scales to zero; familiar to most engineering teams; good for MCP servers too & You manage sessions storage, networking and some security yourself \\
+GKE & Full control; fits companies that already run Kubernetes; custom networking and hardware & Most operations work; rarely the right first choice for a pilot \\
+\bottomrule
+\end{xltabular}
+\endgroup
+
+A service that \textbf{scales to zero} runs nothing, and charges nothing, while nobody is using it. \textbf{Operations work} is the ongoing effort of keeping a system running, including updates, security patches and on-call support.
+
+\subsection{How do we keep the cloud bill under control?}
+
+\begin{watchout}[Watch out: cloud bills do not stop on their own]
+Cloud resources keep charging until someone turns them off, and agent workloads add a new kind of cost: model usage that grows with every conversation and every tool loop. Before deploying anything, set three controls. First, put a billing budget with e-mail alerts on the project. Second, put a hard limit in the agent on the number of model calls and tool calls per request. Third, keep a cleanup script that deletes every resource the lab created. Each case in the repository includes the cleanup script, and Appendix~A explains the other two. An agent that can move money needs one more control of the same kind: a daily cap on the total it may credit, enforced by the server, so that a fault cannot drain more than a known amount before someone notices.
+\end{watchout}
+
+\begin{youmightask}{Will the labs cost me money?}
+They should cost you little or nothing if you follow the three controls above. Each reader works in a Google Cloud free trial account of their own; check the trial's current terms when you sign up. The labs begin in Chapter~\ref{ch:case-support}. Those that use cloud services include a local path you can follow if a cloud step fails, and agents that issue credits write them to sample data.
+\end{youmightask}
+

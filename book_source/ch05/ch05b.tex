@@ -7,7 +7,9 @@
 
 \subsection{The sample as it stands}
 
-Google's \texttt{customer-service} sample was one of the most widely used ADK\index{Agent Development Kit (ADK)} samples; a version of it appeared in the Google Cloud Next 2025 keynote. It builds ``Project Pro,'' an assistant for Cymbal Home \& Garden that greets a returning customer by name, identifies plants (including from video), recommends products, manages the cart, offers discounts within limits or asks a manager for larger ones, books planting appointments, sends care instructions and generates discount QR codes. It is a single agent with twelve tools and four callbacks. The tools are mocks, as its README states clearly: they return plausible responses without touching any real system.\footnote{The sample was removed from the main branch of \texttt{google/adk-samples} on 9 September 2026 as part of a clean-up of older samples. The companion repository vendors it at commit \texttt{a9dc177}, the last commit that contains it, under its Apache 2.0 license.}
+Google's \texttt{customer-service} sample was one of the most widely used ADK\index{Agent Development Kit (ADK)} samples; a version of it appeared in the Google Cloud Next 2025 keynote. What does it build? It builds ``Project Pro,'' an assistant for Cymbal Home \& Garden that greets a returning customer by name, identifies plants (including from video), recommends products, manages the cart, offers discounts within limits or asks a manager for larger ones, books planting appointments, sends care instructions and generates discount QR codes.
+
+How is it put together? It is a single agent with twelve tools and four callbacks. The tools are mocks, as its README states clearly: they return plausible responses without touching any real system.\footnote{The sample was removed from the main branch of \texttt{google/adk-samples} on 9 September 2026 as part of a clean-up of older samples. The companion repository vendors it at commit \texttt{a9dc177}, the last commit that contains it, under its Apache 2.0 license.}
 
 There is much to learn from it, both from what it does well and from what a production design must change. Its strengths first:
 \begin{itemize}[itemsep=1pt]
@@ -21,7 +23,7 @@ Now the gaps, measured against Cymbal's support process and the principles of th
 \begin{enumerate}[itemsep=2pt]
   \item \emph{It is a sales assistant, not a support system.} Of Cymbal's seven intents, it covers product questions and scheduling. It has no tools for order status, delivery problems, returns or refunds, which are two-thirds of the volume. Its instruction asks it to be proactive about upselling, a goal that sits uneasily with a customer reporting a broken delivery.
   \item \emph{Identity is an argument.} The customer's profile is written into the global instruction (customer \texttt{123} in the mock), and tools take \texttt{customer\_id} as an argument chosen by the model. The callback's check against session state\index{memory!session state} mitigates this, but the safer design removes the argument entirely, so that the model has nothing to get wrong.
-  \item \emph{The discount rule lives in three places.} The 10\% limit is a constant in the callbacks module, a separate constant in the tools module, and is checked again in the QR-code tool. The vocabulary also disagrees: the approval tools describe discount types as \emph{percentage} or \emph{flat}, while the QR-code tool checks \emph{percentage} or \emph{fixed}. A policy that exists in three copies with two vocabularies will eventually exist in three versions.
+  \item \emph{The discount rule lives in three places.} The 10\% limit is a constant in the callbacks module, a separate constant in the tools module, and is checked again in the QR-code tool. The vocabulary also disagrees: the approval tools describe discount types as \emph{percentage} or \emph{flat}, while the QR-code tool checks \emph{percentage} or \emph{fixed}. What happens to a policy that exists in three copies with two vocabularies? It will eventually exist in three versions.
   \item \emph{Approval is decided by a callback.} When the agent asks a manager for a discount of 10 or less, the callback answers ``approved, no manager needed'' without calling the tool; above 10, the mocked manager always approves. In a real system the approval rule belongs to the system that grants the discount.
   \item \emph{A callback that silently does nothing.} The before-tool callback calls a helper to lowercase all tool arguments but discards the helper's return value, so the arguments are never changed. It is a small slip, and an instructive one: rewriting the model's arguments in a callback is fragile, and validating them in the tool, against an explicit schema, is safer.
   \item \emph{A blocking rate limiter.} The before-model callback enforces ten model calls a minute per session by sleeping the thread. That is fine in a demonstration and harmful in a service handling thousands of concurrent conversations; rate limiting belongs in the serving infrastructure.
@@ -30,7 +32,7 @@ Now the gaps, measured against Cymbal's support process and the principles of th
 
 \subsection{The single-agent design: the sample extended to support}
 
-To compare like with like, the single-agent design extends the sample in its own style to cover Cymbal's support intents. It is Team~A's design from Chapter~\ref{ch:foundations}, grown to the whole of support: the same single agent, with tools for order status, delivery claims, returns, refunds and case creation added to the flat list (seventeen tools in all), customer ID as an argument, and policy limits in callbacks and prompt. This is what a team under time pressure would most likely build first. Table~\ref{tab:support-alts}, at the end of this section, compares it with the other three designs.
+How do we compare like with like? The single-agent design extends the sample in its own style to cover Cymbal's support intents. It is Team~A's design from Chapter~\ref{ch:foundations}, grown to the whole of support: the same single agent, with tools for order status, delivery claims, returns, refunds and case creation added to the flat list (seventeen tools in all), customer ID as an argument, and policy limits in callbacks and prompt. Why include it? This is what a team under time pressure would most likely build first. Table~\ref{tab:support-alts}, at the end of this section, compares it with the other three designs.
 
 \subsection{The triage design: routing with task-shaped tools}
 
@@ -72,11 +74,11 @@ Five MCP servers sit behind the agents, one per owning team plus the support pla
 
 \subsection{The assist design: a copilot for every agent}
 
-The assist design keeps a person on every contact and gives that person an AI copilot. When a contact arrives, the copilot classifies it, fetches the order, the return options or the catalog passages, and drafts a reply. The agent reviews, edits and sends. The assist design contains nothing; its savings come from shorter handling times, which Cymbal estimates at 20--35\% depending on intent, based on a two-week trial of drafting in the e-mail queue. Its risks are the lowest of the four designs, because every action passes a person.
+The assist design keeps a person on every contact and gives that person an AI copilot. What does the copilot do? When a contact arrives, it classifies the contact, fetches the order, the return options or the catalog passages, and drafts a reply. The agent reviews, edits and sends. The assist design contains nothing on its own. Where do its savings come from, then? They come from shorter handling times, which Cymbal estimates at 20--35\% depending on intent, based on a two-week trial of drafting in the e-mail queue. Its risks are the lowest of the four designs, because every action passes a person.
 
 \subsection{The hybrid design: automate by intent}
 
-The hybrid design emerged from the cost model in the next section rather than from a pattern. It uses the triage design's automated paths for order status, delivery issues, product questions, scheduling, and returns and refunds, and the assist design's assisted path for complaints and anything else. Its design table is the triage design's with the summary agent for complaints replaced by a copilot whose drafts go to a person. Table~\ref{tab:support-alts} sets all four designs side by side.
+Where did the hybrid design come from? It emerged from the cost model in the next section rather than from a pattern. It uses the triage design's automated paths for order status, delivery issues, product questions, scheduling, and returns and refunds, and the assist design's assisted path for complaints and anything else. Its design table is the triage design's with the summary agent for complaints replaced by a copilot whose drafts go to a person. Table~\ref{tab:support-alts} sets all four designs side by side.
 
 \begingroup
 \small
@@ -106,7 +108,9 @@ Customer identity & A tool argument & Verified token & Verified token & Verified
 
 \subsection{Cost per contact, by design and by intent}
 
-This case's business skill is unit economics\index{unit economics}, and at 52{,}000 contacts a month it decides the design. Listing~\ref{lst:support-econ} implements Equation~\eqref{eq:unit} for each design, intent by intent. Each design has an automation rate per intent (the share resolved without a person, from a pilot on 2{,}000 historical transcripts replayed against prototypes), a model cost per automated contact, an error rate and cost on automated contacts, and fixed monthly costs for the engineers and servers that keep it running. Escalated contacts cost an extra 1.5 agent minutes, because the agent has to catch up; the triage design saves 3 minutes on complaints by handing them over summarized.
+This case's business skill is unit economics\index{unit economics}, and at 52{,}000 contacts a month it decides the design. Listing~\ref{lst:support-econ} implements Equation~\eqref{eq:unit} for each design, intent by intent. What goes into each design's numbers? Each design has an automation rate per intent (the share resolved without a person, from a pilot on 2{,}000 historical transcripts replayed against prototypes), a model cost per automated contact, an error rate and cost on automated contacts, and fixed monthly costs for the engineers and servers that keep it running.
+
+What happens to the contacts that are escalated? Each costs an extra 1.5 agent minutes, because the agent has to catch up; the triage design saves 3 minutes on complaints by handing them over summarized.
 
 \lstinputlisting[language=Python, caption={Cost per contact by design and intent (\texttt{ch05/code/unit\_economics.py}, inputs).}, label={lst:support-econ}, firstline=6, lastline=30]{code/unit_economics.py}
 
@@ -140,7 +144,9 @@ Four lessons come out of these numbers, and each is more general than this case.
 
 \paragraph{Assist is a serious alternative.} The assist design never lets AI answer a customer and still saves about 20\%, at the lowest risk. A design that does not automate anything can be the right choice when errors are costly or trust is low.
 
-\paragraph{Cost per contact undercounts the returns path.} Read the returns row of the triage output on its own: automating returns brings their cost from \$5.41 to \$3.04 a contact, a saving of only about \$0.43 when spread over all of support. A team that looked only at this model might have left returns with people. Chapter~\ref{ch:business} funded the returns path for reasons this model does not see. Its value case counted the errors that people make today, 2.2\% of refunds against policy, while this model charges errors only to automated contacts, as if people never made any. And it counted what speed is worth to customers who would otherwise wait 19 hours and buy elsewhere. A cost-per-contact model answers one question well, and it is the wrong tool for the others.
+\paragraph{Cost per contact undercounts the returns path.} Read the returns row of the triage output on its own. Automating returns brings their cost from \$5.41 to \$3.04 a contact, a saving of only about \$0.43 when spread over all of support. Would a team that looked only at this model have left returns with people? It might well have. Yet Chapter~\ref{ch:business} funded the returns path for reasons this model does not see.
+
+What did the earlier value case count that this model misses? It counted the errors that people make today, 2.2\% of refunds against policy, while this model charges errors only to automated contacts, as if people never made any. It also counted what speed is worth to customers who would otherwise wait 19 hours and buy elsewhere. A cost-per-contact model answers one question well, and it is the wrong tool for the others.
 
 \begin{keyidea}
 Containment is not savings. The single-agent design resolves half of all contacts on its own, almost as many as the hybrid design's 58\%, yet it costs 79 cents more per contact, because what matters is the cost of every path, including the contacts that reach a person.
@@ -174,11 +180,11 @@ Maintainability & 0.10 & 2 & 3 & 4 & 3 \\
 \end{longtable}
 \endgroup
 
-Table~\ref{tab:support-tradeoff} combines the money row with scores for the criteria that money does not capture. The assist design scores 2 on speed because every e-mail still waits in a queue, which fails \kpi{E-mail response}. The hybrid design scores 5 on quality because the people who handle complaints, the contacts most likely to come back, now work from a copilot's draft instead of a bare summary. It costs 14 cents less per contact than the triage design and matches its automation, so it wins on money and on the scores together.
+Table~\ref{tab:support-tradeoff} combines the money row with scores for the criteria that money does not capture. Why does the assist design score only 2 on speed? Every e-mail still waits in a queue, which fails \kpi{E-mail response}. The hybrid design scores 5 on quality because the people who handle complaints, the contacts most likely to come back, now work from a copilot's draft instead of a bare summary. It costs 14 cents less per contact than the triage design and matches its automation, so it wins on money and on the scores together.
 
 \subsection{Failure walk-through and decision}
 
-The failure walk-through\index{failure walk-through} for the hybrid design (an exercise) surfaces one change worth recording here: triage itself can misroute a refund request into the automated delivery path, where a ``broken item'' report could lead to a replacement being shipped. The fix is in the tool, not the router: the delivery server's \texttt{report\_delivery\_damage} tool creates a claim for review and cannot ship a replacement itself. \begin{keyidea}
+The failure walk-through\index{failure walk-through} for the hybrid design (an exercise) surfaces one change worth recording here. What could go wrong? Triage itself can misroute a refund request into the automated delivery path, where a ``broken item'' report could lead to a replacement being shipped. Where does the fix go? It goes in the tool, not the router: the delivery server's \texttt{report\_delivery\_damage} tool creates a claim for review and cannot ship a replacement itself. \begin{keyidea}
 When routing can fail, the tools on the wrong path should be unable to do harm.
 \end{keyidea}
 

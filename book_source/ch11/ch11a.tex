@@ -31,7 +31,7 @@ By the end of this case you will be able to answer these questions:
 \end{chapterquestions}
 
 \begin{beforeyoustart}
-\textbf{The business.} Kestrel Bank opens accounts for small businesses online. Before a bank in the United States opens an account, the law requires it to know who it is dealing with. This is called \emph{know your customer}, or KYC. The bank must also take part in the fight against \emph{money laundering}, which is making criminal money look legitimate; the checks for this are called \emph{anti-money laundering}, or AML. Government \emph{examiners} visit banks regularly and test whether these checks were done and recorded properly.
+\textbf{The business.} Kestrel Bank opens accounts for small businesses online. What must a bank in the United States do before it opens an account? The law requires it to know who it is dealing with. This is called \emph{know your customer}, or KYC. The bank must also take part in the fight against \emph{money laundering}, which is making criminal money look legitimate, and the checks for this are called \emph{anti-money laundering}, or AML. Who checks that the bank did all this? Government \emph{examiners} visit banks regularly and test whether these checks were done and recorded properly.
 
 \textbf{What the checks involve.} The bank verifies the business and the people who really own it, called \emph{beneficial owners}. It checks everyone against \emph{sanctions lists}, which are government lists of people and organizations banks must not serve. It searches for \emph{adverse media}, which is negative news, gives the customer a \emph{risk rating}, and applies extra checks, called \emph{enhanced due diligence}, to higher-risk customers.
 
@@ -49,13 +49,15 @@ By the end of this case you will be able to answer these questions:
 \section{Business Brief: What Is Going Wrong Today?}
 \label{sec:kyc-brief}
 
-Kestrel Bank serves small businesses entirely online. About 6{,}000 businesses apply for accounts each month. Before opening an account, US banks must identify and verify the customer, understand the nature of the business, identify and verify its beneficial owners---generally anyone owning 25\% or more, plus one person with significant control---screen all of them against sanctions lists, assign a risk rating, and apply enhanced due diligence to higher-risk customers. Records must be kept for at least five years. Examiners test all of it.
+Kestrel Bank serves small businesses entirely online, and about 6{,}000 businesses apply for accounts each month. What must happen before an account is opened? US banks must identify and verify the customer, understand the nature of the business, and identify and verify its beneficial owners---generally anyone owning 25\% or more, plus one person with significant control. They must screen all of them against sanctions lists, assign a risk rating, and apply enhanced due diligence to higher-risk customers. Records must be kept for at least five years, and examiners test all of it.
 
 \begin{thinkabout}
 A stranger uploads a PDF, and software reads it to help decide whether to open a bank account. What could that PDF say to the software? Keep your answer in mind for the threat model later in the chapter.
 \end{thinkabout}
 
-Today an applicant uploads formation documents, an owner's identity document and answers a questionnaire. Twenty-eight onboarding analysts check the documents, run identity verification and sanctions screening through vendor services, resolve possible matches, look for adverse media, rate the risk, and approve, decline or escalate. Median time to open is 4.5 days; 38\% of applicants abandon before completion; analysts spend about 70 minutes per application, much of it reconciling documents with the questionnaire and clearing false-positive sanctions matches. Kestrel's last examination found the risk-rating rationale undocumented in 11\% of sampled files---a finding that must not recur.
+Today an applicant uploads formation documents, an owner's identity document and answers a questionnaire. Twenty-eight onboarding analysts check the documents, run identity verification and sanctions screening through vendor services, resolve possible matches, look for adverse media, rate the risk, and approve, decline or escalate.
+
+How well does this work? Median time to open is 4.5 days, and 38\% of applicants abandon before completion. Analysts spend about 70 minutes per application, much of it reconciling documents with the questionnaire and clearing false-positive sanctions matches. And what did the examiners find? Kestrel's last examination found the risk-rating rationale undocumented in 11\% of sampled files---a finding that must not recur.
 
 % ----------------------------------------------------------------------
 \section{Stakeholders and KPIs: Who Cares, and How Will We Know?}
@@ -116,7 +118,7 @@ If documents are read and reconciled automatically, low-risk applicants who pass
 
 \subsection{The single-agent design: one onboarding agent}
 
-One agent receives the application, reads the documents, calls identity verification and sanctions screening, searches the web for adverse media, rates the risk and approves low-risk applicants, escalating the rest. Its instruction contains the bank's onboarding policy. It is the design most vendors demonstrate. It also concentrates every permission in a component that reads untrusted documents, places risk rating---a regulated model---inside a prompt, and makes approvals a model output.
+In the single-agent design, one agent receives the application, reads the documents, calls identity verification and sanctions screening, searches the web for adverse media, rates the risk and approves low-risk applicants, escalating the rest. Its instruction contains the bank's onboarding policy. It is the design most vendors demonstrate. What is wrong with it? It concentrates every permission in a component that reads untrusted documents, places risk rating---a regulated model---inside a prompt, and makes approvals a model output.
 
 \subsection{The controls-as-code design: agents as clerks}
 
@@ -204,6 +206,8 @@ Regulatory acceptability & 0.15 & 4 & 5 \\
 \end{longtable}
 \endgroup
 
-The controls-as-code design approves only what a fully deterministic rule allows, over checks examiners already accept; its automated decision is the kind of straight-through processing that banks have used for years, now with better document handling. That narrows the regulatory difference with the assist-only design. The decision is the controls-as-code design, but the BSA/AML officer's sign-off on the approval rule is a precondition, and the rollout begins with the assist-only design's behavior for the first two months so that the bank can show examiners a body of analyst-reviewed files that the rule would have approved.
+The controls-as-code design approves only what a fully deterministic rule allows, over checks examiners already accept. Is that new to banks? Its automated decision is the kind of straight-through processing that banks have used for years, now with better document handling, which narrows the regulatory difference with the assist-only design.
 
-The business skill of this case---regulatory risk---does not fit neatly into the expected-cost tables of earlier chapters. An enforcement action is rare, large and damaging to the bank's ability to grow; it is a tail risk, and averages understate it. The design responds to tail risks the way the constraints above do: by keeping the decisions that could produce them in human hands, and by making every control testable.
+The decision is the controls-as-code design, but with two conditions. The BSA/AML officer's sign-off on the approval rule is a precondition. And the rollout begins with the assist-only design's behavior for the first two months. Why? So that the bank can show examiners a body of analyst-reviewed files that the rule would have approved.
+
+The business skill of this case---regulatory risk---does not fit neatly into the expected-cost tables of earlier chapters. Why not? An enforcement action is rare, large and damaging to the bank's ability to grow; it is a tail risk, and averages understate it. How does the design respond? It treats tail risks the way the constraints above do: by keeping the decisions that could produce them in human hands, and by making every control testable.

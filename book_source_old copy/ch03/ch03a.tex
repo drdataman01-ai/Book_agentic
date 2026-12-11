@@ -1,0 +1,187 @@
+% ======================================================================
+% Chapter 3 -- The Designer's Toolkit
+% Designing Agentic AI Solutions, Chris Kuo
+% Part A: the design method at a glance; understanding the work (steps 1-3)
+% ======================================================================
+
+\chapter{The Designer's Toolkit}
+\label{ch:toolkit}
+
+\begin{chapterquestions}
+By the end of this chapter you will be able to answer these questions:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item What changes when an AI system can act, and not just answer?
+  \item What are the seven steps that lead from a business goal to a design decision?
+  \item How do I write a design down so that everyone reads it the same way?
+  \item Which two patterns appear in almost every case, and which three traps should I avoid?
+  \item How do I compare designs, find their weak points, and record the decision?
+\end{enumerate}
+\end{chapterquestions}
+
+Chapters~\ref{ch:foundations} and~\ref{ch:blocks} introduced the building blocks of an agentic solution and showed one informal sketch of a design. This chapter turns that sketch into a method you can repeat. The method has seven steps. The first three help you understand the work before any technology is chosen, the fourth writes each candidate design down in a plain table, and the last three compare the candidates, test the favorite for weak points, and record the decision. Every case in the book follows the same seven steps, so the chapter keeps each of them short and leaves the details to the cases. We use one running example throughout, Cymbal's returns desk from Chapters~\ref{ch:foundations} and~\ref{ch:blocks}, so that you can watch the informal sketch of Figure~\ref{fig:refund-sketch} become a design that can be defended, from the first question to the final decision. Before the method itself, Section~\ref{sec:answering-acting} shows why a method is needed at all, by following what happens when an assistant that only answers questions is gradually allowed to act.
+
+% ----------------------------------------------------------------------
+\section{What Changes When an AI Can Act?}
+\label{sec:answering-acting}
+
+\begin{thinkabout}
+Would you let a chatbot send \$389 back to a customer's card on its own? If your answer is ``it depends,'' what exactly does it depend on? Keep your list; this section will add to it.
+\end{thinkabout}
+
+Many companies arrive at an agentic system without ever designing one. The story below shows how that usually happens. It is set at Cymbal's returns desk, but it could take place at almost any company, and it explains why the rest of this chapter insists on a deliberate method.
+
+\paragraph{An assistant that only answers.} A Cymbal customer decides that the hedge trimmer she bought in the spring is too heavy for her. She opens the chat window on Cymbal's website and types, ``Can I still return a hedge trimmer I bought a few months ago?'' Within seconds the assistant asks whether she bought it online or in a store, explains that items may be returned within 90 days of delivery, and describes how to print a return label. The exchange is polite, quick and useful. Behind it sits the retrieve-then-answer arrangement of Chapter~\ref{ch:blocks}: the assistant searches the return policy and the help-center articles, and writes its answer from what it finds. Its role is purely informational. It knows things, but it does not do things.
+
+An assistant that only answers works in a relatively safe environment. If its answer is wrong, the usual result is inconvenience. The customer becomes frustrated, satisfaction scores dip, and someone ends up writing to a person. None of these outcomes is welcome, but all of them are manageable, because nothing in the company's systems has changed. In effect, the assistant is a capable search engine with a conversation wrapped around it.
+
+\paragraph{The first tool.} The support team then noticed a pattern. After reading the policy, most customers still had to leave the chat and wait for a support agent, who looked up the order and checked by hand whether the item had been delivered less than 90 days earlier. An engineer proposed a modest improvement: instead of explaining the return window, the assistant could look up the customer's order and say directly whether the item could still be returned. The change seemed harmless, because the assistant would still make no decisions and would only retrieve a fact.
+
+From the customer's side, nothing changed. The conversation was as smooth as before, and the screen looked exactly the same. Behind the scenes, however, the architecture had changed completely. Before, the customer's message went to the model and the answer came straight back. Now the model sends a request through a server to the order-management system, receives the result, and only then answers. For the first time, the assistant stands between a person and an operational system, and it relies on an action rather than on knowledge alone. That sounds like a technical detail, but it changes what the company must be able to trust.
+
+\paragraph{One promotion after another.} Once the order lookup worked, more requests followed. Could the assistant open a support case in the CRM automatically? It could. Could it check the carrier's tracking, so that it could answer questions about returns already on their way? It could. Could it start a return on its own? It could. And finally, could it send a refund to the customer's card on its own? Each addition looked like a small improvement, and each one shortened the customer's wait. Taken together, however, they turned an assistant that explained the company's process into an agent that took part in it. This is how an agent like Team A's, the do-everything agent of Section~\ref{sec:patterns}, is usually born in production. It is not designed; it grows through a series of reasonable promotions, none of which is ever weighed against the whole. Figure~\ref{fig:promotions} shows the climb.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i/\c/\t in {
+  1/coGreen/{Answer questions},
+  2/coGreen!60!coAmber/{Look up the order},
+  3/coAmber/{Open a refund case},
+  4/coAmber!60!coRed/{Check carrier tracking},
+  5/coRed!80!coAmber/{Start a return},
+  6/coRed/{Issue a refund}} {
+  \fill[\c!22, draw=\c, rounded corners=2pt] ({(\i-1)*2.35},0) rectangle ++(2.2,{0.55*\i});
+  \node[font=\scriptsize, align=center, text width=2.05cm, anchor=south] at ({(\i-1)*2.35+1.1},{0.55*\i+0.05}) {\t};
+  \node[font=\sffamily\bfseries\small, text=\c!85!black] at ({(\i-1)*2.35+1.1},{0.275*\i}) {\i};
+}
+\draw[-{Stealth[length=2.2mm]}, very thick, black!45] (0,-0.45) -- (13.9,-0.45);
+\node[font=\scriptsize\itshape, anchor=west] at (0,-0.8) {knows things};
+\node[font=\scriptsize\itshape, anchor=east] at (13.9,-0.8) {does things, and spends money};
+\end{tikzpicture}
+\caption{The assistant's promotions. Each step up looked small, but the cost of a mistake grows at every step, from a frustrated customer at the bottom to money paid out at the top.}
+\label{fig:promotions}
+\end{figure}
+
+
+\paragraph{Capability creates obligations.} Every promotion in the story improved the service. Customers waited less, managers welcomed the efficiency, and engineers enjoyed watching the system become more capable. But each new capability brought an obligation with it. A tool that reads data must be governed, a tool that creates records must be auditable, a tool that moves money must be controlled, and a tool that decides who is owed money must be accountable. The engineering question therefore changes on the day the assistant receives its first tool. Before that day, the team asks whether the model understands the question and whether its answer is accurate. After it, the team must also ask when the system should act, and whether it can show that what it did was right.\index{outcome versus process} The first pair of questions measures intelligence, while the second measures responsibility.
+
+\begin{principle}[Every action needs a chain of responsibility]
+Each capability that lets a system act needs a boundary that limits it, a rule that says when it may be used, a test that shows the rule holds, and evidence that the test was passed.
+\end{principle}
+
+The rest of this chapter turns that chain into everyday design practice. The design table of Section~\ref{sec:design-table} draws the boundary, because it lists for each step the only tools that step may use. The rules live in code rather than in a model's instructions, and the eight checks of Section~\ref{sec:checks} confirm that they do. The component cards set the quality targets that tests measure, and the failure walk-through and decision record of Section~\ref{sec:failure-walk} leave the evidence that a reviewer or auditor will ask for. Most importantly, the method raises these questions before any capability is added, rather than after a series of promotions has already produced an agent that nobody designed.
+
+% ----------------------------------------------------------------------
+\section{What Are the Seven Steps?}\index{design method|textbf}
+\label{sec:method}
+
+Good designs start from the business and work inward. The most tempting question, ``what should the agent do?'', is also the most dangerous one to ask first, because it assumes that an agent is needed before anyone has looked at the work. The method therefore postpones technology until the third step, when you know what the work is for and who is involved, and it postpones the choice of design until the fifth step, when you have at least two designs to choose between. Table~\ref{tab:method} lists the seven steps, the question each one answers, and the mistake most often made at each.
+
+\begingroup
+\small
+\begin{xltabular}{\textwidth}{@{}c>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\caption{The seven-step design method.}\label{tab:method}\\
+\toprule
+\rowcolor{coHead} \# & Step & Question it answers & Common mistake \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{coHead} \# & Step & Question it answers & Common mistake \\
+\midrule
+\endhead
+1 & Set the goal and measures & What business result must change, and how will we measure it? & Starting from the technology (``we need a refund agent'') \\
+2 & List the people and systems & Who and what is involved in the work today? & Forgetting people further down the line, such as the warehouse team that receives returned packages \\
+3 & Ask four questions of each step & For each step of the work: is it judgment or a rule, what must be known, which systems are read or changed, and who must decide? & Calling a step judgment because staff find it tedious \\
+4 & Draft designs and write them down & What are two or three reasonable ways to do the work, and who or what does each step in each of them? & Drafting only the design you already favor \\
+5 & Compare the designs & Which design does best on the criteria the business cares about, and how sure are we? & Letting the designer's taste set the weights \\
+6 & Walk through the failures & How can each step of the chosen design fail, and what happens then? & Listing only model failures, not failures of tools, data or people \\
+7 & Record the decision & What did we choose, why, and what would make us reopen the choice? & Leaving the reasons in people's heads \\
+\bottomrule
+\end{xltabular}
+\endgroup
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+  st/.style={circle, minimum size=11mm, font=\sffamily\bfseries, text=white, inner sep=0pt},
+  lab/.style={font=\scriptsize, align=center, text width=1.75cm, anchor=north}]
+\fill[coBlueBg, rounded corners=6pt] (-0.9,-2.05) rectangle (5.0,0.95);
+\fill[coAmberBg, rounded corners=6pt] (5.2,-2.05) rectangle (7.4,0.95);
+\fill[coGreenBg, rounded corners=6pt] (7.6,-2.05) rectangle (14.1,0.95);
+\node[font=\sffamily\bfseries\small, text=coBlue] at (2.05,1.2) {Understand the work};
+\node[font=\sffamily\bfseries\small, text=coAmber] at (6.3,1.2) {Draft};
+\node[font=\sffamily\bfseries\small, text=coGreen] at (10.85,1.2) {Choose and record};
+\draw[line width=2pt, black!25] (0,0) -- (13.2,0);
+\foreach \i/\x/\c/\t in {1/0/coBlue/{Goal and measures}, 2/2/coBlue/{People and systems}, 3/4/coBlue/{Four questions per step},
+  4/6.3/coAmber/{Draft and write down designs},
+  5/8.6/coGreen/{Compare designs}, 6/10.9/coGreen/{Walk through failures}, 7/13.2/coGreen/{Record the decision}} {
+  \node[st, fill=\c] (s\i) at (\x,0) {\i};
+  \node[lab] at (\x,-0.7) {\t};
+}
+\end{tikzpicture}
+\caption{The seven steps of the design method, in three groups. Every case in the book walks this same path.}
+\label{fig:roadmap}
+\end{figure}
+
+The steps fall into three natural groups, as Figure~\ref{fig:roadmap} shows. Steps 1 to 3 are about understanding, and they are covered in Section~\ref{sec:understand}. Step 4 is about drafting, and Section~\ref{sec:design-table} introduces the design table while Section~\ref{sec:patterns} offers proven arrangements to draft from. Steps 5 to 7 are about choosing, and they are covered in Sections~\ref{sec:criteria} and~\ref{sec:failure-walk}. Chapter~\ref{ch:business} then adds the business numbers that steps 1 and 5 depend on.
+
+\begin{runningexample}[Running example: the returns desk at Cymbal Home \& Garden]
+We run the method on the process that Chapters~\ref{ch:foundations} and~\ref{ch:blocks} sketched informally, Cymbal's handling of returns and refunds.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item About 2{,}200 customers a week write to Cymbal's support team about a return or a refund, by chat or by e-mail.
+\item A support agent reads the request, finds the order, checks the delivery dates and any return already under way, applies the return policy and, when the policy allows it, starts the return. Order management then refunds the customer's card, at once for an item she keeps and, for an item she sends back, when the warehouse receives it.
+\item An item may be returned within 90 days of delivery, a refund is never more than the price paid, an item can be refunded only once, and any refund above \$150 needs a returns specialist's approval. Complaints, and any customer who asks for a person, go to a support agent.
+\item People spend a median of 8 minutes on each request, and an e-mail waits a median of 19 hours for its first answer.
+\item An audit of 400 contacts that ended in a return, refund or goodwill credit found that 2.2\% were granted against policy, mostly items outside the window and second refunds for items whose return was already under way, and that 0.8\% were applied to the wrong order. Agents had missed an open return on the order screen or read the order date as the delivery date.
+\end{enumerate}
+\end{runningexample}
+
+\section{Steps 1 to 3: What Is the Work, Really?}
+\label{sec:understand}
+
+The first three steps are quick, but they decide most of the design. By the end of them you know what the solution is for, whom it touches, and which parts of the work actually need a model.
+
+\paragraph{Step 1: Set the goal and measures.} The vice president of customer experience wants speed, and the controller wants to stop paying out money that Cymbal does not owe. The measures are therefore \emph{time to an answer}, which should fall below fifteen minutes for most requests, \emph{people's minutes per request}, which should fall below 5, and \emph{refunds against policy}, which should fall below 0.5\%. The two main risks are a \emph{refund that the policy does not allow}, such as Team A's \$389, and \emph{an action on the wrong customer's order}, which can also show one customer another's order. Notice that ``use AI'' appears nowhere in this list. If an order screen that showed every open return in red met the targets on its own, that would be a legitimate design.
+
+\paragraph{Step 2: List the people and systems.} The people are the customer, the support agent, the returns specialist who approves refunds above \$150, and the warehouse team that receives returned packages. The systems are order management for orders, deliveries, returns and refunds, the warehouse system that records each returned package, and the CRM for cases. The return policy and the procedures for damaged deliveries are the reference material. Making the list is what brought the warehouse team into Team B's design, because the vice president had not thought of it as part of the returns process. Yet a refund for an item that is sent back is paid only when the warehouse scans the package, so a reply that promises ``your refund in three days'' for an item still with the carrier breaks a promise that only the warehouse can keep.
+
+\paragraph{Step 3: Ask four questions of each step.} Walk through the work one step at a time and ask the same four questions of every step.
+\begin{enumerate}[itemsep=2pt]
+  \item \emph{Is it judgment or a rule?}\index{judgment versus rule|textbf} If the right answer can be written down in advance, the step is a rule and belongs in code. If it cannot, as when a request arrives as free text, the step needs judgment and is a candidate for a model.
+  \item \emph{What must be known?} Text that a person would read, such as a policy or a procedure, belongs in a searchable knowledge store. An exact fact, such as the date an item was delivered, is looked up in a system.
+  \item \emph{Which systems are read or changed?} Each read or change becomes a tool on an MCP server\index{Model Context Protocol (MCP)!server}. List only the tasks the solution needs, not every function the system offers.
+  \item \emph{Who must decide?} A decision that policy assigns to a person, or that would be costly to get wrong, becomes a human checkpoint\index{human checkpoint}.
+\end{enumerate}
+\begin{tryit}
+Before reading Table~\ref{tab:refund-steps}, ask the four questions of the six steps of the returns desk yourself: understand the request, find the order and the items, work out what each item needs, check each return against policy, start the return, and tell the customer and record the case. Which steps would you give to a model?
+\end{tryit}
+
+Table~\ref{tab:refund-steps} shows the answers. Read across a row to see what a step needs, and down a column to see how much of each kind of component the design will contain.
+
+\begingroup
+\small
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{2.2cm}@{}}
+\caption{The four questions answered for each step of Cymbal's returns process.}\label{tab:refund-steps}\\
+\toprule
+\rowcolor{coHead} Step of the work & Judgment or rule? & What must be known & Systems read or changed & Who must decide \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{coHead} Step of the work & Judgment or rule? & What must be known & Systems read or changed & Who must decide \\
+\midrule
+\endhead
+Understand the request & \tagJudgment\ The request is free text and may mention several items or orders & Nothing beyond the message & None & A support agent, if it is a complaint or a request for a person \\
+Find the order and the items & \tagRule\ Match the signed-in customer, the order and its lines & Nothing beyond the order & Order management (read) & Nobody \\
+Work out what each item needs & \tagJudgment\ Which lookups to make depends on what each one shows: an open return, a delivery date outside the window, an item not yet delivered & The procedures for damaged deliveries & Order management and the warehouse system (read) & Nobody \\
+Check each return against policy & \tagRule\ The policy, which agents misapplied but which is not ambiguous & The policy, kept as configuration & Order management (read delivery dates and open returns) & Nobody \\
+Start the return & \tagRule\ The refund follows from the order line & Nothing more & Order management (create the return) & A returns specialist, above \$150; open question: a person for every refund? \\
+Tell the customer and record the case & \tagJudgment\ The words, though not the amounts or dates & The policy section and version that applied & CRM (record the case) & Nobody \\
+\bottomrule
+\end{xltabular}
+\endgroup
+
+The table shows the shape of the design before any design is drafted. A model is needed in only three places: to read the request, to work out what each item needs, and to word the reply. Policy eligibility looks like judgment because agents got it wrong 2.2\% of the time, but the audit traced the errors to a missed open return or a misread date rather than to any ambiguity in the policy. It is therefore a rule for code, and the policy's limits are configuration rather than knowledge. The systems group into MCP servers by owner: a returns server and an orders server, both owned by the order-management team, and a CRM server owned by support operations. Two decisions belong to people by policy, the returns specialist's approval of large refunds and a support agent's handling of complaints and requests for a person, and one is still open: should a person approve every refund before it is issued? That open question is the real design choice, and the rest of the chapter settles it.
+
+\begin{watchout}[Watch out: tedious is not the same as judgment]
+People often say a step ``needs judgment'' because it is slow or boring, or because staff make mistakes at it, as Cymbal's agents did with the return window. The real test is whether the right answer could be written down in advance. If it could, the step is a rule, and code will do it faster and more reliably than any model.
+\end{watchout}

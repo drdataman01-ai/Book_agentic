@@ -1,0 +1,390 @@
+% ======================================================================
+% Chapter 4 -- Part B: value hypothesis, value case, unit economics,
+% cost of errors, risk
+% ======================================================================
+
+\section{What Is It Worth?}
+\label{sec:value-case}
+
+\subsection{State the hypothesis first}
+
+Before estimating any money, write one sentence that says how the design creates value. This is the \keyterm{value hypothesis}\index{value hypothesis|textbf}.
+
+\begin{keyidea}[Cymbal's value hypothesis, in one sentence]
+\emph{If return requests are answered in minutes instead of 19 hours, fewer of the customers who ask will stop buying from Cymbal; and if support agents handle only the requests outside the safe zone instead of every request, Cymbal can buy fewer outsourced hours and put its own agents on complaints---without paying out more money that it does not owe.}
+\end{keyidea}
+
+The hypothesis names the mechanism (faster answers, freed agent time), the result (customers kept, fewer paid hours), and the guardrail\index{guardrail} (refunds against policy do not rise). Every number in the value case should map to a clause of the hypothesis. A number that does not is a sign that the case is being padded.
+
+\subsection{Four kinds of benefit}
+
+The benefits of AI solutions fall into four kinds, and they differ sharply in how certain they are and how they show up in the accounts. Table~\ref{tab:benefits} compares them.
+
+\begingroup
+\small
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}X@{}}
+\caption{The four kinds of benefit, from the least certain to the best measured.}\label{tab:benefits}\\
+\toprule
+\rowcolor{coHead} Kind & What it means & How certain & Watch for \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{coHead} Kind & What it means & How certain & Watch for \\
+\midrule
+\endhead
+Growth & More revenue or margin: more deals won, more customers kept & \cotag{coRed}{Least certain} & Often the largest benefit, so it is tempting to promise it \\
+Labor capacity & Hours freed from routine work & \cotag{coAmber}{Real, but} & It becomes cash only if the freed time is put to valuable use or the team grows more slowly \\
+Error reduction & Fewer costly mistakes, such as money paid out in error, margin leakage and rework & \cotag{coGreen}{Well measured} & Usually solid, because errors leave a trail \\
+Risk reduction & A lower chance of a rare, expensive event, such as a fine or a breach & \cotag{coAmber}{Hard to value} & Sometimes the real reason the project exists \\
+\bottomrule
+\end{xltabular}
+\endgroup
+
+\begin{watchout}
+A business case that counts every freed minute as saved salary is the most common overstatement in the field. Unless someone decides what the freed people will do, or the team stops hiring, the minutes never reach the bank.
+\end{watchout}
+
+\subsection{Cymbal's value case}\index{value case|textbf}
+
+Listing~\ref{lst:value} computes Cymbal's annual value with every assumption in one place. Each input is either measured (from the process map, the finance team's audit and a replay of 2{,}000 past requests) or explicitly assumed; the assumed ones are the inputs the pilot must test.
+
+\lstinputlisting[language=Python, caption={Cymbal's value case and one-at-a-time sensitivity (\texttt{ch04/value\_case.py}).}, label={lst:value}, firstline=2]{code/value_case.py}
+
+Its output, rounded, is in Table~\ref{tab:value}. Even before looking at sensitivity, three features are worth noticing. The growth line, from customers who keep buying, is the largest line and rests entirely on an assumption. The labor line counts three quarters of the freed time: the half that outsourced agents would have spent is saved cash, because they are paid per productive hour, while only half of the in-house agents' freed time is assumed to be put to use. And the model cost---the line many teams spend most of their time debating---is too small to show on its own: about \$700 a year, at about a cent for each request resolved automatically, inside the run-cost line.
+
+\begingroup
+\small
+\begin{longtable}{@{}lrl@{}}
+\caption{Cymbal's annual value case (base assumptions). One-time build cost: \$150{,}000.}\label{tab:value}\\
+\toprule
+\rowcolor{coHead} Line & \$ per year & Source of the main input \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{coHead} Line & \$ per year & Source of the main input \\
+\midrule
+\endhead
+Growth (customers lost $-1$ point) & 540{,}000 & \emph{Assumed}; to be tested in pilot \\
+Labor capacity (75\% of freed time used) & 194{,}600 & Time log and replay; use of in-house time \emph{assumed} \\
+Contact-centre software & 27{,}800 & Vendor contract (measured) \\
+Error reduction (refunds against policy) & 144{,}100 & Finance audit (measured) \\
+Run cost (model, platform, 0.5 engineer) & $-116{,}700$ & Vendor pricing; staffing plan \\
+\midrule
+\rowcolor{coGreenBg} Net annual value & 789{,}700 & Payback on build cost: about two months \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\subsection{Which assumption is the case built on?}
+
+A payback of under one month should make you suspicious rather than pleased. The second half of Listing~\ref{lst:value} varies each uncertain input across a plausible range while holding the others at their base values. Figure~\ref{fig:tornado} shows the result, sorted by how much each input moves the answer.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=5.0cm,y=1.15cm,
+  lab/.style={font=\footnotesize, anchor=east, align=right, text width=5.6cm}]
+% x axis: $ millions, 0 to 1.4
+\foreach \m/\t in {0/0, 0.2/0.2, 0.4/0.4, 0.6/0.6, 0.8/0.8, 1.0/1.0, 1.2/1.2, 1.4/1.4} {
+  \draw[black!15] (\m,0.35) -- (\m,-5.45);
+  \node[font=\scriptsize, text=black!60] at (\m,-5.7) {\$\t M};
+}
+\foreach \k/\n/\r/\lo/\hi in {
+  0/{Fall in customers lost}/{0 to 2 points: \$0.25M--\$1.33M}/0.2497/1.3297,
+  1/{Loss per wrong refund}/{\$40 to \$200: \$0.71M--\$0.97M}/0.7097/0.9658,
+  2/{Share resolved with no person}/{33\% to 70\%: \$0.67M--\$0.87M}/0.6697/0.8715,
+  3/{Share of freed time used}/{50\% to 100\%: \$0.72M--\$0.85M}/0.7249/0.8546,
+  4/{Policy errors after redesign}/{0.8\% to 0\%: \$0.75M--\$0.81M}/0.7518/0.8125,
+  5/{Model cost per request}/{\$0.11 to \$0.001: \$0.784M--\$0.790M}/0.7836/0.7903} {
+  \node[lab] at (-0.025,-\k) {\textbf{\n}\\{\scriptsize\color{black!65}\r}};
+  \fill[coRed!65] (\lo,-\k-0.25) rectangle (0.7897,-\k+0.25);
+  \fill[coGreen!65] (0.7897,-\k-0.25) rectangle (\hi,-\k+0.25);
+}
+\draw[dashed, thick, black!70] (0.7897,0.45) -- (0.7897,-5.45);
+\node[font=\scriptsize\bfseries, anchor=south] at (0.7897,0.45) {base case \$0.79M};
+\end{tikzpicture}
+\caption{A tornado chart of Cymbal's value case. Each bar shows how far the net annual value moves when one uncertain input swings across its plausible range while the others stay at their base values. Red is the pessimistic end and green the optimistic end. One assumed input, the fall in customers lost, dwarfs all the others.}
+\label{fig:tornado}
+\end{figure}
+
+This kind of chart comes from a \keyterm{tornado analysis}\index{tornado analysis|textbf}, and you can see where the name comes from: with the bars sorted from widest to narrowest, it looks like a funnel cloud. Its message is blunt. The entire case swings on one assumption, the fall in customers lost: at no fall the net value is about \$250{,}000 a year; at two points it is about \$1.33 million. Everything that was measured, including a tenfold change in model cost, moves the answer far less.
+
+This changes how the case should be presented and how the pilot should be designed:
+\begin{itemize}[itemsep=1pt]
+  \item \emph{Present the floor case.}\index{floor case|textbf} With no fall in customers lost, and counting only the outsourced half of the freed time, the design still returns about \$185{,}000 a year from fewer refunds that Cymbal does not owe, from software and from the outsourced hours it no longer buys, net of run costs, and pays back its build cost in about ten months. That is the case to lead with, because it rests on measured inputs and on the outsourcing contract. The rest of the labor benefit depends on the sponsor's decision about the in-house agents' freed time, and the retention benefit is upside to be tested, not promised.
+  \item \emph{Design the pilot to measure the uncertain input.} A change in customers lost can only be measured by comparing customers whose requests went through the new system with comparable customers handled the old way, over enough weeks to see a difference. Lost customers take months to show, so the pilot also tracks re-contacts within 72 hours, which move sooner. That requirement goes into the rollout plan (Section~\ref{sec:rollout}).
+  \item \emph{Stop optimizing what does not matter.} Choosing a cheaper model to save a fraction of a cent per request would be wasted effort at Cymbal. Choosing a model that handles messages about several items more reliably, and so resolves more requests without a person and refuses fewer valid returns, might matter a great deal. The value case tells the engineers where their effort pays.
+\end{itemize}
+
+\begin{principle}[Lead with the measured floor]
+Build the value case so that its conservative version rests only on measured inputs. Treat benefits that rest on assumptions as upside, and design the pilot to measure the largest of them.
+\end{principle}
+
+% ----------------------------------------------------------------------
+\section{What Does One Transaction Cost?}
+\label{sec:unit-econ}
+
+Annual totals persuade sponsors; \keyterm{unit economics}\index{unit economics|textbf} guide design. The unit is one transaction---one return request, one ticket, one invoice---and the question is what it costs to process one, by design and by path. Chapter~\ref{ch:blocks} gave a first version for Cymbal's returns desk (Table~\ref{tab:case-cost}). The full version adds the cost of errors:
+\begin{equation}
+  \begin{split}
+  C_{\text{unit}} \;=\; & \underbrace{c_{\text{model}} + c_{\text{tools}} + c_{\text{plat}}}_{\text{run cost}}
+  \;+\; \underbrace{\sum_{j} r_j \, m_j \, w_j}_{\text{human time}} \\
+  & +\; \underbrace{\sum_{k} p_k \, L_k}_{\text{expected error cost}} .
+  \end{split}
+  \label{eq:unit}
+\end{equation}
+Here $r_j$ is the share of transactions that reach human step $j$, taking $m_j$ minutes at a loaded cost of $w_j$ per minute; $p_k$ is the probability of error type $k$ per transaction and $L_k$ its average cost when it happens. The platform term $c_{\text{plat}}$ spreads fixed costs (hosting, search index, monitoring, the engineer who keeps it running) across the volume.
+
+\begin{keyidea}[Equation~\ref{eq:unit} in plain words]
+One transaction costs what the machines charge, plus the minutes that people spend on it, plus the mistakes it is expected to cause. The third part is the one most business cases forget.
+\end{keyidea}
+
+The equation and the rest of the chapter use a few money terms that are worth defining. The \textbf{loaded cost} of an hour of a person's time is what that hour really costs the company: salary plus benefits, taxes, office space and equipment, which is usually well above the hourly wage. The \textbf{expected cost} of an error is how often the mistake happens multiplied by what it costs when it does, so a \$1{,}000 mistake that happens once in every hundred transactions has an expected cost of \$10 per transaction. \textbf{Payback} is how long the savings take to repay the cost of building the solution; a seven-month payback means that the solution has paid for itself after seven months. \textbf{Sensitivity} describes how much the result changes when one assumption changes, and an assumption that can flip the decision with a small change is the one to test first. Finally, the \textbf{median} is the middle value, with half the cases faster and half slower, while the \textbf{90th percentile} is the value that 90\% of cases beat, and it describes the slow cases that customers remember.
+
+
+Three uses of Equation~\eqref{eq:unit} recur throughout the cases.
+
+\paragraph{Comparing designs.} Each alternative in a trade-off table gets its own unit cost. The reviewed-workflow and straight-through designs for Cymbal's returns (Chapter~\ref{ch:toolkit}) differ mainly in $r_j$, the share of requests a person reviews, and in $p_k$, the money lost through refunds issued automatically when they should not have been. Writing both out turns the vague trade-off ``speed versus control'' into a number per request.
+
+\paragraph{Comparing paths.} Within one design, different paths have very different costs. A routed design might resolve 60\% of cases through a cheap path at a few cents and send 40\% to a person at several dollars. The average hides the fact that the design's economics depend almost entirely on the routing share. That share becomes a monitored metric.
+
+\paragraph{Scaling.} Run cost grows with volume, but platform cost per unit falls with it, and human cost depends on the routing share, not the volume. Writing the equation per unit shows at once what happens at ten times the traffic---one of the changed requirements every case asks you to handle.
+
+\subsection{Where model cost does and does not matter}
+
+At Cymbal, model cost is negligible because a request resolved automatically takes a few short model calls costing about a cent, while it saves eight minutes of people's time and \$0.45 of software, worth more than \$5 (Table~\ref{tab:case-cost}). That is common when an agent replaces skilled staff time, but not universal. Model cost matters when:
+\begin{itemize}[itemsep=1pt]
+  \item volume is very high and value per transaction is low (consumer support, content moderation, transaction screening);
+  \item an agent loops, so the number of model calls per transaction is large and variable (planner--executor designs; Chapter~\ref{ch:case-incident});
+  \item contexts are long, as when large documents or long conversation histories are sent on every call;
+  \item latency is part of the product, and a larger model's slower response costs customers.
+\end{itemize}
+Chapters~\ref{ch:case-support} and~\ref{ch:case-forecast} are cases where model and infrastructure costs are a first-order design concern.
+
+% ----------------------------------------------------------------------
+\section{Which Mistakes Hurt Most?}
+\label{sec:error-cost}
+
+\begin{thinkabout}
+Which is worse for Cymbal: a returns specialist spending eight minutes checking a refund that was fine all along, or a \$250 refund that Cymbal did not owe slipping through without a specialist? Guess how many times worse, and then read on.
+\end{thinkabout}
+
+Every AI component makes mistakes, and so do the people and rules around it. The design question is never ``how do we eliminate errors?'' but ``which errors are expensive, and is the design spending its protection in the right place?''
+
+\subsection{Pricing an error}
+
+For each error type $k$ in the failure walk-through\index{failure walk-through}, estimate $L_k$, the average cost when it happens. The components are usually some mix of:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{direct loss}: margin given away, a refund that was not owed, a payment to the wrong party;
+  \item \emph{rework}: the staff time to find and fix it;
+  \item \emph{customer effect}: a lost order, a complaint, churn;
+  \item \emph{exposure}: fines, audit findings, legal cost, typically rare but large.
+\end{itemize}
+At Cymbal, the finance team found that a refund against policy costs on average \$90 in money Cymbal did not owe. Most are small items refunded after the 90-day window, but a second refund for an item already on its way back costs its full price, often several hundred dollars, and the money is rarely recovered. A valid return that is wrongly refused costs less in money but more in trust; the vice president put it at one lost customer in ten such errors, and some customers dispute the charge with their card issuer, which adds a chargeback fee.
+
+\subsection{Asymmetric errors}\index{asymmetric error cost|textbf}
+
+Most decisions can go wrong in two directions, and the two directions rarely cost the same. Consider the specialist-approval branch in Cymbal's returns server. A \textbf{false negative}---a refund that should have gone to a returns specialist but did not---risks money Cymbal did not owe, about \$250 when it matters, since these are the larger refunds. A \textbf{false positive}---a routine refund sent to a specialist unnecessarily---costs eight specialist minutes, about \$5, plus some hours of delay for the customer. The first is about fifty times as expensive as the second, as Figure~\ref{fig:asym} shows.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm, lab/.style={font=\footnotesize, anchor=east, align=right, text width=4.8cm}]
+% scale: $250 = 7.5 cm
+\node[lab] at (-0.15,1) {\textbf{False positive}\\{\scriptsize routine refund sent to a specialist}};
+\fill[coAmber] (0,0.72) rectangle ({5/250*7.5},1.28);
+\node[font=\footnotesize\bfseries, anchor=west, text=coAmber!80!black] at ({5/250*7.5+0.1},1) {about \$5};
+\node[lab] at (-0.15,0) {\textbf{False negative}\\{\scriptsize large refund that skipped the specialist}};
+\fill[coRed!75] (0,-0.28) rectangle (7.5,0.28);
+\node[font=\footnotesize\bfseries, anchor=west, text=coRed] at (7.6,0) {about \$250};
+\draw[black!40] (0,-0.5) -- (0,1.5);
+\end{tikzpicture}
+\caption{The two ways the specialist-approval branch can go wrong, drawn to scale. When one error costs fifty times the other, the design should be willing to make many cheap errors to avoid one expensive one.}
+\label{fig:asym}
+\end{figure}
+
+When costs are asymmetric, the right threshold is not the one that minimizes the number of errors; it is the one that minimizes their cost. If a component produces a score $s$ (a classifier's probability, a router's confidence) and acts when $s$ exceeds a threshold $\tau$, the expected error cost per transaction is
+\begin{equation}
+  E(\tau) \;=\; \Pr(\text{false positive} \mid \tau)\, L_{\text{FP}} \;+\; \Pr(\text{false negative} \mid \tau)\, L_{\text{FN}},
+  \label{eq:threshold}
+\end{equation}
+and $\tau$ should be chosen to minimize $E(\tau)$, subject to any capacity limit on the people who handle the positives. With $L_{\text{FN}}$ fifty times $L_{\text{FP}}$, the best threshold sends many more cases to review than an accuracy-maximizing threshold would. Chapter~\ref{ch:case-fraud}, where missed fraud and wrongly blocked customers have very different costs, builds the whole case around Equation~\eqref{eq:threshold}.
+
+Cymbal's design sidesteps the problem for its most expensive error in a way worth copying: the exception rule is a deterministic test in code, inside the server that starts the return, so there is no score and no threshold to tune. Where a rule can make the decision exactly, asymmetric costs are an argument for using it.
+
+\subsection{Error budgets}
+
+An \keyterm{error budget}\index{error budget|textbf} is the rate of a given error the business agrees to accept, stated before launch. It converts a vague hope (``the system should be accurate'') into a commitment that can be monitored and that triggers action when exceeded. Cymbal's budgets for the pilot were:
+\begin{itemize}[itemsep=1pt]
+  \item For refunds above \$150 issued without a returns specialist's approval, the budget is zero, and any occurrence stops the pilot for review.
+  \item For any action on another customer's order, the budget is zero, and any occurrence stops the pilot.
+  \item For refunds against policy, the budget is 0.3\% of refunds, against 2.2\% today.
+  \item For replies whose amounts or dates disagree with what the systems did, the budget is zero reaching a customer, so the amount check must catch every one.
+\end{itemize}
+Budgets are set from the error's cost and the baseline: the new design should beat the old process on expensive errors, not merely match it, and the budget for a catastrophic error is zero with a defined response when it is breached. Error budgets become go/no-go criteria in the rollout plan and alert thresholds in operations (Chapter~\ref{ch:capstone}).
+
+% ----------------------------------------------------------------------
+\section{What Else Could Go Wrong?}
+\label{sec:risk}
+
+Errors are the risks you can count. A \keyterm{risk register}\index{risk register|textbf} also lists the ones you cannot count easily, each with an owner and a response. Table~\ref{tab:risk} shows the top of Cymbal's.
+
+\begingroup
+\small
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.9cm}@{}}
+\caption{Top of Cymbal's risk register for the returns design.}\label{tab:risk}\\
+\toprule
+\rowcolor{coHead} Risk & Kind & Response in the design or plan & Owner \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{coHead} Risk & Kind & Response in the design or plan & Owner \\
+\midrule
+\endhead
+Refund paid that Cymbal does not owe & \cotag{coRed}{Financial} & Policy and \$150 limit enforced in the returns server; error budget; daily cap on the total refunded without a person during the pilot & Controller \\
+Action on another customer's order & \cotag{coBlue}{Privacy} & Identity from the verified sign-in, never from the chat; tests that a second customer cannot see the order & Information security \\
+Customer cannot reach a person & \cotag{coRed}{Regulatory} & ``I want a person'' always routed to an agent; the assistant says that it is automated & Legal \\
+Agents override the system, or customers keep e-mailing & \cotag{coPurple}{Adoption} & Pilot with volunteers; agents handle the requests outside the safe zone; measure the share resolved without a person & Vice president of customer experience \\
+Policy text and server limits drift apart & \cotag{coGray}{Operational} & Retrieval cites the policy version; a test compares the server's limits with the policy & Finance \\
+Model or API version retired & \cotag{coTeal}{Technology} & Model name in configuration; regression evaluation before any model change & Platform team \\
+Retention benefit does not appear & \cotag{coAmber}{Business case} & Lead with floor case; pilot measures re-contacts and repeat purchases & Vice president of customer experience \\
+\bottomrule
+\end{xltabular}
+\endgroup
+
+\begin{inpractice}
+Two risks in the table have nothing to do with models: adoption and the business case itself. In practice these sink more AI projects than hallucination\index{hallucination} does. A design that the people it serves will not use has a value of zero, whatever its evaluation scores.
+\end{inpractice}
+
+% ----------------------------------------------------------------------
+\section{Who Answers for What the Agent Does?}
+\label{sec:responsible}
+
+\begin{thinkabout}
+Six months after launch, the controller finds a \$260 refund that went out with no returns specialist's approval, although Cymbal's limit is \$150. What would you need in order to explain to her exactly how that happened, and who should she call first? Write down both answers before you read on.
+\end{thinkabout}
+
+Chapter~\ref{ch:foundations} ended its opening story with two questions that every agent that acts must be able to answer. The first is whether we can show what the agent did and why, and the second is whether a named person answers for the result and has the power to change it. Chapter~\ref{ch:toolkit} turned those questions into a chain of responsibility for each action: a boundary, a rule, a test and the evidence that the test was passed. This section looks at the same questions from the sponsor's side of the table. A sponsor who funds an agent that can act is also accepting responsibility for what it does, and the approvers in Table~\ref{tab:stakeholders} will not sign until they see how that responsibility is carried. The risk register you have just built names an owner for every risk. This section makes sure the design gives each of those owners the evidence and the authority they need.
+
+\subsection{Standards and mechanisms}
+
+Discussions of \keyterm{responsible AI}\index{responsible AI|textbf} often produce long lists of principles, and many of them sound alike. The list becomes much easier to use once it is sorted into two layers. The first layer contains the \keyterm{standards}\index{responsible AI!standards|textbf}, which describe what a good system looks like. The second layer contains the \keyterm{mechanisms}\index{responsible AI!mechanisms|textbf}, which make sure the standards are checked and enforced. Table~\ref{tab:rai-standards} lists the standards, the question each one asks, and where this book teaches you to meet it. You will notice that most of them are already criteria in the trade-off table of Chapter~\ref{ch:toolkit}.
+
+\begingroup
+\small
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.6cm}@{}}
+\caption{The standards of responsible AI, the question each one asks, and where the book meets it.}\label{tab:rai-standards}\\
+\toprule
+\rowcolor{coHead} Standard & The question it asks & Where the book meets it \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{coHead} Standard & The question it asks & Where the book meets it \\
+\midrule
+\endhead
+\cotag{coBlue}{Validity} & Does the system do what we claim, consistently, under the conditions where it will be used? & Quality and reliability criteria; evaluation sets in every case \\
+\cotag{coRed}{Safety} & How much damage can a single wrong action do, and what limits it? & Rules in code, approval gates and error budgets \\
+\cotag{coTeal}{Security} & Can someone misuse the system, for example by hiding instructions in a message the agent reads? & Screened input; MCP servers in front of every system \\
+\cotag{coAmber}{Fairness} & Does the system produce unjustified differences in outcomes across groups of people? & Outcome checks across groups whenever a solution decides about people, such as the loan applications of Chapter~\ref{ch:case-loan} \\
+\cotag{coPurple}{Privacy} & Does the system collect, combine or keep more personal data than its purpose requires? & Security and privacy criterion; data kept within the company's cloud tenancy \\
+\bottomrule
+\end{xltabular}
+\endgroup
+
+The mechanisms are the two ideas from Chapter~\ref{ch:foundations}. \keyterm{Auditability}\index{auditability|textbf} provides the evidence, which is a complete record of what the system did, so that anyone reviewing it can check whether the standards were met. \keyterm{Accountability}\index{accountability|textbf} provides the ownership, which is a named person who must answer for the system and has the authority to change it. Neither layer works without the other. A system can be fully auditable and clearly owned and still be unfair, because its records would document every unfair decision perfectly. A system that meets every standard on the day it launches can also drift without anyone noticing if nobody reads its records or owns its results.
+
+\begin{keyidea}
+Auditability and accountability are not everything in responsible AI, but nothing else in responsible AI works without them. The standards say what ``good'' means; the mechanisms make sure someone can check it and someone must act on it.
+\end{keyidea}
+
+\subsection{Auditability: a record of the whole chain}
+
+A common first step is to log the prompts sent to the language model and the answers that come back. That record is useful, but it is not enough for an agentic solution, because an outcome is produced by a chain of steps rather than by a single model call. A request at Cymbal passes through a guardrail, a model call, routing code, an agent that chooses its own lookups, the returns server's policy check, possibly a returns specialist, the refund in order management, a second model call, a second guardrail and a write to the CRM. If the controller's \$260 refund is to be explained, every link in that chain must have left a trace.
+
+A complete \keyterm{audit trail}\index{audit trail|textbf} for an agentic solution therefore records six kinds of evidence:
+\begin{itemize}[itemsep=2pt]
+  \item the request and the person or system the agent was acting for;
+  \item the documents and records the solution read, with their versions, such as the order lines and open returns fetched from the returns server and the policy limits in force;
+  \item the model and the instructions in use, each with a version number, because a change to either can change the outcome;
+  \item every tool call with its arguments and result, and every permission check with whether it passed;
+  \item every decision made by a person, including who made it, when and on what information;
+  \item the final action taken in a company system, such as the return and refund written to order management.
+\end{itemize}
+A single \keyterm{trace identifier}\index{trace identifier|textbf} links these pieces, so that one request can be followed from beginning to end without searching six systems by hand. The record must also be protected in two directions. It should be stored so that it cannot be edited quietly after the fact, and personal data should be masked before it is written, so that the audit trail does not become a privacy problem of its own. The trade-off table of Chapter~\ref{ch:toolkit} measured auditability as the share of outcomes with a full record. This list says what ``full'' means.
+
+\begin{keyidea}[Where you build it: Chapter~\ref{ch:case-kyc}]
+Chapter~\ref{ch:case-kyc} is the book's reference implementation of the audit trail, and its lab is where you build one yourself. Kestrel Bank's onboarding design writes one entry for every action, names each actor precisely down to the agent version, prompt version or rule version, and refers to evidence by identifier and hash instead of copying it. Each entry also carries the hash of the entry before it, so that anyone holding a copy can prove that nothing was changed. The lab then hands an internal auditor a test of the trail itself: verify the chain and reconcile every entry with the final case outcome. Whatever case you study, use Chapter~\ref{ch:case-kyc} as the model for the audit trail in your own design.
+\end{keyidea}
+
+\subsection{Accountability: owners, limits and a way back}
+
+Accountability starts with names. Every agent, MCP server, knowledge store and rule in the design table has an \textbf{owner}, and the solution as a whole has one \textbf{solution owner} who answers for its behavior in the same way a manager answers for the work of a team. At Cymbal the vice president of customer experience owns the returns solution, the order-management team owns the returns and orders servers, support operations owns the CRM server and the agent, Finance owns the policy and the \$150 limit, and warehouse operations owns the scans that release refunds. Without these names, the audit trail shows what happened but leaves no one obliged to act on it.
+
+Names are not enough on their own, because an owner can only answer for what the design lets them control. Four design choices give owners that control, and you have already met each of them.
+\begin{description}[leftmargin=1em,itemsep=3pt]
+  \item[Limited authority.] The principle of \textbf{least sufficient autonomy}\index{least sufficient autonomy} from Chapter~\ref{ch:foundations} decides how much each step may decide, and \textbf{least privilege}\index{least privilege} decides which tools and data each component may reach. Both limits are enforced by code and by the MCP servers themselves, not by instructions in a prompt, because a cleverly written request can talk a model past its instructions but cannot talk a server past its permission checks. Chapter~\ref{ch:case-kyc} writes these limits down as a permission matrix.
+  \item[Approval before impact.] An \textbf{approval gate}\index{approval gate} sends actions that are expensive, irreversible or unusual to a person before they happen. At Cymbal, a returns specialist approves every refund above \$150, and code in the returns server, not the model, decides which refunds those are.
+  \item[A way to stop.] The pilot's stop rules halt the solution at once when a catastrophic error occurs, and in production every agent and every tool can be switched off in one step by the people who own it.
+  \item[A way back.] Every action the solution can take has a defined reversal, such as a correcting entry for a refund paid in error, together with a message that tells the customer why; recovering the money itself means asking the customer for it, which is why the design prevents wrong refunds instead of relying on reversal. Chapter~\ref{ch:capstone} explains why this must be designed in advance: rolling back the code does not roll back what the agent has already done.
+\end{description}
+
+Accountability must also reach the people the solution affects, who are often outside the company. They should be told when they are dealing with an AI system, they should receive a reason they can understand for any decision about them, and they should have a clear way to ask a person to review it. This last property is called \keyterm{contestability}\index{contestability|textbf}. It matters most in the cases where the solution decides about customers, such as fraud alerts, identity checks and loan applications.
+
+\subsection{The responsibility check}
+
+Table~\ref{tab:responsibility-check} gathers this section into a checklist. A design is not ready for the sponsor until its team can answer every question in the table, and the third column shows the answers for Cymbal's returns design. Most of the answers point to something already in the design table, the risk register or the pilot plan. That is the point of the check: it does not add a new layer of paperwork, but confirms that responsibility has been designed into the solution rather than promised next to it.
+
+\begingroup
+\small
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}X@{}}
+\caption{The responsibility check for Cymbal's returns design.}\label{tab:responsibility-check}\\
+\toprule
+\rowcolor{coHead} Check & Question the team must answer & Cymbal's answer \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{coHead} Check & Question the team must answer & Cymbal's answer \\
+\midrule
+\endhead
+\cotag{coBlue}{Audit trail} & Can we reconstruct every step behind any outcome? & One trace identifier links the message, the screened text, the model and prompt versions, every lookup the agent made and its result, the policy limits in force, any specialist's decision, the return and its idempotency key, the refund, the amount check and the CRM case. \\
+\cotag{coBlue}{Authority} & What is the least each component needs, and where is that limit enforced? & The reading and drafting steps have no tools. The returns agent may read through two lookup tools and act through one, \texttt{start\_return}, which takes no amount, applies the window and the \$150 limit and refuses a second refund for the same item; the customer's identity comes from her sign-in. \\
+\cotag{coBlue}{Approval} & Which actions must a person approve first? & Every refund above \$150 goes to a returns specialist, and every complaint or request for a person goes to a support agent. \\
+\cotag{coTeal}{Security} & How do we stop content the solution reads from acting as instructions? & A guardrail screens each message before the model reads it, and a second guardrail checks every amount and date in the reply against the systems. \\
+\cotag{coTeal}{Evaluation} & How do we know it works before launch, and how will we notice if it stops working? & Go/no-go criteria and error budgets for the pilot; the returns server's tests; regression evaluation before any model change. \\
+\cotag{coPurple}{Owners} & Who answers for the solution and for each of its parts? & The vice president of customer experience owns the solution; the order-management team, support operations, Finance, warehouse operations and the platform team each own their part, as in Table~\ref{tab:stakeholders}. \\
+\cotag{coPurple}{Stop and undo} & How do we halt the solution, and how do we reverse a wrong action? & Any refund above \$150 without an approval, or any action on another customer's order, stops the pilot, and a daily cap limits the total refunded without a person. A wrong refund can be recorded with a correcting entry, but the money is hard to recover, which is why the design prevents wrong refunds instead of relying on reversal. \\
+\cotag{coAmber}{Disclosure} & Do affected people know AI is involved, and can they ask a person to review a decision? & The chat tells customers that an automated assistant is handling the request, every reply cites the policy section that applied, and any customer can ask for a person at any point. \\
+\cotag{coRed}{Incidents} & Who is alerted when something goes wrong, and what happens next? & An unapproved refund above the limit or a data exposure alerts the controller or information security, who contain the problem, use the trace to find the cause and report to the owner. \\
+\bottomrule
+\end{xltabular}
+\endgroup
+
+\begin{watchout}[Watch out: responsibility is not free]
+Every approval gate adds a delay and a person's time, and every limit on authority reduces what the solution can do on its own. A team that gates every action has built an expensive form rather than an agent, while a team that gates nothing has accepted risks it does not understand. The goal is to match the level of control to the cost of the error, using the error costs and budgets from earlier in this chapter, and to record who made each of those choices. That record is itself an act of accountability.
+\end{watchout}
+
+\subsection{Responsibility in the cases}
+
+Every case in Part~II passes the responsibility check, but each one goes deep on a different part of it. Table~\ref{tab:rai-cases} shows where to look when you need a worked example of a particular safeguard.
+
+\begingroup
+\small
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.0cm}@{}}
+\caption{Where the cases build each part of the responsibility check.}\label{tab:rai-cases}\\
+\toprule
+\rowcolor{coHead} Case & What it builds & Part of the check \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{coHead} Case & What it builds & Part of the check \\
+\midrule
+\endhead
+Chapter~\ref{ch:case-support}, support triage & MCP tools that enforce policy themselves, tested by trying to persuade the model to break it & Authority; security \\
+Chapter~\ref{ch:case-invoice}, invoice to payment & Approval gates, segregation of duties, and a write-once log of every routing, control and approval decision & Approval; audit trail \\
+Chapter~\ref{ch:case-incident}, incident response & Traces, decision logs and service-level objectives for the agent itself & Evaluation; incidents \\
+Chapter~\ref{ch:case-fraud}, fraud review & An evaluation that a model risk manager would accept & Evaluation \\
+\rowcolor{coAmberBg} Chapter~\ref{ch:case-kyc}, KYC and AML onboarding & A threat model, a permission matrix, a tamper-evident audit trail and controls with tests, all built in the lab & \textbf{Audit trail}; authority; security \\
+Chapter~\ref{ch:capstone}, many agents & An agent registry, risk tiers, rollback and an operating model with named owners & Owners; stop and undo \\
+\bottomrule
+\end{xltabular}
+\endgroup
+
+When a company runs many agentic solutions, responsibility moves from the single design to the whole organization. Section~\ref{sec:cap-operating} in Chapter~\ref{ch:capstone} shows how a company keeps an agent registry, sets risk tiers and assigns standing roles, so that every agent in production has an owner and every owner has the evidence needed to answer for it.

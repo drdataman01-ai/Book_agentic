@@ -31,7 +31,7 @@ By the end of this case you will be able to answer these questions:
 \end{chapterquestions}
 
 \begin{beforeyoustart}
-\textbf{The business.} You met Cymbal Home \& Garden in Chapter~\ref{ch:foundations}, through one slice of its customer support: returns and refunds. This case widens the view to the whole \emph{customer support} team, which answers customers who write in by chat or e-mail. Each conversation is called a \emph{contact}. Customers write about a handful of things again and again: where is my order, my delivery went wrong, I want to return something, I have a question about a product. Each of these reasons is called an \emph{intent}. A person costs money for every minute spent on a contact, so the mix of intents and the minutes each takes decide what automation is worth.
+\textbf{The business.} You met Cymbal Home \& Garden in Chapter~\ref{ch:foundations}, through one slice of its customer support: returns and refunds. This case widens the view to the whole \emph{customer support} team, which answers customers who write in by chat or e-mail. Each conversation is called a \emph{contact}. What do customers write about? A handful of things, again and again: where is my order, my delivery went wrong, I want to return something, I have a question about a product. Each of these reasons is called an \emph{intent}. Why do intents matter so much? A person costs money for every minute spent on a contact, so the mix of intents and the minutes each takes decide what automation is worth.
 
 \textbf{Words in this chapter.}
 \pw{Triage.} Sorting incoming contacts by type and urgency so that each goes to the right place, like a nurse deciding who sees the doctor first.
@@ -53,7 +53,9 @@ By the end of this case you will be able to answer these questions:
 
 \subsection{The company}
 
-Chapters~\ref{ch:foundations}--\ref{ch:business} followed Team~B's returns design from a sketch to a funded pilot. The pilot passed its go/no-go criteria, and the returns path now runs in production. The vice president of customer experience now asks the larger question: what should happen to the other four-fifths of the contacts? Cymbal's support team handles about 52{,}000 contacts a month by chat and e-mail. Seventy agents work in two shifts; about half are employed by Cymbal and half by an outsourcing partner paid per productive hour. Their blended loaded cost is about \$37 an hour, or \$0.62 a minute, and contact-centre software adds about \$0.45 per contact handled by a person.
+Chapters~\ref{ch:foundations}--\ref{ch:business} followed Team~B's returns design from a sketch to a funded pilot. The pilot passed its go/no-go criteria, and the returns path now runs in production. So what comes next? The vice president of customer experience now asks the larger question: what should happen to the other four-fifths of the contacts?
+
+Cymbal's support team handles about 52{,}000 contacts a month by chat and e-mail. Seventy agents work in two shifts; about half are employed by Cymbal and half by an outsourcing partner paid per productive hour. What does a minute of their time cost? Their blended loaded cost is about \$37 an hour, or \$0.62 a minute, and contact-centre software adds about \$0.45 per contact handled by a person.
 
 \subsection{What customers contact Cymbal about}
 
@@ -86,11 +88,13 @@ Other & 8\% & 9.0 & Invoices, account changes, store hours \\
 \end{longtable}
 \endgroup
 
-Weighting minutes by share, the average contact takes about 7.1 minutes of agent time, so the baseline cost is about \$4.86 per contact, or roughly \$253{,}000 a month and \$3 million a year. Chat contacts are answered in a median of 3 minutes; e-mail in a median of 19 hours, because e-mail queues are worked after chat. Customer satisfaction (CSAT) after a contact averages 3.9 out of 5, and 18\% of contacts are followed within 72 hours by another contact about the same issue---a sign that the first contact did not resolve it.
+Weighting minutes by share, the average contact takes about 7.1 minutes of agent time. What does that add up to? The baseline cost is about \$4.86 per contact, or roughly \$253{,}000 a month and \$3 million a year. Chat contacts are answered in a median of 3 minutes, but e-mail waits a median of 19 hours, because e-mail queues are worked after chat.
+
+Are customers satisfied? Customer satisfaction (CSAT) after a contact averages 3.9 out of 5, and 18\% of contacts are followed within 72 hours by another contact about the same issue. That repeat contact is a sign that the first one did not resolve the problem.
 
 \subsection{Errors}
 
-The finance team's audit, described in Chapter~\ref{ch:toolkit}, found that 2.2\% of returns, refunds and goodwill credits were granted against policy and 0.8\% were applied to the wrong order. The returns path has since brought the first figure down for returns, but goodwill credits and delivery claims are still decided by people under the same pressures. The wrong-order error is rarer but worse: it can expose one customer's order details to another, and it is the kind of error that is hardest to explain to the affected customer.
+The finance team's audit, described in Chapter~\ref{ch:toolkit}, found that 2.2\% of returns, refunds and goodwill credits were granted against policy and 0.8\% were applied to the wrong order. Has the returns path fixed this? It has brought the first figure down for returns, but goodwill credits and delivery claims are still decided by people under the same pressures. The wrong-order error is rarer but worse. It can expose one customer's order details to another, and it is the kind of error that is hardest to explain to the affected customer.
 
 % ----------------------------------------------------------------------
 \section{Stakeholders and KPIs: Who Cares, and How Will We Know?}
@@ -98,7 +102,7 @@ The finance team's audit, described in Chapter~\ref{ch:toolkit}, found that 2.2\
 
 \subsection{Stakeholders}
 
-The stakeholders are those of the returns design in Table~\ref{tab:stakeholders}, with the scope widened. The sponsor is still the vice president of customer experience, and the users are still the customers and the support agents who receive what the system does not resolve. Legal now matters more, because the assistant will answer every kind of contact and must say that it is automated. And two more system owners join: the services team, which owns scheduling, and the e-commerce team, which owns the catalog.
+Who are the stakeholders? They are those of the returns design in Table~\ref{tab:stakeholders}, with the scope widened. The sponsor is still the vice president of customer experience, and the users are still the customers and the support agents who receive what the system does not resolve. Why does Legal matter more now? The assistant will answer every kind of contact and must say that it is automated. Two more system owners also join: the services team, which owns scheduling, and the e-commerce team, which owns the catalog.
 
 Four system owners is typical of support, and it is the first hint about where MCP server\index{Model Context Protocol (MCP)!server} boundaries belong. Each owner will want to control what any automated system can do to its systems. A server per owner gives each of them that control.
 

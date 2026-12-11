@@ -1,0 +1,54 @@
+% ======================================================================
+% Chapter 2 -- Part C: end-of-chapter material
+% ======================================================================
+
+\section*{Chapter Summary: The Questions, Answered}
+\addcontentsline{toc}{section}{Chapter Summary}
+
+The chapter opened with five questions. Here are their answers in brief.
+
+\begin{description}[style=nextline, leftmargin=0pt, itemsep=6pt]
+  \item[How do plain code, RAG, agents and MCP work, and how does each of them fail?] Plain code enforces rules and computes amounts exactly, and it fails only when a rule is put in a prompt instead. RAG places the passages closest in meaning to a question in the prompt, and it fails when the search misses or the index is stale. An agent is a model in a loop that requests tool calls, and it fails by choosing the wrong tool, making unsupported claims, looping, drifting or overreaching. MCP wraps each system once in a server owned by the system's team, and its main risk is an untrusted server whose tool descriptions carry hidden instructions.
+  \item[Which actions may an agent take on its own, and what fences them?] A tool that only reads can go wrong quietly, but a tool that acts has done its damage before anyone looks. Every action tool therefore enforces its own limits, refuses to do the same thing twice, logs every call and sends anything above its limit to a person. Inside that fence, an agent may act on its own.
+  \item[How do I break a business process into steps and choose a building block for each one?] Write the process down step by step, decide whether each step needs judgment, knowledge, an action, a fixed rule or a person, and assign the block that supplies it.
+  \item[How do I run a first agent with ADK that calls tools on an MCP server, including one that acts?] Define a \texttt{root\_agent} with a model, an instruction and its tools, connect it to the server through an \texttt{McpToolset} whose tool filter admits only the tools the job requires, and watch every call in \texttt{adk web}. Each tool's docstring is part of the design, because it is all the model ever sees of the tool.
+  \item[Which Google Cloud services will we use, and where in the book does each one appear?] Table~\ref{tab:gcp} lists them by need, each with the chapter that first uses it. Set a budget, step limits and a cleanup script before deploying anything.
+\end{description}
+
+\section*{Review Questions}
+\addcontentsline{toc}{section}{Review Questions}
+
+\begin{enumerate}[itemsep=2pt]
+  \item Why is it a design error to place the \$150 refund limit in a system prompt? What should the prompt say about the limit instead, and why does Team B's design enforce it in the returns server rather than in the agent?
+  \item When is semantic retrieval the wrong way to obtain a fact? Give an example from a domain you know.
+  \item Explain the difference between a tool that reads and a tool that acts. Name the four protections that every action tool in this book carries, and say which of them would have stopped Team A's \$389 refund.
+  \item Using Table~\ref{tab:case-cost}, explain why the model's cost is unlikely to decide Cymbal's business case, and name the two things that are more likely to. Why does the cost of errors weigh more heavily for an agent that moves money than for one that writes drafts?
+  \item Compare Agent Runtime and Cloud Run as deployment targets for a four-week pilot. Which would you choose for Cymbal, and why?
+\end{enumerate}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\paragraph{Design track}
+\begin{enumerate}[itemsep=2pt]
+  \item \textbf{Decompose a process.} Choose a process you know from work or study in which software could take a real action (for example, approving a student's course-add request, reimbursing an expense, or refunding a return at an online store). Write a decomposition table in the format of Table~\ref{tab:refund-decomp}, with at least six steps, and justify each block assignment in one sentence. Mark each action that changes a system of record, and say what limit should fence it.
+  \item \textbf{Place it on the spectrum.} For each step in your table, assign an autonomy level from Table~\ref{tab:autonomy}. Identify the one step where you are least sure, and describe an experiment that would settle it.
+  \item \textbf{Changed requirement.} For the holiday season, Cymbal's controller lowers the specialist limit to \$100 and extends the return window to 120 days for items bought in December. Which components of Figure~\ref{fig:refund-sketch} change? Which do not? What does this tell you about where the rules were placed?
+\end{enumerate}
+
+\paragraph{Build track}
+\begin{enumerate}[resume, itemsep=2pt]
+  \item \textbf{Tighten an action tool.} The \texttt{start\_return} tool in Listing~\ref{lst:server} has two gaps. Its sample returns store keeps returns in memory, so a restart forgets them and both the duplicate check and the one-refund-per-item check stop working; and it does not stop a customer from starting a return for an item that was a free gift. Fix both, run the tests in \texttt{ch05/code/tests}, and explain why a rule that protects money belongs inside the server and not only in the agent.
+  \item \textbf{Add a resource.} Expose Cymbal's return policy text as an MCP \textbf{resource} on the returns server. Explain why a resource, not a tool, is the right choice here.
+\end{enumerate}
+
+% ----------------------------------------------------------------------
+\section*{Further Reading}
+\addcontentsline{toc}{section}{Further Reading}
+
+\begin{itemize}[itemsep=2pt]
+  \item \citet{yao2023react} introduced the reason--act loop that most agent frameworks now implement.
+  \item \citet{lewis2020rag} is the paper that named retrieval-augmented generation.
+  \item The MCP specification \citep{mcp2026spec} is readable and short; the changelog for each dated revision explains what changed and why.
+  \item The ADK documentation \citep{adkdocs} includes tutorials and the full sample gallery used in Chapters~\ref{ch:case-support} to~\ref{ch:case-incident}.
+\end{itemize}

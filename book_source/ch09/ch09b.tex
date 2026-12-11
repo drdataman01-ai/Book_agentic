@@ -17,11 +17,11 @@ Attributions come from the model team's standard explanation method for the mode
 
 \subsection{The case agent and its summary}
 
-The case agent's instruction describes a fixed summary structure: \emph{what happened} (amount, merchant, channel, time); \emph{why it was flagged}, in plain language, citing the model's factors in the form \texttt{\{factor:amount\_vs\_history\}}; \emph{what is unusual for this cardholder}; and \emph{similar cases} with outcomes. The agent is told not to state a conclusion about whether the transaction is fraud. As in Chapter~\ref{ch:case-invoice}, the system lays out evidence; the person decides.
+The case agent's instruction describes a fixed summary structure: \emph{what happened} (amount, merchant, channel, time); \emph{why it was flagged}, in plain language, citing the model's factors in the form \texttt{\{factor:amount\_vs\_history\}}; \emph{what is unusual for this cardholder}; and \emph{similar cases} with outcomes. Does the agent say whether the transaction is fraud? It is told not to state a conclusion. As in Chapter~\ref{ch:case-invoice}, the system lays out evidence, and the person decides.
 
 \subsection{Faithfulness}
 
-An explanation is \keyterm{faithful}\index{faithfulness|textbf} if the reasons it gives are the reasons the model used. A plausible but unfaithful explanation---``unusual location at night'' when the model in fact reacted to a new device and a large amount---is worse than none, because it directs the analyst's attention to the wrong evidence (\risk{Unfaithful reason}). Listing~\ref{lst:faithful} is the guardrail: it parses the factors cited in a summary and rejects any that are not among the model's top factors for that transaction.
+When is an explanation \keyterm{faithful}\index{faithfulness|textbf}? It is faithful if the reasons it gives are the reasons the model used. Why is an unfaithful explanation so dangerous? A plausible but unfaithful explanation---``unusual location at night'' when the model in fact reacted to a new device and a large amount---is worse than none, because it directs the analyst's attention to the wrong evidence (\risk{Unfaithful reason}). Listing~\ref{lst:faithful} is the guardrail: it parses the factors cited in a summary and rejects any that are not among the model's top factors for that transaction.
 
 \lstinputlisting[language=Python, caption={The faithfulness guardrail (\texttt{ch09/faithfulness.py}).}, label={lst:faithful}, firstline=2, lastline=21]{code/faithfulness.py}
 
@@ -41,7 +41,7 @@ The check is deliberately narrow. It verifies that cited reasons are real; it do
 
 \paragraph{Data minimization.} The card-history server returns masked card numbers, no full names, and only the last 90 days of transactions. Summaries are stored with the case, under the same access controls and retention rules as the rest of the case record, and never in general-purpose logs. Model calls are made to a model hosted within Northgate's cloud tenancy, under terms that exclude training on Northgate's data.
 
-\paragraph{Model risk management.} In banking, any model used in decisions is subject to model risk management: documented purpose and limitations, independent validation, and ongoing monitoring \citep{fed2011sr117}. The scoring model already has this. The case agent is not making the decision, but it influences one, so Northgate's model risk team treats it as a model too: the instruction, the model version, the tools and the faithfulness check are documented, and the evaluation below is its validation evidence. Any change of model or instruction triggers revalidation, proportionate to the change.
+\paragraph{Model risk management.} In banking, any model used in decisions is subject to model risk management: documented purpose and limitations, independent validation, and ongoing monitoring \citep{fed2011sr117}. The scoring model already has this. Does the case agent count as a model? It is not making the decision, but it influences one, so Northgate's model risk team treats it as a model too. The instruction, the model version, the tools and the faithfulness check are documented, and the evaluation below is its validation evidence. Any change of model or instruction triggers revalidation, proportionate to the change.
 
 % ----------------------------------------------------------------------
 \section{Evaluate: How Do We Know It Works?}
@@ -62,7 +62,7 @@ With about one transaction in 800 fraudulent, a system that declares everything 
 
 \subsection{Delayed labels and time-based splits}
 
-Fraud labels arrive late. A cardholder may dispute a transaction weeks after it happened; chargebacks can take 60 to 90 days to settle. Two consequences follow. First, recent data looks cleaner than it is: if you evaluate on last week's transactions, much of last week's fraud is not yet labeled. Evaluation therefore uses a period that ended at least 90 days ago. Second, fraud changes as fraudsters adapt. A random split of historical data leaks the future into training; evaluation always trains on an earlier period and tests on a later one.
+Fraud labels arrive late. A cardholder may dispute a transaction weeks after it happened, and chargebacks can take 60 to 90 days to settle. What follows from that? Two consequences do. First, recent data looks cleaner than it is: if you evaluate on last week's transactions, much of last week's fraud is not yet labeled, so evaluation uses a period that ended at least 90 days ago. Second, fraud changes as fraudsters adapt. A random split of historical data leaks the future into training, so evaluation always trains on an earlier period and tests on a later one.
 
 \begin{quickcheck}
 You evaluate on last week's transactions and the fraud rate looks wonderfully low. What is the likely explanation?
@@ -86,7 +86,7 @@ In production, Northgate monitors the score distribution (to detect drift in the
 \section{Business Case: Is It Worth It?}
 \label{sec:fr-business}
 
-At Northgate's volume, the simulation's difference between unassisted and assisted review is about \$1.6 million a year, mostly from fewer good customers blocked and slightly lower fraud losses. The run cost of the case agent---about 1{,}800 summaries a day at a few cents each, plus engineering---is under \$150{,}000 a year. The largest uncertainty is review time: if summaries save one minute instead of two and a half, most of the benefit disappears. The controlled comparison measures exactly that before any threshold is changed.
+At Northgate's volume, the simulation's difference between unassisted and assisted review is about \$1.6 million a year, mostly from fewer good customers blocked and slightly lower fraud losses. What does the case agent cost to run? About 1{,}800 summaries a day at a few cents each, plus engineering, comes to under \$150{,}000 a year. Where is the largest uncertainty? It is review time: if summaries save one minute instead of two and a half, most of the benefit disappears. The controlled comparison measures exactly that before any threshold is changed.
 
 The rollout therefore has a particular order: summaries first, with thresholds unchanged; then, after the comparison confirms review time and accuracy, thresholds recomputed for the new capacity. Changing thresholds before capacity is proven would block fewer customers on the strength of an assumption.
 

@@ -31,7 +31,7 @@ By the end of this case you will be able to answer these questions:
 \end{chapterquestions}
 
 \begin{beforeyoustart}
-\textbf{The business.} Alder \& Finch is a large engineering firm. Like most companies, it has a human resources team (here called People Operations) that writes the rules employees live by: how much holiday they get, what they may claim as travel expenses, when they may work from home. These rules are written down as \emph{policy documents} on the company's internal website, the \emph{intranet}. When employees cannot find an answer, they open a \emph{ticket}, which is a request logged in a help-desk system, and wait for an HR specialist to reply.
+\textbf{The business.} Alder \& Finch is a large engineering firm. Like most companies, it has a human resources team (here called People Operations) that writes the rules employees live by. How much holiday do they get? What may they claim as travel expenses? When may they work from home? These rules are written down as \emph{policy documents} on the company's internal website, the \emph{intranet}. And when employees cannot find an answer? They open a \emph{ticket}, which is a request logged in a help-desk system, and wait for an HR specialist to reply.
 
 \textbf{Why it is harder than it sounds.} The right answer depends on who is asking. A rule may differ by country, because employment law differs, and by \emph{grade}, which is an employee's level in the company. Some documents are restricted to managers. Policies also change every month, so an answer based on last year's version is wrong.
 
@@ -45,7 +45,7 @@ By the end of this case you will be able to answer these questions:
 \end{beforeyoustart}
 
 
-This case follows the nine-section template introduced in Chapter~\ref{ch:foundations}, and the first alternative design is a Google sample exactly as published. Chapter~\ref{ch:case-support} applied the template to a company you already knew; this is the first case in which the company, its process and its sample are all new, so it goes more slowly than later ones and explains some steps that later cases will take for granted.
+This case follows the nine-section template introduced in Chapter~\ref{ch:foundations}, and the first alternative design is a Google sample exactly as published. Chapter~\ref{ch:case-support} applied the template to a company you already knew. What is different here? This is the first case in which the company, its process and its sample are all new, so it goes more slowly than later ones and explains some steps that later cases will take for granted.
 
 % ----------------------------------------------------------------------
 \section{Business Brief: What Is Going Wrong Today?}
@@ -59,7 +59,7 @@ Think about the last time you needed a company rule, such as how much leave you 
 
 Alder \& Finch designs bridges, water systems and industrial plants. Its 3{,}200 employees work from offices in the United States (about 2{,}000), the United Kingdom (700) and Germany (500), and many spend weeks at a time on client sites. The People Operations team---Alder \& Finch's name for human resources---maintains about 340 policy documents on the intranet. Roughly 25 of them change each month.
 
-Policies differ by country, as employment law requires. Annual leave, parental leave, sick pay and pension contributions are set separately for each country. Some policies also differ by grade: the travel policy, for example, allows business-class flights over six hours only from grade 7 upward. And some documents are restricted. The guidance on performance calibration and the disciplinary procedure, among others, are for people managers only.
+Policies differ by country, as employment law requires. Annual leave, parental leave, sick pay and pension contributions are set separately for each country. Do they differ in other ways too? Some policies also differ by grade: the travel policy, for example, allows business-class flights over six hours only from grade 7 upward. And some documents are restricted. The guidance on performance calibration and the disciplinary procedure, among others, are for people managers only.
 
 \subsection{The pain}
 
@@ -73,7 +73,7 @@ Employees find the intranet hard to search, so they ask. About 2{,}600 policy qu
 
 \subsection{The current process}
 
-Table~\ref{tab:policy-map} maps the process today. The median touch time\index{touch time and wait time} per ticket is 11 minutes, and nearly all of the 1.8 days is queue time. The two error points match the audit. The first is an answer that uses the wrong country's or an outdated version of a policy (5.1\% of tickets), and the second is a confident answer to a question the policies do not actually address (1.9\%).
+Table~\ref{tab:policy-map} maps the process today. Where does the time go? The median touch time\index{touch time and wait time} per ticket is 11 minutes, and nearly all of the 1.8 days is queue time. The two error points match the audit. The first is an answer that uses the wrong country's or an outdated version of a policy (5.1\% of tickets), and the second is a confident answer to a question the policies do not actually address (1.9\%).
 
 \begingroup
 \small
@@ -171,7 +171,7 @@ Notice that \risk{Wrong version} and \risk{Silent policy} are exactly the two er
 
 \subsection{KPI tree and value hypothesis}
 
-The KPI tree\index{key performance indicator (KPI)!KPI tree} links these to step metrics that the evaluation in Section~\ref{sec:policy-evaluate} will measure: \kpi{Answer accuracy} depends on retrieval recall (did the right document reach the model?), on filtering (was it the right country's version?) and on citation precision (did the answer use only what was retrieved?); \risk{Silent policy} depends on abstention recall (did the assistant decline when nothing relevant was found?); \risk{Restricted leak} depends on leakage (was any restricted document ever retrieved for an unentitled user?). We draw this tree as an exercise.
+The KPI tree\index{key performance indicator (KPI)!KPI tree} links these to step metrics that the evaluation in Section~\ref{sec:policy-evaluate} will measure. What drives \kpi{Answer accuracy}? It depends on retrieval recall (did the right document reach the model?), on filtering (was it the right country's version?) and on citation precision (did the answer use only what was retrieved?). \risk{Silent policy} depends on abstention recall (did the assistant decline when nothing relevant was found?). \risk{Restricted leak} depends on leakage (was any restricted document ever retrieved for an unentitled user?). We draw this tree as an exercise.
 
 \begin{keyidea}[The value hypothesis, in one sentence]
 If employees can get a correct, cited answer for their own country and grade within a minute, at least half of today's policy tickets will not be needed, HR generalists will each gain back more than a day a week, and wrong answers will fall---without exposing restricted documents.

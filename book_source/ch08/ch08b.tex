@@ -8,7 +8,7 @@
 
 \subsection{Telemetry as task-shaped tools}
 
-The triage agent needs to see the system, but not through raw query languages. Giving a model a tool that runs arbitrary metric or log queries is the raw-API anti-pattern\index{anti-pattern}: queries can be slow, expensive, wrong or far broader than the incident needs. The telemetry server instead offers a handful of task-shaped, read-only tools, each limited to one service and a bounded time window: \texttt{error\_rate(service, window)}, \texttt{latency(service, window, percentile)}, \texttt{search\_logs(service, window, text, limit)} with at most 50 lines returned and secrets redacted, and \texttt{recent\_changes(service, hours)} for deployments and configuration changes. The SRE team owns the server and the query templates behind it.
+The triage agent needs to see the system, but should it use raw query languages? It should not. Giving a model a tool that runs arbitrary metric or log queries is the raw-API anti-pattern\index{anti-pattern}, because queries can be slow, expensive, wrong or far broader than the incident needs. The telemetry server instead offers a handful of task-shaped, read-only tools, each limited to one service and a bounded time window. They are \texttt{error\_rate(service, window)}, \texttt{latency(service, window, percentile)}, \texttt{search\_logs(service, window, text, limit)} with at most 50 lines returned and secrets redacted, and \texttt{recent\_changes(service, hours)} for deployments and configuration changes. The SRE team owns the server and the query templates behind it.
 
 The sample's external search tools are dropped. If an engineer wants to search the web for an error, they do it themselves; the agent never sends internal error text outside the company (\risk{Data leaves}).
 
@@ -18,7 +18,7 @@ Actions are where incident agents do harm, so they are governed by data and code
 
 \lstinputlisting[language=Python, caption={The safe-action catalog and its authorization rule (\texttt{ch08/catalog.py}).}, label={lst:catalog}, firstline=2, lastline=32]{code/catalog.py}
 
-The rule encodes four ideas. \textbf{Tiers} express how much autonomy each action has earned. \textbf{Blast radius} limits how much of the platform any action may touch: restarting one instance is safe; restarting a third of the fleet is not, even though it is the same action. \textbf{Context overrides tier}: during a change freeze, or after three actions in one incident, everything needs a person. And \emph{unknown means deny}. Applied to six requests:
+What ideas does the rule encode? It encodes four. \textbf{Tiers} express how much autonomy each action has earned. \textbf{Blast radius} limits how much of the platform any action may touch: restarting one instance is safe, but restarting a third of the fleet is not, even though it is the same action. \textbf{Context overrides tier}: during a change freeze, or after three actions in one incident, everything needs a person. And \emph{unknown means deny}. Applied to six requests:
 
 \begin{lstlisting}[language={}, numbers=none, frame=none, xleftmargin=1.5em]
 restart_one          ('auto', 'Tier 1, reversible, preconditions hold.')
@@ -35,7 +35,7 @@ The agent proposes; the server verifies.
 
 \subsection{The brief}
 
-The incident brief has a fixed structure so that a half-awake engineer can read it in thirty seconds: \textbf{impact} (services, regions, error rates, since when); \textbf{hypotheses}, at most three, each with confidence and two to four evidence links; \emph{changes} in the last six hours; \textbf{runbook} steps that match; and \textbf{proposed actions} with their tier. A hypothesis without evidence links is removed by a guardrail\index{guardrail} before posting, for the same reason that Chapter~\ref{ch:case-policy} removed uncited answers.
+Why does the incident brief have a fixed structure? So that a half-awake engineer can read it in thirty seconds. It lists the \textbf{impact} (services, regions, error rates, since when); the \textbf{hypotheses}, at most three, each with confidence and two to four evidence links; the \emph{changes} in the last six hours; the \textbf{runbook} steps that match; and the \textbf{proposed actions} with their tier. What happens to a hypothesis without evidence links? A guardrail\index{guardrail} removes it before posting, for the same reason that Chapter~\ref{ch:case-policy} removed uncited answers.
 
 % ----------------------------------------------------------------------
 \section{Deploy: How Do We Watch the System and the Agent?}
@@ -45,7 +45,7 @@ This case's technical focus is observability, and it applies twice: the agent ob
 
 \subsection{Independence from what it observes}
 
-To address \risk{Agent down}, the agent and its servers run in a separate Google Cloud project, in a different region from the platform's primary region, with their own service accounts and quotas. Telemetry is read through Cloud Monitoring and Cloud Logging APIs, which are independent of the platform's own services. If the agent itself is down or slow, alerts still page the on-call engineer directly; the brief arrives when it arrives, and nobody waits for it.
+What if the agent goes down along with the platform? To address \risk{Agent down}, the agent and its servers run in a separate Google Cloud project, in a different region from the platform's primary region, with their own service accounts and quotas. Telemetry is read through Cloud Monitoring and Cloud Logging APIs, which are independent of the platform's own services. If the agent itself is down or slow, alerts still page the on-call engineer directly; the brief arrives when it arrives, and nobody waits for it.
 
 \subsection{Observing the agent}
 
@@ -88,7 +88,7 @@ Cost per incident (model and tools) & $\le$ \$5 \\
 \section{Evaluate: How Do We Know It Works?}
 \label{sec:inc-evaluate}
 
-An incident agent cannot be evaluated by asking it questions, because its value lies in what it finds in live telemetry under time pressure. The method is \keyterm{incident replay}\index{incident replay|textbf}: for each of 60 past incidents, the evaluation harness restores a snapshot of the alerts, metrics, logs and change history from the incident's first hour, presents them through the same telemetry tools, and runs the agent. Its brief and proposals are compared with what the postmortem says actually happened.
+Can an incident agent be evaluated by asking it questions? It cannot, because its value lies in what it finds in live telemetry under time pressure. The method is \keyterm{incident replay}\index{incident replay|textbf}. For each of 60 past incidents, the evaluation harness restores a snapshot of the alerts, metrics, logs and change history from the incident's first hour, presents them through the same telemetry tools, and runs the agent. Its brief and proposals are then compared with what the postmortem says actually happened.
 
 Replay measures hypothesis accuracy, time to brief, evidence quality (do the links support the hypothesis?) and action appropriateness (would the proposed action have helped, been neutral, or made things worse?). A senior SRE grades evidence and actions; agreement between two graders is checked on 15 incidents.
 
@@ -103,7 +103,9 @@ Two further tests complete the evaluation. \textbf{Game days} inject controlled 
 \section{Business Case: Is It Worth It?}
 \label{sec:inc-business}
 
-\paragraph{Value and SLAs.} The triage design's expected saving of about \$212{,}000 a month is mostly avoided P1 minutes, and those minutes matter beyond their cost. With median P1 MTTR at about 47 minutes, a month with one P1 and no other major incident stays within the 43-minute allowance far more often, which means fewer service credits and fewer difficult conversations with retailers. The run cost---model and tool calls at a few dollars per incident, plus a share of an SRE's time to maintain the catalog and runbooks---is small by comparison. On-call load falls too: correlation alone cut pages per shift by more than half in the replay, which matters for retention of the engineers who carry the pager.
+\paragraph{Value and SLAs.} The triage design's expected saving of about \$212{,}000 a month is mostly avoided P1 minutes. Do those minutes matter beyond their cost? They do. With median P1 MTTR at about 47 minutes, a month with one P1 and no other major incident stays within the 43-minute allowance far more often, which means fewer service credits and fewer difficult conversations with retailers.
+
+The run cost---model and tool calls at a few dollars per incident, plus a share of an SRE's time to maintain the catalog and runbooks---is small by comparison. What about the people on call? Their load falls too: correlation alone cut pages per shift by more than half in the replay, which matters for retention of the engineers who carry the pager.
 
 \paragraph{Rollout.} Three phases, each with an owner and exit criteria:
 \begin{enumerate}[itemsep=1pt]

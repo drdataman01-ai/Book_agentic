@@ -8,7 +8,7 @@
 \label{sec:notation}
 
 \begin{inpractice}[In practice: three engineers, one design, three stories]
-After Cymbal funded Team B's returns design, three engineers described it on the company wiki. One wrote that ``the agent looks up the order and checks the policy,'' another that ``the returns server applies the \$150 limit,'' and the third that ``the model decides whether a returns specialist needs to approve.'' The third description was wrong, because in Team B's design code makes that decision, but nobody could tell from the prose. The first design review spent most of its two hours agreeing on what the design was.
+After Cymbal funded Team B's returns design, three engineers described it on the company wiki. One wrote that ``the agent looks up the order and checks the policy,'' another that ``the returns server applies the \$150 limit,'' and the third that ``the model decides whether a returns specialist needs to approve.'' Which of them was right? The third description was wrong, because in Team B's design code makes that decision, but nobody could tell from the prose. The first design review spent most of its two hours agreeing on what the design was.
 \end{inpractice}
 
 The remedy is a fixed format that puts the same few facts on the page for every part of a design. Step 4 asks you to draft two or three designs and to write each one in this format.
@@ -25,7 +25,7 @@ Each of the four columns has a simple rule.
   \item[Why it is there.] Write the business measure the step improves or the risk it guards against. \emph{Every step must earn its place}, so a step with nothing in this column is missing its reason or should not be there.
 \end{description}
 
-Table~\ref{tab:refund-design} writes Team B's returns design from Chapter~\ref{ch:foundations} in this format. Its last column refers to three measures and three risks. The measures are the ones set in step 1: \textbf{answer time}, the median time to an answer, which should fall below fifteen minutes from 19 hours for e-mail; \textbf{people's time}, the minutes per request, which should fall below 5 from about 8; and \textbf{refunds against policy}, which should fall below 0.5\% from 2.2\%. The risks are a \emph{wrong refund} that the policy does not allow, an action on the \emph{wrong customer's} order, and a \textbf{mismatch} between an amount or date in the reply and what the systems actually did.
+Table~\ref{tab:refund-design} writes Team B's returns design from Chapter~\ref{ch:foundations} in this format. Its last column refers to three measures and three risks. What are the measures? They are the ones set in step 1: \textbf{answer time}, the median time to an answer, which should fall below fifteen minutes from 19 hours for e-mail; \textbf{people's time}, the minutes per request, which should fall below 5 from about 8; and \textbf{refunds against policy}, which should fall below 0.5\% from 2.2\%. And the risks? They are a \emph{wrong refund} that the policy does not allow, an action on the \emph{wrong customer's} order, and a \textbf{mismatch} between an amount or date in the reply and what the systems actually did.
 
 \begingroup
 \small
@@ -53,7 +53,7 @@ Table~\ref{tab:refund-design} writes Team B's returns design from Chapter~\ref{c
 \end{xltabular}
 \endgroup
 
-The table makes three things explicit that the informal sketch left vague. Code, not the model, decides whether a returns specialist is needed. Every agent has a defined stopping point, and the only agent that loops has a limit on its calls. And the only step that moves money, step 7, follows a tool that takes no amount, applies the policy itself and refuses a second refund for the same item, while every amount and date the customer reads is checked against what the systems actually did.
+What does the table make explicit that the informal sketch left vague? It makes three things explicit. Code, not the model, decides whether a returns specialist is needed. Every agent has a defined stopping point, and the only agent that loops has a limit on its calls. And the only step that moves money, step 7, follows a tool that takes no amount, applies the policy itself and refuses a second refund for the same item, while every amount and date the customer reads is checked against what the systems actually did.
 
 \subsection{Eight checks before a review}
 \label{sec:checks}
@@ -75,13 +75,13 @@ A design table is \emph{complete} when it passes the eight checks below. Each ch
 
 Complete is not the same as good, because a complete design can still be too costly, too slow or aimed at the wrong problem. The checks only make a design explicit enough to be judged, and the judging is the subject of Section~\ref{sec:criteria}.
 
-\paragraph{Component cards.} Each agent, MCP server and guardrail also gets a short specification called a \keyterm{component card}\index{component card|textbf}. It states the component's purpose, inputs and outputs, autonomy and stopping point, tools, quality target, cost and time budget, and what happens when it fails. The quality target and the budget make the design testable. Chapter~\ref{ch:case-policy} shows a complete card, and Chapter~\ref{ch:case-fraud} builds the test set that a quality target refers to.
+\paragraph{Component cards.} Each agent, MCP server and guardrail also gets a short specification called a \keyterm{component card}\index{component card|textbf}. It states the component's purpose, inputs and outputs, autonomy and stopping point, tools, quality target, cost and time budget, and what happens when it fails. Which parts make the design testable? The quality target and the budget do. Chapter~\ref{ch:case-policy} shows a complete card, and Chapter~\ref{ch:case-fraud} builds the test set that a quality target refers to.
 
 % ----------------------------------------------------------------------
 \section{Patterns and Traps: Do We Have to Start from Scratch?}
 \label{sec:patterns}
 
-You rarely draft a design from nothing. A \keyterm{design pattern}\index{design pattern|textbf} is a named, reusable arrangement of steps that solves a recurring problem, with known costs and known ways to fail. A name lets a team say ``put an approval gate in front of any refund above \$150'' instead of describing the arrangement each time. This chapter presents the two patterns that appear in almost every case: \textbf{retrieve-then-answer}, which brings company knowledge in, and the \textbf{approval gate}\index{approval gate|textbf}, which keeps a person in charge of consequential actions.
+Do you have to draft every design from nothing? You rarely do. A \keyterm{design pattern}\index{design pattern|textbf} is a named, reusable arrangement of steps that solves a recurring problem, with known costs and known ways to fail. A name lets a team say ``put an approval gate in front of any refund above \$150'' instead of describing the arrangement each time. This chapter presents the two patterns that appear in almost every case: \textbf{retrieve-then-answer}, which brings company knowledge in, and the \textbf{approval gate}\index{approval gate|textbf}, which keeps a person in charge of consequential actions.
 
 % ---------------- retrieve-then-answer
 \begin{patterncard}{Retrieve-then-answer}\index{retrieve-then-answer|textbf}
@@ -106,7 +106,7 @@ Before reading the three traps below, look back at Team A's design in Chapter~\r
 An \keyterm{anti-pattern}\index{anti-pattern|textbf} is an arrangement that looks reasonable and fails in a predictable way. Three are common enough to name now.
 
 \begin{antipattern}{The do-everything agent}
-One agent with many tools and a long prompt does everything, as Team A's design did. It demos well and fails in production. Every input can take every path, so it is hard to test; its permissions are the union of everything it might ever need; and a change to one part of the prompt can change behavior elsewhere. \emph{Remedy:} break the process down with the four questions of step 3, and use fixed workflows\index{workflow} and narrow agents.
+One agent with many tools and a long prompt does everything, as Team A's design did. It demos well, so why does it fail in production? Every input can take every path, so it is hard to test; its permissions are the union of everything it might ever need; and a change to one part of the prompt can change behavior elsewhere. \emph{Remedy:} break the process down with the four questions of step 3, and use fixed workflows\index{workflow} and narrow agents.
 \end{antipattern}
 
 \begin{antipattern}{Policy in the prompt}
