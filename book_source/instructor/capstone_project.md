@@ -2,16 +2,16 @@
 
 *For instructors using* Designing Agentic AI Solutions. *Chapter, section and table numbers on this page refer to the book.*
 
-The capstone is the course's final team project. It builds on Chapter 14, Running Many Agents: Cross-Department Operations, and asks students to apply the whole design method to a solution that crosses department boundaries.
+The capstone is the course's final team project. It builds on Chapter 12, Running Many Agents: Cross-Department Operations, and asks students to apply the whole design method to a solution that crosses department boundaries.
 
 ## Brief
 
-Teams of three or four design, build and present a cross-department solution for a company of their choice, real or fictional, in which at least two departments' agents or servers must cooperate. Harbor's order desk in Chapter 14 is an example. Others are hospital patient discharge (clinical, pharmacy, transport and billing), university admissions (admissions, financial aid and housing), and insurance claims (intake, coverage, the repair network and payments).
+Teams of three or four design, build and present a cross-department solution for a company of their choice, real or fictional, in which at least two departments' agents or servers must cooperate. Harbor's order desk in Chapter 12 is an example. Others are hospital patient discharge (clinical, pharmacy, transport and billing), university admissions (admissions, financial aid and housing), and insurance claims (intake, coverage, the repair network and payments).
 
 ## Deliverables
 
 1. A business brief with a measured or carefully estimated current-process map, the stakeholders (sponsor, users, approvers and owners), KPIs and risks.
-2. Design tables for at least two alternatives, each passing the eight checks of Section 3.4.1, with each cross-team connection justified by Table 14.1.
+2. Design tables for at least two alternatives, each passing the eight checks of Section 2.3.1, with each cross-team connection justified by Table 12.1.
 3. A trade-off table with money rows where possible, a sensitivity check, a failure walk-through and a decision record.
 4. A working deployment of the chosen design on Google Cloud, with at least one MCP server and, if the design calls for it, one A2A connection, plus an agent card for any A2A agent.
 5. An evaluation report with thresholds, results and a release gate that the team's own final change passed.

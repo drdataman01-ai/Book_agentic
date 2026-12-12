@@ -64,8 +64,9 @@ SUPPORT_MODEL=gemini-3.6-flash
 Because these variables are set, \texttt{toolset} and \texttt{call\_tool} in Listing~\ref{lst:connections} connect to the deployed servers instead of starting local ones. Then deploy:
 \begin{lstlisting}[language=bash, numbers=none]
 adk deploy agent_engine --project=$PROJECT --region=$REGION \
-    --display_name="cymbal-returns-desk" support_agent
+    --display_name="cymbal-returns-desk" --extra_packages=cymbal support_agent
 \end{lstlisting}
+Why \texttt{--extra\_packages=cymbal}? The command packages only the \texttt{support\_agent} folder and the dependencies in its \texttt{requirements.txt}, but the desk also imports the policy index from \texttt{cymbal}. The option copies that folder into the deployed image and makes it importable.
 (The command keeps the service's former name, Agent Engine.)
 
 \paragraph{Two identities on every call.} Look again at Listing~\ref{lst:connections}. For each call to a deployed server, whether from the worker or from code, \texttt{identity\_headers} adds two headers. \texttt{X-Serverless-Authorization} carries a Google identity token for the agent's own service account, which Cloud Run checks against the invoker role; this is the \emph{caller}. \texttt{Authorization} carries the customer's token, which the chat front end stored in the session state when the customer signed in, and which the server's verifier checks; this is the \emph{customer}. Why are both needed? The first proves that the request comes from Cymbal's agent and not from someone on the internet. The second proves which customer the desk is acting for, so that even a fully trusted desk cannot read one customer's orders on another's behalf.

@@ -430,7 +430,7 @@ def q_chapter1():
                                          [chip("amber", "Deployment"), "Does it run, and can we test it?"],
                                          [chip("purple", "One-page memo"), "Is it worth it, and what could go wrong?"]]) +
         '</div><div class="col"><div class="chain tight" style="margin-top:2pt"><span class="blue">Design</span><span class="green">Local build</span><span class="green">Tools via MCP</span><span class="green">Knowledge</span><span class="green">Evaluation</span><span class="purple">Deployment</span><span class="purple">State</span><span class="purple">Security</span><span class="purple">Observability</span><span class="purple">Operations</span></div>' +
-        note("A demo stops after two or three of these stages. Part I teaches the method; Part II applies it to ten business cases.") + '</div></div>')
+        note("A demo stops after two or three of these stages. Part I teaches the method; Part II applies it to nine business cases.") + '</div></div>')
     return qpage("Chapter 1 · Five questions before you build", "From Building Agents to Designing Solutions",
                  "Building an agent answers &ldquo;Can we?&rdquo; Designing a solution answers the harder questions a business must ask.",
                  left, right, bottom,
@@ -921,13 +921,13 @@ def q_chapter13():
 
 def q_chapter14():
     left = [
-        qcard(1, "blue", "A2A, MCP tools, or one workflow?", "choosing a connection &middot; Tables 13.1&ndash;13.2",
+        qcard(1, "blue", "A2A, MCP tools, or one workflow?", "choosing a connection &middot; Tables 12.1&ndash;12.2",
             tbl(["The capability&hellip;", "Workflow", "MCP tool", "A2A agent"], [
                 ["is owned by the same team", "&check;", "", ""], ["is a function with clear inputs", "", "&check;", ""],
                 ["needs the owner's judgment", "", "", "&check;"], ["may take hours or need a person", "", "", "&check;"],
                 ["must hide its internals", "", "&check;", "&check;"]]) +
             note("Harbor's order desk: the quote is a workflow, credit and logistics are MCP tools, and allocation is an A2A agent. <b>Call a tool when you need a function; ask an agent when you need the owner's judgment.</b>")),
-        qcard(3, "amber", "How do you release a change when everything can change?", "versioned releases and gates &middot; Table 13.3",
+        qcard(3, "amber", "How do you release a change when everything can change?", "versioned releases and gates &middot; Table 12.3",
             note("Code, instructions, models, tools, knowledge and evaluation sets are versioned and released together, through gates that <b>fail closed</b>: a missing result is a failed result.") +
             '<div class="flow"><span style="background:#fff"><b>Shadow</b><br>no effect</span><i>&rarr;</i><span style="background:#fff"><b>Canary</b><br>1&ndash;5% of traffic</span><i>&rarr;</i><span style="background:#fff"><b>Staged</b><br>auto-stop on breach</span></div>' +
             note("<b>You cannot roll back an e-mail:</b> design side effects to be reversible before you need to.")),
@@ -938,7 +938,7 @@ def q_chapter14():
                                             ["Outputs", "Proposals until confirmed (4-hour hold)"], ["Deadline", "15 minutes, then a fallback"],
                                             ["Cost", "Charged to the caller"]]) +
             note("&ldquo;Sales asked&rdquo; is not a permission: the allocation agent checks every request against its own policy.")),
-        qcard(4, "red", "Who builds it, and who owns what?", "the pod, RACI and risk tiers &middot; Tables 13.4&ndash;13.6",
+        qcard(4, "red", "Who builds it, and who owns what?", "the pod, RACI and risk tiers &middot; Tables 12.4&ndash;12.6",
             '<div class="chips"><span>Solution owner</span><span>Process analyst</span><span>Domain expert</span><span>Agent engineer</span><span>Tool engineer</span><span>Evaluation engineer</span><span>Operations engineer</span></div>' +
             tbl(["Tier", "What the solution can change"], [[chip("green", "Tier 1"), "Nothing; it informs people"],
                 [chip("amber", "Tier 2"), "Reversible actions; prepares decisions"], [chip("red", "Tier 3"), "Money, customers' rights, regulated decisions"]]) +
@@ -949,9 +949,9 @@ def q_chapter14():
         tbl(["Habit", "Why"], [["Design with the people affected", "They know where errors come from"], ["Say what happens to freed time", "Or they will assume the worst"],
                                ["Calibrate trust both ways", "Neither blind trust nor redoing work"], ["Measure adoption as a KPI", "A tool people avoid is worth nothing"]]) +
         '</div><div class="col">' +
-        note("<b>The journey (Table 13.7):</b> each new power of Harbor's assistant (tools, data, memory, other agents, conversation, production) brought a new risk, a new boundary and a new test.") +
+        note("<b>The journey (Table 12.7):</b> each new power of Harbor's assistant (tools, data, memory, other agents, conversation, production) brought a new risk, a new boundary and a new test.") +
         note("Judge the answer, and judge the path: a right answer reached by a wrong path is still a failure.") + '</div></div>')
-    return qpage("Chapter 13 · Operating at scale · Harbor's order desk", "Running Many Agents: Cross-Department Operations",
+    return qpage("Chapter 12 · Operating at scale · Harbor's order desk", "Running Many Agents: Cross-Department Operations",
                  "Agents owned by different departments working together, released safely, governed in proportion, and actually used.",
                  left, right, bottom,
                  "Make every new power come with a boundary, every boundary come with a test, and every important claim come with evidence.")
@@ -961,8 +961,9 @@ if __name__ == "__main__":
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "html")
     os.makedirs(out, exist_ok=True)
     # The old Chapter 3 (The Designer's Toolkit) was removed; chapters 4-14 became 3-13.
+    # The loan case (q_chapter13) was dropped in December 2026; the operations chapter became 12.
     pages = {3: chapter4()}
-    QPAGES = {1: q_chapter1, 2: q_chapter2, 4: q_chapter6, 5: q_chapter5, 6: q_chapter7, 7: q_chapter8, 8: q_chapter9, 9: q_chapter10, 10: q_chapter11, 11: q_chapter12, 12: q_chapter13, 13: q_chapter14}
+    QPAGES = {1: q_chapter1, 2: q_chapter2, 4: q_chapter6, 5: q_chapter5, 6: q_chapter7, 7: q_chapter8, 8: q_chapter9, 9: q_chapter10, 10: q_chapter11, 11: q_chapter12, 12: q_chapter14}
     for n, f in QPAGES.items():
         pages[n] = f()
     for n, h in sorted(pages.items()):

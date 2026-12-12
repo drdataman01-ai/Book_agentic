@@ -33,6 +33,8 @@ bad:  ["cites 'geo_distance_km', which is not a top factor", "cites 'hour_of_day
 
 The check is deliberately narrow. It verifies that cited reasons are real; it does not verify that the prose around them is accurate. The evaluation measures that second property by sampling.
 
+\paragraph{Bounded reflection.} What happens when a summary fails the check? The agent gets one more try: the guardrail's findings go back to it as specific gaps, such as ``cites hour\_of\_day, which is not a top factor,'' and it rewrites the summary once. This is the \keyterm{reflection}\index{reflection|textbf} pattern, in which a check or a critic reviews a draft and returns gaps for revision. Two rules keep it from drifting into endless polishing. First, the checklist that finds the gaps is also the rubric that evaluates the result, so the loop aims at a fixed target rather than at general improvement; here the checklist is the list of top factors. Second, the number of rounds has a hard limit. Northgate allows one; a longer document, such as a report with several required sections, might allow two. Gaps that remain after the last round are not hidden. They are shown to the person who uses the draft, as the warning on a summary that still fails is shown to the analyst.
+
 % ----------------------------------------------------------------------
 \section{Deploy: How Do We Run It Safely?}
 \label{sec:fr-deploy}

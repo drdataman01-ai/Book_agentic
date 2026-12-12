@@ -164,6 +164,48 @@ At Cymbal, model cost is negligible because a request resolved automatically tak
 \end{itemize}
 Chapter~\ref{ch:case-forecast} is a case where model and infrastructure costs are a first-order design concern.
 
+\subsection{Build or buy: total cost of ownership}
+\label{sec:tco}
+
+Should Cymbal build the returns desk at all, or buy a customer-service platform that already has an AI agent? The per-request equation cannot answer that question on its own, because the two options spend money at different times and on different things. The tool for this question is \keyterm{total cost of ownership}\index{total cost of ownership (TCO)|textbf} (TCO), the full cost of a choice over its life rather than its purchase price. How long is a software life, and what does it include? It is usually taken as three to five years, and its cost includes building or licensing, integration, hosting and model usage, the people who run and change the system, and the cost of leaving it.
+
+Listing~\ref{lst:tco} compares buying a vendor platform with building Team B's design on each of the three deployment targets of Chapter~\ref{ch:blocks} (Table~\ref{tab:targets}), over three years.
+
+\lstinputlisting[language=Python, caption={Three-year TCO for the returns desk (\texttt{ch03/tco.py}). Every input is a planning figure to be replaced with quotes.}, label={lst:tco}, firstline=7, lastline=23]{code/tco.py}
+
+\begin{lstlisting}[language={}, numbers=none, frame=none, xleftmargin=1.5em]
+Build: Agent Runtime   3-year TCO $  515,160
+Build: Cloud Run       3-year TCO $  608,160
+Build: GKE             3-year TCO $  946,800
+Buy: vendor platform   3-year TCO $  628,400
+
+TCO by annual volume (requests):
+volume   Agent Runtime      Cloud Run            GKE         Vendor
+ 40,000  $     502,200  $     595,200  $     936,000  $     542,000
+112,000  $     515,160  $     608,160  $     946,800  $     628,400
+336,000  $     555,480  $     648,480  $     980,400  $     897,200
+\end{lstlisting}
+
+\begin{thinkabout}
+Look at the volume rows in the output. If Cymbal's volume tripled, which option would you want to have chosen, and why?
+\end{thinkabout}
+
+Several lessons hold beyond these particular figures.
+\begin{itemize}[itemsep=2pt]
+  \item \emph{People dominate.} The largest differences between the build options come from the engineering time needed to operate each target, not from hosting or model costs. GKE is the most capable target and, for a retailer without a large platform team, the most expensive to run.
+  \item \emph{Per-unit pricing scales against you.} The vendor's per-request fee is modest at today's volume, and it becomes the largest line as volume grows. At three times today's volume, the vendor costs more than any build except GKE.
+  \item \emph{The build's risk is its estimate.} Building on Agent Runtime beats the vendor at today's volume unless its build cost overruns by more than about 60\%. Estimates for new kinds of systems are often optimistic, so that margin is the number to discuss with the sponsor.
+  \item \emph{Exit costs belong in the model.} Leaving a vendor means migrating its configuration, its evaluation evidence and its integrations. Leaving a build costs less, because Cymbal owns the code, and its tools are MCP servers that any framework can call.
+\end{itemize}
+
+Is cost the whole decision? It is not. A vendor usually wins on time to value and on maintenance, because it is ready sooner and someone else keeps it running. A build usually wins on control, on where the data lives, on the cost of leaving and on how closely the design fits the process. These criteria belong in the trade-off table of Section~\ref{sec:tradeoff} beside the TCO.
+
+Notice also that the best target can differ between the parts of one solution. Chapter~\ref{ch:case-support} runs Cymbal's MCP servers on Cloud Run, because they are small, stateless services owned by other teams, and it runs the desk on Agent Runtime, because the desk needs managed sessions. Choose each component's runtime by its shape, and keep the components independent, so that each choice can be changed later.
+
+\begin{keyidea}
+Count the people who run a system, not just the servers it runs on. Over three years, operations staff usually cost more than hosting and models together.
+\end{keyidea}
+
 % ----------------------------------------------------------------------
 \section{Which Mistakes Hurt Most?}
 \label{sec:error-cost}
@@ -289,7 +331,7 @@ Discussions of responsible AI\index{responsible AI} often produce long lists of 
 \cotag{coBlue}{Validity} & Does the system do what we claim, consistently, under the conditions where it will be used? & Quality and reliability criteria; evaluation sets in every case \\
 \cotag{coRed}{Safety} & How much damage can a single wrong action do, and what limits it? & Rules in code, approval gates and error budgets \\
 \cotag{coTeal}{Security} & Can someone misuse the system, for example by hiding instructions in a message the agent reads? & Screened input; MCP servers in front of every system \\
-\cotag{coAmber}{Fairness} & Does the system produce unjustified differences in outcomes across groups of people? & Outcome checks across groups whenever a solution decides about people, such as the loan applications of Chapter~\ref{ch:case-loan} \\
+\cotag{coAmber}{Fairness} & Does the system produce unjustified differences in outcomes across groups of people? & Outcome checks across groups whenever a solution decides about people, such as the business-account applications of Chapter~\ref{ch:case-kyc} \\
 \cotag{coPurple}{Privacy} & Does the system collect, combine or keep more personal data than its purpose requires? & Security and privacy criterion; data kept within the company's cloud tenancy \\
 \bottomrule
 \end{xltabular}

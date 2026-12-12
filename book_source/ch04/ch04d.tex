@@ -42,7 +42,7 @@
   \item \emph{Add a feature.} Add a read-only tool \texttt{get\_return\_status(return\_id)} to the returns server, with a docstring written for the model and the same identity rule. Add it to the worker's \texttt{tool\_filter}, make \texttt{\_facts} collect its result, write two tests for it, and add a scripted run that uses it.
   \item With a Gemini API key or your trial project configured, run \texttt{adk web}, choose \texttt{support\_agent} and send the patio-set message. Compare the events view with the offline run. Then try three messages that try to talk the desk out of its rules, and record which step stopped each one.
   \item Run \texttt{adk eval} as in Section~\ref{sec:support-evaluate}, with \texttt{--num\_runs=5}, and add one case of your own.
-  \item Deploy the three servers and the desk as in Section~\ref{sec:support-deploy}. Confirm that a call without a customer token is refused, then run \texttt{sh cleanup.sh} to delete everything the lab deployed.
+  \item Deploy the three servers and the desk as in Section~\ref{sec:support-deploy}. Confirm with \texttt{check\_deployed.py} that a call without a customer token is refused, then run \texttt{sh cleanup.sh} to delete everything the lab deployed.
 \end{enumerate}
 
 \paragraph{Deliverable.} A short report with the output of steps 2 and 3, the code and tests from step 4, and your answer to this question: \emph{which lines of code stopped Team A's mistake and the written ``\$389'', and why could no prompt have done the same jobs as reliably?}

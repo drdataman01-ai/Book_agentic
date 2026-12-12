@@ -3,8 +3,8 @@
 Each chapter's one-page infographic is generated from `make.py` (content) and
 `style.css` (design), then printed to a letter-size PDF by `render.py`.
 
-    python3 make.py      # writes html/infographic01.html ... infographic13.html
-    python3 render.py    # writes pdf/infographic01.pdf ... infographic13.pdf
+    python3 make.py      # writes html/infographic01.html ... infographic12.html
+    python3 render.py    # writes pdf/infographic01.pdf ... infographic12.pdf
 
 `render.py` uses Playwright with Google Chrome and reports any page whose content
 does not fit. Copy the PDFs from `pdf/` into the book's `infographic/` folder.
