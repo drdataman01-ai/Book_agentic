@@ -155,7 +155,7 @@ Team B had brought two more things. Next to the diagram was a table that compare
   \end{scope}
 \end{scope}
 \end{tikzpicture}
-\caption{A first, informal sketch of Team B's returns design. The numbered circles refer to the eight steps in Table~\ref{tab:refund-decomp}. Only one step is an agent: step~4, drawn with a heavy border inside the shaded box, where the model decides for itself which tools to call and in what order. Steps~1 and~8 also use a language model, but each is a single call in a fixed place, so it makes no choices about what happens next. Everything else is plain code, a tool on an MCP server, a document search, a person or a system of record, as the legend shows. The refund in step~7 is a real action that moves money, and it happens without a person whenever the policy allows it. Chapter~\ref{ch:toolkit} shows how to write a design like this down as a simple table, and Chapter~\ref{ch:case-support} builds it.}
+\caption{A first, informal sketch of Team B's returns design. The numbered circles refer to the eight steps in Table~\ref{tab:refund-decomp}. Only one step is an agent: step~4, drawn with a heavy border inside the shaded box, where the model decides for itself which tools to call and in what order. Steps~1 and~8 also use a language model, but each is a single call in a fixed place, so it makes no choices about what happens next. Everything else is plain code, a tool on an MCP server, a document search, a person or a system of record, as the legend shows. The refund in step~7 is a real action that moves money, and it happens without a person whenever the policy allows it. Chapter~\ref{ch:blocks} shows how to write a design like this down as a simple table, and Chapter~\ref{ch:case-support} builds it.}
 \label{fig:refund-sketch}
 \end{figure}
 
@@ -204,7 +204,7 @@ Could Team A answer either question? It could not. The limit lived in a prompt, 
 
 When did Team B add these features? They did not add them after the demo. They were part of the design from the first diagram, because the evidence and the ownership that an auditor will ask for cannot be bolted on after the agent has already acted.
 
-Is responsibility, then, a compliance step to tick off at the end? This book treats it as part of design instead. Chapter~\ref{ch:toolkit} turns the idea into a chain of responsibility that every action must carry, and Section~\ref{sec:responsible} in Chapter~\ref{ch:business} gathers it into a responsibility check that every design must pass before it goes to the sponsor. Each case in Part~II applies that check.
+Is responsibility, then, a compliance step to tick off at the end? This book treats it as part of design instead. Section~\ref{sec:responsible} in Chapter~\ref{ch:business} turns the idea into a chain of responsibility that every action must carry, and into a responsibility check that every design must pass before it goes to the sponsor. Each case in Part~II applies that check.
 
 % ----------------------------------------------------------------------
 \section{Why Is Designing Harder Than Building?}
@@ -257,9 +257,9 @@ What separates someone who can build an agent from someone who can design a solu
 \end{figure}
 
 \begin{description}[leftmargin=1em,itemsep=3pt]
-  \item[Decomposition.] This skill breaks a business process into steps and decides, for each step, whether it needs \textbf{judgment} (a model), \textbf{knowledge} from company documents (document search), an \textbf{action} in a company system (a tool) or a \textbf{fixed rule} (ordinary code). Most poor designs go wrong right here. Why hand a model a decision that a three-line \texttt{if} statement would make more reliably? Section~\ref{sec:decompose} walks you through a first decomposition, and Chapter~\ref{ch:toolkit} turns the result into a design table\index{design table}.
+  \item[Decomposition.] This skill breaks a business process into steps and decides, for each step, whether it needs \textbf{judgment} (a model), \textbf{knowledge} from company documents (document search), an \textbf{action} in a company system (a tool) or a \textbf{fixed rule} (ordinary code). Most poor designs go wrong right here. Why hand a model a decision that a three-line \texttt{if} statement would make more reliably? Section~\ref{sec:decompose} walks you through a first decomposition, and Section~\ref{sec:design-table} turns the result into a design table\index{design table}.
   \item[Boundaries.] This skill decides where one component ends and the next begins. Which capabilities may the model use, which actions may it take on its own, and where must a person step in? You draw boundaries at the MCP server (Chapter~\ref{ch:case-support}), at the human checkpoint or approval gate\index{approval gate} (Chapter~\ref{ch:case-invoice}), and between agents (Chapter~\ref{ch:capstone}).
-  \item[Trade-offs.] This skill compares two or more designs on the same criteria, such as quality, cost, speed, security and the workload placed on people. It then records the decision and asks what would change it. Chapter~\ref{ch:toolkit} introduces the trade-off table\index{trade-off table}, and every case ends with a changed requirement that may reverse your decision.
+  \item[Trade-offs.] This skill compares two or more designs on the same criteria, such as quality, cost, speed, security and the workload placed on people. It then records the decision and asks what would change it. Section~\ref{sec:criteria} introduces the trade-off table\index{trade-off table}, and every case ends with a changed requirement that may reverse your decision.
   \item[Production.] This skill carries a design through testing, deployment, security, monitoring and daily operation. Every case ends in a working deployment, and each case goes deep on one stage of the lifecycle in Section~\ref{sec:lifecycle}.
   \item[Business justification.] This skill ties the design to the numbers the business already watches, to the cost of each case and each error, and to a rollout plan. Can you then explain all of it to an executive on one page? Chapter~\ref{ch:business} teaches unit economics\index{unit economics} and the one-page memo\index{one-page memo}, and every case ends with a memo that includes go/no-go criteria\index{go/no-go criteria}.
 \end{description}
@@ -295,8 +295,8 @@ The definition leads directly to the four deliverables you will produce for ever
 \rowcolor{coHead} Deliverable & The question it answers & Where you learn it \\
 \midrule
 \endhead
-\cotag{coBlue}{Design table} & What does each step do, who or what does it, and why is it there? & Chapter~\ref{ch:toolkit} \\
-\cotag{coAmber}{Trade-off table} & Why this design and not another? & Chapter~\ref{ch:toolkit} \\
+\cotag{coBlue}{Design table} & What does each step do, who or what does it, and why is it there? & Chapter~\ref{ch:blocks} \\
+\cotag{coAmber}{Trade-off table} & Why this design and not another? & Chapter~\ref{ch:business} \\
 \cotag{coGreen}{Working deployment} & Does it actually run, and can we test it? & Every case \\
 \cotag{coPurple}{One-page memo} & Is it worth it, what could go wrong, and what do you need from the sponsor? & Chapter~\ref{ch:business} \\
 \bottomrule

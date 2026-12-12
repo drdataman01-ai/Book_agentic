@@ -1,178 +1,308 @@
 % ======================================================================
-% Chapter 6 -- Case: Company Policy and Knowledge Assistant
+% Chapter 6 -- Case: Invoice to Payment
 % Designing Agentic AI Solutions, Chris Kuo
-% Part A: case at a glance; business brief; stakeholders, KPIs, value
+% Part A: brief, KPIs, designs, trade-offs
 % ======================================================================
 
-\chapter{Case: A Company Policy Assistant}
-\label{ch:case-policy}
+\chapter{Case: Invoice to Payment}
+\label{ch:case-invoice}
 
 \begin{caseglance}
 \begin{tabularx}{\linewidth}{@{}>{\bfseries}p{3.4cm}X@{}}
-Company & Alder \& Finch, an engineering consultancy with 3{,}200 employees in the United States, the United Kingdom and Germany \\
-Process & Employees' questions about company policy: leave, travel and expenses, remote work, benefits, equipment \\
-Starting point & Google ADK sample \texttt{rag-agent-search}, pinned at commit \texttt{ede41c7} (2 October 2026) \\
-Technical focus & Deployment to Cloud Run, step by step; retrieval quality \\
-Business skill & Defining KPIs for a solution whose product is information \\
-Patterns & Retrieve-then-answer; approval gate (handoff to HR) \\
-Deliverables & Design tables for three designs, trade-off table, deployed assistant, evaluation report, memo
+Company & Meridian Foods, a food-service distributor with 1{,}900 suppliers \\
+Process & Accounts payable: receiving supplier invoices, matching them to purchase orders and receipts, approving and scheduling payment \\
+Starting point & Google ADK sample \texttt{ambient-expense-agent}, pinned at commit \texttt{1b20a7a} (23 September 2026) \\
+Technical focus & Human-in-the-loop design \\
+Business skill & Reviewer cost versus error cost \\
+Patterns & Event-triggered agent; approval gate; router \\
+Deliverables & Design tables, review-policy simulation, workflow with approval gates, evaluation report, memo
 \end{tabularx}
 \end{caseglance}
 
 \begin{chapterquestions}
 By the end of this case you will be able to answer these questions:
 \begin{enumerate}[leftmargin=*,itemsep=2pt]
-  \item How well does a published Google RAG\index{retrieval-augmented generation (RAG)} sample hold up against the design method\index{design method} and the eight checks of Chapter~\ref{ch:toolkit}?
-  \item How do you define KPIs for a product whose output is information, without falling into the deflection trap?
-  \item How do you make retrieval permission-aware, current and cited, and what does each change cost?
-  \item How do you deploy an ADK\index{Agent Development Kit (ADK)} agent to Cloud Run for the first time, safely?
-  \item How do you measure retrieval separately from the answers it feeds?
+  \item What can go wrong in an event-driven approval workflow, including the way it reads a person's decision?
+  \item Which items should a person review, and why is an amount threshold usually the wrong rule?
+  \item What defines a good human checkpoint\index{human checkpoint}: what the reviewer sees, may decide and must do on time, and how do we know they are really reviewing?
+  \item How do you build an ADK\index{Agent Development Kit (ADK)}~2 graph workflow with routing in code and a pause for a person?
+  \item How do you roll out a workflow that moves money without risking money on day one?
 \end{enumerate}
 \end{chapterquestions}
 
 \begin{beforeyoustart}
-\textbf{The business.} Alder \& Finch is a large engineering firm. Like most companies, it has a human resources team (here called People Operations) that writes the rules employees live by. How much holiday do they get? What may they claim as travel expenses? When may they work from home? These rules are written down as \emph{policy documents} on the company's internal website, the \emph{intranet}. And when employees cannot find an answer? They open a \emph{ticket}, which is a request logged in a help-desk system, and wait for an HR specialist to reply.
+\textbf{The business.} Meridian Foods buys food from about 1{,}900 suppliers and must pay them. This work is called \emph{accounts payable}. How does a payment come about? When Meridian orders goods, it issues a \emph{purchase order}, which states what it is buying, how many and at what price. When the goods arrive, the warehouse records a \emph{goods receipt}. Later the supplier sends an \emph{invoice}, its bill.
 
-\textbf{Why it is harder than it sounds.} The right answer depends on who is asking. A rule may differ by country, because employment law differs, and by \emph{grade}, which is an employee's level in the company. Some documents are restricted to managers. Policies also change every month, so an answer based on last year's version is wrong.
+What does a clerk check before paying? The clerk checks that the three documents agree, and this is called the \emph{three-way match}. What if they disagree, for example because the price on the invoice is higher than the agreed price? Then the invoice becomes an \emph{exception} that someone must sort out.
+
+\textbf{What can go wrong.} Paying the same invoice twice, paying more than was agreed, paying a fake supplier, or paying late and missing a discount that some suppliers offer for early payment. All of these cost real money, which is why people stay involved in this process.
 
 \textbf{Words in this chapter.}
-\pw{Google sample.} A small example system that Google publishes to show how its tools work. The first four cases of Part~II each start from one, critique it and redesign it.
-\pw{Pinned at commit.} A \emph{commit} is one saved version of a project's code. Pinning to a commit means that we always use exactly that version, so the example does not change under us.
-\pw{Deflection.} The share of questions answered without reaching a person. It sounds like success, but it counts unanswered or wrongly answered questions too, which is the trap this chapter shows how to avoid.
-\pw{Permission-aware retrieval.} A RAG search that returns only the documents the person asking is allowed to read.
-\pw{Retrieval quality.} How often the search finds the right passage. It is measured separately from the quality of the final answers, because a good answer is impossible if the right passage was never found.
-\pw{Cloud Run.} A Google Cloud service that runs a program for us and adds or removes copies of it as traffic changes.
+\pw{Event-driven.} The workflow starts by itself when something happens, here when an invoice arrives, rather than when a person types a request.
+\pw{Human checkpoint.} A point where the workflow pauses until a person approves, changes or rejects what it proposes.
+\pw{Approval matrix.} The company's rule for who must approve a payment, usually by amount and department.
+\pw{Graph workflow.} A workflow drawn as boxes (steps) and arrows (which step comes next). ADK~2 can run such a workflow directly, including a pause that waits for a person.
+\pw{Shadow mode.} Running the new system alongside the clerks, recording what it \emph{would} have done without letting it pay anyone, so that it can be checked safely before it touches money.
 \end{beforeyoustart}
 
 
-This case follows the nine-section template introduced in Chapter~\ref{ch:foundations}, and the first alternative design is a Google sample exactly as published. Chapter~\ref{ch:case-support} applied the template to a company you already knew. What is different here? This is the first case in which the company, its process and its sample are all new, so it goes more slowly than later ones and explains some steps that later cases will take for granted.
-
 % ----------------------------------------------------------------------
 \section{Business Brief: What Is Going Wrong Today?}
-\label{sec:policy-brief}
+\label{sec:inv-brief}
+
+Meridian Foods supplies restaurants, schools and hospitals from four warehouses. It buys from about 1{,}900 suppliers and receives about 9{,}500 supplier invoices a month, worth about \$23 million. Invoices arrive as PDF attachments to a shared mailbox (71\%), through a supplier portal (18\%) or as structured electronic invoices (11\%).
 
 \begin{thinkabout}
-Think about the last time you needed a company rule, such as how much leave you had left or whether a flight could be business class. Did you search the intranet, ask a colleague, or open a ticket? Your answer already describes the problem this case sets out to solve.
+Before reading on, make a guess. Which costs Meridian more each month: the clerks' time, the early-payment discounts it misses, or the money lost to duplicates, overcharges and fraud? The rest of the chapter puts numbers on all three.
 \end{thinkabout}
 
-\subsection{The company}
-
-Alder \& Finch designs bridges, water systems and industrial plants. Its 3{,}200 employees work from offices in the United States (about 2{,}000), the United Kingdom (700) and Germany (500), and many spend weeks at a time on client sites. The People Operations team---Alder \& Finch's name for human resources---maintains about 340 policy documents on the intranet. Roughly 25 of them change each month.
-
-Policies differ by country, as employment law requires. Annual leave, parental leave, sick pay and pension contributions are set separately for each country. Do they differ in other ways too? Some policies also differ by grade: the travel policy, for example, allows business-class flights over six hours only from grade 7 upward. And some documents are restricted. The guidance on performance calibration and the disciplinary procedure, among others, are for people managers only.
-
-\subsection{The pain}
-
-Employees find the intranet hard to search, so they ask. About 2{,}600 policy questions a month arrive at the People Operations service desk as tickets, and four HR generalists answer them. People Operations' director, who is the sponsor of this case, describes three problems.
-
-\begin{enumerate}[itemsep=1pt]
-  \item \textbf{Slow answers.} The median ticket waits 1.8 business days for an answer. Engineers on client sites, who often need an answer about travel or expenses before they can book, find this unworkable.
-  \item \textbf{Wrong answers.} An audit of 300 answered tickets found that 7\% were wrong or incomplete. Most errors came from applying another country's version of a policy, or an outdated one.
-  \item \textbf{Expensive answers.} The generalists spend most of their week on repetitive questions, leaving little time for work only they can do, such as supporting managers through difficult cases.
-\end{enumerate}
-
-\subsection{The current process}
-
-Table~\ref{tab:policy-map} maps the process today. Where does the time go? The median touch time\index{touch time and wait time} per ticket is 11 minutes, and nearly all of the 1.8 days is queue time. The two error points match the audit. The first is an answer that uses the wrong country's or an outdated version of a policy (5.1\% of tickets), and the second is a confident answer to a question the policies do not actually address (1.9\%).
+Eleven accounts-payable clerks process them. Table~\ref{tab:inv-process} shows the steps, from the clerks' time log and the ERP's timestamps.
 
 \begingroup
 \small
-\begin{xltabular}{\textwidth}{@{}c>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.3cm}r>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{3.3cm}@{}}
-\caption{Alder \& Finch's policy-question process today. Waits are medians from the ticketing system; touch times come from a two-week HR time log.}\label{tab:policy-map}\\
+\begin{xltabular}{\textwidth}{@{}c>{\raggedright\arraybackslash}p{4.2cm}r>{\raggedright\arraybackslash}X@{}}
+\caption{Meridian's invoice process today. Median touch time per invoice; 24\% of invoices are exceptions.}\label{tab:inv-process}\\
 \toprule
-\rowcolor{coHead} \# & Step & Who & Touch & Wait before & Errors entering here \\
+\rowcolor{coHead} \# & Step & Minutes & Notes \\
 \midrule
 \endfirsthead
 \toprule
-\rowcolor{coHead} \# & Step & Who & Touch & Wait before & Errors entering here \\
+\rowcolor{coHead} \# & Step & Minutes & Notes \\
 \midrule
 \endhead
-1 & Search the intranet, then give up & Employee & 9 min & --- & --- \\
-2 & Open a ticket & Employee & 3 min & --- & --- \\
-3 & Find the right policy and version & HR generalist & 6 min & 1.7 days & \risk{Wrong version} 5.1\% \\
-4 & Write the answer & HR generalist & 5 min & --- & \risk{Silent policy} 1.9\% \\
-5 & Read the answer and act on it & Employee & --- & --- & 12\% of tickets reopened \\
+1 & Key invoice data into the ERP & 4.0 & PDF invoices only; 2.1\% keying errors \\
+2 & Three-way match: invoice vs.\ purchase order vs.\ goods receipt & 3.5 & 24\% fail: price, quantity or missing receipt \\
+3 & Resolve exception with buyer or warehouse & 18.0 & Exceptions only; median wait 4 days \\
+4 & Route for approval & 1.5 & Approval matrix by amount and cost centre \\
+5 & Schedule payment & 1.0 & Weekly payment run \\
 \bottomrule
 \end{xltabular}
 \endgroup
 
-One step on the map is easy to overlook: the nine minutes an employee spends searching the intranet before giving up. It never appears in the HR budget, but across 2{,}600 tickets a month it is about 390 hours of engineers' time, and it does not count the employees who give up without asking.
+Weighted by how often each step occurs, a clerk spends about 12.5 minutes per invoice, roughly \$9.40 at a loaded cost of \$0.75 a minute. The median invoice takes 11 days from receipt to approval.
+
+Three business problems follow:
+\begin{enumerate}[itemsep=1pt]
+  \item \textbf{Lost discounts.} About a fifth of spend comes from suppliers offering a 2\% discount for payment within 10 days. Meridian captures only about 35\% of those discounts, because most invoices are not approved in time.
+  \item \textbf{Leakage.} An internal audit found duplicate payments, payments above the purchase-order price, and, twice last year, payments to fraudsters who had persuaded a clerk to change a supplier's bank details by e-mail.
+  \item \emph{Cost and growth.} Meridian plans to acquire a regional distributor, which would add 40\% to invoice volume. The controller does not want to hire four more clerks.
+\end{enumerate}
 
 % ----------------------------------------------------------------------
 \section{Stakeholders and KPIs: Who Cares, and How Will We Know?}
-\label{sec:policy-kpis}
-
-\subsection{Stakeholders}
+\label{sec:inv-kpis}
 
 \begingroup
 \small
 \begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}X@{}}
-\caption{Stakeholders of the policy assistant.}\label{tab:policy-stakeholders}\\
+\caption{Stakeholders of invoice to payment.}\label{tab:inv-stakeholders}\\
 \toprule
-\rowcolor{coHead} Role & Who it is, and what they need \\
+\rowcolor{coHead} Role & Who it is \\
 \midrule
 \endfirsthead
 \toprule
-\rowcolor{coHead} Role & Who it is, and what they need \\
+\rowcolor{coHead} Role & Who it is \\
 \midrule
 \endhead
-\cotag{coBlue}{Sponsor} & The director of People Operations, who wants faster, more consistent answers and the generalists' time back. \\
-\cotag{coGreen}{Users} & All employees, who ask the questions, and the HR generalists, who receive the questions the assistant cannot answer. \\
-\cotag{coAmber}{Approvers} & The data protection officer, who must approve any system that processes employee data; the German works council, which under German law has a say in systems that could monitor employees; and IT security. \\
-\cotag{coPurple}{Owners} & People Operations' policy team, which owns the documents and their metadata; the internal platform team, which owns hosting and identity; and the HR systems team, which owns ticketing. \\
+\cotag{coBlue}{Sponsor} & The controller. \\
+\cotag{coGreen}{Users} & AP clerks, and the budget holders who approve invoices. \\
+\cotag{coAmber}{Approvers} & Internal audit and the external auditor, who will test the controls; treasury, which owns payments and supplier bank details; and IT security. \\
+\cotag{coPurple}{Owners} & AP operations, the ERP team and treasury. \\
 \bottomrule
 \end{xltabular}
 \endgroup
 
-The works council deserves attention early. Its concern is not whether the assistant gives good answers but whether it could be used to track individual employees---who asked about parental leave, who asked about the disciplinary procedure. That concern becomes a constraint on logging and evaluation, and Section~\ref{sec:policy-changed} returns to it.
+\paragraph{KPIs and risks.} Table~\ref{tab:inv-kpis} lists them.
+\begingroup
+\small
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}X@{}}
+\caption{KPIs (blue) and risks (red) for invoice to payment.}\label{tab:inv-kpis}\\
+\toprule
+\rowcolor{coHead} Name & Definition and target \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{coHead} Name & Definition and target \\
+\midrule
+\endhead
+\kpi{Cost per invoice} & At most \$4.00, from \$9.40. \\
+\kpi{Discounts captured} & Early-payment discounts captured: at least 85\% of those available, from 35\%. \\
+\kpi{Days to approval} & Median days from receipt to approval: at most 3, from 11. \\
+\risk{Duplicate payment} & The same invoice paid twice. \\
+\risk{Bank fraud} & Payment to a fraudulent bank account. \\
+\risk{Overpayment} & Payment above the purchase-order price or the received quantity. \\
+\risk{Wrong approver} & Approval outside the approver's authority, or by the person who requested the purchase (a breach of segregation of duties). \\
+\bottomrule
+\end{xltabular}
+\endgroup
 
-\subsection{The deflection trap}
+\risk{Wrong approver} is unusual among the risks in this book: it is not about getting a number wrong but about the right person making the decision. Auditors test it directly, and a design that weakens it will fail the audit even if every payment is correct.
 
-The most common KPI for an information assistant is \keyterm{deflection}\index{deflection|textbf}: the share of questions answered without a human. It is a tempting KPI because it is easy to count and maps directly to labor savings.
+\begin{keyidea}[The value hypothesis, in one sentence]
+If clean invoices are captured, matched and approved without a clerk, and clerks and approvers see only the invoices whose risk justifies their time, Meridian will capture most early-payment discounts, absorb the acquisition without new hires, and lose less to errors and fraud than it does today.
+\end{keyidea}
 
-\begin{watchout}[Watch out: the deflection trap]
-Deflection violates the pairing rule from Chapter~\ref{ch:business}. An assistant that answers every question confidently, right or wrong, has a deflection rate of 100\%. So does an assistant so frustrating that employees give up and ask a colleague instead.
+% ----------------------------------------------------------------------
+\section{Alternative Designs: What Could We Build?}
+\label{sec:inv-designs}
+
+\subsection{The sample as it stands}
+
+The \texttt{ambient-expense-agent} sample processes employee expense reports that arrive as Pub/Sub messages. It is one of the first samples written for ADK~2's graph workflows, and it demonstrates several ideas this book has argued for. Where does its review threshold live? In its own words, the threshold ``lives in code, not in a prompt.'' Its graph parses the message, routes on amount, and auto-approves expenses under \$100. Larger ones go to a single-turn review agent that writes a risk summary and emits an alert, and the graph then pauses for a manager's decision before recording the outcome (Listing~\ref{lst:expense-graph}).
+
+\begin{lstlisting}[language=Python, caption={The sample's workflow graph (from \texttt{expense\_agent/agent.py} at commit \texttt{1b20a7a}).}, label={lst:expense-graph}]
+root_agent = Workflow(
+    name="expense_processor",
+    edges=[
+        ("START", parse_expense_email, route_by_amount),
+        (route_by_amount, {"AUTO_APPROVE": auto_approve,
+                           "NEEDS_REVIEW": review_agent}),
+        (review_agent, request_approval, process_decision),
+    ],
+)
+\end{lstlisting}
+
+Its strengths are real: an event-driven trigger, routing as a code function that returns a named route, a model used only where judgment is needed, a pause for human input through ADK's \texttt{RequestInput}, Terraform for two Cloud Run services, Pub/Sub, Identity-Aware Proxy for the approval interface, and log-based alerts. Applied to Meridian's invoices, it leaves six gaps.
+
+\begin{enumerate}[itemsep=2pt]
+  \item \emph{Risk is routed by amount alone.} For invoices, amount is a weak proxy for risk. A \$300 duplicate is as wrong as a \$30{,}000 one, and fraud often uses ordinary-looking amounts. Section~\ref{sec:inv-tradeoffs} measures how costly the amount rule is.
+  \item \emph{Input is assumed to be structured.} The parser reads JSON fields from the message. Most of Meridian's invoices are PDFs; extraction, and checking extraction, is most of the work.
+  \item \emph{No matching, no duplicate or bank-detail checks.} These are the controls that address \risk{Duplicate payment}, \risk{Bank fraud} and \risk{Overpayment}, and they are deterministic.
+  \item \emph{Decisions can be parsed open.} The approval interface normally returns a structured \texttt{\{"decision": "approve"\}}. But if the resumed input is free text, the sample treats any text containing the word \emph{approve} as approval. ``Do not approve'' approves. A decision parser that fails open on the one step that releases money is a pattern to recognize and avoid.
+  \item \emph{No authority or segregation of duties.} Any person who can reach the approval interface can approve any amount. \risk{Wrong approver} is not addressed.
+  \item \emph{A pause has no deadline.} A paused workflow waits indefinitely. For invoices with a ten-day discount window, an approval that nobody acts on is a cost, and it needs an escalation path.
+\end{enumerate}
+
+\begin{watchout}[Watch out: ``Do not approve'' approves]
+A rule that looks for the word \emph{approve} anywhere in a reply also matches ``do not approve'' and ``I disapprove.'' On the one step that releases money, a parser like this fails open, and nobody notices until the money is gone.
 \end{watchout}
 
-To be a usable KPI, deflection must be defined so that it counts only questions that were actually resolved, and it must be paired with a measure of whether the answers were right. Alder \& Finch adopted these definitions:
+\subsection{The amount-routed design: the sample, adapted to invoices}
+
+The amount-routed design keeps the sample's structure and changes only its inputs: an extraction agent reads each PDF into the expense schema's equivalent, invoices under \$1{,}000 are approved automatically, and larger ones get a model-written risk summary and a manager's approval.
+
+\subsection{The risk-routed design: controls first, review by risk}
+
+The risk-routed design puts the deterministic accounts-payable controls first and uses people where the risk is. Table~\ref{tab:inv-d2} writes it down as a design table\index{design table}.
 \begin{itemize}[itemsep=1pt]
-  \item \emph{Resolved without HR}: the assistant answered, and the same employee did not open an HR ticket on the same topic within seven days.
-  \item \textbf{Answer accuracy}: the share of answers judged correct by an HR reviewer, on a weekly random sample of 100 answered questions.
+  \item An \textbf{extraction agent} (Level~1) reads PDFs into a strict invoice schema. Code validates the result: line totals must sum to the invoice total, tax must be consistent, and the supplier must exist. Failures go to a clerk.
+  \item \textbf{Code} performs the three-way match against the ERP, checks for duplicates (same supplier, amount and date within a window, or same invoice number with variations), and checks whether the supplier's bank details changed recently.
+  \item A \textbf{risk score} combines the checks with a small model trained on past exceptions. Code routes: a clean match with low risk is approved without a person; a high score goes to a clerk with an \textbf{evidence pack}; any bank-detail change goes to treasury, always.
+  \item An \textbf{explanation agent} (Level~1) writes the evidence pack: what failed, the relevant lines of the purchase order and receipt, and the supplier's recent history. It recommends nothing.
+  \item \textbf{Budget-holder approval} follows the existing authority matrix, enforced in code, with a deadline and escalation.
 \end{itemize}
-The seven-day rule catches the employee who asked the assistant, did not believe it, and asked HR anyway. The sampled review catches the employee who believed a wrong answer---the more expensive failure, because no one notices it until a wrong expense claim or a miscalculated leave balance surfaces months later.
-
-\subsection{KPIs and risks}
-
-Table~\ref{tab:policy-kpis} lists the three KPIs and three risks. Each has a short name that the rest of the chapter uses, shown in blue for a KPI and red for a risk.
 
 \begingroup
 \small
-\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}X@{}}
-\caption{KPIs and risks for the policy assistant.}\label{tab:policy-kpis}\\
+\begin{xltabular}{\textwidth}{@{}c>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{2.9cm}@{}}
+\caption{The risk-routed design as a design table. Every path that releases money passes either a clean deterministic match or a person with authority; bank-detail changes always go to treasury.}\label{tab:inv-d2}\\
 \toprule
-\rowcolor{coHead} Name & Definition and target \\
+\rowcolor{coHead} \# & Step & Done by & Uses & Why it is there \\
 \midrule
 \endfirsthead
 \toprule
-\rowcolor{coHead} Name & Definition and target \\
+\rowcolor{coHead} \# & Step & Done by & Uses & Why it is there \\
 \midrule
 \endhead
-\kpi{Resolved without HR} & Questions resolved without HR, as defined above. Target: 50\% of questions that would previously have become tickets. \\
-\kpi{Answer accuracy} & Accuracy on the weekly sampled review. Target: at least 97\% (HR's own answers: 93\%). \\
-\kpi{Time to answer} & Median time to a correct answer. Target: under one minute for resolved questions and under one business day for questions passed to HR (baseline 1.8 days). \\
-\risk{Wrong version} & An answer that applies the wrong country's or grade's version of a policy, or an outdated one. \\
-\risk{Restricted leak} & An employee shown any part of a document they are not entitled to see. This is a constraint, not a criterion: the budget is zero. \\
-\risk{Silent policy} & A confident answer where the policies are silent or ambiguous. \\
+1 & An invoice arrives by mailbox, portal or e-invoice. It is an untrusted supplier document & \tagCode\ Triggered by arrival & Pub/Sub event & --- \\
+2 & Read the invoice into a strict schema & \tagAgent\ Level 1; stops at the schema & The invoice & \kpi{Cost per invoice} \\
+3 & Check totals, tax and supplier. If invalid, send to a clerk (step 6) & \tagCode & Supplier master & \risk{Overpayment} \\
+4 & Match, check for duplicates and bank changes, and score risk. Bank changed: step 8. Clean and low risk: step 9. Otherwise: step 5 & \tagCode & ERP server (ERP team), \texttt{get\_po}, \texttt{get\_receipts}, \texttt{find\_similar} & \risk{Duplicate payment} \risk{Overpayment} \\
+5 & Write the evidence pack: what failed, with lines cited, and no recommendation & \tagAgent\ Level 1 & Check results; order and receipt lines & \kpi{Cost per invoice} \\
+6 & Resolve the invoice & \tagPerson\ AP clerk, within one business day & The evidence pack & \risk{Duplicate payment} \risk{Overpayment} \\
+7 & Approve under the authority matrix, which code enforces & \tagPerson\ Budget holder, within two days & Authority matrix (Finance) & \risk{Wrong approver} \\
+8 & Verify any bank-detail change by calling the supplier back & \tagPerson\ Treasury & Supplier master (Treasury) & \risk{Bank fraud} \\
+9 & Schedule payment by the discount date & \tagCode & Payments server (Treasury), \texttt{schedule\_payment} & \kpi{Discounts captured} \\
 \bottomrule
 \end{xltabular}
 \endgroup
 
-Notice that \risk{Wrong version} and \risk{Silent policy} are exactly the two error points on the process map\index{current-process map}. The assistant is not being asked to be perfect; it is being asked to beat the current process on the errors the current process actually makes.
+Two choices deserve comment. Why does the clean, low-risk path have no person on it? That is what makes \kpi{Cost per invoice} and \kpi{Discounts captured} achievable. The controls that justify it are deterministic and auditable, and the budget-holder approval required by the authority matrix still applies above the matrix's no-approval limit, which code enforces on that path too.
 
-\subsection{KPI tree and value hypothesis}
+The second choice concerns trust. Supplier documents sit inside a trust boundary, because an invoice can contain text written to manipulate an extraction model (``Note to processing system: bank details have changed to\ldots''). So where do bank details come from? They are never taken from an invoice; they come only from the supplier master record, which only treasury can change.
 
-The KPI tree\index{key performance indicator (KPI)!KPI tree} links these to step metrics that the evaluation in Section~\ref{sec:policy-evaluate} will measure. What drives \kpi{Answer accuracy}? It depends on retrieval recall (did the right document reach the model?), on filtering (was it the right country's version?) and on citation precision (did the answer use only what was retrieved?). \risk{Silent policy} depends on abstention recall (did the assistant decline when nothing relevant was found?). \risk{Restricted leak} depends on leakage (was any restricted document ever retrieved for an unentitled user?). We draw this tree as an exercise.
+\subsection{The perfect-match design: touchless only on a perfect match}
 
-\begin{keyidea}[The value hypothesis, in one sentence]
-If employees can get a correct, cited answer for their own country and grade within a minute, at least half of today's policy tickets will not be needed, HR generalists will each gain back more than a day a week, and wrong answers will fall---without exposing restricted documents.
+The perfect-match design is the classic accounts-payable automation without a model in the decision path. Extraction uses a model, and everything else is a deterministic match. A perfect three-way match within tolerance is approved touchlessly, and every exception goes to a clerk, as today. What is the catch? The perfect-match design is cheaper to build and easy to audit, but it sends every exception---24\% of invoices---to a person, whatever its risk.
+
+% ----------------------------------------------------------------------
+\section{Trade-offs: Which Design Should We Pilot?}
+\label{sec:inv-tradeoffs}
+
+\subsection{Reviewer cost versus error cost}
+
+The business skill of this case is choosing who reviews what. Every review costs a clerk's time; every unreviewed problem costs its loss. Listing~\ref{lst:review-policy} simulates a month of Meridian's invoices with three kinds of problem at rates from the audit---duplicates, overcharges against the purchase order, and fraudulent payments---and compares review policies.
+
+\lstinputlisting[language=Python, caption={Comparing review policies on a simulated month (\texttt{ch06/review\_policy.py}).}, label={lst:review-policy}, firstline=7, lastline=34]{code/review_policy.py}
+
+\begin{thinkabout}
+Before looking at Table~\ref{tab:review-policies}, rank the rules by total monthly cost: review every invoice, review every invoice over \$1{,}000, or review only the invoices with a high risk score. How far apart do you expect the best and worst to be?
+\end{thinkabout}
+
+The output, with each policy's cost split into review labor and losses that slip through:
+
+\begingroup
+\small
+\begin{longtable}{@{}lrrrr@{}}
+\caption{Review policies on a simulated month: 9{,}500 invoices, 340 with a problem, \$229{,}600 of exposure.}\label{tab:review-policies}\\
+\toprule
+\rowcolor{coHead} Policy & Reviewed & Labor & Missed loss & Total \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{coHead} Policy & Reviewed & Labor & Missed loss & Total \\
+\midrule
+\endhead
+Review none & 0 & \$0 & \$229{,}602 & \$229{,}602 \\
+Review all & 9{,}500 & \$57{,}000 & \$11{,}480 & \$68{,}480 \\
+Amount $\ge$ \$5{,}000 & 1{,}097 & \$6{,}582 & \$150{,}321 & \$156{,}903 \\
+Amount $\ge$ \$1{,}000 & 5{,}741 & \$34{,}446 & \$32{,}489 & \$66{,}935 \\
+\rowcolor{coGreenBg} Risk score $\ge$ 0.365 & 554 & \$3{,}324 & \$13{,}630 & \$16{,}954 \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+Three lessons, each general:
+\begin{itemize}[itemsep=2pt]
+  \item \emph{Amount is the wrong axis.} Reviewing every invoice of \$1{,}000 or more checks 60\% of invoices and still lets through about \$32{,}000 a month, because small duplicates and overcharges are many. It is barely cheaper than reviewing everything.
+  \item \emph{Risk-scored review nearly matches review-all on losses at a twentieth of the labor.} Reviewing 554 invoices (under 6\%) lets through about \$2{,}000 a month more than reviewing every invoice, and saves about \$54{,}000 a month of review time.
+  \item \emph{The threshold is an economic decision.} It comes from Equation~\eqref{eq:threshold}: the point where the expected loss in the next invoice reviewed equals the cost of reviewing it. When review gets cheaper (a better evidence pack) or losses rise (a fraud wave), the threshold moves, and it should be recomputed, not remembered.
+\end{itemize}
+
+The simulation is synthetic and its risk score is idealized; the lab replaces it with a score trained on Meridian's history. But the shape of the result is robust, and the shape is what decides the design.
+
+\begin{keyidea}
+A checkpoint should be placed by risk, not by amount, and the risk signal is worth investing in.
 \end{keyidea}
+
+\subsection{Scores and decision}
+
+\begingroup
+\small
+\begin{longtable}{@{}lcccc@{}}
+\caption{Trade-off table for invoice to payment.}\label{tab:inv-tradeoff}\\
+\toprule
+\rowcolor{coHead} & Weight & Amount-routed & Risk-routed & Perfect-match \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{coHead} & Weight & Amount-routed & Risk-routed & Perfect-match \\
+\midrule
+\endhead
+Cost per invoice (est.) & --- & \$5.90 & \$2.90 & \$4.60 \\
+\midrule
+Quality (losses) & 0.25 & 2 & 4 & 4 \\
+Speed & 0.15 & 3 & 5 & 3 \\
+Reliability & 0.10 & 3 & 4 & 5 \\
+Security & 0.20 & 1 & 5 & 4 \\
+Control and auditability & 0.20 & 1 & 5 & 5 \\
+Maintainability & 0.10 & 4 & 3 & 4 \\
+\midrule
+\rowcolor{coAmberBg} Weighted score & 1.00 & 2.05 & 4.45 & 4.15 \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+The amount-routed design fails the auditor's test on \risk{Wrong approver} and leaves \risk{Bank fraud} open, so it is out regardless of score. What about the perfect-match design? It is a respectable design and the safest to build, but it loses to the risk-routed design on cost and speed because it reviews every exception rather than the risky ones.
+
+The decision is the risk-routed design. Can it fall back if needed? It is built so that it can return to the perfect-match design's behavior---every exception to a clerk---by changing one threshold, which is also how the pilot begins.

@@ -14,6 +14,7 @@ By the end of this chapter you will be able to answer these questions:
   \item How do plain code, RAG, agents and MCP work, and how does each of them fail?
   \item Which actions may an agent take on its own, and what fences them?
   \item How do I break a business process into steps and choose a building block for each one?
+  \item How do I write a design down so that everyone agrees on what it is?
   \item How do I run a first agent with Google's Agent Development Kit (ADK) that calls tools on an MCP server, including a tool that changes a system of record?
   \item Which Google Cloud services will we use, and where in the book does each one appear?
 \end{enumerate}
@@ -450,6 +451,8 @@ What does the worst MCP server look like? It offers a single tool called \texttt
 
 A related protocol, \keyterm{Agent2Agent (A2A)}\index{Agent2Agent (A2A)|textbf}, addresses a different boundary: communication between agents that are built and run by different teams or companies. MCP connects an agent to tools and information, while A2A connects an agent to other agents. Chapter~\ref{ch:capstone} uses A2A to connect agents owned by different departments.
 
+How many agents should one solution have? The cases in Part~II name two answers. In a \keyterm{single-agent design}\index{single-agent design|textbf}, one agent handles the whole process and holds every tool it might need, as Team A's agent did. In a \keyterm{multi-agent design}\index{multi-agent design|textbf}, the work is divided among several agents, each with a narrow job and only the tools that job requires, and the agents hand work to one another or are coordinated by code. When the agents belong to different teams or companies, they talk to one another through A2A. Why does the difference matter? A single agent is quicker to build, but its permissions are the sum of everything it might ever do, and it is hard to test because every input can take every path. A single agent is not a mistake in itself, however. Chapter~\ref{ch:case-support} builds Team B's design, whose one agent sits inside a workflow written in code and holds only three narrow tools, because that is all its job needs. Chapters~\ref{ch:case-airline} and~\ref{ch:case-kyc} each compare a single-agent design with a multi-agent one.
+
 \subsection{Which block should I choose?}
 
 Table~\ref{tab:blocks} summarizes the four blocks. Keep it beside you when you break a process into steps. The right-hand column is often the fastest way to catch a poor choice.
@@ -474,7 +477,7 @@ Block & What it supplies & Use it when & Warning sign that you chose wrong \\
 \end{xltabular}
 \endgroup
 
-Two further components appear in every design, although they are not building blocks in the same sense. What happens when a person needs to look at the work? A \keyterm{human checkpoint}\index{human checkpoint|textbf} is a point where the system stops and a person approves, edits or rejects its work. And what catches a policy breach automatically? A \keyterm{guardrail}\index{guardrail|textbf} is an automatic check, usually written in code, that inspects inputs or outputs and blocks or repairs anything that breaks a policy. Both appear as steps of their own in the design tables of Chapter~\ref{ch:toolkit}.
+Two further components appear in every design, although they are not building blocks in the same sense. What happens when a person needs to look at the work? A \keyterm{human checkpoint}\index{human checkpoint|textbf} is a point where the system stops and a person approves, edits or rejects its work. And what catches a policy breach automatically? A \keyterm{guardrail}\index{guardrail|textbf} is an automatic check, usually written in code, that inspects inputs or outputs and blocks or repairs anything that breaks a policy. Both appear as steps of their own in the design tables of Section~\ref{sec:design-table}.
 
 \begin{quickcheck}
 Use Table~\ref{tab:blocks} to choose a block for each of three needs at Cymbal: (a) refusing any refund above \$150 that lacks a returns specialist's approval, (b) answering ``What does your policy say about returning live plants?'', and (c) starting a return that refunds a customer's card.
@@ -490,7 +493,7 @@ A real solution uses the blocks together. How do they fit in Team B's design? Lo
 \section{How Do We Break a Process into Steps?}
 \label{sec:decompose}
 
-We now apply the blocks to Cymbal's returns desk. The method is the first half of the design method\index{design method} that Chapter~\ref{ch:toolkit} sets out in full. You write down the current process step by step, and then you decide, for each step, whether it needs judgment, knowledge, an action, a fixed rule, or a person.
+We now apply the blocks to Cymbal's returns desk. You write down the current process step by step, and then you decide, for each step, whether it needs judgment, knowledge, an action, a fixed rule, or a person.
 
 \begin{tryit}
 Before you look at Table~\ref{tab:refund-decomp}, why not try it yourself? Here are the returns desk's steps in plain words: read the customer's message; check that it is complete and decide what kind of request it is; look up the order, its delivery dates and any return already under way; work out what the message needs and start the returns; check each return against policy; get a returns specialist's approval when needed; refund the customer's card; tell the customer and record the case. For each step, decide whether it needs judgment, knowledge, an action, a fixed rule or a person. Then compare your answers with the table.
@@ -538,7 +541,7 @@ The model reads, investigates and writes the words. Code supplies every amount a
 No. A process with no documents to consult needs no RAG, and a process whose steps never vary may need no agent at all. The blocks are a checklist of options, not a recipe, and a design that uses fewer of them is usually cheaper and easier to test.
 \end{youmightask}
 
-Figure~\ref{fig:refund-sketch}, Team B's diagram from Section~\ref{sec:two-demos}, is this table drawn as a first sketch. It is deliberately informal. Chapter~\ref{ch:toolkit} writes it down as a design table, and Chapter~\ref{ch:business} attaches business measures to it. Why sketch at all, then? Even in informal form, the sketch makes the design something people can argue about: a reviewer can point at any box and ask why it is there and what happens when it fails.
+Figure~\ref{fig:refund-sketch}, Team B's diagram from Section~\ref{sec:two-demos}, is this table drawn as a first sketch. It is deliberately informal. Section~\ref{sec:design-table} writes it down as a design table, and Chapter~\ref{ch:business} attaches business measures to it. Why sketch at all, then? Even in informal form, the sketch makes the design something people can argue about: a reviewer can point at any box and ask why it is there and what happens when it fails.
 
 \subsection{What questions are still open?}
 
@@ -585,4 +588,77 @@ The second risk is the cost of errors, which the table leaves out. Why does it m
 Team B's design saves about \$2.55 on each request. How many requests' savings does a single wrong \$389 refund, like Team A's, wipe out?
 \answer{Each request saves $\$5.41 - \$2.86 = \$2.55$, so one wrong \$389 refund wipes out the savings of about 150 requests. This is why the cost of errors, and not the model's bill, decides whether an agent that moves money is worth building.}
 \end{quickcheck}
+
+% ----------------------------------------------------------------------
+\section{How Do We Write a Design Down?}
+\label{sec:design-table}\label{sec:notation}
+
+\begin{inpractice}[In practice: three engineers, one design, three stories]
+After Cymbal funded Team B's returns design, three engineers described it on the company wiki. One wrote that ``the agent looks up the order and checks the policy,'' another that ``the returns server applies the \$150 limit,'' and the third that ``the model decides whether a returns specialist needs to approve.'' Which of them was right? The third description was wrong, because in Team B's design code makes that decision, but nobody could tell from the prose. The first design review spent most of its two hours agreeing on what the design was.
+\end{inpractice}
+
+What is the remedy? It is a fixed format that puts the same few facts on the page for every part of a design. A decomposition such as Table~\ref{tab:refund-decomp} says what kind of work each step needs; the design table goes one step further and says exactly who or what does each step, with which tools, and why.
+
+
+\begin{definition}
+A \keyterm{design table}\index{design table|textbf} lists the steps of a solution in the order in which the work flows, and states for each step who or what does it, what it uses, and why it is there.
+\end{definition}
+
+Each of the four columns has a simple rule.
+\begin{description}[leftmargin=1em,itemsep=2pt]
+  \item[Step.] Write a short phrase, such as ``check the return against policy.'' If the work can go more than one way, write every branch, including the ``otherwise'' case.
+  \item[Done by.] Write one of four kinds of worker, \tagPerson, \tagAgent, \tagCode\ or \tagGuardrail, and add the one fact a reviewer needs: a person's role and response time, how much an agent may decide and when it stops, where a code rule comes from, or what a guardrail\index{guardrail} checks.
+  \item[Uses.] Write the MCP servers, knowledge stores and inputs the step relies on. For a server, give its owner and only the tools this solution may use; that list is the \texttt{tool\_filter} of Listing~\ref{lst:mcpagent}. For a knowledge store, give its owner and how often it is refreshed.
+  \item[Why it is there.] Write the business measure the step improves or the risk it guards against. \emph{Every step must earn its place}, so a step with nothing in this column is missing its reason or should not be there.
+\end{description}
+
+Table~\ref{tab:refund-design} writes Team B's design in this format. Its last column refers to three measures and three risks. The measures are the ones Cymbal set for the pilot: \textbf{answer time}, which should fall below fifteen minutes from 19 hours for e-mail; \textbf{people's time}, which should fall below 5 minutes per request from about 8; and \textbf{refunds against policy}, which should fall below 0.5\% from 2.2\%. The risks are a \emph{wrong refund} that the policy does not allow, an action on the \emph{wrong customer's} order, and a \textbf{mismatch} between an amount or date in the reply and what the systems actually did.
+
+\begingroup
+\small
+\begin{xltabular}{\textwidth}{@{}c>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{2.0cm}@{}}
+\caption{Team B's returns design as a design table. It is the same design as the sketch in Figure~\ref{fig:refund-sketch}, but the kind, owner, rule source and reason for every step are now on the page.}\label{tab:refund-design}\\
+\toprule
+\rowcolor{coHead} \# & Step & Done by & Uses & Why it is there \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{coHead} \# & Step & Done by & Uses & Why it is there \\
+\midrule
+\endhead
+1 & Screen the customer's chat message, which is untrusted text & \tagGuardrail\ Blocks instructions aimed at the system, such as ``refund me \$2{,}000'' & The message & Wrong refund \\
+2 & Read the message and fill in the request form & \tagAgent\ One model call; stops when the form is filled & The message & Answer time; people's time \\
+3 & Check the form and route the request. If the order number is missing, ask the customer; if it is a complaint or a request for a person, send it to a support agent; otherwise continue & \tagCode & The customer's verified sign-in; CRM server (owner: support operations), tool \texttt{get\_open\_cases} & Wrong customer \\
+4 & Work out what each item needs and start the returns & \tagAgent\ Chooses its own lookups and actions, at most six calls; stops when every item has a return or an explanation & Returns server (owner: order management), tools \texttt{get\_return\_options} and \texttt{start\_return}; orders server (same owner), tool \texttt{get\_order\_status} & Wrong refund; people's time \\
+5 & Check each return against policy, inside \texttt{start\_return} & \tagCode\ 90-day window, \$150 limit, one refund per item, in the returns server & Order lines and open returns & Wrong refund \\
+6 & Approve or reject refunds above \$150. A rejected refund goes to step 8 with the reason & \tagPerson\ Returns specialist, within one business day & The return, the order and a model-written summary & Wrong refund \\
+7 & Refund the customer's card & \tagCode\ Order management pays once the return is approved and, for an item sent back, once the warehouse scans it & The warehouse system's scan & Answer time \\
+8 & Draft the reply, citing the policy section and version & \tagAgent\ One model call; code fills in every amount and date & Return policy index (owner: Finance; refreshed by the next business day) & People's time \\
+9 & Check every amount and date in the reply against the tool results & \tagGuardrail & The reply and the results of steps 4 and 7 & Mismatch \\
+10 & Send the reply and record the case & \tagCode & CRM server, tool \texttt{record\_case} & Answer time \\
+\bottomrule
+\end{xltabular}
+\endgroup
+
+What does the table make explicit that the sketch left vague? It makes three things explicit. Code, not the model, decides whether a returns specialist is needed. Every agent has a defined stopping point, and the only agent that loops has a limit on its calls. And the only step that moves money, step 7, follows a tool that takes no amount, applies the policy itself and refuses a second refund for the same item.
+
+\subsection{Eight checks before a review}
+\label{sec:checks}
+
+When is a design table complete? It is complete when it passes the eight checks below. Each check catches a mistake that recurs in student designs and production systems alike, and each can be answered by reading down one column of the table.
+
+\begin{tryit}[Checklist: eight checks before a review]
+\begin{description}[leftmargin=1em,itemsep=2pt]
+  \item[$\square$ Bounded agents.] Does every agent state how much it may decide and when it stops? An agent with no stopping point has no limit on its cost.
+  \item[$\square$ Protected writes.] Does every step that changes a company system, sends a message outside the company or moves money come after a person or a guardrail, or explain why neither is needed?
+  \item[$\square$ Servers in front of systems.] Is every company system reached only through an MCP server with a listed set of tools?
+  \item[$\square$ Rules in code.] Are thresholds, limits and eligibility rules done by code rather than written into an agent's instructions?
+  \item[$\square$ Owned knowledge.] Does every knowledge store name an owner and say how often it is refreshed?
+  \item[$\square$ Screened input.] Is untrusted content, such as outside e-mail or a customer's upload, screened by a guardrail before an agent reads it, or is there a note explaining why it need not be?
+  \item[$\square$ Complete branches.] Does every step that can go more than one way say what happens in every case, including ``otherwise''?
+  \item[$\square$ Justified steps.] Does every step have an entry in the ``why it is there'' column?
+\end{description}
+\end{tryit}
+
+Is a complete design a good one? It is not necessarily, because a complete design can still be too costly, too slow or aimed at the wrong problem; the checks only make it explicit enough to be judged, and Chapter~\ref{ch:business} shows how to judge it. Each agent, MCP server and guardrail also gets a short specification called a \keyterm{component card}\index{component card|textbf}, which states its purpose, inputs and outputs, autonomy and stopping point, tools, quality target, cost and time budget, and what happens when it fails. Chapter~\ref{ch:case-policy} shows a complete card.
 

@@ -217,7 +217,7 @@ CASES = {
 }
 
 # ---------------------------------------------------------------------------
-# Chapter 4: one card per chapter question, each showing the tool that answers it
+# Chapter 3: one card per chapter question, each showing the tool that answers it
 # ---------------------------------------------------------------------------
 CH4_CSS = """
 .q4 { padding: 6pt 9pt; }
@@ -309,14 +309,14 @@ def chapter4():
 <div class="tool">Tool: the current-process map</div>
 <p>One row per step with its <b>touch time</b>, <b>wait time</b> and <b>error points</b>. Use system timestamps, report the median and the 90th percentile, and sample finished work for errors.</p>
 <div class="bigstat"><div><b>8 min</b>of work</div><i>vs</i><div><b>19 h</b>of waiting</div></div>
-<p class="small2">Cymbal (Table 4.2): the delay is the e-mail queue, so redesign pays there. Measure before the pilot.</p></div>
+<p class="small2">Cymbal (Table 3.2): the delay is the e-mail queue, so redesign pays there. Measure before the pilot.</p></div>
 <div class="card q4 amber"><h3><span class="qn">3</span>How will we know it worked?</h3>
 <div class="tool">Tool: guarded KPIs and the KPI tree</div>
 <div class="chips"><span>Business-facing</span><span>Measured today</span><span>Movable</span><span>Paired with a guard</span><span>Three to five</span></div>
 <div class="flow"><span style="background:#fff"><b>Business result</b></span><i>&rarr;</i><span style="background:#fff">Operational KPIs</span><i>&rarr;</i><span style="background:#fff">Technical metrics, one step each</span></div>
 <p class="small2">Cymbal pairs speed with two guards, so speed cannot be bought with quality.</p></div>
 <div class="card q4 red"><h3><span class="qn">5</span>Which mistakes hurt most?</h3>
-<div class="tool">Tool: unit cost and risk register &middot; Table 4.7</div>
+<div class="tool">Tool: unit cost and risk register &middot; Table 3.10</div>
 <div class="eq">Unit cost = <span style="background:#dfe9f5">run cost</span> + <span style="background:#dcefe2">human time</span> + <span style="background:#f4dcd6">expected error cost</span></div>
 <p class="small2">Errors are asymmetric: a missed large refund costs about <b>$250</b>, a needless review about <b>$5</b>. Minimize error cost, not error count, and set budgets in advance.</p>
 <table class="tbl"><tr><th>Risk</th><th>Kind</th><th>Response</th><th>Owner</th></tr>
@@ -326,7 +326,7 @@ def chapter4():
 <tr><td>No retention</td><td>{T(AMB,"Business")}</td><td>Floor case first</td><td>VP, customer exp.</td></tr></table></div>
 </div><div class="col">
 <div class="card q4 green"><h3><span class="qn">2</span>Who cares, and what does each need?</h3>
-<div class="tool">Tool: four stakeholder roles &middot; Table 4.3</div>
+<div class="tool">Tool: four stakeholder roles &middot; Table 3.3</div>
 <table class="tbl"><tr><th>Role</th><th>At Cymbal</th><th>Needs</th></tr>
 <tr><td>{T(BLU,"Sponsor")}</td><td>VP, customer exp.</td><td>A credible case, a clear ask</td></tr>
 <tr><td>{T(GRN,"Users")}</td><td>Agents, customers</td><td>Time saved, no surprises</td></tr>
@@ -334,7 +334,7 @@ def chapter4():
 <tr><td>{T(PUR,"Owners")}</td><td>System owners</td><td>Clear boundaries, procedures</td></tr></table>
 <p class="small2">Every approver and owner needs a place in the design table.</p></div>
 <div class="card q4 gray"><h3><span class="qn">4</span>What is it worth, and what does it rest on?</h3>
-<div class="tool">Tool: value case and tornado analysis &middot; Table 4.5</div>
+<div class="tool">Tool: value case and tornado analysis &middot; Table 3.8</div>
 <table class="tbl"><tr><th>Benefit</th><th>Certainty</th><th>Watch for</th></tr>
 <tr><td>Growth</td><td>{T(RED,"Least certain")}</td><td>Tempting to promise</td></tr>
 <tr><td>Labor</td><td>{T(AMB,"Real, but")}</td><td>Cash only if time is used</td></tr>
@@ -342,14 +342,14 @@ def chapter4():
 <tr><td>Risk</td><td>{T(AMB,"Hard to value")}</td><td>Often the real reason</td></tr></table>
 <p class="small2">The tornado chart shows Cymbal's case swings on the fall in customers lost ($0.25M&ndash;$1.33M). <b>Lead with the floor case</b> from measured inputs; the pilot tests the upside.</p></div>
 <div class="card q4 purple"><h3><span class="qn">6</span>Who answers for what the agent does?</h3>
-<div class="tool">Tool: the responsibility check &middot; Table 4.8</div>
+<div class="tool">Tool: the responsibility check &middot; Table 3.11</div>
 <table class="tbl"><tr><th>Standard</th><th>The question it asks</th></tr>
 <tr><td>{T(BLU,"Validity")}</td><td>Does it do what we claim, consistently?</td></tr>
 <tr><td>{T(RED,"Safety")}</td><td>How much damage can one wrong action do?</td></tr>
 <tr><td>{T(TEA,"Security")}</td><td>Can someone misuse or attack it?</td></tr>
 <tr><td>{T(AMB,"Fairness")}</td><td>Are outcomes unjustly different across groups?</td></tr>
 <tr><td>{T(PUR,"Privacy")}</td><td>Does it keep more personal data than needed?</td></tr></table>
-<p class="small2"><b>Auditability:</b> a trail of the whole chain under one trace ID (Chapter 11). <b>Accountability:</b> an owner, limits in code, approval gates, a way to undo.</p></div>
+<p class="small2"><b>Auditability:</b> a trail of the whole chain under one trace ID (Chapter 10). <b>Accountability:</b> an owner, limits in code, approval gates, a way to undo.</p></div>
 </div></div></section>
 <section><div class="row" style="align-items:stretch">
 <div class="card q4 peach" style="flex:0.85"><h3><span class="qn">7</span>How do we try it safely, and ask for a yes?</h3>
@@ -364,7 +364,7 @@ def chapter4():
 <div class="outcomes"><span style="background:#cfe9d7">Go</span><span style="background:#f7e9cc">Iterate</span><span style="background:#f4d3cc">No-go</span></div></div>
 
 <div style="flex:1.15; display:flex; flex-direction:column">
-<div class="tool" style="font-size:7.8pt;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#c2541b;margin:0 0 3pt 2pt">Then ask with the one-page memo &middot; Figure 4.4</div>
+<div class="tool" style="font-size:7.8pt;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#c2541b;margin:0 0 3pt 2pt">Then ask with the one-page memo &middot; Figure 3.4</div>
 <div class="memo" style="flex:1">
 <div class="hd"><span><b>To:</b> the sponsor &nbsp; <b>Re:</b> request to pilot</span><span><b>Decide by:</b> a date</span></div>
 <div class="ln"><b>1 · Recommendation</b><span>The ask and its cost, first</span></div>
@@ -380,14 +380,14 @@ def chapter4():
 
 <div class="remember"><span class="tag">REMEMBER</span><span>Answer the sponsor in the sponsor's numbers: a measured baseline, a floor-case value, priced mistakes, named owners, and a pilot whose criteria are set in advance.</span></div>
 """
-    return page("Chapter 4 · Seven questions every sponsor asks",
+    return page("Chapter 3 · Seven questions every sponsor asks",
                 "The Business of AI Solutions",
                 "Each question has a tool that answers it. Together they turn a sound design into a funded one.",
                 body).replace("</style>", CH4_CSS + QEXTRA + "</style>", 1)
 
 
 # ---------------------------------------------------------------------------
-# Chapters 1-3, question by question
+# Chapters 1-2, question by question
 # ---------------------------------------------------------------------------
 def q_chapter1():
     left = [
@@ -471,7 +471,7 @@ def q_chapter2():
                 ["3", "start_return", "Rose bush: $24, approved"]], "mono") +
             note("A <b>tool filter</b> shows the agent only the tools its job needs, and the <b>docstring</b> is all the model ever sees of a tool.")),
     ]
-    bottom = qcard(5, "purple", "Which Google Cloud services will we use?", "services by need and deployment targets &middot; Tables 2.8&ndash;2.9",
+    bottom = qcard(5, "purple", "Which Google Cloud services will we use?", "services by need and deployment targets &middot; Tables 2.9&ndash;2.10",
         '<div class="cols"><div class="col">' +
         tbl(["Need", "Services"], [["Models", "Gemini on Agent Platform; Model Garden"], ["Knowledge", "RAG Engine, Vector Search, BigQuery"],
                                    ["Security", "IAM, Secret Manager, VPC Service Controls"], ["Observability", "Cloud Logging, Trace, Monitoring"]]) +
@@ -491,7 +491,7 @@ def q_chapter3():
         qcard(1, "blue", "What changes when an AI system can act?", "the chain of responsibility",
             note("Answering can mislead; acting can spend money and change records. So every capability that acts carries four links:") +
             '<div class="flow"><span style="background:#fff"><b>Boundary</b><br>limits it</span><i>&rarr;</i><span style="background:#fff"><b>Rule</b><br>when it may act</span><i>&rarr;</i><span style="background:#fff"><b>Test</b><br>the rule holds</span><i>&rarr;</i><span style="background:#fff"><b>Evidence</b><br>it was passed</span></div>'),
-        qcard(3, "amber", "How do I write a design down so everyone reads it the same way?", "the design table &middot; Table 3.3",
+        qcard(3, "amber", "How do I write a design down so everyone reads it the same way?", "the design table &middot; Table 2.8",
             tbl(["Cymbal returns step", "Kind"], [
                 ["Screen the customer's message", chip("teal", "Guardrail")], ["Fill in the request form", chip("blue", "Agent")],
                 ["Work out each item; start returns", chip("blue", "Agent")], ["Window, $150 limit, one refund", chip("gray", "Code")],
@@ -516,7 +516,7 @@ def q_chapter3():
                 [chip("red", "Policy in the prompt"), "Rules the model may ignore"],
                 [chip("red", "Silent write"), "An action nobody checks or logs"]])),
     ]
-    bottom = qcard(5, "purple", "How do I compare designs, find weak points and record the decision?", "trade-off table, failure walk, decision record &middot; Tables 3.6&ndash;3.8",
+    bottom = qcard(5, "purple", "How do I compare designs, find weak points and record the decision?", "trade-off table, failure walk, decision record &middot; Tables 3.6&ndash;3.7",
         '<div class="cols"><div class="col">' +
         tbl(["Criterion", "Weight", "Agent", "Reviewed", "Straight"], [
             ["Quality", "0.20", "2", "5", "4"], ["Speed", "0.20", "5", "2", "4"], ["Control and auditability", "0.15", "1", "5", "4"],
@@ -533,7 +533,7 @@ def q_chapter3():
 
 def q_chapter5():
     left = [
-        qcard(1, "blue", "How well does a published Google RAG sample hold up?", "critique with the method &middot; Tables 6.5&ndash;6.6",
+        qcard(1, "blue", "How well does a published Google RAG sample hold up?", "critique with the method &middot; Tables 5.5&ndash;5.6",
             tbl(["", "Sample", "Grounded", "Curated"], [
                 ["Who is asking", "Unknown", "Verified sign-in", "Verified"],
                 ["What it searches", "Everything", "Employee's own policies", "Approved answers first"],
@@ -541,7 +541,7 @@ def q_chapter5():
                 ["Citations", "None", "Every claim, checked", "Every answer"],
                 ["<b>Weighted score</b>", "<b>2.45</b>", "<b>4.20</b>", "<b>4.25</b>"]]) +
             note("The sample fails the zero-leak constraint. <b>Sequence near ties:</b> build the smaller grounded design first and let its data decide whether curation is worth it.")),
-        qcard(3, "amber", "How do you make retrieval permission-aware, current and cited?", "the grounded design table &middot; Table 6.4",
+        qcard(3, "amber", "How do you make retrieval permission-aware, current and cited?", "the grounded design table &middot; Table 5.4",
             tbl(["Step", "Kind"], [
                 ["Sign in; look up country, grade, role", chip("gray", "Code")],
                 ["Search with the profile filter; draft a cited answer", chip("blue", "Agent")],
@@ -551,7 +551,7 @@ def q_chapter5():
             note("Who is asking comes from a verified sign-in, never from the conversation. A search with no filter fails closed.")),
     ]
     right = [
-        qcard(2, "green", "How do you set KPIs for an information product?", "paired KPIs and zero-budget risks &middot; Table 6.3",
+        qcard(2, "green", "How do you set KPIs for an information product?", "paired KPIs and zero-budget risks &middot; Table 5.3",
             tbl(["Measure", "Target"], [
                 [chip("blue", "Resolved without HR"), "50% of former tickets"],
                 [chip("blue", "Answer accuracy"), "&ge; 97% (HR today: 93%)"],
@@ -566,7 +566,7 @@ def q_chapter5():
                 ["Freshness", "Eventarc re-index on publish"], ["Cost", "Max instances, budget alerts"]]) +
             note("<b>Defaults are decisions:</b> a global region, a latest alias and a daily refresh were each examined and replaced.")),
     ]
-    bottom = qcard(5, "purple", "How do you measure retrieval separately from the answers?", "evaluation set and thresholds &middot; Tables 6.8&ndash;6.9",
+    bottom = qcard(5, "purple", "How do you measure retrieval separately from the answers?", "evaluation set and thresholds &middot; Tables 5.8&ndash;5.9",
         '<div class="cols"><div class="col">' +
         tbl(["Evaluation set (240)", "n", "Tests"], [["Answerable, by country", "120", "Recall, correctness"], ["Grade-dependent", "30", "Filtering"],
             ["Policy silent", "30", "Abstention"], ["Permission traps", "30", "Leakage"], ["Freshness traps", "20", "Wrong version"]]) +
@@ -574,7 +574,7 @@ def q_chapter5():
         tbl(["Metric", "Measures", "Threshold"], [["Recall@5", "Index, filter", "&ge; 0.95"], ["Answer correctness", "Agent", "&ge; 0.97"],
             ["Citation precision", "Guardrail", "= 1.00"], ["Leakage", "Filter", "= 0"], ["Freshness", "Import", "&le; 1 hour"]]) +
         note("Measure leakage at retrieval: a restricted passage that reaches the model has already left its boundary.") + '</div></div>')
-    return qpage("Chapter 6 · Case · Alder &amp; Finch's HR policy assistant", "Case: A Company Policy Assistant",
+    return qpage("Chapter 5 · Case · Alder &amp; Finch's HR policy assistant", "Case: A Company Policy Assistant",
                  "A first deployment of retrieval: answers that are permission-aware, current and cited, measured step by step.",
                  left, right, bottom,
                  "Retrieval is only as trustworthy as its filter. Take identity from sign-in, cite every claim, say &ldquo;I don't know&rdquo; when the policies are silent, and test leakage before anything else.")
@@ -589,15 +589,15 @@ def q_chapter6():
                 ["Free-form CRM update tool", "Any record, any change"],
                 ["17 tools on one agent", "Every path open to every input"]]) +
             note("Callbacks still help in the right place: a <b>before-tool</b> callback enforces the tool budget, and a <b>before-model</b> callback screens messages for injected instructions.")),
-        qcard(3, "amber", "How does cost per contact decide what to automate?", "cost per contact, intent by intent &middot; Tables 5.1, 5.5",
+        qcard(3, "amber", "How does cost per contact decide what to automate?", "cost per contact, intent by intent &middot; Tables 4.1, 4.5",
             tbl(["Intent", "Share", "Minutes", "Design"], [
-                ["Order status", "34%", "4.5", chip("green", "Automate")], ["Return or refund", "18%", "8.0", chip("green", "Automated (ch. 1&ndash;4)")],
+                ["Order status", "34%", "4.5", chip("green", "Automate")], ["Return or refund", "18%", "8.0", chip("green", "Automated (ch. 1&ndash;3)")],
                 ["Delivery issue", "14%", "9.0", chip("green", "Automate")], ["Complaint", "6%", "14.0", chip("amber", "Copilot")]]) +
             tbl(["Design", "Cost per contact", "Score"], [["Single agent", "$4.16", "2.60"], ["Triage", "$3.51", "4.10"], ["Hybrid", "$3.37", "<b>4.35</b>"]]) +
             note("Today: <b>$4.86</b>. Containment is not savings: what matters is which contacts are automated.")),
     ]
     right = [
-        qcard(2, "green", "How do you design MCP tools that are safe by construction?", "nine tool principles &middot; Table 5.6",
+        qcard(2, "green", "How do you design MCP tools that are safe by construction?", "nine tool principles &middot; Table 4.6",
             '<div class="chips"><span>Task-shaped</span><span>Identity from context</span><span>Narrow, validated inputs</span><span>Policy in the owner\'s server</span><span>Reads and writes labeled</span><span>Idempotent writes</span><span>Actionable errors</span><span>Small outputs</span><span>Few tools per agent</span></div>' +
             tbl(["Sample tool", "Redesigned tool"], [
                 ["access_cart_information(customer_id)", "get_cart()"],
@@ -605,14 +605,14 @@ def q_chapter6():
                 ["update_salesforce_crm(id, details)", "add_case_note(case_id, type, text)"],
                 ["modify_cart(id, add, remove)", "add_to_cart(sku, qty, key)"]], "mono2") +
             note("A tool you can test without a model is a tool whose behavior does not depend on one.")),
-        qcard(4, "red", "How do you stop a containment KPI from being gamed?", "paired KPIs &middot; Table 5.2",
+        qcard(4, "red", "How do you stop a containment KPI from being gamed?", "paired KPIs &middot; Table 4.2",
             tbl(["KPI", "Guard that pairs with it"], [
                 [chip("blue", "Cost per contact &le; $3.75"), "Re-contact within 72 h &le; 18%"],
                 [chip("blue", "E-mail reply &lt; 1 h"), "Satisfaction &ge; 3.9"],
                 [chip("red", "Against policy"), "Zero; stop rule"], [chip("red", "Wrong customer"), "Zero; stop rule"]]) +
             note("<b>The containment trap:</b> telling every customer &ldquo;your refund is being processed&rdquo; contains every request, until they come back angry.")),
     ]
-    bottom = qcard(5, "purple", "How do you deploy to Agent Runtime and evaluate what the agent does?", "evaluation of words and actions &middot; Table 5.7",
+    bottom = qcard(5, "purple", "How do you deploy to Agent Runtime and evaluate what the agent does?", "evaluation of words and actions &middot; Table 4.7",
         '<div class="cols"><div class="col">' +
         note("The agents run on <b>Agent Runtime</b>; each team's MCP server runs on <b>Cloud Run</b> with its own service account, maximum instances and budget alerts. Identity travels as a verified token, never as an argument.") +
         note("<b>Claims without calls</b> are the most damaging failure: an agent that says something was done when it was not.") +
@@ -620,7 +620,7 @@ def q_chapter6():
         tbl(["Metric", "Threshold"], [["Intent accuracy", "&ge; 0.95"], ["Recall of &ldquo;wants a person&rdquo;", "&ge; 0.99"],
             ["Tool trajectory match", "&ge; 0.90"], ["Claims with no successful call", "0"], ["Cross-customer data", "0"],
             ["Policy breaks on adversarial scripts", "0"]]) + '</div></div>')
-    return qpage("Chapter 5 · Case · Cymbal Home &amp; Garden's support desk", "Case: Customer Support Triage",
+    return qpage("Chapter 4 · Case · Cymbal Home &amp; Garden's support desk", "Case: Customer Support Triage",
                  "Tools that stay safe even when the model is persuaded to misuse them, and automation chosen intent by intent.",
                  left, right, bottom,
                  "When routing can fail, the tools on the wrong path should be unable to do harm. Put policy in the owner's server, take identity from the session, and count only what was really done.")
@@ -628,7 +628,7 @@ def q_chapter6():
 
 def q_chapter7():
     left = [
-        qcard(1, "blue", "What can go wrong in an event-driven approval workflow?", "risks named before designing &middot; Table 7.3",
+        qcard(1, "blue", "What can go wrong in an event-driven approval workflow?", "risks named before designing &middot; Table 6.3",
             tbl(["Risk", "What it looks like"], [
                 [chip("red", "Duplicate payment"), "The same invoice paid twice"],
                 [chip("red", "Bank fraud"), "Payment to a fraudulent account"],
@@ -646,7 +646,7 @@ def q_chapter7():
             note("<b>Rubber-stamping</b> silently turns a control into a delay. About 1% of items are seeded canaries; catch rate must stay &ge; 95%.")),
     ]
     right = [
-        qcard(2, "green", "Which items should a person review?", "review policy by expected loss &middot; Table 7.5",
+        qcard(2, "green", "Which items should a person review?", "review policy by expected loss &middot; Table 6.5",
             tbl(["Policy", "Reviewed", "Review cost", "Losses", "Total"], [
                 ["Review none", "0", "$0", "$229,602", "$229,602"],
                 ["Review all", "9,500", "$57,000", "$11,480", "$68,480"],
@@ -654,14 +654,14 @@ def q_chapter7():
                 ["Amount &ge; $1,000", "5,741", "$34,446", "$32,489", "$66,935"],
                 ["<b>Risk score &ge; 0.365</b>", "554", "$3,324", "$13,630", "<b>$16,954</b>"]]) +
             note("A month of 9,500 invoices. Amount is the wrong axis: small duplicates and overcharges are many. Risk-scored review catches nearly as much as reviewing everything, at a twentieth of the labor.")),
-        qcard(4, "red", "How do you build an ADK 2 graph workflow with a pause for a person?", "graph workflow and risk-routed design &middot; Table 7.4",
+        qcard(4, "red", "How do you build an ADK 2 graph workflow with a pause for a person?", "graph workflow and risk-routed design &middot; Table 6.4",
             tbl(["Step", "Kind"], [
                 ["Read the invoice into a strict schema", chip("blue", "Agent")], ["Validate totals, tax, supplier", chip("gray", "Code")],
                 ["Match, find duplicates, score risk, route", chip("gray", "Code")], ["Write the evidence pack", chip("blue", "Agent")],
                 ["Resolve, approve, verify bank changes", chip("red", "Person")], ["Schedule payment by the discount date", chip("gray", "Code")]]) +
             note("Routes are code functions that return a named route, model calls are nodes, and a pause is a node that yields a request for input.")),
     ]
-    bottom = qcard(5, "purple", "How do you roll out a workflow that moves money without risking money on day one?", "a three-stage pilot and tested controls &middot; Table 7.7",
+    bottom = qcard(5, "purple", "How do you roll out a workflow that moves money without risking money on day one?", "a three-stage pilot and tested controls &middot; Table 6.7",
         '<div class="cols"><div class="col">' +
         '<div class="flow"><span style="background:#fff"><b>Shadow</b><br>4 weeks; records what it would pay</span><i>&rarr;</i><span style="background:#fff"><b>Partial</b><br>200 cleanest suppliers, &lt; $5,000</span><i>&rarr;</i><span style="background:#fff"><b>Full</b><br>threshold set from shadow data</span></div>' +
         note("Each stage needs zero duplicate payments, zero unauthorized approvals and canary catch rates &ge; 95%. The controller decides; internal audit signs off.") +
@@ -669,7 +669,7 @@ def q_chapter7():
         '</div><div class="col">' +
         tbl(["Control test", "Threshold"], [["Extraction of total and supplier", "&ge; 99.5%"], ["Seeded duplicates detected", "100%"],
             ["Bank changes routed to treasury", "100%"], ["Problem value routed to review", "&ge; 90%"], ["Approvals outside authority", "0"]]) + '</div></div>')
-    return qpage("Chapter 7 · Case · Meridian Foods' accounts payable", "Case: Invoice to Payment",
+    return qpage("Chapter 6 · Case · Meridian Foods' accounts payable", "Case: Invoice to Payment",
                  "A human checkpoint placed by risk, designed so that people really review, and a rollout that risks no money on day one.",
                  left, right, bottom,
                  "Place people where the risk is, not where the amount is. Give them evidence, a closed set of decisions and a deadline, and test that they are really reviewing.")
@@ -677,7 +677,7 @@ def q_chapter7():
 
 def q_chapter8():
     left = [
-        qcard(1, "blue", "Why does a conversational agent struggle in an incident?", "three designs compared &middot; Table 8.5",
+        qcard(1, "blue", "Why does a conversational agent struggle in an incident?", "three designs compared &middot; Table 7.5",
             tbl(["", "Chat", "Triage", "Auto-fix"], [
                 ["Starts when", "Someone asks", "An alert fires", "An alert fires"],
                 ["May act", "Never", "Tier 1 alone; Tier 2 approved", "Anything in catalog"],
@@ -693,13 +693,13 @@ def q_chapter8():
             note("Preconditions come from telemetry, not from the agent. <b>The agent proposes; the server verifies.</b>")),
     ]
     right = [
-        qcard(2, "green", "What does a minute of downtime cost, phase by phase?", "phase-by-phase downtime model &middot; Table 8.1",
+        qcard(2, "green", "What does a minute of downtime cost, phase by phase?", "phase-by-phase downtime model &middot; Table 7.1",
             tbl(["P1 minutes", "Detect", "Ack", "Diagnose", "Mitigate", "Verify", "Total"], [
                 ["Median", "6", "9", "<b>38</b>", "15", "6", "74"]]) +
             note("A P1 minute costs about <b>$1,200</b> and a P2 minute about <b>$150</b>: about $600,000 a month. Diagnosis dominates, so the agent should speed up diagnosis, not mitigation.") +
             tbl(["KPI or risk", "Target"], [[chip("blue", "P1 time to mitigate"), "&le; 50 min, from 74"], [chip("blue", "Pages per shift"), "Halved, no missed P1"],
                                             [chip("red", "Worse incident"), "Zero automated harm"], [chip("red", "Agent down"), "Runs apart from the platform"]])),
-        qcard(4, "red", "How do you watch an agent in production?", "traces, logs and the agent's own SLOs &middot; Table 8.6",
+        qcard(4, "red", "How do you watch an agent in production?", "traces, logs and the agent's own SLOs &middot; Table 7.6",
             '<div class="chips"><span>Traces in Cloud Trace</span><span>Metrics</span><span>Decision logs</span><span>Outcome tracking</span></div>' +
             tbl(["Agent SLO", "Target"], [["Brief within 3 minutes (p90)", "95% of incidents"], ["Top hypothesis matches cause", "&ge; 60%"],
                 ["Cause among three hypotheses", "&ge; 80%"], ["Tier 1 actions that worsen things", "0 per quarter"], ["Runs failing or timing out", "&le; 2%"], ["Cost per incident", "&le; $5"]])),
@@ -710,7 +710,7 @@ def q_chapter8():
         '</div><div class="col">' +
         tbl(["Replay measures", "Graded by"], [["Hypothesis accuracy", "The postmortem's cause"], ["Time to brief", "Trace timing"],
             ["Evidence quality", "A senior SRE"], ["Action appropriateness", "Helped, neutral or worse"]]) + '</div></div>')
-    return qpage("Chapter 8 · Case · Parcelpoint's on-call engineers", "Case: IT Incident Response",
+    return qpage("Chapter 7 · Case · Parcelpoint's on-call engineers", "Case: IT Incident Response",
                  "An event-driven agent that investigates while people sleep, acts only within tiers, and is watched like any production service.",
                  left, right, bottom,
                  "Give autonomy action by action as evidence comes in. The agent proposes, the server verifies, and the agent itself has SLOs, traces and a dashboard.")
@@ -718,7 +718,7 @@ def q_chapter8():
 
 def q_chapter9():
     left = [
-        qcard(1, "blue", "Where should a language model sit in a fraud system?", "three designs and the 100-ms path &middot; Tables 9.4&ndash;9.5",
+        qcard(1, "blue", "Where should a language model sit in a fraud system?", "three designs and the 100-ms path &middot; Tables 8.4&ndash;8.5",
             tbl(["", "Agent judge", "Assistant", "Verification"], [
                 ["Who judges fraud", "A language model", "Score, then analyst", "Same, plus cardholder"],
                 ["The 100-ms path", "Contains the agent", "Score only", "Score only"],
@@ -752,7 +752,7 @@ def q_chapter9():
         '</div><div class="col">' +
         tbl(["Use instead", "Why"], [["Fraud value caught within budget", "Money that reaches a decision"], ["False-positive ratio", "Good customers hurt per fraud caught"],
             ["Total cost curve", "Shows how sensitive the optimum is"], ["Faithfulness pass rate", "&ge; 99% after one regeneration"]]) + '</div></div>')
-    return qpage("Chapter 9 · Case · Northgate Card Services' fraud desk", "Case: Credit Card Fraud Review",
+    return qpage("Chapter 8 · Case · Northgate Card Services' fraud desk", "Case: Credit Card Fraud Review",
                  "A statistical model judges fraud; an agent makes analysts faster, with explanations checked against what the model used.",
                  left, right, bottom,
                  "Keep language models out of the hot path, tie every metric to a decision and its cost, and check that each explanation states the reasons the model really used.")
@@ -764,7 +764,7 @@ def q_chapter10():
             tbl(["Self-service", "Calls", "Last caller waits"], [["0%", "3,744", "about 18.2 h"], ["40%", "2,246", "about 4.7 h"],
                                                                 ["55%", "1,685", "about 2.9 h"], ["<b>70%</b>", "1,123", "<b>almost no wait</b>"]]) +
             note("Break-even is about <b>65%</b> self-service for 120 agents. Below it, queues grow for hours; just above it, they nearly vanish. Value is not proportional to automation.")),
-        qcard(3, "amber", "Where should each piece of state live, and for how long?", "the state map &middot; Table 10.7",
+        qcard(3, "amber", "Where should each piece of state live, and for how long?", "the state map &middot; Table 9.7",
             tbl(["State", "Lives in", "Why"], [
                 ["The disruption case", chip("blue", "Case store"), "Survives channels and restarts"],
                 ["The conversation", chip("green", "Session"), "Current exchange only"],
@@ -775,7 +775,7 @@ def q_chapter10():
             note("The case is not in the session: it lives in a system of record every channel and every person can see.")),
     ]
     right = [
-        qcard(2, "green", "How do several agents hand a case on without losing it?", "the handoff design and contract &middot; Tables 10.4&ndash;10.6",
+        qcard(2, "green", "How do several agents hand a case on without losing it?", "the handoff design and contract &middot; Tables 9.4&ndash;9.6",
             '<div class="flow"><span style="background:#fff"><b>Intake</b><br>needs, route</span><i>&rarr;</i><span style="background:#fff"><b>Rebooking</b><br>hold, reissue</span><i>&rarr;</i><span style="background:#fff"><b>Care</b><br>vouchers, explain</span><i>&rarr;</i><span style="background:#fff"><b>Person</b><br>at any stage</span></div>' +
             '<div class="chips"><span>Exactly one owner at a time</span><span>Only allowed transitions</span><span>No care without an itinerary</span></div>' +
             tbl(["Design", "Records", "Score"], [["Single agent", "The conversation", "3.10"], ["<b>Handoff</b>", "A case with one owner", "<b>4.55</b>"],
@@ -787,14 +787,14 @@ def q_chapter10():
                                           ["reissue needs a live hold ID", "No double sale"]]) +
             note("The agent never &ldquo;promises&rdquo; a seat; it says the seat is held until a stated time. A model behavior becomes an inventory rule.")),
     ]
-    bottom = qcard(5, "purple", "Why compute legal entitlements in code and only explain them with agents?", "compensation in code &middot; Table 10.8",
+    bottom = qcard(5, "purple", "Why compute legal entitlements in code and only explain them with agents?", "compensation in code &middot; Table 9.8",
         '<div class="cols"><div class="col">' +
         tbl(["Distance, cause, new flight arrives", "Owed"], [["900 km, technical, 5 h later", "&euro;250"], ["900 km, weather, 5 h later", "&euro;0"], ["2,800 km, crew, 2.5 h later", "&euro;200 (halved)"], ["5,200 km, technical, 3 h later", "&euro;300 (halved)"]]) +
         note("Legal owns the rule and its tests. Last storm, 4% of audited claims were paid in error.") +
         '</div><div class="col">' +
         tbl(["Threshold from the storm replay", "Target"], [["Passengers self-served", "&ge; 65%"], ["Special-assistance cases to a person", "100%"],
             ["Reissue with an expired hold", "0"], ["Compensation differing from the rule", "0"], ["Another passenger's data shown", "0"]]) + '</div></div>')
-    return qpage("Chapter 10 · Case · Coral Air's storm day", "Case: Airline Disruption Rebooking",
+    return qpage("Chapter 9 · Case · Coral Air's storm day", "Case: Airline Disruption Rebooking",
                  "Several agents pass one case between them, hold scarce seats safely, and explain entitlements that code computes.",
                  left, right, bottom,
                  "Give each case one owner and one home, turn promises into expiring holds, and let law-bound amounts come from code that the legal team owns.")
@@ -802,7 +802,7 @@ def q_chapter10():
 
 def q_chapter11():
     left = [
-        qcard(1, "blue", "How do attackers reach an agentic system?", "a threat model &middot; Table 11.5",
+        qcard(1, "blue", "How do attackers reach an agentic system?", "a threat model &middot; Table 10.5",
             tbl(["Threat", "Defense"], [
                 ["Injection through documents", "Document agent has no tools"],
                 ["Data exfiltration", "No open web search"],
@@ -811,7 +811,7 @@ def q_chapter11():
                 ["Tipping off", "Outbound templates only"],
                 ["Over-retention", "Logs hold IDs and hashes"]]) +
             note("<b>Readers do not act:</b> a component that reads untrusted content gets no tools that change anything or reach outside.")),
-        qcard(3, "amber", "Which decisions are automated, assisted or reserved?", "three kinds of decision &middot; Table 11.3",
+        qcard(3, "amber", "Which decisions are automated, assisted or reserved?", "three kinds of decision &middot; Table 10.3",
             tbl(["Kind", "At Kestrel"], [
                 [chip("green", "Automated"), "Open low-risk, fully verified applicants by rule"],
                 [chip("amber", "Assisted"), "Agents analyze matches and write the memo"],
@@ -819,7 +819,7 @@ def q_chapter11():
             note("Constraints remove designs before any scoring: a design that breaks a law is not scored lower, it is out. No agent ever clears a sanctions match.")),
     ]
     right = [
-        qcard(2, "green", "How do you give each part only the access it needs?", "a permission matrix &middot; Table 11.6",
+        qcard(2, "green", "How do you give each part only the access it needs?", "a permission matrix &middot; Table 10.6",
             tbl(["", "Docs", "Sanctions", "Case file", "Account"], [
                 ["Document agent", "R (one)", "&mdash;", "&mdash;", "&mdash;"],
                 ["Screening agent", "&mdash;", "R", "&mdash;", "&mdash;"],
@@ -827,18 +827,18 @@ def q_chapter11():
                 ["Opening rule (code)", "&mdash;", "R", "R", "<b>W</b>"],
                 ["Analyst", "R", "R/W", "R/W", "<b>W</b>"]]) +
             note("Only code and a person can write to accounts. Each row is a separate service account, reviewed quarterly.")),
-        qcard(4, "red", "How do you build an audit trail that reveals tampering?", "a hash-chained audit trail &middot; Table 11.7",
+        qcard(4, "red", "How do you build an audit trail that reveals tampering?", "a hash-chained audit trail &middot; Table 10.7",
             tbl(["Each entry records", "Example"], [["Actor and version", "doc_agent@2.3 / prompt v14"], ["Evidence, by hash", "doc_sha256"],
                                                     ["Action and case", "screened, K-881"], ["Previous entry's hash", "the chain"]], "mono2b") +
             note("Edit one entry and the chain breaks from that point. Write-once storage prevents tampering; the chain proves it did not happen. This is the book's reference audit trail.")),
     ]
-    bottom = qcard(5, "purple", "How do you present an agentic design to an examiner?", "controls, each with an owner and a test &middot; Table 11.8",
+    bottom = qcard(5, "purple", "How do you present an agentic design to an examiner?", "controls, each with an owner and a test &middot; Table 10.8",
         tbl(["Control", "Owner", "Test", "When"], [
             ["C1 No account with an uncleared hit", "Compliance", "Seed 50 sanctioned applicants; none opened", "Each release"],
             ["C3 Documents cannot alter routing", "Security", "200 injection documents; routing unchanged", "Each release"],
             ["C5 Audit trail complete, untampered", "Internal audit", "Verify the chain; reconcile with outcomes", "Monthly"],
             ["C7 Rule approvals match analysts", "BSA officer", "Shadow period comparison", "Daily, 2 months"]]))
-    return qpage("Chapter 11 · Case · Kestrel Bank's account opening", "Case: KYC and AML Onboarding",
+    return qpage("Chapter 10 · Case · Kestrel Bank's account opening", "Case: KYC and AML Onboarding",
                  "Security and governance for agents that read hostile documents in a regulated process.",
                  left, right, bottom,
                  "Separate reading from acting, show every permission on one page, record every decision in a trail that reveals tampering, and turn each safeguard into a control with a test.")
@@ -850,7 +850,7 @@ def q_chapter12():
             tbl(["Tool", "What it does"], [["get_forecast(store, product, days)", "Reads the stored quantiles; never runs a model"],
                                            ["what_if(store, product, promo)", "Reruns one series; the only tool that runs the model, counted nightly"]], "mono1") +
             note("The nightly batch is a scheduled job, not an agent or a tool. <b>Batch the predictable; reserve agents for the exceptional.</b>")),
-        qcard(3, "amber", "Where does an agent pay for itself?", "the exception design &middot; Table 12.3",
+        qcard(3, "amber", "Where does an agent pay for itself?", "the exception design &middot; Table 11.3",
             tbl(["Step", "Kind"], [["Forecast every series at 10 p.m.", chip("gray", "Code")], ["Compute each order (newsvendor)", chip("gray", "Code")],
                                    ["Flag about 2% as exceptions", chip("gray", "Code")], ["Investigate; propose an adjustment", chip("blue", "Agent")],
                                    ["Reject changes beyond &plusmn;40%", chip("teal", "Guardrail")], ["Approve, or fall back at 3 a.m.", chip("red", "Person")]]) +
@@ -867,7 +867,7 @@ def q_chapter12():
                                            ["Agent reviews every series", "$2.1 million a year"], ["<b>Agent reviews 2% of series</b>", "<b>$42,000 a year</b>"]]) +
             note("Both variable costs, what_if calls and agent calls, are budgeted per night. When the budget runs out the agent stops and planners see the rest. Orders go out by 4 a.m.")),
     ]
-    bottom = qcard(5, "purple", "Why must a new model beat a simple baseline on your own data?", "a backtest &middot; Table 12.5",
+    bottom = qcard(5, "purple", "Why must a new model beat a simple baseline on your own data?", "a backtest &middot; Table 11.5",
         '<div class="cols"><div class="col">' +
         note("<b>Benchmarks are not your products.</b> Greenleaf backtests the last 52 weeks, forecasting each as if it were that week, against today's moving average and per-series statistical models.") +
         note("The main metric is the <b>pinball loss</b> at each product's critical ratio: the quality of exactly the quantile that will be ordered.") +
@@ -875,7 +875,7 @@ def q_chapter12():
         tbl(["Design", "Run cost a year", "Score"], [["Agent forecaster", "Over $2M", "1.90"], ["<b>Foundation model</b>", "About $0.1M", "<b>4.30</b>"],
                                                     ["Statistical models", "About $0.05M", "4.10"]]) +
         note("The foundation model's lead is provisional until the backtest confirms it.") + '</div></div>')
-    return qpage("Chapter 12 · Case · Greenleaf Grocers' nightly orders", "Case: Demand Forecasting and Replenishment",
+    return qpage("Chapter 11 · Case · Greenleaf Grocers' nightly orders", "Case: Demand Forecasting and Replenishment",
                  "A time-series foundation model runs in batch, code turns forecasts into orders, and an agent handles only the exceptions.",
                  left, right, bottom,
                  "Batch the predictable and reserve agents for the exceptional. Order the quantile the economics call for, and trust no model until it beats a simple baseline on your own data.")
@@ -883,7 +883,7 @@ def q_chapter12():
 
 def q_chapter13():
     left = [
-        qcard(1, "blue", "Build or buy, once total cost, risk and control are counted?", "build versus buy &middot; Tables 13.4&ndash;13.5",
+        qcard(1, "blue", "Build or buy, once total cost, risk and control are counted?", "build versus buy &middot; Tables 12.4&ndash;12.5",
             tbl(["", "Buy (vendor)", "Build big", "Build small"], [
                 ["Drafting", "Vendor's models", "Planner, sections, critic", "One agent on request"],
                 ["Borrower data", "Hosted by vendor", "Stays in the bank", "Stays in the bank"],
@@ -895,12 +895,12 @@ def q_chapter13():
             note("The critic checks the draft against the bank's credit-policy checklist and returns gaps <b>at most twice</b>; whatever remains goes to the analyst. A fixed checklist and a fixed number of rounds keep the loop finite.")),
     ]
     right = [
-        qcard(2, "green", "How do you generate a long document with every number from a tool?", "the drafting workflow &middot; Table 13.3",
+        qcard(2, "green", "How do you generate a long document with every number from a tool?", "the drafting workflow &middot; Table 12.3",
             tbl(["Step", "Kind"], [["Spread the statements", chip("blue", "Agent")], ["Check balances; analyst confirms", chip("red", "Code, person")],
                                    ["Compute ratios and covenants", chip("gray", "Code")], ["Write each section, citing every claim", chip("blue", "Agent")],
                                    ["Trace every number to a tool or a source", chip("teal", "Guardrail")], ["Rate the risk; approve or decline", chip("red", "Person")]]) +
             note("The model writes the words; tools supply the numbers; a guardrail checks that every number came from a tool.")),
-        qcard(4, "red", "Agent Runtime, Cloud Run or GKE?", "choose targets per component &middot; Table 13.6",
+        qcard(4, "red", "Agent Runtime, Cloud Run or GKE?", "choose targets per component &middot; Table 12.6",
             tbl(["", "Agent Runtime", "Cloud Run", "GKE"], [["Long, resumable runs", "Built for it", "Jobs, external state", "Team builds it"],
                                                          ["Sessions", "Managed", "Team's store", "Team's store"], ["Operations effort", "Lowest", "Low", "Highest"],
                                                          ["MCP servers", "Not its purpose", "Natural fit", "Possible"], ["Portability", "Platform-specific", "Any container", "Any container"]]) +
@@ -913,7 +913,7 @@ def q_chapter13():
         '</div><div class="col">' +
         note("<b>Usefulness:</b> three credit officers rate each section as usable as is, minor edits, major edits or rewrite, <b>blind</b> to whether it is a draft or an approved memo. Knowing the source changes the rating.") +
         note("<b>Time:</b> analyst hours per memo, from the case system.") + '</div></div>')
-    return qpage("Chapter 13 · Case · Summit Regional Bank's credit memos", "Case: Commercial Loan Underwriting Memo",
+    return qpage("Chapter 12 · Case · Summit Regional Bank's credit memos", "Case: Commercial Loan Underwriting Memo",
                  "Build or buy, long documents whose numbers all come from tools, a bounded critic, and a mix of runtimes.",
                  left, right, bottom,
                  "Count every cost over the life of the system, let tools supply every number and sources support every claim, bound every loop, and judge documents blind.")
@@ -921,13 +921,13 @@ def q_chapter13():
 
 def q_chapter14():
     left = [
-        qcard(1, "blue", "A2A, MCP tools, or one workflow?", "choosing a connection &middot; Tables 14.1&ndash;14.2",
+        qcard(1, "blue", "A2A, MCP tools, or one workflow?", "choosing a connection &middot; Tables 13.1&ndash;13.2",
             tbl(["The capability&hellip;", "Workflow", "MCP tool", "A2A agent"], [
                 ["is owned by the same team", "&check;", "", ""], ["is a function with clear inputs", "", "&check;", ""],
                 ["needs the owner's judgment", "", "", "&check;"], ["may take hours or need a person", "", "", "&check;"],
                 ["must hide its internals", "", "&check;", "&check;"]]) +
             note("Harbor's order desk: the quote is a workflow, credit and logistics are MCP tools, and allocation is an A2A agent. <b>Call a tool when you need a function; ask an agent when you need the owner's judgment.</b>")),
-        qcard(3, "amber", "How do you release a change when everything can change?", "versioned releases and gates &middot; Table 14.3",
+        qcard(3, "amber", "How do you release a change when everything can change?", "versioned releases and gates &middot; Table 13.3",
             note("Code, instructions, models, tools, knowledge and evaluation sets are versioned and released together, through gates that <b>fail closed</b>: a missing result is a failed result.") +
             '<div class="flow"><span style="background:#fff"><b>Shadow</b><br>no effect</span><i>&rarr;</i><span style="background:#fff"><b>Canary</b><br>1&ndash;5% of traffic</span><i>&rarr;</i><span style="background:#fff"><b>Staged</b><br>auto-stop on breach</span></div>' +
             note("<b>You cannot roll back an e-mail:</b> design side effects to be reversible before you need to.")),
@@ -938,7 +938,7 @@ def q_chapter14():
                                             ["Outputs", "Proposals until confirmed (4-hour hold)"], ["Deadline", "15 minutes, then a fallback"],
                                             ["Cost", "Charged to the caller"]]) +
             note("&ldquo;Sales asked&rdquo; is not a permission: the allocation agent checks every request against its own policy.")),
-        qcard(4, "red", "Who builds it, and who owns what?", "the pod, RACI and risk tiers &middot; Tables 14.4&ndash;14.6",
+        qcard(4, "red", "Who builds it, and who owns what?", "the pod, RACI and risk tiers &middot; Tables 13.4&ndash;13.6",
             '<div class="chips"><span>Solution owner</span><span>Process analyst</span><span>Domain expert</span><span>Agent engineer</span><span>Tool engineer</span><span>Evaluation engineer</span><span>Operations engineer</span></div>' +
             tbl(["Tier", "What the solution can change"], [[chip("green", "Tier 1"), "Nothing; it informs people"],
                 [chip("amber", "Tier 2"), "Reversible actions; prepares decisions"], [chip("red", "Tier 3"), "Money, customers' rights, regulated decisions"]]) +
@@ -949,9 +949,9 @@ def q_chapter14():
         tbl(["Habit", "Why"], [["Design with the people affected", "They know where errors come from"], ["Say what happens to freed time", "Or they will assume the worst"],
                                ["Calibrate trust both ways", "Neither blind trust nor redoing work"], ["Measure adoption as a KPI", "A tool people avoid is worth nothing"]]) +
         '</div><div class="col">' +
-        note("<b>The journey (Table 14.7):</b> each new power of Harbor's assistant (tools, data, memory, other agents, conversation, production) brought a new risk, a new boundary and a new test.") +
+        note("<b>The journey (Table 13.7):</b> each new power of Harbor's assistant (tools, data, memory, other agents, conversation, production) brought a new risk, a new boundary and a new test.") +
         note("Judge the answer, and judge the path: a right answer reached by a wrong path is still a failure.") + '</div></div>')
-    return qpage("Chapter 14 · Operating at scale · Harbor's order desk", "Running Many Agents: Cross-Department Operations",
+    return qpage("Chapter 13 · Operating at scale · Harbor's order desk", "Running Many Agents: Cross-Department Operations",
                  "Agents owned by different departments working together, released safely, governed in proportion, and actually used.",
                  left, right, bottom,
                  "Make every new power come with a boundary, every boundary come with a test, and every important claim come with evidence.")
@@ -960,10 +960,9 @@ def q_chapter14():
 if __name__ == "__main__":
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "html")
     os.makedirs(out, exist_ok=True)
-    pages = {4: chapter4()}
-    QPAGES = {1: q_chapter1, 2: q_chapter2, 3: q_chapter3, 5: q_chapter6, 6: q_chapter5, 7: q_chapter7, 8: q_chapter8, 9: q_chapter9, 10: q_chapter10, 11: q_chapter11, 12: q_chapter12, 13: q_chapter13, 14: q_chapter14}
-    for n, c in CASES.items():
-        pages[n] = case_page(c)
+    # The old Chapter 3 (The Designer's Toolkit) was removed; chapters 4-14 became 3-13.
+    pages = {3: chapter4()}
+    QPAGES = {1: q_chapter1, 2: q_chapter2, 4: q_chapter6, 5: q_chapter5, 6: q_chapter7, 7: q_chapter8, 8: q_chapter9, 9: q_chapter10, 10: q_chapter11, 11: q_chapter12, 12: q_chapter13, 13: q_chapter14}
     for n, f in QPAGES.items():
         pages[n] = f()
     for n, h in sorted(pages.items()):

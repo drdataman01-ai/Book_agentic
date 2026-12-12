@@ -1,170 +1,324 @@
 % ======================================================================
-% Chapter 3 -- The Designer's Toolkit
+% Chapter 3 -- The Business of AI Solutions
 % Designing Agentic AI Solutions, Chris Kuo
-% Part A: the design method at a glance; understanding the work (steps 1-3)
+% Part A: process maps, stakeholders, KPIs
 % ======================================================================
 
-\chapter{The Designer's Toolkit}
-\label{ch:toolkit}
+\chapter{The Business of AI Solutions}
+\label{ch:business}
 
 \begin{chapterquestions}
 By the end of this chapter you will be able to answer these questions:
 \begin{enumerate}[leftmargin=*,itemsep=2pt]
-  \item What changes when an AI system can act, and not just answer?
-  \item What are the seven steps that lead from a business goal to a design decision?
-  \item How do I write a design down so that everyone reads it the same way?
-  \item Which two patterns appear in almost every case, and which three traps should I avoid?
-  \item How do I compare designs, find their weak points, and record the decision?
+  \item Where do the time, the money and the mistakes in today's process actually go?
+  \item Who cares about this solution, and what does each of them need from it?
+  \item How will we know whether the solution worked?
+  \item How do we compare designs, and how do we record the choice?
+  \item What is the solution worth, and which assumption is the whole case resting on?
+  \item Which mistakes hurt most, and how much protection does each one deserve?
+  \item Who answers for what the agent does, and how would we show what it did?
+  \item How do we try the solution safely, and how do we ask the sponsor for a yes?
 \end{enumerate}
 \end{chapterquestions}
 
-Chapters~\ref{ch:foundations} and~\ref{ch:blocks} introduced the building blocks of an agentic solution and showed one informal sketch of a design. How do you get from a sketch to a design you can defend? This chapter turns that sketch into a method you can repeat. The method has seven steps. The first three help you understand the work before any technology is chosen, and the fourth writes each candidate design down in a plain table. The last three compare the candidates, test the favorite for weak points, and record the decision.
-
-Every case in the book follows the same seven steps, so the chapter keeps each of them short and leaves the details to the cases. We use one running example throughout, Cymbal's returns desk from Chapters~\ref{ch:foundations} and~\ref{ch:blocks}, so that you can watch the informal sketch of Figure~\ref{fig:refund-sketch} become a design that can be defended. But why is a method needed at all? Section~\ref{sec:answering-acting} answers that first, by following what happens when an assistant that only answers questions is gradually allowed to act.
-
 % ----------------------------------------------------------------------
-\section{What Changes When an AI Can Act?}
-\label{sec:answering-acting}
+\section{What Did the Sponsor Actually Read?}
+\label{sec:business-question}
 
-\begin{thinkabout}
-Would you let a chatbot send \$389 back to a customer's card on its own? If your answer is ``it depends,'' what exactly does it depend on? Keep your list; this section will add to it.
-\end{thinkabout}
-
-Many companies arrive at an agentic system without ever designing one. The story below shows how that usually happens. It is set at Cymbal's returns desk, but it could take place at almost any company, and it explains why the rest of this chapter insists on a deliberate method.
-
-\paragraph{An assistant that only answers.} A Cymbal customer decides that the hedge trimmer she bought in the spring is too heavy for her. She opens the chat window on Cymbal's website and types, ``Can I still return a hedge trimmer I bought a few months ago?'' Within seconds the assistant asks whether she bought it online or in a store, explains that items may be returned within 90 days of delivery, and describes how to print a return label. The exchange is polite, quick and useful.
-
-What sits behind it? It is the retrieve-then-answer arrangement of Chapter~\ref{ch:blocks}: the assistant searches the return policy and the help-center articles, and writes its answer from what it finds. Its role is purely informational. It knows things, but it does not do things.
-
-An assistant that only answers works in a relatively safe environment. What happens if its answer is wrong? The usual result is inconvenience. The customer becomes frustrated, satisfaction scores dip, and someone ends up writing to a person. None of these outcomes is welcome, but all of them are manageable, because nothing in the company's systems has changed. In effect, the assistant is a capable search engine with a conversation wrapped around it.
-
-\paragraph{The first tool.} The support team then noticed a pattern. After reading the policy, most customers still had to leave the chat and wait for a support agent, who looked up the order and checked by hand whether the item had been delivered less than 90 days earlier. Why not let the assistant do that? An engineer proposed a modest improvement: instead of explaining the return window, the assistant could look up the customer's order and say directly whether the item could still be returned. The change seemed harmless, because the assistant would still make no decisions and would only retrieve a fact.
-
-From the customer's side, nothing changed. The conversation was as smooth as before, and the screen looked exactly the same. What had changed behind the scenes? The architecture had changed completely. Before, the customer's message went to the model and the answer came straight back. Now the model sends a request through a server to the order-management system, receives the result, and only then answers.
-
-For the first time, the assistant stands between a person and an operational system, and it relies on an action rather than on knowledge alone. That sounds like a technical detail, so why does it matter? It changes what the company must be able to trust.
-
-\paragraph{One promotion after another.} Once the order lookup worked, more requests followed. Could the assistant open a support case in the CRM automatically? It could. Could it check the carrier's tracking, so that it could answer questions about returns already on their way? It could. Could it start a return on its own? It could. And finally, could it send a refund to the customer's card on its own? Each addition looked like a small improvement, and each one shortened the customer's wait.
-
-What did they add up to? Taken together, they turned an assistant that explained the company's process into an agent that took part in it. This is how an agent like Team A's, the do-everything agent of Section~\ref{sec:patterns}, is usually born in production. It is not designed; it grows through a series of reasonable promotions, none of which is ever weighed against the whole. Figure~\ref{fig:promotions} shows the climb.
-
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}[x=1cm,y=1cm]
-\foreach \i/\c/\t in {
-  1/coGreen/{Answer questions},
-  2/coGreen!60!coAmber/{Look up the order},
-  3/coAmber/{Open a refund case},
-  4/coAmber!60!coRed/{Check carrier tracking},
-  5/coRed!80!coAmber/{Start a return},
-  6/coRed/{Issue a refund}} {
-  \fill[\c!22, draw=\c, rounded corners=2pt] ({(\i-1)*2.35},0) rectangle ++(2.2,{0.55*\i});
-  \node[font=\scriptsize, align=center, text width=2.05cm, anchor=south] at ({(\i-1)*2.35+1.1},{0.55*\i+0.05}) {\t};
-  \node[font=\sffamily\bfseries\small, text=\c!85!black] at ({(\i-1)*2.35+1.1},{0.275*\i}) {\i};
-}
-\draw[-{Stealth[length=2.2mm]}, very thick, black!45] (0,-0.45) -- (13.9,-0.45);
-\node[font=\scriptsize\itshape, anchor=west] at (0,-0.8) {knows things};
-\node[font=\scriptsize\itshape, anchor=east] at (13.9,-0.8) {does things, and spends money};
-\end{tikzpicture}
-\caption{The assistant's promotions. Each step up looked small, but the cost of a mistake grows at every step, from a frustrated customer at the bottom to money paid out at the top.}
-\label{fig:promotions}
-\end{figure}
-
-
-\paragraph{Capability creates obligations.} Every promotion in the story improved the service. Customers waited less, managers welcomed the efficiency, and engineers enjoyed watching the system become more capable. What came with each new capability? An obligation came with it. A tool that reads data must be governed, a tool that creates records must be auditable, a tool that moves money must be controlled, and a tool that decides who is owed money must be accountable.
-
-The engineering question therefore changes on the day the assistant receives its first tool. Before that day, the team asks whether the model understands the question and whether its answer is accurate. After it, the team must also ask when the system should act, and whether it can show that what it did was right.\index{outcome versus process} The first pair of questions measures intelligence, while the second measures responsibility.
-
-\begin{principle}[Every action needs a chain of responsibility]
-Each capability that lets a system act needs a boundary that limits it, a rule that says when it may be used, a test that shows the rule holds, and evidence that the test was passed.
-\end{principle}
-
-How do we turn that chain into everyday design practice? The rest of this chapter does it. The design table of Section~\ref{sec:design-table} draws the boundary, because it lists for each step the only tools that step may use. The rules live in code rather than in a model's instructions, and the eight checks of Section~\ref{sec:checks} confirm that they do. The component cards set the quality targets that tests measure, and the failure walk-through and decision record of Section~\ref{sec:failure-walk} leave the evidence that a reviewer or auditor will ask for. Most importantly, the method raises these questions before any capability is added, rather than after a series of promotions has already produced an agent that nobody designed.
-
-% ----------------------------------------------------------------------
-\section{What Are the Seven Steps?}\index{design method|textbf}
-\label{sec:method}
-
-Good designs start from the business and work inward. Why not start with ``what should the agent do?'' That is the most tempting question, and also the most dangerous one to ask first, because it assumes that an agent is needed before anyone has looked at the work. The method therefore postpones technology until the third step, when you know what the work is for and who is involved. It postpones the choice of design until the fifth step, when you have at least two designs to choose between. Table~\ref{tab:method} lists the seven steps, the question each one answers, and the mistake most often made at each.
+In Chapter~\ref{ch:foundations}, Cymbal's vice president of customer experience chose Team~B's returns design over Team~A's. The technical reasons were real: rules in code, a server that refuses a second refund for the same item, policy text cited by section and version, and a returns specialist approving large refunds. But did the vice president read the code? She did not. What she read was one page that answered the four questions in Table~\ref{tab:four-questions}.
 
 \begingroup
 \small
-\begin{xltabular}{\textwidth}{@{}c>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
-\caption{The seven-step design method.}\label{tab:method}\\
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}X@{}}
+\caption{The four questions every sponsor asks, and Team~B's answers.}\label{tab:four-questions}\\
 \toprule
-\rowcolor{coHead} \# & Step & Question it answers & Common mistake \\
+\rowcolor{coHead} The sponsor's question & Team B's answer \\
 \midrule
 \endfirsthead
 \toprule
-\rowcolor{coHead} \# & Step & Question it answers & Common mistake \\
+\rowcolor{coHead} The sponsor's question & Team B's answer \\
 \midrule
 \endhead
-1 & Set the goal and measures & What business result must change, and how will we measure it? & Starting from the technology (``we need a refund agent'') \\
-2 & List the people and systems & Who and what is involved in the work today? & Forgetting people further down the line, such as the warehouse team that receives returned packages \\
-3 & Ask four questions of each step & For each step of the work: is it judgment or a rule, what must be known, which systems are read or changed, and who must decide? & Calling a step judgment because staff find it tedious \\
-4 & Draft designs and write them down & What are two or three reasonable ways to do the work, and who or what does each step in each of them? & Drafting only the design you already favor \\
-5 & Compare the designs & Which design does best on the criteria the business cares about, and how sure are we? & Letting the designer's taste set the weights \\
-6 & Walk through the failures & How can each step of the chosen design fail, and what happens then? & Listing only model failures, not failures of tools, data or people \\
-7 & Record the decision & What did we choose, why, and what would make us reopen the choice? & Leaving the reasons in people's heads \\
+\cotag{coBlue}{1} What will change? & Most return requests are answered in under fifteen minutes instead of 19 hours. \\
+\cotag{coGreen}{2} What is that worth? & Fewer repeat contacts and lost customers, people's time freed, and fewer refunds that Cymbal does not owe. \\
+\cotag{coRed}{3} What could go wrong, and what would it cost? & A refund that the policy does not allow, such as a second refund for an item already on its way back, or an action on the wrong customer's order. \\
+\cotag{coPurple}{4} How will we know, and how soon? & A pilot with a daily cap on the total amount refunded without a person, and with pass and fail conditions stated in advance. \\
+\bottomrule
+\end{xltabular}
+\endgroup
+
+Chapters~\ref{ch:foundations} and~\ref{ch:blocks} showed why Team B's design was sound technically. What does a sponsor need in addition? This chapter supplies it: where the KPIs come from, how to compare a design with the alternatives, how to put money on it, how to price errors, and how to propose a rollout someone can say yes to. These are the skills that turn a technically sound design into a funded one.
+
+Are they only business skills? They are also design skills in their own right. A value case regularly changes the design, because it reveals which step carries the money and which risk deserves the most protection.
+
+How is the chapter organized? It follows the order in which a design meets the business. The process map and the KPIs set the goal and the measures, and the stakeholder roles name who must agree. The trade-off table compares the design with the alternatives, and the decision record writes the choice down. The value case, unit economics and the cost of errors put money on that comparison. The responsibility check confirms that every action can be traced and has an owner. Finally, the pilot plan and the memo turn a recorded decision into an approved one. We return to Cymbal's returns desk throughout the chapter, so that every tool can be shown on a case you already know.
+
+% ----------------------------------------------------------------------
+\section{Where Does the Time Go Today?}
+\label{sec:process-map}
+
+\begin{thinkabout}
+Cymbal's people spend about 8 minutes on a return request, yet a customer who writes by e-mail waits 19 hours for an answer. If you could shrink only one thing, the 8 minutes or everything else, which would you choose? Hold that thought until you have seen the map.
+\end{thinkabout}
+
+Every claim a design makes is a claim of \emph{change}: faster, cheaper, fewer errors. Change from what? The \keyterm{current-process map}\index{current-process map|textbf} is the answer. It records how the work is done today---who does each step, how long it takes, how long it waits, what it costs, and where it goes wrong---so that the design's claims can be checked against a baseline rather than against a hope.
+
+\subsection{Steps, times and error points}
+
+The simplest map is a table with one row for each step of the work, in the order the work flows. Each row says who performs the step, and three further columns turn an ordinary list of steps into a business tool:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Touch time}\index{touch time and wait time|textbf}: how long someone actually works on the step.
+  \item \textbf{Wait time}: how long the work sits before the step starts. In knowledge work, waiting usually dwarfs working.
+  \item \textbf{Error points}: where mistakes enter, with a rate if one can be measured.
+\end{itemize}
+
+Table~\ref{tab:cymbal-map} maps Cymbal's returns process as it was before any AI was involved. The data came from three sources: the contact-centre platform's timestamps, a two-week time log kept by the support agents and returns specialists, and the audit of 400 contacts by Cymbal's finance team.
+
+\begingroup
+\small
+\begin{xltabular}{\textwidth}{@{}c>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.3cm}r>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.5cm}@{}}
+\caption{Cymbal's returns process before redesign. Touch times are medians from the time log; waits are medians from the contact-centre platform's timestamps, for requests that arrive by e-mail. The last column marks the three points where errors enter, with the share affected.}\label{tab:cymbal-map}\\
+\toprule
+\rowcolor{coHead} \# & Step & Who & Touch & Wait before the step & Errors entering here \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{coHead} \# & Step & Who & Touch & Wait before the step & Errors entering here \\
+\midrule
+\endhead
+1 & Ask about a return by chat or e-mail & Customer & 3 min & --- & --- \\
+2 & Read the request; ask the customer for any missing detail, such as the order number or a photo & Support agent & 2 min & 19 h for e-mail (3 min for chat); a further 20 h for the 30\% that need a follow-up & --- \\
+3 & Find the order; check delivery dates and any open return in order management & Support agent & 2.5 min & --- & Wrong order, 0.8\% of refunds \\
+4 & Apply the return policy and start the return & Support agent & 1.5 min & --- & Refund against policy, 2.2\% of refunds \\
+5 & Approve the refund (refunds above \$150, one request in eight) & Returns specialist & 8 min & 10 h & --- \\
+6 & Reply to the customer and record the case & Support agent & 1 min & --- & Reply gives a wrong amount or date, 1.1\% of requests \\
 \bottomrule
 \end{xltabular}
 \endgroup
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[x=1cm,y=1cm,
-  st/.style={circle, minimum size=11mm, font=\sffamily\bfseries, text=white, inner sep=0pt},
-  lab/.style={font=\scriptsize, align=center, text width=1.75cm, anchor=north}]
-\fill[coBlueBg, rounded corners=6pt] (-0.9,-2.05) rectangle (5.0,0.95);
-\fill[coAmberBg, rounded corners=6pt] (5.2,-2.05) rectangle (7.4,0.95);
-\fill[coGreenBg, rounded corners=6pt] (7.6,-2.05) rectangle (14.1,0.95);
-\node[font=\sffamily\bfseries\small, text=coBlue] at (2.05,1.2) {Understand the work};
-\node[font=\sffamily\bfseries\small, text=coAmber] at (6.3,1.2) {Draft};
-\node[font=\sffamily\bfseries\small, text=coGreen] at (10.85,1.2) {Choose and record};
-\draw[line width=2pt, black!25] (0,0) -- (13.2,0);
-\foreach \i/\x/\c/\t in {1/0/coBlue/{Goal and measures}, 2/2/coBlue/{People and systems}, 3/4/coBlue/{Four questions per step},
-  4/6.3/coAmber/{Draft and write down designs},
-  5/8.6/coGreen/{Compare designs}, 6/10.9/coGreen/{Walk through failures}, 7/13.2/coGreen/{Record the decision}} {
-  \node[st, fill=\c] (s\i) at (\x,0) {\i};
-  \node[lab] at (\x,-0.7) {\t};
-}
+\begin{tikzpicture}[x=1cm,y=1cm, lab/.style={font=\footnotesize, anchor=east, align=right, text width=4.0cm}]
+% scale: 24 hours = 9 cm, so 1 hour = 0.375 cm
+\node[lab] at (-0.15,2) {Hands-on work by people\\{\scriptsize median, all steps}};
+\fill[coGreen] (0,1.72) rectangle ({8/60*0.375},2.28);
+\node[font=\footnotesize\bfseries, anchor=west, text=coGreen!80!black] at ({8/60*0.375+0.1},2) {8 minutes};
+\node[lab] at (-0.15,1) {Median wait for a first answer by e-mail today};
+\fill[coRed!75] (0,0.72) rectangle ({19*0.375},1.28);
+\node[font=\footnotesize\bfseries, anchor=west, text=coRed] at ({19*0.375+0.1},1) {19 hours};
+\node[lab] at (-0.15,0) {Target after redesign};
+\fill[coBlue!70] (0,-0.28) rectangle ({0.25*0.375},0.28);
+\node[font=\footnotesize\bfseries, anchor=west, text=coBlue] at ({0.25*0.375+0.1},0) {under 15 minutes};
+\draw[black!40] (0,-0.5) -- (0,2.5);
 \end{tikzpicture}
-\caption{The seven steps of the design method, in three groups. Every case in the book walks this same path.}
-\label{fig:roadmap}
+\caption{Where the time goes. People's work, drawn to the same scale as the customer's wait, is barely visible. Almost all of the 19 hours is waiting in the e-mail queue, so that is where a redesign has to win.}
+\label{fig:time-bar}
 \end{figure}
 
-The steps fall into three natural groups, as Figure~\ref{fig:roadmap} shows. Steps 1 to 3 are about understanding, and they are covered in Section~\ref{sec:understand}. Step 4 is about drafting, and Section~\ref{sec:design-table} introduces the design table while Section~\ref{sec:patterns} offers proven arrangements to draft from. Steps 5 to 7 are about choosing, and they are covered in Sections~\ref{sec:criteria} and~\ref{sec:failure-walk}. Chapter~\ref{ch:business} then adds the business numbers that steps 1 and 5 depend on.
+Read the table from the customer's side, and look at Figure~\ref{fig:time-bar}. What stands out? Two facts do. First, people's touch time in steps 2, 3, 4 and 6 totals about 7 minutes, with a minute more on average for the specialist's review, but a request that arrives by e-mail waits a median of 19 hours for its first answer. Almost all of the delay is waiting in the e-mail queue, which agents work only after chat. Second, the one request in eight that needs a returns specialist waits 10 more hours for an eight-minute decision.
 
-\begin{runningexample}[Running example: the returns desk at Cymbal Home \& Garden]
-We run the method on the returns desk that Chapters~\ref{ch:foundations} and~\ref{ch:blocks} sketched informally: about 2{,}200 requests a week, the four-rule return policy of Section~\ref{sec:two-demos}, and a median wait of 19 hours for an e-mail answer. One new fact matters here. An audit of 400 contacts that ended in a return, refund or goodwill credit found that 2.2\% were granted against policy, mostly items outside the window and second refunds for items whose return was already under way, and that 0.8\% were applied to the wrong order. Agents had missed an open return on the order screen or read the order date as the delivery date.
-\end{runningexample}
+What does that mean for a designer? Any design that speeds up the agents' 8 minutes but leaves the queues alone will disappoint, and any business case built on the 8 minutes alone will undersell the redesign. Team B's target of fifteen minutes is reachable only because a request inside the policy no longer enters any queue at all. The map tells the designer where the value is before a single design is drafted.
 
-\section{Steps 1 to 3: What Is the Work, Really?}
-\label{sec:understand}
+\subsection{Getting honest numbers}
 
-The first three steps are quick, but they decide most of the design. By the end of them you know what the solution is for, whom it touches, and which parts of the work actually need a model.
+Process maps fail in two familiar ways. They show the process as the policy manual describes it rather than as it is done, and they show averages that hide the cases that matter. Three habits help:
+\begin{itemize}[itemsep=1pt]
+  \item \emph{Prefer system timestamps to estimates.} People underestimate waiting and overestimate their own speed. CRM, ticketing and ERP systems record when work arrived and when it moved.
+  \item \emph{Report medians and tails.} The median says what a typical case experiences; the 90th percentile says what the angriest customer experiences. Both belong in the baseline.
+  \item \emph{Sample for errors.} Error rates are rarely recorded. Pull a random sample of finished work---200 to 500 items is usually enough for rates of a few percent---and have someone who knows the rules check each one. Cymbal's finance team did exactly this, and it was the only reason anyone knew that 2.2\% of refunds were granted against policy.
+\end{itemize}
 
-\paragraph{Step 1: Set the goal and measures.} What does each person at the table want? The vice president of customer experience wants speed, and the controller wants to stop paying out money that Cymbal does not owe. The measures are therefore \emph{time to an answer}, which should fall below fifteen minutes for most requests, \emph{people's minutes per request}, which should fall below 5, and \emph{refunds against policy}, which should fall below 0.5\%. The two main risks are a \emph{refund that the policy does not allow}, such as Team A's \$389, and \emph{an action on the wrong customer's order}, which can also show one customer another's order.
+\begin{designnote}
+Baseline measurement is not a formality. If the baseline is not measured before the pilot, it cannot be measured afterward: the old process is gone, and memories improve with time. Budget a week for it in every project plan.
+\end{designnote}
 
-Did you notice what is missing from this list? ``Use AI'' appears nowhere in it. If an order screen that showed every open return in red met the targets on its own, that would be a legitimate design.
+% ----------------------------------------------------------------------
+\section{Who Cares About This Solution?}
+\label{sec:stakeholders}
 
-\paragraph{Step 2: List the people and systems.} Who is involved? The people are the customer, the support agent, the returns specialist who approves refunds above \$150, and the warehouse team that receives returned packages. The systems are order management for orders, deliveries, returns and refunds, the warehouse system that records each returned package, and the CRM for cases. The return policy and the procedures for damaged deliveries are the reference material.
+\begin{thinkabout}
+Who at Cymbal might quietly hope that this project fails, and why? It is a slightly uncomfortable question, but asking it early is much cheaper than discovering the answer after launch.
+\end{thinkabout}
 
-Why bother writing the list down? Making the list is what brought the warehouse team into Team B's design, because the vice president had not thought of it as part of the returns process. Yet a refund for an item that is sent back is paid only when the warehouse scans the package. A reply that promises ``your refund in three days'' for an item still with the carrier therefore breaks a promise that only the warehouse can keep.
+A solution has more than one customer inside the company. It helps to distinguish four roles\index{stakeholder roles (sponsor, users, approvers, owners)|textbf}, because each one needs something different from the design. Table~\ref{tab:stakeholders} lists them for Cymbal's returns design.
 
-\paragraph{Step 3: Ask four questions of each step.} Walk through the work one step at a time and ask the same four questions of every step.
-\begin{enumerate}[itemsep=2pt]
-  \item \emph{Is it judgment or a rule?}\index{judgment versus rule|textbf} If the right answer can be written down in advance, the step is a rule and belongs in code. If it cannot, as when a request arrives as free text, the step needs judgment and is a candidate for a model.
-  \item \emph{What must be known?} Text that a person would read, such as a policy or a procedure, belongs in a searchable knowledge store. An exact fact, such as the date an item was delivered, is looked up in a system.
-  \item \emph{Which systems are read or changed?} Each read or change becomes a tool on an MCP server\index{Model Context Protocol (MCP)!server}. List only the tasks the solution needs, not every function the system offers.
-  \item \emph{Who must decide?} A decision that policy assigns to a person, or that would be costly to get wrong, becomes a human checkpoint\index{human checkpoint}.
+\begingroup
+\small
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\caption{The four stakeholder roles in Cymbal's returns design, and what each one needs.}\label{tab:stakeholders}\\
+\toprule
+\rowcolor{coHead} Role & Who it is at Cymbal & What they need from the design \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{coHead} Role & Who it is at Cymbal & What they need from the design \\
+\midrule
+\endhead
+\cotag{coBlue}{Sponsor} & The vice president of customer experience, who funds the solution and owns the business result & A credible value case, risks stated openly, and a clear point at which to decide \\
+\cotag{coGreen}{Users} & The support agents and returns specialists, who handle the requests outside the safe zone and check a sample of automatic returns, and the customers who write in & For agents, a tool that saves them time and does not embarrass them in front of customers; for customers, a fast answer they can trust \\
+\cotag{coAmber}{Approvers} & Finance and the controller, who own the refund rules and the \$150 limit; Legal, who decide what an automated assistant may say and must disclose; information security, who grant access to order and customer data & Enough context to decide quickly, and assurance that what they approve is what actually happens \\
+\cotag{coPurple}{Owners} & The order-management team (returns and orders servers), support operations (CRM server, contact-centre platform and the agent itself), warehouse operations (the scans that release refunds) and the platform team (hosting and monitoring) & Clear boundaries, written procedures for running the system, and a say in what they are signing up for \\
+\bottomrule
+\end{xltabular}
+\endgroup
+
+What follows in practice? Two consequences do. First, every \textbf{approver} appears in the design table\index{design table} as a person who decides a step, or as a constraint that every design must respect, and every \textbf{owner} is named next to the server, store or rule that they own. If a stakeholder has no place in the design table, either the table or the stakeholder list is wrong.
+
+Second, the roles often pull in different directions. The sponsor wants speed; the controller wants control; the support agents want fewer screens; information security wants fewer permissions. What happens to a design that satisfies only the sponsor? It will be blocked by an approver or quietly abandoned by its users. The weights in a trade-off table\index{trade-off table} (Section~\ref{sec:tradeoff}) are, in practice, a negotiated settlement among these roles, which is why they must be written down and shown to them. Once a company runs many solutions, these roles become standing teams; Section~\ref{sec:cap-operating} shows how a company can organize them.
+
+% ----------------------------------------------------------------------
+\section{How Will We Know It Worked?}
+\label{sec:kpis}
+
+\subsection{What makes a good KPI}
+
+A \keyterm{key performance indicator}\index{key performance indicator (KPI)|textbf} is a number that tells the sponsor whether the business result is changing. Good KPIs for an AI solution share five properties:
+\begin{enumerate}[itemsep=1pt]
+  \item \emph{Business-facing:} the sponsor already cares about it, or would recognize it at once (turnaround, cost per case, error rate, revenue), rather than a technical proxy (model accuracy).
+  \item \emph{Measured today:} it has a baseline from the process map.
+  \item \emph{Movable by the solution:} the design plausibly changes it, and the change can be attributed to the design rather than to the season or a price change.
+  \item \emph{Paired:} every KPI that rewards speed or volume has a partner that guards quality, so the solution cannot win one by losing the other.
+  \item \emph{Few:} three to five per case. More than that and none of them steers anything.
 \end{enumerate}
-Have you seen these questions before? You have, in a lighter form. Section~\ref{sec:decompose} already walked Cymbal's returns desk through them, and Table~\ref{tab:refund-decomp} records the answers: which steps need judgment, which are rules, what must be looked up, and where a person decides. Step~3 asks you to do the same work for every case, with these four questions as the checklist, so we do not repeat the table here. Instead, look at what its answers tell a designer.
 
-Table~\ref{tab:refund-decomp} shows the shape of the design before any design is drafted. Where is a model needed? It is needed in only three places: to read the request (step~1), to work out what each item needs (step~4), and to word the reply (step~8). Policy eligibility looks like judgment because agents got it wrong 2.2\% of the time. But the audit traced the errors to a missed open return or a misread date rather than to any ambiguity in the policy. It is therefore a rule for code, and the policy's limits are configuration rather than knowledge.
-
-The systems group into MCP servers by owner: a returns server and an orders server, both owned by the order-management team, and a CRM server owned by support operations. Two decisions belong to people by policy, the returns specialist's approval of large refunds and a support agent's handling of complaints and requests for a person. One decision is still open: should a person approve every refund before it is issued? That open question is the real design choice, and the rest of the chapter settles it.
-
-\begin{watchout}[Watch out: tedious is not the same as judgment]
-People often say a step ``needs judgment'' because it is slow or boring, or because staff make mistakes at it, as Cymbal's agents did with the return window. What is the real test? Ask whether the right answer could be written down in advance. If it could, the step is a rule, and code will do it faster and more reliably than any model.
+\begin{watchout}[Watch out: the KPI that rewards failure]
+AI solutions break the pairing rule easily. A measure such as ``tickets closed without a human'' rises happily if the system closes tickets wrongly. Left unpaired, it will report success while customers grow angrier every week.
 \end{watchout}
+
+Cymbal therefore pairs its two speed measures, time to an answer and people's minutes per request, with two quality guards. The first is the rate of refunds against policy. The second is the \emph{re-contact rate}, the share of customers who write again within 72 hours about the same return. What if the system ever bought speed by paying out money Cymbal does not owe, or by telling customers their problem was solved when it was not? The guards would show it at once.
+
+\subsection{The KPI tree}
+
+KPIs live at the top of an organization's attention, while models and tools live at the bottom. What connects the two? A \keyterm{KPI tree}\index{key performance indicator (KPI)!KPI tree|textbf} does. Its root is the business result, its middle layer holds the operational measures that drive the result, and its leaves are technical metrics, each owned by one step of the design. The tree is easiest to read as a table, with one row for each operational measure. Table~\ref{tab:kpi-tree} shows Cymbal's.
+
+\begingroup
+\small
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.6cm}@{}}
+\caption{A KPI tree for Cymbal's returns design, written as a table. The root is the value the returns desk adds: customers kept, net of refunds paid that Cymbal did not owe. Each technical metric belongs to one step of the design in Table~\ref{tab:refund-design}, so a change in a KPI can be traced to the step that caused it.}\label{tab:kpi-tree}\\
+\toprule
+\rowcolor{coHead} KPI or risk measure & Technical metrics that drive it & Step that owns the metric \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{coHead} KPI or risk measure & Technical metrics that drive it & Step that owns the metric \\
+\midrule
+\endhead
+Time to an answer (median and 90th percentile) & Accuracy of the request form; rate of follow-up questions; specialist queue age & Reading step (step 2); routing (step 3); specialist (step 6) \\
+Re-contacts and repeat purchases after a return request & Driven mainly by time to an answer, by wrongly refused returns and by refunds that arrive later than promised, so it has no metric of its own & --- \\
+Refunds against policy; wrongly refused returns & Agent accuracy on a test set of open returns, window edge cases and messages about several items; returns-server test pass rate & Returns agent (step 4); policy check (step 5) \\
+People's minutes per request & Share of requests sent to a person; share of reply drafts that agents edit & Routing and policy check (steps 3 and 5); drafting step (step 8) \\
+Reply amounts or dates that disagree with the systems & Amount-check pass rate & Amount check (step 9) \\
+\bottomrule
+\end{xltabular}
+\endgroup
+
+What does the tree do for you? It does three jobs. It \emph{explains} to the sponsor why a technical metric matters: the accuracy of the request form matters because every wrong or missing field triggers a follow-up question to the customer, which adds hours to the time to an answer. It \emph{directs} engineering effort to the leaves that move the root most. And it \emph{diagnoses}: when the time to an answer slips, where should you look first? The tree points to specialist queue age and the rate of follow-up questions, not to the model.
+
+Notice also what is \emph{not} in the tree. Where is ``model accuracy''? There is no generic measure of that kind. Each technical metric belongs to a specific step and has a specific job. A step whose metric does not connect to any KPI or risk is a step without a reason to exist. The ``why it is there'' column of the design table in Section~\ref{sec:design-table} makes the same demand from the design side.
+
+% ----------------------------------------------------------------------
+\section{How Do We Compare Designs and Record the Choice?}
+\label{sec:design-tools}
+
+A design table, as in Section~\ref{sec:design-table}, says what a design is. Can it say which design is best? It cannot, because a sponsor usually sees two or three complete designs and must choose one. This section gives you three tools for that choice: eight fixed criteria and a trade-off table to compare the designs, a failure walk-through to test the favorite, and a decision record to write the choice down. Every case in Part~II uses all three.
+
+\subsection{Criteria and the trade-off table}
+\label{sec:criteria}
+
+How do you choose among two or three designs fairly? You need fixed yardsticks. Every case uses the same eight criteria\index{evaluation criteria|textbf}, so that nobody quietly drops the one on which a favorite design looks worst. Table~\ref{tab:criteria} defines each criterion by what a score of 1 and a score of 5 look like, and by how it will eventually be measured.
+
+\begingroup
+\small
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.0cm}@{}}
+\caption{The eight evaluation criteria.}\label{tab:criteria}\\
+\toprule
+\rowcolor{coHead} Criterion & \cellcolor{coRedBg}1 (poor) & \cellcolor{coGreenBg}5 (excellent) & Measured by \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{coHead} Criterion & \cellcolor{coRedBg}1 (poor) & \cellcolor{coGreenBg}5 (excellent) & Measured by \\
+\midrule
+\endhead
+Quality & Frequent wrong outcomes, some unnoticed & At or above the best current human level & Accuracy on a test set \\
+Cost & Running cost per transaction erodes the value & Running cost negligible next to the value & Cost per transaction \\
+Speed & No faster than today & Meets the speed target with room to spare & Time from start to finish \\
+Reliability & Erratic under load or bad input & Degrades gracefully; consistent from run to run & Success rate; variation across runs \\
+Security and privacy & Broad permissions; untrusted input reaches agents that can write & Least privilege; untrusted input screened & Permission review; attack testing \\
+Control and auditability & Cannot explain why an outcome happened & Every outcome traceable to inputs, rules, sources and approvers & Share of outcomes with a full record \\
+Maintainability & Changes cause surprises elsewhere & Rules, prompts, tools and models change independently & Effort for a standard change \\
+Human workload & Adds work or moves it to a scarcer role & People handle only real exceptions & Minutes per transaction by role \\
+\bottomrule
+\end{xltabular}
+\endgroup
+
+Are all requirements criteria? Some are \textbf{constraints}\index{constraint (versus criterion)|textbf} instead. A legal or policy rule, such as ``a returns specialist approves refunds above \$150,'' rules a design out however well it scores, so constraints are checked first and only the surviving designs are scored. Most scores at design time are estimates, which each case later replaces with measurements.
+
+\label{sec:tradeoff}
+Table~\ref{tab:tradeoff}\index{trade-off table|textbf} scores Team A's design from Chapter~\ref{ch:foundations} against Team B's design in Table~\ref{tab:refund-design}. In Team B's design, a return starts at once only when the policy check passes, the refund is no more than \$150, the reading step is confident and the customer has not been flagged for frequent returns. These conditions define the \textbf{safe zone}\index{safe zone|textbf}, and everything outside it goes to a person. Where do the weights come from? They come from the business, not from the designer's taste: Cymbal's sponsor cares most about speed and correct refunds, the controller adds weight to auditability, and maintainability matters least because the policy's limits live in the returns server. The weighted score of design $d$ is
+\begin{equation}
+  S_d = \sum_{c=1}^{8} w_c \, s_{d,c}, \qquad \sum_{c=1}^{8} w_c = 1,
+  \label{eq:weighted}
+\end{equation}
+where $s_{d,c}$ is design $d$'s score on criterion $c$ and $w_c$ is that criterion's weight.
+
+\begingroup
+\small
+\begin{longtable}{@{}lccc@{}}
+\caption{Trade-off table for Team A's and Team B's returns designs. Scores run from 1 to 5; the weights come from the business context.}\label{tab:tradeoff}\\
+\toprule
+\rowcolor{coHead} Criterion & Weight & Team A & Team B \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{coHead} Criterion & Weight & Team A & Team B \\
+\midrule
+\endhead
+Quality & 0.20 & 2 & 4 \\
+Cost & 0.10 & 3 & 4 \\
+Speed & 0.20 & 5 & 4 \\
+Reliability & 0.10 & 2 & 4 \\
+Security and privacy & 0.10 & 2 & 4 \\
+Control and auditability & 0.15 & 1 & 4 \\
+Maintainability & 0.05 & 3 & 3 \\
+Human workload & 0.10 & 5 & 4 \\
+\midrule
+\rowcolor{coAmberBg} Weighted score $S_d$ & 1.00 & 2.90 & \textbf{3.95} \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+Team B's design leads by about a point, but every score is an estimate. So how wrong would the weights have to be to change the answer? The script \texttt{ch03/tradeoff.py} draws ten thousand sets of weights around the chosen ones and counts the winners, and Team B's design wins every time. Team A's design would take the lead only if the weight on speed rose from 0.20 to 0.61, or the weight on human workload from 0.10 to 0.57, which no sponsor who answers for Cymbal's money would accept. Section~\ref{sec:money-tradeoff} later replaces several of these scores with money.
+
+\begin{designnote}
+Resist false precision. A score of 3.95 against 2.90 is not a measurement but a way of making your assumptions visible. If small changes in the weights flip the decision, say so, and decide on the factor that flips it.
+\end{designnote}
+
+\subsection{Failure walk-through and decision record}
+\label{sec:failure-walk}
+
+What could still go wrong with the chosen design? The \keyterm{failure walk-through}\index{failure walk-through|textbf} goes down its design table row by row and asks four questions of each row: how can this step fail, what would that do to the business, how would we notice, and what would limit the damage? For Cymbal it changed the design in two places, and neither concerned a model. Returned packages can wait days to be scanned at the holiday peak, so the reply now promises the refund ``when we receive the item'' rather than on a fixed day. And because many small returns can add up, the safe-zone rules now count a customer's refunds over 30 days together. A good walk-through looks at failures of tools, data and people, not only at failures of models.
+
+\label{sec:decision-record}
+Where does the decision go once it is made? It goes into a short \textbf{decision record}\index{decision record|textbf}, the kind software architects keep to state the context, the decision and its consequences \citep{nygard2011adr}. Because the components of AI systems change quickly, the record adds \textbf{reversal triggers}\index{reversal trigger|textbf}: observable conditions under which the decision should be reopened. Table~\ref{tab:dr} shows Cymbal's. If a record is hard to write, an earlier step was skipped.
+
+\begingroup
+\small
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}X@{}}
+\caption{Decision record for Cymbal's returns desk.}\label{tab:dr}\\
+\toprule
+\rowcolor{coGreenBg}\multicolumn{2}{@{}l}{\textbf{Start in-policy returns automatically; send exceptions to a person}} \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{coGreenBg}\multicolumn{2}{@{}l}{\textbf{Start in-policy returns automatically; send exceptions to a person}} \\
+\midrule
+\endhead
+Status and owner & Accepted for the pilot. Owner: the vice president of customer experience. \\
+Options considered & Team A's design and Team B's design (Table~\ref{tab:tradeoff}). \\
+Decision & Team B's design, which starts in-policy returns automatically and sends exceptions to a person, plus the two changes from the failure walk-through. \\
+Reasons & Higher weighted score (3.95 against 2.90), and it wins in every alternative weighting tested. Team A's design was rejected because its refund decisions cannot be audited. \\
+Consequences & People handle only the requests outside the safe zone, about 45\% of volume in a replay of 2{,}000 past requests. Support agents review a daily sample of automatic returns. The policy limits become governed configuration with an owner in Finance. \\
+Reversal triggers & Reopen the decision if refunds against policy in the safe zone exceed 0.5\% in any month, if an audit finding doubles the weight on auditability, or if fewer than a third of requests are resolved without a person, which, as Table~\ref{tab:case-cost} showed, would erase most of the saving. \\
+\bottomrule
+\end{xltabular}
+\endgroup

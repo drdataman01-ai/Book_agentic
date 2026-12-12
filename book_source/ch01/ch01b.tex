@@ -39,8 +39,8 @@ Look at Figure~\ref{fig:lifecycle}. Which stages had Team A reached on the Frida
 \node[stage, fill=coPurpleBg, draw=coPurple] (s10) at (0,-2.4) {10. Operations};
 \foreach \a/\b in {s1/s2,s2/s3,s3/s4,s4/s5,s5/s6,s6/s7,s7/s8,s8/s9,s9/s10} \draw[arr] (\a) -- (\b);
 \draw[arr, dashed] (s10.north) -- node[font=\scriptsize, left, align=right] {changed\\requirements} (s1.south);
-\node[ch, above=1mm of s1] {Ch.~\ref{ch:toolkit}--\ref{ch:business}};
-\node[ch, above=1mm of s2] {Ch.~\ref{ch:blocks}, \ref{ch:case-policy}};
+\node[ch, above=1mm of s1] {Ch.~\ref{ch:blocks}--\ref{ch:business}};
+\node[ch, above=1mm of s2] {Ch.~\ref{ch:blocks}, \ref{ch:case-support}};
 \node[ch, above=1mm of s3] {Ch.~\ref{ch:case-support}};
 \node[ch, above=1mm of s4] {Ch.~\ref{ch:case-policy}};
 \node[ch, above=1mm of s5] {Ch.~\ref{ch:case-fraud}};
@@ -59,9 +59,9 @@ Look at Figure~\ref{fig:lifecycle}. Which stages had Team A reached on the Frida
 
 \paragraph{Do I need to be a programmer?} The \textbf{design track}---the business brief, design tables, trade-offs and business case---needs no programming. The \textbf{build track} adds the ADK implementation and Google Cloud deployment. MBA and executive-education readers can follow the design track alone and treat the build sections as demonstrations. Computer science, data science and information systems readers should do both.
 
-\paragraph{How is each case organized?} Chapters~\ref{ch:case-support} to~\ref{ch:case-loan} share the same nine sections: business brief and current process; stakeholders, KPIs and value hypothesis\index{value hypothesis}; alternative designs; trade-offs; build; deploy; evaluate; business case and rollout; and a changed-requirement exercise. Once you have worked through one case you will know where to find everything in the next.
+\paragraph{How is each case organized?} Chapter~\ref{ch:case-support} is different: it builds Team B's returns desk of Figure~\ref{fig:refund-sketch} step by step, from the MCP servers to deployment and evaluation, so that you see every part of a working system before you design one. Chapters~\ref{ch:case-policy} to~\ref{ch:case-loan} share the same nine sections: business brief and current process; stakeholders, KPIs and value hypothesis\index{value hypothesis}; alternative designs; trade-offs; build; deploy; evaluate; business case and rollout; and a changed-requirement exercise. Once you have worked through one case you will know where to find everything in the next.
 
-\paragraph{How do the cases get harder?} Part~II holds all ten cases. In the first four (Chapters~\ref{ch:case-support}--\ref{ch:case-incident}) each case starts from a published Google ADK sample, pinned to a fixed version. Your first alternative design is the sample as it stands, and your job is to critique it and redesign it for a specific business. In the next five (Chapters~\ref{ch:case-fraud}--\ref{ch:case-loan}) you design from a blank page. The tenth (Chapter~\ref{ch:capstone}) is an order desk that joins several designs across departments.
+\paragraph{How do the cases get harder?} Part~II holds all ten cases. The first (Chapter~\ref{ch:case-support}) is the build chapter described above. In the next three (Chapters~\ref{ch:case-policy}--\ref{ch:case-incident}) each case starts from a published Google ADK sample, pinned to a fixed version. Your first alternative design is the sample as it stands, and your job is to critique it and redesign it for a specific business. In the next five (Chapters~\ref{ch:case-fraud}--\ref{ch:case-loan}) you design from a blank page. The tenth (Chapter~\ref{ch:capstone}) is an order desk that joins several designs across departments.
 
 \begin{youmightask}{Do I have to read the chapters in order?}
 Read Chapters~\ref{ch:foundations} to~\ref{ch:business} first and in order, because they are the foundations that every case relies on. After that, the first nine cases share one template, so you can choose among them to suit your interests or your course. We do recommend working through at least one of the first four cases, which start from a Google sample, before any of Chapters~\ref{ch:case-fraud} to~\ref{ch:case-loan}, because critiquing a working design is the best preparation for designing one from a blank page.

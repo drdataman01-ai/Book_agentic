@@ -22,7 +22,7 @@ returns_desk/
   __init__.py          # contains: from . import agent
   agent.py             # defines root_agent
   .env                 # model and project settings (never committed)
-ch05/code/             # the returns MCP server, built in full in Chapter 5
+ch04/code/             # the returns MCP server, built in full in Chapter 5
   returns_server.py
   cymbal/orders.py     # sample orders and returns
   tests/               # tests that run the server without a model
@@ -95,7 +95,7 @@ Where should the order lookups and the return itself live in a real design? They
 
 Here we look only at its one tool that acts, \texttt{start\_return}, in Listing~\ref{lst:server}, and connect the agent to the server in Listing~\ref{lst:mcpagent}. The server's other tool, \texttt{get\_return\_options}, only reads.
 
-\lstinputlisting[language=Python, caption={The tool that acts, from Cymbal's returns MCP server (\texttt{ch05/code/returns\_server.py}; the whole server is Listing~\ref{lst:returns-server} in Chapter~\ref{ch:case-support}).}, label={lst:server}, firstline=67, lastline=106]{code/returns_server.py}
+\lstinputlisting[language=Python, caption={The tool that acts, from Cymbal's returns MCP server (\texttt{ch04/code/returns\_server.py}; Chapter~\ref{ch:case-support} explains the whole server line by line).}, label={lst:server}, firstline=79, lastline=117]{code/returns_server.py}
 
 Read \texttt{start\_return} slowly, because it is the first tool in the book that changes the world. Where does the refund amount come from? It never comes from the model: the refund is the price of a line the customer actually bought, worked out by the server. And whose identity does it use? It takes the customer's identity from her verified sign-in, not from anything the model types.
 
@@ -111,7 +111,7 @@ from mcp import StdioServerParameters
 returns_tools = McpToolset(
     connection_params=StdioConnectionParams(
         server_params=StdioServerParameters(
-            command="python", args=["ch05/code/returns_server.py"]),
+            command="python", args=["ch04/code/returns_server.py"]),
     ),
     tool_filter=["get_return_options", "start_return"],
 )
@@ -136,7 +136,7 @@ Next month the order-management team adds a third tool to the server, \texttt{ca
 The remaining parts of ADK appear as the cases need them. A brief preview:
 \begin{description}[leftmargin=1em,itemsep=2pt]
   \item[Workflows.] ADK~2 can express a fixed flow as a graph whose nodes are agents, tools or plain functions, with edges for sequence, routing, fan-out and loops, and pauses for human input. Why does that matter? This is how fixed and routed workflows (Levels~2 and~3 in Table~\ref{tab:autonomy}) are built without asking a model to decide the order of the steps. A sequential flow is as short as \texttt{Workflow(name="root\_agent", edges=[("START", extract, route, reply)])}. Chapter~\ref{ch:case-invoice} uses workflows with approval gates.
-  \item[Agents as tools and sub-agents.] An agent can call another agent as a tool, or delegate to sub-agents. These are the building blocks of the router, planner--executor and handoff patterns in Chapter~\ref{ch:toolkit}.
+  \item[Agents as tools and sub-agents.] An agent can call another agent as a tool, or delegate to sub-agents. These are the building blocks of the router, planner--executor and handoff arrangements that later cases use.
   \item[Sessions, state and memory.] A \textbf{session} holds one conversation's events; \textbf{state} is a key--value store scoped to that session (or to a user or the whole app); \textbf{memory} holds information across sessions. Chapter~\ref{ch:case-airline} goes deep.
   \item[Callbacks.] Functions that run before or after a model call, tool call or agent step. They are the natural home for guardrails, logging and cost limits, and for a check that stops an action tool from being called when it should not be.
   \item[Evaluation.] ADK can replay saved conversations (\textbf{eval sets}) against an agent and score both the final response and the sequence of tool calls. For an agent that acts, the sequence matters as much as the answer: an eval can check that \texttt{start\_return} was called exactly once, and only after \texttt{get\_return\_options}. Chapter~\ref{ch:case-fraud} makes evaluation the technical focus.

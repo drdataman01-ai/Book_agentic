@@ -1,216 +1,220 @@
 % ======================================================================
-% Chapter 4 -- The Business of AI Solutions
+% Chapter 4 -- Case: Building Cymbal's Returns Desk
 % Designing Agentic AI Solutions, Chris Kuo
-% Part A: process maps, stakeholders, KPIs
+% Part A: case at a glance; the design; the MCP servers (steps 3 and 5-7)
 % ======================================================================
 
-\chapter{The Business of AI Solutions}
-\label{ch:business}
+\chapter{Case: Building Cymbal's Returns Desk}
+\label{ch:case-support}
+
+\begin{caseglance}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{3.4cm}X@{}}
+Company & Cymbal Home \& Garden, the retailer of Chapters~\ref{ch:foundations}--\ref{ch:business} \\
+Process & The returns desk: customers ask by chat to return items, to get refunds, or where an order is; complaints and requests for a person go to a support agent \\
+Starting point & Team B's design: the sketch in Figure~\ref{fig:refund-sketch}, the steps in Table~\ref{tab:refund-decomp} and the design table in Table~\ref{tab:refund-design} \\
+Technical focus & Code and build: three MCP servers, a workflow in code with one agent and two single model calls, guardrails, tests, deployment and evaluation \\
+Business skill & None new; the business case was made in Chapter~\ref{ch:business} \\
+Design & Every step of Figure~\ref{fig:refund-sketch}, built in the block that the figure assigns to it \\
+Deliverables & Three MCP servers, the returns desk, 40 tests that run without a model, deployed services, an evaluation set
+\end{tabularx}
+\end{caseglance}
 
 \begin{chapterquestions}
-By the end of this chapter you will be able to answer these questions:
+By the end of this case you will be able to answer these questions:
 \begin{enumerate}[leftmargin=*,itemsep=2pt]
-  \item Where do the time, the money and the mistakes in today's process actually go?
-  \item Who cares about this solution, and what does each of them need from it?
-  \item How will we know whether the solution worked?
-  \item What is the solution worth, and which assumption is the whole case resting on?
-  \item Which mistakes hurt most, and how much protection does each one deserve?
-  \item Who answers for what the agent does, and how would we show what it did?
-  \item How do we try the solution safely, and how do we ask the sponsor for a yes?
+  \item How does each step of a design table become code, and where does each decision live?
+  \item How is an MCP server written, line by line, so that it enforces identity and policy itself?
+  \item How do you build a workflow in code that runs one agent and two single model calls in a fixed order?
+  \item How do you run, test and debug the whole system on your own computer, even without a model?
+  \item How do you deploy the system, and evaluate what it does as well as what it says?
 \end{enumerate}
 \end{chapterquestions}
 
-% ----------------------------------------------------------------------
-\section{What Did the Sponsor Actually Read?}
-\label{sec:business-question}
+\begin{beforeyoustart}
+\textbf{What this chapter is.} Chapters~\ref{ch:foundations}--\ref{ch:business} explained Team B's design and why it won. This chapter builds it, step by step, exactly as Figure~\ref{fig:refund-sketch} draws it. Almost every page shows code from the companion repository's \texttt{ch04/code} folder and explains it, line by line where it matters. You can read the chapter without running anything, but you will learn far more if you run each step as you go.
 
-In Chapter~\ref{ch:foundations}, Cymbal's vice president of customer experience chose Team~B's returns design over Team~A's. The technical reasons were real: rules in code, a server that refuses a second refund for the same item, policy text cited by section and version, and a returns specialist approving large refunds. But did the vice president read the code? She did not. What she read was one page that answered the four questions in Table~\ref{tab:four-questions}.
+\textbf{What you need.} Python 3.12 or later and the packages in \texttt{ch04/code/requirements.txt}; Appendix~A explains the setup. Every test and the offline run in Section~\ref{sec:support-run} work without a Google Cloud account or a model. Only the live runs, the deployment and the evaluation with a real model need the free trial account.
+
+\textbf{Words in this chapter.}
+\pw{MCP server.} A small program that offers a company system's capabilities as tools in the standard MCP form (Chapter~\ref{ch:blocks}).
+\pw{Decorator.} A line beginning with \texttt{@} above a Python function, which hands the function to a framework; \texttt{@server.tool()} turns a function into an MCP tool.
+\pw{Workflow agent.} An ADK agent whose steps are written in code; it calls other agents and tools in an order that the code, not a model, decides.
+\pw{Callback.} A small function that ADK runs automatically at a fixed moment, for example just before every tool call.
+\pw{Idempotent.} Calling a tool twice by accident has the same effect as calling it once, so a customer is never refunded twice.
+\pw{Placeholder.} A marker such as \texttt{\{refund:R-5001\}} that a model writes where an amount belongs, and that code replaces with the amount from a tool result.
+\pw{Scripted model.} A stand-in for a language model that replies from a fixed script, so that the rest of the system can be run and tested for free.
+\end{beforeyoustart}
+
+% ----------------------------------------------------------------------
+\section{The Design We Are Building}
+\label{sec:support-design}
+
+Cymbal's support team answers about 52{,}000 contacts a month, and returns and refunds are about 18\% of them. The returns pilot of Chapter~\ref{ch:business} has passed its go/no-go criteria, so the design is settled and the business case is made. This chapter does not revisit either. What is left is the build.
+
+Which design, exactly? It is Team B's design from Chapter~\ref{ch:foundations}. Look again at Figure~\ref{fig:refund-sketch}. A single model call reads the customer's message into a form (step~1), and plain code checks the form and routes it (step~2). Only step~4 is an agent: it chooses its own lookups on the MCP servers (step~3) and starts the returns. The returns server checks every return against policy (step~5), a returns specialist approves refunds above \$150 (step~6), and order management pays (step~7). A second single model call drafts the reply with a policy citation from a document search, code fills in every amount, and the case is recorded (step~8). Table~\ref{tab:refund-design} in Chapter~\ref{ch:blocks} wrote the same design down in ten rows, splitting step~1 into a screen and a form, and step~8 into a draft, a check and a record.
+
+\paragraph{Why not one agent with all the tools?} That was Team A's design, and Chapter~\ref{ch:foundations} showed where it leads. In Team B's design, \emph{code} decides the order of the steps, so the model cannot skip the policy check, write its own amounts or forget to record the case. Only the step that needs judgment about which tools to call, step~4, is an agent. It is a single-agent design\index{single-agent design}, but the one agent sits inside a workflow and holds only three tools.
+
+Table~\ref{tab:support-design} is the map for the rest of the chapter. Each row of Table~\ref{tab:refund-design} appears with the step of Figure~\ref{fig:refund-sketch} it belongs to, the code that does it, and where the chapter explains that code.
 
 \begingroup
 \small
-\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}X@{}}
-\caption{The four questions every sponsor asks, and Team~B's answers.}\label{tab:four-questions}\\
+\begin{xltabular}{\textwidth}{@{}c c>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{2.0cm}@{}}
+\caption{From design to code. The first column is the row of Table~\ref{tab:refund-design}, and the second is the step of Figure~\ref{fig:refund-sketch} and Table~\ref{tab:refund-decomp}.}\label{tab:support-design}\\
 \toprule
-\rowcolor{coHead} The sponsor's question & Team B's answer \\
+\rowcolor{coHead} Row & Step & What is built & Code & Explained in \\
 \midrule
 \endfirsthead
 \toprule
-\rowcolor{coHead} The sponsor's question & Team B's answer \\
+\rowcolor{coHead} Row & Step & What is built & Code & Explained in \\
 \midrule
 \endhead
-\cotag{coBlue}{1} What will change? & Most return requests are answered in under fifteen minutes instead of 19 hours. \\
-\cotag{coGreen}{2} What is that worth? & Fewer repeat contacts and lost customers, people's time freed, and fewer refunds that Cymbal does not owe. \\
-\cotag{coRed}{3} What could go wrong, and what would it cost? & A refund that the policy does not allow, such as a second refund for an item already on its way back, or an action on the wrong customer's order. \\
-\cotag{coPurple}{4} How will we know, and how soon? & A pilot with a daily cap on the total amount refunded without a person, and with pass and fail conditions stated in advance. \\
+1 & 1 & \tagGuardrail\ Screen the untrusted message before any model sees it & \texttt{guards.screen} & Section~\ref{sec:desk-front} \\
+2 & 1 & \tagAgent\ One model call fills in the request form & \texttt{intake} agent, \texttt{form.py} & Section~\ref{sec:desk-front} \\
+3 & 2 & \tagCode\ Check the form and route the request, using the CRM's open cases & \texttt{ReturnsDesk}, CRM server & Section~\ref{sec:desk-front} \\
+4 & 3--4 & \tagAgent\ The agent looks up orders and starts returns, at most six calls & \texttt{returns\_worker}, orders and returns servers & Sections~\ref{sec:support-build} and~\ref{sec:desk-worker} \\
+5 & 5 & \tagCode\ Policy checks inside \texttt{start\_return} & Returns server & Section~\ref{sec:support-build} \\
+6 & 6 & \tagPerson\ A specialist approves or rejects refunds above \$150 & \texttt{decide\_refund} & Section~\ref{sec:support-review} \\
+7 & 7 & \tagCode\ Order management pays once approved and received & \texttt{cymbal/orders.py} & Section~\ref{sec:support-review} \\
+8 & 8 & \tagAgent\ One model call drafts the reply and cites the policy & \texttt{writer} agent, \texttt{cymbal/policy.py} & Section~\ref{sec:desk-reply} \\
+9 & 8 & \tagGuardrail\ Check the draft; code fills in every amount and date & \texttt{guards.check\_and\_fill} & Section~\ref{sec:desk-reply} \\
+10 & 8 & \tagCode\ Record the case, then send the reply & CRM server, \texttt{record\_case} & Section~\ref{sec:desk-reply} \\
 \bottomrule
 \end{xltabular}
 \endgroup
 
-Chapter~\ref{ch:toolkit} used KPIs and risks as given and scored designs on a five-point scale. What did that leave out? This chapter supplies it: where the KPIs come from, how to put money on them, how to price errors, and how to propose a rollout someone can say yes to. These are the skills that turn a technically sound design into a funded one.
-
-Are they only business skills? They are also design skills in their own right. A value case regularly changes the design, because it reveals which step carries the money and which risk deserves the most protection.
-
-Where does this chapter fit in the seven-step design method\index{design method} of Chapter~\ref{ch:toolkit}? It fits at five places. The process map and the KPIs give step~1 its goal and measures. The stakeholder roles sharpen step~2, the list of people and systems. The value case, unit economics and the cost of errors put money into step~5, the comparison of designs. The responsibility check confirms, before step~7, that every action in the chosen design can be traced and has an owner. And the pilot plan and the memo complete step~7, because they turn a recorded decision into an approved one. We return to Cymbal's returns desk throughout the chapter, so that every tool can be shown on a case you already know.
-
-% ----------------------------------------------------------------------
-\section{Where Does the Time Go Today?}
-\label{sec:process-map}
-
-\begin{thinkabout}
-Cymbal's people spend about 8 minutes on a return request, yet a customer who writes by e-mail waits 19 hours for an answer. If you could shrink only one thing, the 8 minutes or everything else, which would you choose? Hold that thought until you have seen the map.
-\end{thinkabout}
-
-Every claim a design makes is a claim of \emph{change}: faster, cheaper, fewer errors. Change from what? The \keyterm{current-process map}\index{current-process map|textbf} is the answer. It records how the work is done today---who does each step, how long it takes, how long it waits, what it costs, and where it goes wrong---so that the design's claims can be checked against a baseline rather than against a hope.
-
-\subsection{Steps, times and error points}
-
-The simplest map is a table with one row for each step of the work, in the order the work flows. Each row says who performs the step, and three further columns turn an ordinary list of steps into a business tool:
-\begin{itemize}[itemsep=1pt]
-  \item \textbf{Touch time}\index{touch time and wait time|textbf}: how long someone actually works on the step.
-  \item \textbf{Wait time}: how long the work sits before the step starts. In knowledge work, waiting usually dwarfs working.
-  \item \textbf{Error points}: where mistakes enter, with a rate if one can be measured.
-\end{itemize}
-
-Table~\ref{tab:cymbal-map} maps Cymbal's returns process as it was before any AI was involved. The data came from three sources: the contact-centre platform's timestamps, a two-week time log kept by the support agents and returns specialists, and the audit of 400 contacts by Cymbal's finance team.
-
-\begingroup
-\small
-\begin{xltabular}{\textwidth}{@{}c>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.3cm}r>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.5cm}@{}}
-\caption{Cymbal's returns process before redesign. Touch times are medians from the time log; waits are medians from the contact-centre platform's timestamps, for requests that arrive by e-mail. The last column marks the three points where errors enter, with the share affected.}\label{tab:cymbal-map}\\
-\toprule
-\rowcolor{coHead} \# & Step & Who & Touch & Wait before the step & Errors entering here \\
-\midrule
-\endfirsthead
-\toprule
-\rowcolor{coHead} \# & Step & Who & Touch & Wait before the step & Errors entering here \\
-\midrule
-\endhead
-1 & Ask about a return by chat or e-mail & Customer & 3 min & --- & --- \\
-2 & Read the request; ask the customer for any missing detail, such as the order number or a photo & Support agent & 2 min & 19 h for e-mail (3 min for chat); a further 20 h for the 30\% that need a follow-up & --- \\
-3 & Find the order; check delivery dates and any open return in order management & Support agent & 2.5 min & --- & Wrong order, 0.8\% of refunds \\
-4 & Apply the return policy and start the return & Support agent & 1.5 min & --- & Refund against policy, 2.2\% of refunds \\
-5 & Approve the refund (refunds above \$150, one request in eight) & Returns specialist & 8 min & 10 h & --- \\
-6 & Reply to the customer and record the case & Support agent & 1 min & --- & Reply gives a wrong amount or date, 1.1\% of requests \\
-\bottomrule
-\end{xltabular}
-\endgroup
+\paragraph{How is the code organized?} Figure~\ref{fig:support-tree} shows the folder. Each part has the owner that Table~\ref{tab:refund-design} names, which is why the servers and the desk are separate programs: order management owns the orders and returns servers, support operations owns the CRM server, Finance owns the policy text, and the support team owns the desk.
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[x=1cm,y=1cm, lab/.style={font=\footnotesize, anchor=east, align=right, text width=4.0cm}]
-% scale: 24 hours = 9 cm, so 1 hour = 0.375 cm
-\node[lab] at (-0.15,2) {Hands-on work by people\\{\scriptsize median, all steps}};
-\fill[coGreen] (0,1.72) rectangle ({8/60*0.375},2.28);
-\node[font=\footnotesize\bfseries, anchor=west, text=coGreen!80!black] at ({8/60*0.375+0.1},2) {8 minutes};
-\node[lab] at (-0.15,1) {Median wait for a first answer by e-mail today};
-\fill[coRed!75] (0,0.72) rectangle ({19*0.375},1.28);
-\node[font=\footnotesize\bfseries, anchor=west, text=coRed] at ({19*0.375+0.1},1) {19 hours};
-\node[lab] at (-0.15,0) {Target after redesign};
-\fill[coBlue!70] (0,-0.28) rectangle ({0.25*0.375},0.28);
-\node[font=\footnotesize\bfseries, anchor=west, text=coBlue] at ({0.25*0.375+0.1},0) {under 15 minutes};
-\draw[black!40] (0,-0.5) -- (0,2.5);
-\end{tikzpicture}
-\caption{Where the time goes. People's work, drawn to the same scale as the customer's wait, is barely visible. Almost all of the 19 hours is waiting in the e-mail queue, so that is where a redesign has to win.}
-\label{fig:time-bar}
+\begin{lstlisting}[language={}, numbers=none, frame=single, xleftmargin=3em, xrightmargin=3em, basicstyle=\ttfamily\small]
+ch04/code/
+  cymbal/orders.py         orders, returns, review and payment (steps 5-7)
+  cymbal/policy.py         the return policy and its index (step 8)
+  cymbal/cases.py          the CRM's cases
+  cymbal/auth.py           checks customers' tokens when deployed
+  returns_server.py        MCP: get_return_options, start_return,
+                           decide_refund
+  orders_server.py         MCP: get_order_status
+  crm_server.py            MCP: get_open_cases, record_case
+  support_agent/
+    agent.py               the returns desk: steps 1-4 and 8-10
+    form.py                the request form of step 2
+    guards.py              steps 1 and 9
+    callbacks.py           the call budget and idempotency key
+    connections.py         how the desk reaches the servers
+  scripted_model.py        a model stand-in for offline runs
+  run_offline.py           runs the desk without a model
+  tests/                   40 tests, none of which needs a model
+  eval/                    evaluation set and the claims check
+  Dockerfile, cleanup.sh   deployment and clean-up
+\end{lstlisting}
+\caption{The code for this chapter, with the steps of Figure~\ref{fig:refund-sketch} that each part carries out.}
+\label{fig:support-tree}
 \end{figure}
 
-Read the table from the customer's side, and look at Figure~\ref{fig:time-bar}. What stands out? Two facts do. First, people's touch time in steps 2, 3, 4 and 6 totals about 7 minutes, with a minute more on average for the specialist's review, but a request that arrives by e-mail waits a median of 19 hours for its first answer. Almost all of the delay is waiting in the e-mail queue, which agents work only after chat. Second, the one request in eight that needs a returns specialist waits 10 more hours for an eight-minute decision.
-
-What does that mean for a designer? Any design that speeds up the agents' 8 minutes but leaves the queues alone will disappoint, and any business case built on the 8 minutes alone will undersell the redesign. Team B's target of fifteen minutes is reachable only because a request inside the policy no longer enters any queue at all. The map tells the designer where the value is before a single design is drafted.
-
-\subsection{Getting honest numbers}
-
-Process maps fail in two familiar ways. They show the process as the policy manual describes it rather than as it is done, and they show averages that hide the cases that matter. Three habits help:
-\begin{itemize}[itemsep=1pt]
-  \item \emph{Prefer system timestamps to estimates.} People underestimate waiting and overestimate their own speed. CRM, ticketing and ERP systems record when work arrived and when it moved.
-  \item \emph{Report medians and tails.} The median says what a typical case experiences; the 90th percentile says what the angriest customer experiences. Both belong in the baseline.
-  \item \emph{Sample for errors.} Error rates are rarely recorded. Pull a random sample of finished work---200 to 500 items is usually enough for rates of a few percent---and have someone who knows the rules check each one. Cymbal's finance team did exactly this, and it was the only reason anyone knew that 2.2\% of refunds were granted against policy.
-\end{itemize}
-
-\begin{designnote}
-Baseline measurement is not a formality. If the baseline is not measured before the pilot, it cannot be measured afterward: the old process is gone, and memories improve with time. Budget a week for it in every project plan.
-\end{designnote}
-
 % ----------------------------------------------------------------------
-\section{Who Cares About This Solution?}
-\label{sec:stakeholders}
+\section{The Returns Server, Line by Line}
+\label{sec:support-build}
 
-\begin{thinkabout}
-Who at Cymbal might quietly hope that this project fails, and why? It is a slightly uncomfortable question, but asking it early is much cheaper than discovering the answer after launch.
-\end{thinkabout}
+Why start with the servers rather than the desk? The returns server is where Cymbal's rules are enforced (step~5), so it is the part that must be right whatever any model does. Nine principles guide every tool in it. Keep them in mind as you read the code; each one appears in the listings below.
 
-A solution has more than one customer inside the company. It helps to distinguish four roles\index{stakeholder roles (sponsor, users, approvers, owners)|textbf}, because each one needs something different from the design. Table~\ref{tab:stakeholders} lists them for Cymbal's returns design.
-
-\begingroup
-\small
-\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
-\caption{The four stakeholder roles in Cymbal's returns design, and what each one needs.}\label{tab:stakeholders}\\
-\toprule
-\rowcolor{coHead} Role & Who it is at Cymbal & What they need from the design \\
-\midrule
-\endfirsthead
-\toprule
-\rowcolor{coHead} Role & Who it is at Cymbal & What they need from the design \\
-\midrule
-\endhead
-\cotag{coBlue}{Sponsor} & The vice president of customer experience, who funds the solution and owns the business result & A credible value case, risks stated openly, and a clear point at which to decide \\
-\cotag{coGreen}{Users} & The support agents and returns specialists, who handle the requests outside the safe zone and check a sample of automatic returns, and the customers who write in & For agents, a tool that saves them time and does not embarrass them in front of customers; for customers, a fast answer they can trust \\
-\cotag{coAmber}{Approvers} & Finance and the controller, who own the refund rules and the \$150 limit; Legal, who decide what an automated assistant may say and must disclose; information security, who grant access to order and customer data & Enough context to decide quickly, and assurance that what they approve is what actually happens \\
-\cotag{coPurple}{Owners} & The order-management team (returns and orders servers), support operations (CRM server, contact-centre platform and the agent itself), warehouse operations (the scans that release refunds) and the platform team (hosting and monitoring) & Clear boundaries, written procedures for running the system, and a say in what they are signing up for \\
-\bottomrule
-\end{xltabular}
-\endgroup
-
-What follows in practice? Two consequences do. First, every \textbf{approver} appears in the design table\index{design table} as a person who decides a step, or as a constraint that every design must respect, and every \textbf{owner} is named next to the server, store or rule that they own. If a stakeholder has no place in the design table, either the table or the stakeholder list is wrong.
-
-Second, the roles often pull in different directions. The sponsor wants speed; the controller wants control; the support agents want fewer screens; information security wants fewer permissions. What happens to a design that satisfies only the sponsor? It will be blocked by an approver or quietly abandoned by its users. The weights in a trade-off table\index{trade-off table} (Section~\ref{sec:tradeoff}) are, in practice, a negotiated settlement among these roles, which is why they must be written down and shown to them. Once a company runs many solutions, these roles become standing teams; Section~\ref{sec:cap-operating} shows how a company can organize them.
-
-% ----------------------------------------------------------------------
-\section{How Will We Know It Worked?}
-\label{sec:kpis}
-
-\subsection{What makes a good KPI}
-
-A \keyterm{key performance indicator}\index{key performance indicator (KPI)|textbf} is a number that tells the sponsor whether the business result is changing. Good KPIs for an AI solution share five properties:
-\begin{enumerate}[itemsep=1pt]
-  \item \emph{Business-facing:} the sponsor already cares about it, or would recognize it at once (turnaround, cost per case, error rate, revenue), rather than a technical proxy (model accuracy).
-  \item \emph{Measured today:} it has a baseline from the process map.
-  \item \emph{Movable by the solution:} the design plausibly changes it, and the change can be attributed to the design rather than to the season or a price change.
-  \item \emph{Paired:} every KPI that rewards speed or volume has a partner that guards quality, so the solution cannot win one by losing the other.
-  \item \emph{Few:} three to five per case. More than that and none of them steers anything.
+\begin{enumerate}[leftmargin=2.0em, itemsep=2pt]
+  \item \emph{Task-shaped, not API-shaped.} A tool does one thing a support agent would describe in a sentence, such as ``start a return for this item.''
+  \item \emph{Identity from context, never from arguments.} The customer comes from the verified request, so the model cannot supply the wrong one.
+  \item \emph{Narrow, validated inputs.} Enumerations, ranges and formats let the protocol reject a bad call before any code runs.
+  \item \emph{Policy enforced once, in the owner's server.} The prompt may explain a rule, but the server decides.
+  \item \emph{Read and write separated, and labeled.} Read-only tools never change anything, and annotations say which tools write.
+  \item \emph{Idempotent writes.} A repeated call with the same key returns the first result instead of acting twice.
+  \item \emph{Structured, actionable errors.} Every refusal has a code, a message and a next step.
+  \item \emph{Small, bounded outputs.} A tool returns what the task needs and no more.
+  \item \emph{Few tools per agent, described for the model.} The docstring is the model's only guide to a tool, so it is written as carefully as a prompt.
 \end{enumerate}
 
-\begin{watchout}[Watch out: the KPI that rewards failure]
-AI solutions break the pairing rule easily. A measure such as ``tickets closed without a human'' rises happily if the system closes tickets wrongly. Left unpaired, it will report success while customers grow angrier every week.
-\end{watchout}
+\subsection{Setup: imports, policy and identity}
 
-Cymbal therefore pairs its two speed measures, time to an answer and people's minutes per request, with two quality guards. The first is the rate of refunds against policy. The second is the \emph{re-contact rate}, the share of customers who write again within 72 hours about the same return. What if the system ever bought speed by paying out money Cymbal does not owe, or by telling customers their problem was solved when it was not? The guards would show it at once.
+Listing~\ref{lst:rs-setup} is the top of the server. It is short, but every line carries a decision.
 
-\subsection{The KPI tree}
+\lstinputlisting[language=Python, firstline=7, lastline=35, caption={The returns server's setup (\texttt{ch04/code/returns\_server.py}).}, label={lst:rs-setup}]{code/returns_server.py}
 
-KPIs live at the top of an organization's attention, while models and tools live at the bottom. What connects the two? A \keyterm{KPI tree}\index{key performance indicator (KPI)!KPI tree|textbf} does. Its root is the business result, its middle layer holds the operational measures that drive the result, and its leaves are technical metrics, each owned by one step of the design. The tree is easiest to read as a table, with one row for each operational measure. Table~\ref{tab:kpi-tree} shows Cymbal's.
+What do the imports tell you? \texttt{MCPServer} is the server class of the official MCP Python SDK, version~2; older tutorials call it \texttt{FastMCP}. \texttt{get\_access\_token} reads the token that the server's authentication middleware has already verified for the current request, and \texttt{ToolAnnotations} lets each tool declare whether it reads or writes. The next import, \texttt{deployed\_auth} from \texttt{cymbal/auth.py}, returns the token verifier that a deployed server needs; run locally, it returns nothing, and the server needs none. Section~\ref{sec:support-deploy} explains how the verifier works. The last import brings in \texttt{find\_order}, \texttt{returns\_store} and \texttt{decide} from \texttt{cymbal/orders.py}, which stands in for the order-management system and holds the sample orders of Chapter~\ref{ch:foundations}, including order A20417 with its patio chair set and rose bushes.
 
-\begingroup
-\small
-\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.6cm}@{}}
-\caption{A KPI tree for Cymbal's returns design, written as a table. The root is the value the returns desk adds: customers kept, net of refunds paid that Cymbal did not owe. Each technical metric belongs to one step of the design in Table~\ref{tab:refund-design}, so a change in a KPI can be traced to the step that caused it.}\label{tab:kpi-tree}\\
-\toprule
-\rowcolor{coHead} KPI or risk measure & Technical metrics that drive it & Step that owns the metric \\
-\midrule
-\endfirsthead
-\toprule
-\rowcolor{coHead} KPI or risk measure & Technical metrics that drive it & Step that owns the metric \\
-\midrule
-\endhead
-Time to an answer (median and 90th percentile) & Accuracy of the request form; rate of follow-up questions; specialist queue age & Reading step (step 2); routing (step 3); specialist (step 6) \\
-Re-contacts and repeat purchases after a return request & Driven mainly by time to an answer, by wrongly refused returns and by refunds that arrive later than promised, so it has no metric of its own & --- \\
-Refunds against policy; wrongly refused returns & Agent accuracy on a test set of open returns, window edge cases and messages about several items; returns-server test pass rate & Returns agent (step 4); policy check (step 5) \\
-People's minutes per request & Share of requests sent to a person; share of reply drafts that agents edit & Routing and policy check (steps 3 and 5); drafting step (step 8) \\
-Reply amounts or dates that disagree with the systems & Amount-check pass rate & Amount check (step 9) \\
-\bottomrule
-\end{xltabular}
-\endgroup
+Where does Cymbal's policy live? It lives in two constants, \texttt{RETURN\_WINDOW} and \texttt{AUTO\_REFUND\_LIMIT}. They appear nowhere else in the code, so changing the limit means changing one line in one server, through that server's release process. \texttt{Reason} is a \texttt{Literal}, a fixed list of allowed values; the SDK turns it into an enumeration in the tool's schema, so a call with \texttt{reason="angry"} is rejected before any of our code runs.
 
-What does the tree do for you? It does three jobs. It \emph{explains} to the sponsor why a technical metric matters: the accuracy of the request form matters because every wrong or missing field triggers a follow-up question to the customer, which adds hours to the time to an answer. It \emph{directs} engineering effort to the leaves that move the root most. And it \emph{diagnoses}: when the time to an answer slips, where should you look first? The tree points to specialist queue age and the rate of follow-up questions, not to the model.
+How does the server know who the customer is? \texttt{current\_customer\_id} answers that question, and it is the most important function in the file. In production, it returns the \textbf{subject} of the verified access token, which identifies the signed-in customer. On your own computer there is no token, so when the desk starts the server for one test customer, the customer is set once for the whole process (see the end of the file). In neither case can a model supply the customer, because no tool has a \texttt{customer\_id} parameter. If there is no customer at all, the function raises an error, so the server refuses rather than guesses.
 
-Notice also what is \emph{not} in the tree. Where is ``model accuracy''? There is no generic measure of that kind. Each technical metric belongs to a specific step and has a specific job. A step whose metric does not connect to any KPI or risk is a step without a reason to exist. This is the same conclusion that the ``why it is there'' column of the design table reached in Chapter~\ref{ch:toolkit}, reached here from the business side.
+\subsection{Errors the model can act on}
+
+\lstinputlisting[language=Python, firstline=38, lastline=46, caption={Structured errors.}, label={lst:rs-errors}]{code/returns_server.py}
+
+Why does every error carry a \texttt{next\_step}? The model reads tool results the way it reads anything else, so an error that says what to do next is an instruction the model can follow. Notice also that \texttt{\_not\_found} gives the same answer whether the order does not exist or belongs to someone else. A different message for the second case would tell a curious customer that another person's order number is real.
+
+\subsection{The read tool of step 3: \texttt{get\_return\_options}}
+
+\lstinputlisting[language=Python, firstline=49, lastline=73, caption={The read tool.}, label={lst:rs-options}]{code/returns_server.py}
+
+What does the decorator do? \texttt{@server.tool(...)} registers the function as an MCP tool. The SDK builds the tool's description from three things: the function's name, its type hints and its docstring. The model sees nothing else of the function, which is why the docstring says when to use the tool (``before start\_return'') and what each field of the result means. The annotation \texttt{read\_only\_hint=True} tells every client that this tool changes nothing.
+
+Read the body from top to bottom. It looks up the order for the current customer only, and it returns \texttt{\_not\_found()} if there is none. For each line it works out how many items the customer may still return, by subtracting the quantity already in open returns, and it keeps the line only if the item was delivered less than 90 days ago. It also lists the returns already under way, with the product and the refund. Why does that matter? This is the fact Team A's agent never looked at: the patio chair set had a return in transit. Finally, \texttt{lines[:20]} caps the output, so that a very large order cannot flood the model's context.
+
+\subsection{The write tool of step 5: \texttt{start\_return}}
+
+\lstinputlisting[language=Python, firstline=76, lastline=117, caption={The write tool, where the policy is enforced.}, label={lst:returns-server}]{code/returns_server.py}
+
+This is the first tool in the book that changes the world, so read its checks in order. Each check returns a structured error and stops.
+\begin{enumerate}[leftmargin=2.0em, itemsep=2pt]
+  \item \emph{Has this exact request been made before?} If the idempotency key is known, the tool returns the earlier result. A model that repeats itself, or a network that retries, cannot create a second return.
+  \item \emph{Is the order this customer's?} If not, the answer is the same as for an order that does not exist.
+  \item \emph{Is the line on the order, and is the quantity sensible?} The model must use a \texttt{line\_id} that \texttt{get\_return\_options} listed.
+  \item \emph{Is the item already being returned?} This is the check that stops Team A's mistake: a second return for the patio chair set comes back as \texttt{ALREADY\_RETURNING}.
+  \item \emph{Is the item inside the 90-day window?}
+\end{enumerate}
+Only after every check passes does the tool work out the refund. Where does the amount come from? It comes from the order line's price times the quantity, never from the model. The \$150 limit then decides the status: \texttt{approved} at or below it, and \texttt{pending\_review} above it, which puts the return in the returns specialists' queue. The optional \texttt{review\_note} is the ``model-written summary'' of Table~\ref{tab:refund-decomp}, step~6: one sentence from the agent that the specialist reads beside the return. The note informs the specialist; it decides nothing. The annotation marks the tool as a write that is safe to repeat (\texttt{idempotent\_hint=True}).
+
+\subsection{Steps 6 and 7: the specialist and the payment}
+\label{sec:support-review}
+
+Who approves a refund above \$150, and how? A returns specialist does, on a review screen that calls the tool in Listing~\ref{lst:rs-decide}. The tool lives on the same server as \texttt{start\_return}, but the desk never sees it, because the desk's tool filter (Section~\ref{sec:desk-worker}) does not list it.
+
+\lstinputlisting[language=Python, firstline=121, lastline=130, caption={The specialist's tool (step~6).}, label={lst:rs-decide}]{code/returns_server.py}
+
+Is hiding the tool enough? It is not, and so the tool checks for itself that the caller's token carries the scope \texttt{returns:review}, which Cymbal's identity provider gives only to specialists. A customer's token, or the desk's, is refused with \texttt{NOT\_ALLOWED}. This is defense in depth: the filter keeps the tool out of the model's sight, and the scope keeps it out of reach.
+
+Who pays? Order management does, in step~7, and Listing~\ref{lst:orders-pay} shows the rule from \texttt{cymbal/orders.py}.
+
+\lstinputlisting[language=Python, firstline=148, lastline=168, caption={Paying a refund (step~7, \texttt{cymbal/orders.py}).}, label={lst:orders-pay}]{code/cymbal/orders.py}
+
+A refund is paid only when the return is approved \emph{and} the warehouse has scanned the item, and only once. That is why the patio chair set's \$389 has not reached the customer yet: its package is still with the carrier. The amount is the one \texttt{start\_return} worked out, so nothing that any model wrote can reach this function, and no agent anywhere has a payment tool.
+
+\subsection{Starting the server}
+
+\lstinputlisting[language=Python, firstline=133, lastline=139, caption={Two ways to start the server.}, label={lst:rs-main}]{code/returns_server.py}
+
+The last lines decide how the server talks. With \texttt{--stdio}, the desk starts the server as a child process and the two exchange messages through standard input and output; the customer is read once from the \texttt{CYMBAL\_CUSTOMER} environment variable that the desk sets. Without it, the server listens for web requests on the port that Cloud Run provides, and every request must carry a verified token. \texttt{stateless\_http=True} uses the stateless form of the current MCP revision, so that any copy of the server can answer any request.
+
+\subsection{The other two servers}
+
+What do the orders and CRM servers add? The orders server, \texttt{orders\_server.py}, follows exactly the same pattern with one read-only tool, \texttt{get\_order\_status}, which the agent uses in step~4 for ``where is my order?'' The CRM server, \texttt{crm\_server.py}, belongs to support operations and has two tools that no model ever calls. Code calls \texttt{get\_open\_cases} in step~2, and \texttt{record\_case} in step~8.
+
+\lstinputlisting[language=Python, firstline=42, lastline=50, caption={Recording a case (\texttt{crm\_server.py}).}, label={lst:crm}]{code/crm_server.py}
+
+Why put a tool that only code calls on an MCP server at all? MCP is the boundary between teams, not only between a model and a system. Support operations owns the CRM, and the desk reaches it through the same verified, logged interface that any other client would use.
+
+\subsection{Testing the servers without a model}
+\label{sec:support-server-tests}
+
+Can the servers be tested before any agent exists? They can, and they should be. A test calls each tool directly as a given signed-in customer. Listing~\ref{lst:rs-fixture} shows how the tests pretend to be that customer: they replace \texttt{get\_access\_token} with a function that returns a token for the customer, and the scopes, named in the test.
+
+\lstinputlisting[language=Python, firstline=11, lastline=29, caption={Signing in as a test customer (\texttt{tests/conftest.py}).}, label={lst:rs-fixture}]{code/tests/conftest.py}
+
+\lstinputlisting[language=Python, firstline=14, lastline=24, caption={Two of the thirteen returns-server tests (\texttt{tests/test\_returns\_server.py}).}, label={lst:rs-tests}]{code/tests/test_returns_server.py}
+
+The first test is the Chapter~\ref{ch:foundations} story in four lines: customer C-1042 asks to return the patio chair set again, and the server refuses. The second shows that a \$24 refund is approved automatically. Other tests check that a retry with the same key returns the same return, that a \$289 refund waits for review, that an item delivered 120 days ago is refused, and that another customer asking about order A20417 is told it does not exist. The tests in \texttt{test\_review\_and\_payment.py} cover steps~6 and~7: only a token with the review scope can decide a refund, and a refund is paid only once it is both approved and received. Run them from \texttt{ch04/code}:
+\begin{lstlisting}[language=bash, numbers=none]
+python -m pytest tests/test_returns_server.py tests/test_orders_server.py \
+    tests/test_crm_server.py tests/test_review_and_payment.py -q
+\end{lstlisting}
+
+\begin{keyidea}
+A tool that can be tested without a model is a tool whose behavior does not depend on a model.
+\end{keyidea}

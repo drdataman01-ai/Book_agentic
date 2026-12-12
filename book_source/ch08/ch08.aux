@@ -1,100 +1,95 @@
 \relax 
 \providecommand\hyper@newdestlabel[2]{}
-\@writefile{toc}{\contentsline {chapter}{\numberline {8}Case: IT Incident Response}{155}{chapter.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\numberline {8}Case: Credit Card Fraud Review}{165}{chapter.8}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
-\newlabel{ch:case-incident}{{8}{155}{Case: IT Incident Response}{chapter.8}{}}
-\gdef \LT@lx {\LT@entry 
-    {3}{17.8055pt}\LT@entry 
-    {1}{58.27742pt}\LT@entry 
-    {1}{40.75053pt}\LT@entry 
-    {1}{68.38889pt}\LT@entry 
-    {1}{51.36125pt}\LT@entry 
-    {1}{48.94502pt}\LT@entry 
-    {1}{38.13907pt}\LT@entry 
-    {1}{29.05542pt}}
-\@writefile{toc}{\contentsline {section}{\numberline {8.1}Business Brief: What Is Going Wrong Today?}{156}{section.8.1}\protected@file@percent }
-\newlabel{sec:inc-brief}{{8.1}{156}{Business Brief: What Is Going Wrong Today?}{section.8.1}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {8.1}{Median minutes per incident phase. P1: platform-wide impact; P2: one service or region degraded.}}{156}{table.8.1}\protected@file@percent }
-\newlabel{tab:inc-phases}{{8.1}{156}{Median minutes per incident phase. P1: platform-wide impact; P2: one service or region degraded}{table.8.1}{}}
-\gdef \LT@lxi {\LT@entry 
+\newlabel{ch:case-fraud}{{8}{165}{Case: Credit Card Fraud Review}{chapter.8}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {8.1}Business Brief: What Is Going Wrong Today?}{166}{section.8.1}\protected@file@percent }
+\newlabel{sec:fr-brief}{{8.1}{166}{Business Brief: What Is Going Wrong Today?}{section.8.1}{}}
+\gdef \LT@lvii {\LT@entry 
     {1}{62.9055pt}\LT@entry 
     {1}{406.84952pt}}
-\gdef \LT@lxii {\LT@entry 
-    {1}{114.12054pt}\LT@entry 
-    {1}{355.63448pt}}
-\@writefile{toc}{\contentsline {section}{\numberline {8.2}Stakeholders and KPIs: Who Cares, and How Will We Know?}{157}{section.8.2}\protected@file@percent }
-\newlabel{sec:inc-kpis}{{8.2}{157}{Stakeholders and KPIs: Who Cares, and How Will We Know?}{section.8.2}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {8.2}{Stakeholders of incident response.}}{157}{table.8.2}\protected@file@percent }
-\newlabel{tab:inc-stakeholders}{{8.2}{157}{Stakeholders of incident response}{table.8.2}{}}
-\@writefile{toc}{\contentsline {paragraph}{KPIs and risks.}{157}{section*.127}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {8.3}{KPIs (blue) and risks (red) for incident response.}}{157}{table.8.3}\protected@file@percent }
-\newlabel{tab:inc-kpis}{{8.3}{157}{KPIs (blue) and risks (red) for incident response}{table.8.3}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {8.3}Alternative Designs: What Could We Build?}{158}{section.8.3}\protected@file@percent }
-\newlabel{sec:inc-designs}{{8.3}{158}{Alternative Designs: What Could We Build?}{section.8.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.3.1}The sample as it stands}{158}{subsection.8.3.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.3.2}The chat design: an on-call chat assistant}{158}{subsection.8.3.2}\protected@file@percent }
-\gdef \LT@lxiii {\LT@entry 
+\gdef \LT@lviii {\LT@entry 
+    {1}{125.50148pt}\LT@entry 
+    {1}{344.25354pt}}
+\@writefile{toc}{\contentsline {section}{\numberline {8.2}Stakeholders and KPIs: Who Cares, and How Will We Know?}{167}{section.8.2}\protected@file@percent }
+\newlabel{sec:fr-kpis}{{8.2}{167}{Stakeholders and KPIs: Who Cares, and How Will We Know?}{section.8.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8.1}{Stakeholders of fraud review.}}{167}{table.8.1}\protected@file@percent }
+\newlabel{tab:fr-stakeholders}{{8.1}{167}{Stakeholders of fraud review}{table.8.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{KPIs and risks.}{167}{section*.115}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {8.2}{KPIs (blue) and risks (red) for fraud review.}}{167}{table.8.2}\protected@file@percent }
+\newlabel{tab:fr-kpis}{{8.2}{167}{KPIs (blue) and risks (red) for fraud review}{table.8.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {8.3}Alternative Designs: What Could We Build?}{167}{section.8.3}\protected@file@percent }
+\newlabel{sec:fr-designs}{{8.3}{167}{Alternative Designs: What Could We Build?}{section.8.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.3.1}The agent-judge design: an agent that judges each transaction}{167}{subsection.8.3.1}\protected@file@percent }
+\gdef \LT@lix {\LT@entry 
     {1}{14.333pt}\LT@entry 
-    {1}{175.0377pt}\LT@entry 
-    {1}{91.6678pt}\LT@entry 
-    {1}{105.89418pt}\LT@entry 
-    {1}{82.82234pt}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.3.3}The triage design: event-triggered triage with safe actions}{159}{subsection.8.3.3}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {8.4}{The triage design as a design table. Every telemetry tool is read-only and limited to one service and time window; actions come only from the catalog. The agent runs in a separate project and region from the platform it observes.}}{159}{table.8.4}\protected@file@percent }
-\newlabel{tab:inc-d2}{{8.4}{159}{The triage design as a design table. Every telemetry tool is read-only and limited to one service and time window; actions come only from the catalog. The agent runs in a separate project and region from the platform it observes}{table.8.4}{}}
-\gdef \LT@lxiv {\LT@entry 
-    {1}{79.97733pt}\LT@entry 
-    {1}{131.9259pt}\LT@entry 
-    {1}{131.9259pt}\LT@entry 
-    {1}{125.9259pt}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.3.4}The auto-fix design: automatic remediation}{160}{subsection.8.3.4}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {8.5}{The three incident designs side by side.}}{160}{table.8.5}\protected@file@percent }
-\newlabel{tab:inc-designs}{{8.5}{160}{The three incident designs side by side}{table.8.5}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {8.4}Trade-offs: Which Design Should We Pilot?}{160}{section.8.4}\protected@file@percent }
-\newlabel{sec:inc-tradeoffs}{{8.4}{160}{Trade-offs: Which Design Should We Pilot?}{section.8.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.4.1}Cost of downtime, phase by phase}{160}{subsection.8.4.1}\protected@file@percent }
-\newlabel{lst:downtime}{{8.1}{160}{Downtime cost by design (\texttt {ch08/downtime.py})}{lstlisting.8.1}{}}
-\@writefile{lol}{\contentsline {lstlisting}{\numberline {8.1}Downtime cost by design (\texttt  {ch08/downtime.py}).}{160}{lstlisting.8.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.4.2}Decision}{161}{subsection.8.4.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {8.5}Build: How Do We Make It?}{162}{section.8.5}\protected@file@percent }
-\newlabel{sec:inc-build}{{8.5}{162}{Build: How Do We Make It?}{section.8.5}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.5.1}Telemetry as task-shaped tools}{162}{subsection.8.5.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.5.2}The safe-action catalog}{162}{subsection.8.5.2}\protected@file@percent }
-\newlabel{lst:catalog}{{8.2}{162}{The safe-action catalog and its authorization rule (\texttt {ch08/catalog.py})}{lstlisting.8.2}{}}
-\@writefile{lol}{\contentsline {lstlisting}{\numberline {8.2}The safe-action catalog and its authorization rule (\texttt  {ch08/catalog.py}).}{162}{lstlisting.8.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.5.3}The brief}{163}{subsection.8.5.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {8.6}Deploy: How Do We Watch the System and the Agent?}{163}{section.8.6}\protected@file@percent }
-\newlabel{sec:inc-deploy}{{8.6}{163}{Deploy: How Do We Watch the System and the Agent?}{section.8.6}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.6.1}Independence from what it observes}{163}{subsection.8.6.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.6.2}Observing the agent}{163}{subsection.8.6.2}\protected@file@percent }
-\gdef \LT@lxv {\LT@entry 
-    {3}{250.74947pt}\LT@entry 
-    {3}{77.72186pt}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.6.3}Service-level objectives for the agent}{164}{subsection.8.6.3}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {8.6}{Service-level objectives for the incident agent.}}{164}{table.8.6}\protected@file@percent }
-\newlabel{tab:inc-slo}{{8.6}{164}{Service-level objectives for the incident agent}{table.8.6}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {8.7}Evaluate: How Do We Know It Works?}{164}{section.8.7}\protected@file@percent }
-\newlabel{sec:inc-evaluate}{{8.7}{164}{Evaluate: How Do We Know It Works?}{section.8.7}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {8.8}Business Case: Is It Worth It?}{165}{section.8.8}\protected@file@percent }
-\newlabel{sec:inc-business}{{8.8}{165}{Business Case: Is It Worth It?}{section.8.8}{}}
-\@writefile{toc}{\contentsline {paragraph}{Value and SLAs.}{165}{section*.128}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Rollout.}{165}{section*.129}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {8.9}Changed Requirement: What If the World Changes?}{165}{section.8.9}\protected@file@percent }
-\newlabel{sec:inc-changed}{{8.9}{165}{Changed Requirement: What If the World Changes?}{section.8.9}{}}
-\@writefile{toc}{\contentsline {section}{Chapter Summary}{166}{section*.130}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{Review Questions}{166}{section*.131}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{Exercises}{166}{section*.132}\protected@file@percent }
-\citation{beyer2016sre}
-\@writefile{toc}{\contentsline {section}{Lab~8: An Agent You Can Watch}{167}{section*.133}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Goal.}{167}{section*.134}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Steps.}{167}{section*.135}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Deliverable.}{167}{section*.136}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{Further Reading}{167}{section*.137}\protected@file@percent }
+    {1}{169.34726pt}\LT@entry 
+    {1}{85.97733pt}\LT@entry 
+    {1}{108.73918pt}\LT@entry 
+    {1}{91.35826pt}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.3.2}The assistant design: the model scores, the agent assists the analyst}{168}{subsection.8.3.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {8.3}{The assistant design as a design table. Step 1 is the latency-critical path, and it contains no language model. The agent works on the review queue, after authorization, and has no write tools.}}{168}{table.8.3}\protected@file@percent }
+\newlabel{tab:fr-d2}{{8.3}{168}{The assistant design as a design table. Step 1 is the latency-critical path, and it contains no language model. The agent works on the review queue, after authorization, and has no write tools}{table.8.3}{}}
+\gdef \LT@lx {\LT@entry 
+    {1}{82.82234pt}\LT@entry 
+    {1}{130.97757pt}\LT@entry 
+    {1}{130.97757pt}\LT@entry 
+    {1}{124.97757pt}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.3.3}The verification design: ask the cardholder}{169}{subsection.8.3.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {8.4}{The three fraud designs side by side.}}{169}{table.8.4}\protected@file@percent }
+\newlabel{tab:fr-designs}{{8.4}{169}{The three fraud designs side by side}{table.8.4}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {8.4}Trade-offs: Which Design Should We Pilot?}{169}{section.8.4}\protected@file@percent }
+\newlabel{sec:fr-tradeoffs}{{8.4}{169}{Trade-offs: Which Design Should We Pilot?}{section.8.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.4.1}Thresholds under asymmetric costs and limited capacity}{169}{subsection.8.4.1}\protected@file@percent }
+\newlabel{lst:fraud-policy}{{8.1}{169}{Block and review thresholds under capacity (\texttt {ch08/fraud\_policy.py}, core)}{lstlisting.8.1}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {8.1}Block and review thresholds under capacity (\texttt  {ch08/fraud\_policy.py}, core).}{169}{lstlisting.8.1}\protected@file@percent }
+\gdef \LT@lxi {\LT@entry 
+    {3}{112.41652pt}\LT@entry 
+    {1}{42.83362pt}\LT@entry 
+    {1}{65.05554pt}\LT@entry 
+    {1}{52.16695pt}\LT@entry 
+    {1}{56.02785pt}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.4.2}Scores and decision}{171}{subsection.8.4.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {8.5}{Trade-off table for fraud review. The agent-judge design is shown outside the authorization path; inside it, the agent-judge design fails \risk  {Model in hot path}.}}{171}{table.8.5}\protected@file@percent }
+\newlabel{tab:fr-tradeoff}{{8.5}{171}{Trade-off table for fraud review. The agent-judge design is shown outside the authorization path; inside it, the agent-judge design fails \risk {Model in hot path}}{table.8.5}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {8.5}Build: How Do We Make It?}{171}{section.8.5}\protected@file@percent }
+\newlabel{sec:fr-build}{{8.5}{171}{Build: How Do We Make It?}{section.8.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.5.1}The scoring server}{171}{subsection.8.5.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.5.2}The case agent and its summary}{172}{subsection.8.5.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.5.3}Faithfulness}{172}{subsection.8.5.3}\protected@file@percent }
+\newlabel{lst:faithful}{{8.2}{172}{The faithfulness guardrail (\texttt {ch08/faithfulness.py})}{lstlisting.8.2}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {8.2}The faithfulness guardrail (\texttt  {ch08/faithfulness.py}).}{172}{lstlisting.8.2}\protected@file@percent }
+\citation{fed2011sr117}
+\@writefile{toc}{\contentsline {section}{\numberline {8.6}Deploy: How Do We Run It Safely?}{173}{section.8.6}\protected@file@percent }
+\newlabel{sec:fr-deploy}{{8.6}{173}{Deploy: How Do We Run It Safely?}{section.8.6}{}}
+\@writefile{toc}{\contentsline {paragraph}{Out of the hot path.}{173}{section*.116}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Data minimization.}{173}{section*.117}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Model risk management.}{173}{section*.118}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {8.7}Evaluate: How Do We Know It Works?}{173}{section.8.7}\protected@file@percent }
+\newlabel{sec:fr-evaluate}{{8.7}{173}{Evaluate: How Do We Know It Works?}{section.8.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.7.1}Why accuracy is useless here}{173}{subsection.8.7.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.7.2}Delayed labels and time-based splits}{174}{subsection.8.7.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.7.3}Evaluating the agent}{174}{subsection.8.7.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.7.4}Monitoring}{174}{subsection.8.7.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {8.8}Business Case: Is It Worth It?}{174}{section.8.8}\protected@file@percent }
+\newlabel{sec:fr-business}{{8.8}{174}{Business Case: Is It Worth It?}{section.8.8}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {8.9}Changed Requirement: What If the World Changes?}{175}{section.8.9}\protected@file@percent }
+\newlabel{sec:fr-changed}{{8.9}{175}{Changed Requirement: What If the World Changes?}{section.8.9}{}}
+\@writefile{toc}{\contentsline {section}{Chapter Summary}{175}{section*.119}\protected@file@percent }
+\citation{bolton2002fraud}
+\@writefile{toc}{\contentsline {section}{Review Questions}{176}{section*.120}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{Exercises}{176}{section*.121}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{Lab~8: Evaluating What Matters}{176}{section*.122}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Goal.}{176}{section*.123}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Steps.}{176}{section*.124}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Deliverable.}{176}{section*.125}\protected@file@percent }
+\citation{fed2011sr117}
+\@writefile{toc}{\contentsline {section}{Further Reading}{177}{section*.126}\protected@file@percent }
 \@setckpt{ch08/ch08}{
-\setcounter{page}{168}
+\setcounter{page}{178}
 \setcounter{equation}{0}
-\setcounter{enumi}{6}
+\setcounter{enumi}{5}
 \setcounter{enumii}{0}
 \setcounter{enumiii}{0}
 \setcounter{enumiv}{0}
@@ -108,15 +103,15 @@
 \setcounter{paragraph}{0}
 \setcounter{subparagraph}{0}
 \setcounter{figure}{0}
-\setcounter{table}{6}
+\setcounter{table}{5}
 \setcounter{parentequation}{0}
-\setcounter{LT@tables}{65}
+\setcounter{LT@tables}{61}
 \setcounter{LT@chunks}{3}
 \setcounter{AM@survey}{0}
-\setcounter{lstnumber}{7}
+\setcounter{lstnumber}{3}
 \setcounter{tcbbreakpart}{1}
 \setcounter{tcblayer}{0}
-\setcounter{tcolorbox@number}{495}
+\setcounter{tcolorbox@number}{467}
 \setcounter{tcbrastercolumn}{1}
 \setcounter{tcbrasterrow}{1}
 \setcounter{tcbrasternum}{1}
@@ -124,8 +119,8 @@
 \setcounter{tcblisting}{0}
 \setcounter{NAT@ctr}{0}
 \setcounter{section@level}{4}
-\setcounter{Item}{256}
-\setcounter{Hfootnote}{3}
-\setcounter{bookmark@seq@number}{224}
+\setcounter{Item}{254}
+\setcounter{Hfootnote}{2}
+\setcounter{bookmark@seq@number}{243}
 \setcounter{lstlisting}{2}
 }

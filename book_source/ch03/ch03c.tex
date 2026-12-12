@@ -1,238 +1,177 @@
 % ======================================================================
-% Chapter 3 -- Part C: comparing designs, failure walk-through,
-% decision record, end matter
+% Chapter 3 -- Part C: money in the trade-off table, rollout, memo,
+% end matter
 % ======================================================================
 
-\section{Step 5: Which Design Is Best?}
-\label{sec:criteria}
+\section{Can We Put Dollars on the Trade-off?}
+\label{sec:money-tradeoff}
 
-\begin{thinkabout}
-Before any scoring, look at the three refund designs in Table~\ref{tab:refund-designs} and pick the one you would fund, with one reason. At the end of the section, check whether the scores agree with you, and if they do not, ask which of you is wrong.
-\end{thinkabout}
+Section~\ref{sec:criteria} scored designs on a 1--5 scale for all eight criteria\index{evaluation criteria}. Can some of those scores now become money? With the tools of this chapter, three of the criteria usually can be replaced by money per transaction: \textbf{cost} becomes the run-cost term of Equation~\eqref{eq:unit}, \textbf{human workload} becomes the human-time term, and much of \textbf{quality} becomes the expected-error-cost term.
 
-Step 5 compares the drafted designs. What does a fair comparison need? It needs fixed yardsticks. Every case uses the same eight criteria\index{evaluation criteria|textbf}, so that nobody quietly drops the one on which a favorite design looks worst. Table~\ref{tab:criteria} defines each criterion by what a score of 1 and a score of 5 look like, and by how it will eventually be measured.
+What about the other five? Speed, reliability, security and privacy, control and auditability, and maintainability usually stay as scores. Their value is either already inside a KPI (speed drives Cymbal's re-contacts and lost customers) or shows up mainly as risk.
 
-\begingroup
-\small
-\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.0cm}@{}}
-\caption{The eight evaluation criteria.}\label{tab:criteria}\\
-\toprule
-\rowcolor{coHead} Criterion & \cellcolor{coRedBg}1 (poor) & \cellcolor{coGreenBg}5 (excellent) & Measured by \\
-\midrule
-\endfirsthead
-\toprule
-\rowcolor{coHead} Criterion & \cellcolor{coRedBg}1 (poor) & \cellcolor{coGreenBg}5 (excellent) & Measured by \\
-\midrule
-\endhead
-Quality & Frequent wrong outcomes, some unnoticed & At or above the best current human level & Accuracy on a test set \\
-Cost & Running cost per transaction erodes the value & Running cost negligible next to the value & Cost per transaction \\
-Speed & No faster than today & Meets the speed target with room to spare & Time from start to finish \\
-Reliability & Erratic under load or bad input & Degrades gracefully; consistent from run to run & Success rate; variation across runs \\
-Security and privacy & Broad permissions; untrusted input reaches agents that can write & Least privilege; untrusted input screened & Permission review; attack testing \\
-Control and auditability & Cannot explain why an outcome happened & Every outcome traceable to inputs, rules, sources and approvers & Share of outcomes with a full record \\
-Maintainability & Changes cause surprises elsewhere & Rules, prompts, tools and models change independently & Effort for a standard change \\
-Human workload & Adds work or moves it to a scarcer role & People handle only real exceptions & Minutes per transaction by role \\
-\bottomrule
-\end{xltabular}
-\endgroup
-
-A few phrases in the table deserve a word of explanation. What is \textbf{untrusted input}? It is anything that comes from outside the company's control, such as a customer's message or an uploaded file, which might contain mistakes or deliberate tricks. A system \textbf{degrades gracefully} when, instead of failing badly, it does less or hands the work to a person. \textbf{Auditability} means that someone can later reconstruct why each outcome happened, and \textbf{attack testing} means deliberately trying to trick the system before a real attacker does.
-
-
-Three remarks help in using the criteria. First, most scores at design time are estimates, which each case later replaces with measurements. Second, the criteria pull against one another: a checkpoint raises quality and control but lowers speed. Third, are all requirements criteria? Some are \textbf{constraints}\index{constraint (versus criterion)|textbf} instead. A legal or policy rule, such as ``a returns specialist approves refunds above \$150,'' rules a design out however well it scores, so constraints are checked first and only the surviving designs are scored.
-
-\subsection{Three designs for refunds}
-\label{sec:tradeoff}
-
-Cymbal's team drafted three designs. All three respect the two constraints, that a returns specialist approves every refund above \$150 and that complaints and requests for a person go to a support agent, and they differ only in the open question from step 3: how much the system may decide without a person. Table~\ref{tab:refund-designs} compares them step by step.
-\begin{itemize}[itemsep=2pt]
-  \item The \textbf{single-agent design} is the do-everything agent, Team A's design from Chapter~\ref{ch:foundations}. It is worth drafting because most teams build it first and every sponsor will ask, ``why not just one agent?''
-  \item The \textbf{reviewed-workflow design} uses a model call to read the request, the returns agent to work out what each item needs and propose the returns, code for the policy rules, and one model call to draft the reply. A support agent approves every refund before it is issued.
-  \item The \textbf{straight-through design} is Team B's design of Table~\ref{tab:refund-design}. It is the same as the reviewed workflow, except that the return is started at once when the policy check passes, the refund is no more than \$150, the reading step is confident, and the customer has not been flagged for frequent returns. These conditions define the \textbf{safe zone}\index{safe zone|textbf}. What happens outside it? Everything outside it goes to a person: to a returns specialist when the refund is above \$150, and to a support agent otherwise.
-\end{itemize}
+A mixed table, with a dollar row and score rows, is more honest than an all-score table. It shows the sponsor exactly what money is at stake, and keeps the judgment calls visible as judgment calls. Table~\ref{tab:money} applies the idea to Team~A's and Team~B's returns designs from Chapter~\ref{ch:foundations}.
 
 \begingroup
 \small
-\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
-\caption{Who or what does each step in the three refund designs. Routing to the specialist team and recording the case are the same in the second and third designs and are omitted.}\label{tab:refund-designs}\\
+\begin{longtable}{@{}lrr@{}}
+\caption{Team A's and Team B's returns designs with money per request. Error rates for Team A are estimates from a replay of 2{,}000 past requests; people's time comes from the time log and Table~\ref{tab:case-cost}. Fixed platform and support costs, about \$1.03 per request for either design, are left out because they do not differ.}\label{tab:money}\\
 \toprule
-\rowcolor{coHead} Step & Single agent & Reviewed workflow & Straight-through \\
+\rowcolor{coHead} Per request & \cellcolor{coRedBg}Team A & \cellcolor{coGreenBg}Team B \\
 \midrule
 \endfirsthead
 \toprule
-\rowcolor{coHead} Step & Single agent & Reviewed workflow & Straight-through \\
+\rowcolor{coHead} Per request & \cellcolor{coRedBg}Team A & \cellcolor{coGreenBg}Team B \\
 \midrule
 \endhead
-Understand the request & The returns agent, which loops over its tools until it decides it is done & One model call that fills in the request form & One model call that fills in the request form \\
-Work out what each item needs & The same agent & Agent: chooses its own lookups and proposes the returns & Agent: chooses its own lookups and starts the returns \\
-Check each return against policy & The same agent, using rules written in its instructions & Code in the returns server & Code in the returns server, plus the safe-zone rules \\
-Approve the refund & Nobody & A support agent approves every refund, and a returns specialist any refund above \$150 & A person approves only refunds outside the safe zone \\
-Refund and reply & The same agent, through seventeen tools on the order, returns, delivery and CRM servers, including a refund tool & After approval, through \texttt{start\_return} on the returns server; one model call drafts the reply & At once inside the safe zone and after approval otherwise, through the same tool; one model call drafts the reply \\
-\bottomrule
-\end{xltabular}
-\endgroup
-
-\subsection{Scoring, weighting and checking the result}
-
-Table~\ref{tab:tradeoff}\index{trade-off table|textbf} scores the three designs, and the reasons matter more than the numbers. Why does the single agent score 1 on control? Nobody can show which policy rule it applied. It scores 5 on speed and workload, because it never waits for anyone. The reviewed workflow is its mirror image. The straight-through design gives up a point each of quality and control for two points each of speed and workload.
-
-Where do the weights come from? They come from the business, not from the designer's taste. Cymbal's sponsor cares most about speed and correct refunds, the controller adds weight to auditability, and maintainability matters least because the return policy changes only a few times a year and its limits live in the returns server. Writing the weights down before scoring keeps them honest. The weighted score of design $d$ is
-\begin{equation}
-  S_d = \sum_{c=1}^{8} w_c \, s_{d,c}, \qquad \sum_{c=1}^{8} w_c = 1,
-  \label{eq:weighted}
-\end{equation}
-where $s_{d,c}$ is design $d$'s score on criterion $c$ and $w_c$ is that criterion's weight.
-
-\begingroup
-\small
-\begin{longtable}{@{}lcccc@{}}
-\caption{Trade-off table for the refund designs. Scores run from 1 to 5; the weights come from the business context.}\label{tab:tradeoff}\\
-\toprule
-\rowcolor{coHead} Criterion & Weight & Single agent & Reviewed workflow & Straight-through \\
+Model and tool calls & \$0.02 & \$0.01 \\
+People's time and software & \$3.49 & \$2.85 \\
+Expected error cost, refunds against policy & \$4.05 & \$0.20 \\
+Expected error cost, valid returns wrongly refused & \$1.20 & \$0.48 \\
 \midrule
-\endfirsthead
-\toprule
-\rowcolor{coHead} Criterion & Weight & Single agent & Reviewed workflow & Straight-through \\
+\rowcolor{coAmberBg} Total cost per request & \$8.76 & \textbf{\$3.54} \\
 \midrule
-\endhead
-Quality & 0.20 & 2 & 5 & 4 \\
-Cost & 0.10 & 3 & 4 & 4 \\
-Speed & 0.20 & 5 & 2 & 4 \\
-Reliability & 0.10 & 2 & 4 & 4 \\
-Security and privacy & 0.10 & 2 & 4 & 4 \\
-Control and auditability & 0.15 & 1 & 5 & 4 \\
-Maintainability & 0.05 & 3 & 4 & 3 \\
-Human workload & 0.10 & 5 & 2 & 4 \\
-\midrule
-\rowcolor{coAmberBg} Weighted score $S_d$ & 1.00 & 2.90 & 3.75 & \textbf{3.95} \\
+Speed (score) & 5 & 4 \\
+Control and auditability (score) & 1 & 4 \\
+Security and privacy (score) & 2 & 4 \\
 \bottomrule
 \end{longtable}
 \endgroup
 
-The straight-through design leads by only 0.20 points, and every score is an estimate. So how wrong would the weights have to be to change the answer? The script \texttt{ch03/tradeoff.py} draws ten thousand sets of weights around the chosen ones and counts the winners. The straight-through design wins about 85\% of the time, the reviewed workflow about 15\%, and the single agent never. The reviewed workflow would take the lead if the weight on control doubled from 0.15 to 0.30, or if the weight on quality rose from 0.20 to 0.34, and these conditions go into the decision record. Figure~\ref{fig:scores} shows both results.
+Team A's design costs twice as much in model calls, and it resolves fewer requests on its own, 45\% against 55\% in the replay, because its single agent gives up more often on messages about several items. Is that why it loses? Neither is the main reason, because run cost is still a few cents next to people's time and error cost. It loses because its error cost is many times higher. A policy in a prompt is broken more often than a policy in code, and a return already in transit, missed, becomes money paid out twice. It also loses because no one can audit why it refunded what it did. The dollar rows make the first point, and the score rows make the second.
+
+% ----------------------------------------------------------------------
+\section{How Do We Try It Safely?}
+\label{sec:rollout}
+
+\begin{thinkabout}
+Imagine the pilot ends and the numbers look wonderful. What could make those wonderful numbers misleading? List two possibilities before you read the six parts of a good pilot plan.
+\end{thinkabout}
+
+No sponsor should be asked to approve a full launch on the strength of a design document. The usual request is for a \keyterm{pilot}\index{pilot|textbf}: a limited, time-boxed trial with a decision at the end. A good pilot plan has six parts.
+
+\begin{enumerate}[itemsep=2pt]
+  \item \emph{Scope.} Who and what is in the pilot, and who is not. Cymbal: return and refund requests by chat and e-mail from signed-in customers, for items bought online; a daily cap of \$3{,}000 on the total refunded without a person, after which automatic refunds stop until the next day.
+  \item \emph{Comparison.} What will the pilot results be compared against? At Cymbal, requests are assigned at random, by the last digit of the conversation number, either to the new design or to today's process, over the same four weeks. Randomizing makes the two groups alike in everything the team did not think to measure, such as the mix of items and the weather that sends gardeners back to the store. Without any comparison group, a seasonal fall in re-contacts would be credited to the AI.
+  \item \emph{Duration.} How long should the pilot run? It should run long enough to measure the most uncertain benefit, or at least to say plainly that it cannot be measured yet. Four weeks gives roughly 4{,}500 pilot requests. That is plenty to measure time to an answer, people's minutes and refunds against policy, and enough to detect a moderate change in re-contacts, but far too short to see customers lost, which shows over months. The plan says so: the pilot can confirm the floor case, and the repeat purchases of pilot customers will be tracked for six months afterward to test the growth case.
+  \item \emph{Go/no-go criteria.}\index{go/no-go criteria|textbf} Stated in advance, measurable, and tied to KPIs and error budgets (Table~\ref{tab:gonogo}). Criteria agreed after the results are known are not criteria.
+  \item \emph{Stop rules.}\index{stop rule|textbf} Conditions that halt the pilot at once, before the scheduled decision: any refund above \$150 issued without a returns specialist's approval; any action on another customer's order; any customer data exposure.
+  \item \emph{Owner.} One named person who makes the go/no-go call and owns the solution afterward. Committees review; owners decide.
+\end{enumerate}
+
+\begingroup
+\small
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{3.2cm}@{}}
+\caption{Go/no-go criteria for Cymbal's four-week pilot.}\label{tab:gonogo}\\
+\toprule
+\rowcolor{coHead} Criterion & Baseline & Go if \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{coHead} Criterion & Baseline & Go if \\
+\midrule
+\endhead
+Median time to an answer & 19 h (e-mail) & $\le$ 30 min (target 15 min) \\
+People's minutes per request & 8 min & $\le$ 5 min \\
+Re-contacts within 72 hours, pilot vs.\ comparison & 18\% & No worse than comparison \\
+Refunds above \$150 without approval & --- & 0 (stop rule) \\
+Refunds against policy & 2.2\% & $\le$ 0.3\% \\
+Share of eligible requests resolved without a person & --- & $\ge$ 50\% by week 3 \\
+Agent satisfaction (weekly 1--5 pulse) & --- & $\ge$ 3.8 \\
+\bottomrule
+\end{xltabular}
+\endgroup
+
+\begin{watchout}[Watch out: the easy-requests pilot]
+Note the adoption criterion in Table~\ref{tab:gonogo}. A pilot in which only the easy requests, such as single items well inside the window, go through the system while agents quietly take every message about several items will show excellent numbers that will not survive a full launch.
+\end{watchout}
+
+How many outcomes can the pilot have? It has three, not two: \cotag{coGreen}{Go} means expand on a stated schedule, \cotag{coAmber}{Iterate} means fix named problems and repeat a shorter pilot, and \cotag{coRed}{No-go} means stop and record why. Why plan for all three in advance? Doing so keeps the pilot from drifting into a permanent half-launched state, which is the most common fate of AI pilots that have no owner.
+
+% ----------------------------------------------------------------------
+\section{How Do We Ask for a Yes?}
+\label{sec:memo}
+
+Every case in this book ends with a memo to the executive sponsor, and every memo follows the same outline.\index{one-page memo|textbf} Why only one page? The limit is a discipline, not a formatting rule: if the case cannot be made in a page, it is not yet clear, and an executive will not read the second page anyway. Figure~\ref{fig:memo} is Cymbal's.
 
 \begin{figure}[htbp]
-\centering
-\begin{tikzpicture}[x=1cm,y=1cm, lab/.style={font=\footnotesize, anchor=east}, val/.style={font=\footnotesize\bfseries, anchor=west}]
-% left panel: weighted score, 0..5 mapped to 0..5 cm
-\node[font=\sffamily\bfseries\small, anchor=west] at (-2.9,2.75) {Weighted score (out of 5)};
-\foreach \y/\n/\v/\c in {2/{Single agent}/2.90/coRed, 1.1/{Reviewed workflow}/3.75/coAmber, 0.2/{Straight-through}/3.95/coGreen} {
-  \node[lab] at (-0.1,\y) {\n};
-  \fill[\c!70] (0,\y-0.3) rectangle (\v,\y+0.3);
-  \node[val] at (\v,\y) {\v};
-}
-\draw[black!40] (0,-0.25) -- (0,2.45);
-% right panel: share of 10,000 weightings won, 0..100% mapped to 0..4 cm
-\begin{scope}[xshift=8.9cm]
-\node[font=\sffamily\bfseries\small, anchor=west] at (-2.9,2.75) {Share of 10{,}000 weightings won};
-\foreach \y/\n/\v/\c in {2/{Single agent}/0/coRed, 1.1/{Reviewed workflow}/15/coAmber, 0.2/{Straight-through}/85/coGreen} {
-  \node[lab] at (-0.1,\y) {\n};
-  \fill[\c!70] (0,\y-0.3) rectangle ({\v*0.036},\y+0.3);
-  \node[val] at ({\v*0.036},\y) {\v\%};
-}
-\draw[black!40] (0,-0.25) -- (0,2.45);
-\end{scope}
-\end{tikzpicture}
-\caption{The three refund designs. On the left, the weighted scores from Table~\ref{tab:tradeoff}; the leader is ahead by only 0.20. On the right, how often each design wins when the weights are shaken up 10{,}000 times. The second chart is the one that should give you confidence.}
-\label{fig:scores}
+\begin{tcolorbox}[colback=white, colframe=black!60, boxrule=0.6pt, arc=1pt, left=10pt, right=10pt, top=8pt, bottom=8pt, fontupper=\small]
+\textbf{To:} Vice President, Customer Experience \hfill \textbf{From:} Returns Design Team\\
+\textbf{Re:} Returns in minutes, within firm limits --- pilot request \hfill \textbf{Decision needed by:} 14 March
+
+\smallskip\hrule\smallskip
+
+\textbf{Recommendation.} Approve a four-week pilot of the redesigned returns process for chat and e-mail requests from signed-in customers, at a build cost of \$150{,}000.
+
+\textbf{The problem.} Return requests by e-mail wait a median of 19 hours for a first answer, almost all of it in the queue. About 2.2\% of refunds break our policy, and 0.8\% are applied to the wrong order. Slow answers about refunds bring customers back to us again and again, and some stop buying from us.
+
+\textbf{What changes.} Requests are read and handled automatically; the return policy and the \$150 limit are applied by tested rules in the system that starts returns, which also refuses a second refund for any item. Returns within the policy are started at once, and every reply cites the policy that applied. Returns specialists see only refunds above \$150, with the reason stated, and complaints and anyone who asks for a person still reach a support agent.
+
+\textbf{Value.} \emph{Floor case, from measured inputs and our outsourcing contract:} about \$185{,}000 a year from fewer refunds that we do not owe, less software and fewer outsourced hours, net of run costs; payback in about ten months. \emph{Upside, to be decided and tested:} about \$65{,}000 a year more if half of our own agents' freed time is put to use, and about \$540{,}000 a year for each point by which the share of these customers we lose falls.
+
+\textbf{Risks and safeguards.} No refund above \$150 is made without a specialist; any breach stops the pilot, and a daily cap limits the total refunded. The assistant acts only on the signed-in customer's own orders. Adoption by agents and customers is the main risk; the pilot measures it directly.
+
+\textbf{Pilot and decision.} Requests assigned at random to the new process or today's. Go if the median time to an answer is 30 minutes or less, people's time is 5 minutes or less per request, refunds against policy are 0.3\% or less, re-contacts are no worse than in the comparison group, and at least half of eligible requests are resolved without a person. Decision owner: vice president of customer experience. Expansion to the rest of support would follow in one quarter.
+
+\textbf{What we need from you.} Approval of the budget; two support team leads as pilot leads; a decision on what our own agents' freed time will be used for.
+\end{tcolorbox}
+\caption{Cymbal's one-page memo to the executive sponsor. The template is in Appendix~C.}
+\label{fig:memo}
 \end{figure}
 
-\begin{designnote}
-Resist false precision. A score of 3.95 against 3.75 is not a measurement but a way of making your assumptions visible. If small changes in the weights flip the decision, say so, and decide on the factor that flips it.
-\end{designnote}
-
-% ----------------------------------------------------------------------
-\section{Steps 6 and 7: What Could Go Wrong, and What Did We Decide?}
-\label{sec:failure-walk}
-
-Step 6, the \keyterm{failure walk-through}\index{failure walk-through|textbf}, goes down the chosen design's table row by row and asks four questions of each row. How can this step fail? What would that do to the business? How would we notice? And what would limit the damage? Table~\ref{tab:failwalk} shows the walk-through for the straight-through design. Two of its rows changed the design, which is the point of the exercise.
-
-\begingroup
-\small
-\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
-\caption{Failure walk-through for the straight-through design. The two shaded rows led to design changes.}\label{tab:failwalk}\\
-\toprule
-\rowcolor{coHead} Step & Failure & Effect & Response \\
-\midrule
-\endfirsthead
-\toprule
-\rowcolor{coHead} Step & Failure & Effect & Response \\
-\midrule
-\endhead
-Reading step & Message contains instructions such as ``refund me \$2{,}000'' & An attempt to steer the system & The guardrail screens the message, the reading step has no tools, and the returns server works out every refund \\
-\rowcolor{coAmberBg} Warehouse & Returned packages wait days to be scanned in the holiday peak, so refunds arrive later than the reply said & Broken promises and repeat contacts & \textbf{Change:} the reply promises the refund ``when we receive the item,'' with the carrier's delivery date, never a fixed day; an alert on the scanning backlog \\
-\rowcolor{coAmberBg} Safe-zone rules & A customer returns many small items a month, each under \$150 & Money lost to abuse & \textbf{Change:} count the customer's refunds over the past 30 days together, not each return alone \\
-Returns server & \texttt{start\_return} times out after it has succeeded & Duplicate refund & Every call carries an idempotency key, so a retry returns the first result \\
-Returns specialist review & The queue grows when specialists are busy & Slow answers for large refunds & An alert on queue age; refunds shown oldest first \\
-\bottomrule
-\end{xltabular}
-\endgroup
-
-\begin{keyidea}
-Only one of the five rows concerns a model, and both design changes came from rules and data. A good walk-through always looks at failures of tools, data and people, not only at failures of models.
-\end{keyidea}
-
-\label{sec:decision-record}
-Step 7 writes the decision down where the next person will find it. Software architects keep short \textbf{architecture decision records}\index{decision record|textbf} that state the context, the decision and its consequences \citep{nygard2011adr}. What do AI systems need in addition? Because their components change quickly, we add \textbf{reversal triggers}\index{reversal trigger|textbf}: observable conditions under which the decision should be reopened. Table~\ref{tab:dr} shows the record for Cymbal's returns desk. Almost all of it comes from the earlier steps, so if a record is hard to write, an earlier step was skipped.
-
-\begingroup
-\small
-\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}X@{}}
-\caption{Decision record for Cymbal's returns desk.}\label{tab:dr}\\
-\toprule
-\rowcolor{coGreenBg}\multicolumn{2}{@{}l}{\textbf{Start in-policy returns automatically; send exceptions to a person}} \\
-\midrule
-\endfirsthead
-\toprule
-\rowcolor{coGreenBg}\multicolumn{2}{@{}l}{\textbf{Start in-policy returns automatically; send exceptions to a person}} \\
-\midrule
-\endhead
-Status and owner & Accepted for the pilot. Owner: the vice president of customer experience. \\
-Context & About 2{,}200 requests a week; 19 hours to a first answer by e-mail; 2.2\% of refunds against policy. Constraints: a returns specialist approves refunds over \$150, and a support agent handles complaints and requests for a person. \\
-Options considered & Single agent; reviewed workflow; straight-through with exceptions (Table~\ref{tab:refund-designs}). \\
-Decision & Straight-through with exceptions, plus the two changes from the walk-through. \\
-Reasons & Highest weighted score (3.95, against 3.75 and 2.90), and it wins in about 85\% of alternative weightings. The single agent was rejected because its refund decisions cannot be audited. \\
-Consequences & People handle only the requests outside the safe zone, expected to be about 45\% of volume from a replay of 2{,}000 past requests; most are unclear messages, damaged items and refunds above \$150. Support agents review a daily sample of automatic returns. The policy limits become governed configuration with an owner in Finance. \\
-Reversal triggers & Reopen the decision if refunds against policy in the safe zone exceed 0.5\% in any month, if an audit finding doubles the weight on auditability, or if fewer than a third of requests are resolved without a person, which, as Table~\ref{tab:case-cost} showed, would erase most of the saving. \\
-\bottomrule
-\end{xltabular}
-\endgroup
-
-% ----------------------------------------------------------------------
-\section{The Method in Every Case}
-\label{sec:toolkit-together}
-
-Every case chapter follows the seven steps of Table~\ref{tab:method} in the same order, so that table doubles as a checklist for design reviews. Three details from this chapter carry into every case. In Chapters~\ref{ch:case-support} to~\ref{ch:case-incident}, the first design is always the Google sample as it stands. Every design table is checked against the eight checks before it is scored, and any design that breaks a policy or legal constraint is dropped. And the decision record is accompanied by a component card for every agent, MCP server and guardrail.
-
-\begin{tryit}[Try it on your own process]
-Pick a process you know well, such as booking travel at your company or handling a refund at a shop. Spend ten minutes on steps 1 to 3 only: write the goal and two measures, list the people and systems, and ask the four questions of each step. How many steps really needed a model? You will probably find that fewer did than you expected.
+\begin{tryit}
+Read the memo in Figure~\ref{fig:memo} as the vice president would, in under two minutes. Can you say what she is being asked to approve, what it costs, what she gets, and what could go wrong? If you can, the memo works.
 \end{tryit}
 
-Chapter~\ref{ch:business} adds the business layer that this chapter took as given: where the business measures come from, how to estimate the value of moving them, and how to put the cost of errors into money, so that several of the scores in a trade-off table can be replaced by dollars.
+Five features of the memo are deliberate and should be copied:
+\begin{itemize}[itemsep=1pt]
+  \item The \emph{recommendation comes first}, with the money and the decision requested.
+  \item The \emph{problem is stated in the sponsor's numbers}, from the process map.
+  \item \emph{What changes} is described in business terms. Words like \textbf{agent}, \textbf{RAG\index{retrieval-augmented generation (RAG)}} and \textbf{MCP\index{Model Context Protocol (MCP)}} do not appear; the design table is an attachment for those who want it.
+  \item The \emph{value is split into floor and upside}, with the source of each.
+  \item The memo \emph{ends with what the sponsor must do}, including the decision that only she can make: what to do with the freed capacity, without which the labor benefit stays on paper.
+\end{itemize}
+
+% ----------------------------------------------------------------------
+\section{The Business Layer in Every Case}
+\label{sec:business-in-cases}
+
+Chapter~\ref{ch:case-support} is a build chapter: it takes the design that this chapter chose for Cymbal and turns it into working code. From Chapter~\ref{ch:case-policy} onward, each case applies this chapter in the same places of the chapter template:
+\begin{itemize}[itemsep=1pt]
+  \item Section 1, \emph{business brief and current process}: the process map with times, costs and error points.
+  \item Section 2, \emph{stakeholders, KPIs and value hypothesis}: the four stakeholder roles, a KPI tree, and the hypothesis in one sentence.
+  \item Section 3, \emph{alternative designs}: a design table for each design, checked against the eight checks.
+  \item Section 4, \emph{trade-offs}: the trade-off table, unit economics per design, with money rows where they can be measured, and the decision record.
+  \item Section 8, \emph{business case and rollout}: the value case with its tornado analysis, error budgets, the responsibility check, the pilot plan and the memo, whose ``Risks and safeguards'' paragraph summarizes the check for the sponsor.
+\end{itemize}
+Each case also has a \textbf{business skill} it emphasizes. Chapter~\ref{ch:case-policy}, for example, focuses on defining KPIs for a solution whose output is information rather than transactions, and each later case takes up a skill of its own.
 
 % ----------------------------------------------------------------------
 \section*{Chapter Summary}
 \addcontentsline{toc}{section}{Chapter Summary}
 
 \begin{itemize}[itemsep=2pt]
-  \item An assistant that only answers can be judged by its answers. Once it can act, the process matters as much as the outcome, and every capability needs a boundary, a rule, a test and evidence.
-  \item The seven-step design method works from the business inward. It sets the goal and measures, lists the people and systems, asks four questions of each step of the work, drafts and writes down two or three designs, compares them, walks through the failures of the chosen one, and records the decision.
-  \item The four questions of step 3 ask whether a step is judgment or a rule, what must be known, which systems are read or changed, and who must decide. Their answers usually show that only a few steps need a model.
-  \item A design table states, for every step, who or what does it, what it uses, and why it is there. It makes the kind, owner and purpose of every part visible and lets designs be compared row by row.
-  \item Eight simple checks catch the commonest mistakes in a design table before anyone discusses whether the design is good.
-  \item Retrieve-then-answer and the approval gate appear in almost every case. The do-everything agent, policy in the prompt and the silent write are the commonest anti-patterns.
-  \item Designs are scored on eight fixed criteria, with weights from the business. Checking how sensitive the result is to the weights matters more than the totals.
-  \item The failure walk-through examines tools, data and people as well as models, and it usually changes the design. A decision record captures the choice, the reasons and the conditions for reopening it.
+  \item A current-process map with one row per step and its touch times, wait times and error points is the baseline for every claim a design makes. Measure it before the pilot; it cannot be measured afterward.
+  \item Designs are scored on eight fixed criteria with weights from the business, and checking how sensitive the result is to the weights matters more than the totals. A failure walk-through tests the chosen design, and a decision record states the choice and the triggers that would reopen it.
+  \item Sponsors, users, approvers and owners each need different things; each approver appears in the design table as a person who decides or as a constraint, and each owner is named next to what they own.
+  \item Good KPIs are business-facing, measured today, movable by the design, paired with a quality guard, and few. A KPI tree links them to the metrics of individual steps in the design.
+  \item A value case separates growth, labor capacity, error reduction and risk reduction. Lead with the floor case built from measured inputs; use tornado analysis to find the assumption the case rests on, and design the pilot to test it.
+  \item Unit economics (Equation~\ref{eq:unit}) give a cost per transaction by design and by path, including expected error cost. Model cost is often the smallest term.
+  \item When error costs are asymmetric, choose thresholds that minimize expected cost, not error count; where a rule can decide exactly, prefer the rule. Error budgets turn quality hopes into commitments.
+  \item Responsible AI has two layers: standards (validity, safety, security, fairness and privacy) and the mechanisms that enforce them, auditability and accountability. An agentic solution needs an audit trail of the whole chain, linked by one trace identifier, and a named owner for the solution and each of its parts; Chapter~\ref{ch:case-kyc} builds such a trail in its lab. The responsibility check confirms both before a design goes to the sponsor.
+  \item A pilot needs scope, a comparison group, enough duration, go/no-go criteria agreed in advance, stop rules and a single owner. The one-page memo makes the case to the sponsor in the sponsor's terms.
 \end{itemize}
 
 \section*{Review Questions}
 \addcontentsline{toc}{section}{Review Questions}
 
 \begin{enumerate}[itemsep=2pt]
-  \item Two versions of Cymbal's returns agent issue the same correct \$24 refund. The first starts the return through the \texttt{start\_return} tool that the design table allows, which checks the policy in code. The second skips the policy check and writes the refund straight into the order-management database. Name two ways in which the second path could lead to a larger failure later, even though its answer was right.
-  \item Which of the eight checks does Team A's design from Chapter~\ref{ch:foundations} fail? Give one sentence for each.
-  \item At Cymbal, why is policy eligibility treated as a rule even though support agents got it wrong 2.2\% of the time?
-  \item When is an approval gate the wrong choice, and what would you use instead?
+  \item Give an example of an unpaired KPI for an AI solution and explain how the solution could improve it while making the business worse.
+  \item In Cymbal's tornado analysis, why does model cost barely matter? Describe a business where it would dominate.
+  \item Explain Equation~\eqref{eq:threshold} in words. Why should the threshold for sending refunds to a specialist differ from the accuracy-maximizing threshold?
+  \item Why does the pilot need a comparison group? What could mislead Cymbal without one?
+  \item A system can be fully auditable and clearly owned and still be irresponsible. Explain how, and say which part of the responsibility check would catch the problem.
+  \item A pilot ends with mixed results: answer time and people's time pass, adoption reaches only 55\%. What should the owner decide, and what information would help?
 \end{enumerate}
 
 \section*{Exercises}
@@ -240,14 +179,16 @@ Chapter~\ref{ch:business} adds the business layer that this chapter took as give
 
 \paragraph{Design track}
 \begin{enumerate}[itemsep=2pt]
-  \item \textbf{Write the alternative down.} Write the reviewed-workflow design as a full design table in the format of Table~\ref{tab:refund-design}, and check it against the eight checks. Which rows differ from Team B's design, and which of the three measures does each difference affect?
-  \item \textbf{Re-weight.} Suppose Cymbal's auditors require every refund to have a named human approver. Is this a constraint or a change of weights? Redo the decision and update the decision record.
-  \item \textbf{Your own process.} Apply the seven-step method to the process you broke down in Chapter~\ref{ch:blocks}'s exercises. Write two alternative designs as design tables, and complete a trade-off table.
+  \item \textbf{Map a process.} For the process you have used in earlier exercises, build a current-process map with touch times, wait times and at least two error points. State how you would measure each number.
+  \item \textbf{KPI tree.} Build a KPI tree for Team A's design. Which technical metrics change from Table~\ref{tab:kpi-tree}, and which KPI is most at risk?
+  \item \textbf{Price the errors.} For the returns case, estimate $L_k$ separately for a refund after the window, a second refund for an item already in transit and a valid return wrongly refused, and state your assumptions. Which is most expensive, and what does that imply for the safe-zone rules?
+  \item \textbf{Write the memo.} Write the one-page memo that Team A would have needed for its design, with a floor case and an upside, and compare it with Figure~\ref{fig:memo}. Which design would you rather defend to the vice president?
 \end{enumerate}
 
 \paragraph{Build track}
 \begin{enumerate}[resume, itemsep=2pt]
-  \item \textbf{Sensitivity, extended.} Modify \texttt{ch03/tradeoff.py} so that it varies the \emph{scores} as well as the weights, for example by moving each score up or down by one with some probability. Does the straight-through design remain the choice?
+  \item \textbf{Probabilistic value case.} Replace the one-at-a-time sensitivity in Listing~\ref{lst:value} with a Monte Carlo simulation in which each uncertain input is drawn from a distribution you justify. Report the probability that net annual value is below the \$150{,}000 build cost.
+  \item \textbf{Threshold under asymmetric costs.} Using the synthetic routing scores in the repository, plot $E(\tau)$ from Equation~\eqref{eq:threshold} for $L_{\text{FN}}/L_{\text{FP}} \in \{1, 10, 100\}$ and report the optimal threshold for each ratio.
 \end{enumerate}
 
 % ----------------------------------------------------------------------
@@ -255,6 +196,7 @@ Chapter~\ref{ch:business} adds the business layer that this chapter took as give
 \addcontentsline{toc}{section}{Further Reading}
 
 \begin{itemize}[itemsep=2pt]
-  \item \citet{anthropic2024effective} describes the workflow and agent patterns that this chapter and later cases build on.
-  \item \citet{nygard2011adr} is the short essay that popularized architecture decision records.
+  \item \citet{kohavi2020trustworthy} is the standard practical guide to controlled experiments; read its chapters on choosing metrics and on guardrail metrics before designing a pilot comparison.
+  \item \citet{provost2013datascience} explains expected-value thinking for decisions under uncertainty, including cost-sensitive thresholds, in business language.
+  \item \citet{parmenter2019kpi} covers the selection and use of KPIs in organizations, with many examples of KPIs that backfired.
 \end{itemize}

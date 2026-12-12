@@ -15,7 +15,6 @@ A level-1 auxiliary file: ch10/ch10.aux
 A level-1 auxiliary file: ch11/ch11.aux
 A level-1 auxiliary file: ch12/ch12.aux
 A level-1 auxiliary file: ch13/ch13.aux
-A level-1 auxiliary file: ch14/ch14.aux
 A level-1 auxiliary file: appendix/appA.aux
 A level-1 auxiliary file: appendix/appB.aux
 A level-1 auxiliary file: appendix/appC.aux
@@ -23,7 +22,7 @@ The style file: plainnat.bst
 Database file #1: common/refs.bib
 You've used 20 entries,
             2773 wiz_defined-function locations,
-            708 strings with 8620 characters,
+            707 strings with 8607 characters,
 and the built_in function-call counts, 8659 in all, are:
 = -- 690
 > -- 612

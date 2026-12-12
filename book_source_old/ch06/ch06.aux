@@ -1,0 +1,141 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\@writefile{toc}{\contentsline {chapter}{\numberline {6}Case: Invoice to Payment}{128}{chapter.6}\protected@file@percent }
+\@writefile{lof}{\addvspace {10\p@ }}
+\@writefile{lot}{\addvspace {10\p@ }}
+\newlabel{ch:case-invoice}{{6}{128}{Case: Invoice to Payment}{chapter.6}{}}
+\gdef \LT@l {\LT@entry 
+    {1}{14.333pt}\LT@entry 
+    {1}{131.50148pt}\LT@entry 
+    {1}{47.05595pt}\LT@entry 
+    {1}{276.8646pt}}
+\@writefile{toc}{\contentsline {section}{\numberline {6.1}Business Brief: What Is Going Wrong Today?}{129}{section.6.1}\protected@file@percent }
+\newlabel{sec:inv-brief}{{6.1}{129}{Business Brief: What Is Going Wrong Today?}{section.6.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6.1}{Meridian's invoice process today. Median touch time per invoice; 24\% of invoices are exceptions.}}{129}{table.6.1}\protected@file@percent }
+\newlabel{tab:inv-process}{{6.1}{129}{Meridian's invoice process today. Median touch time per invoice; 24\% of invoices are exceptions}{table.6.1}{}}
+\gdef \LT@li {\LT@entry 
+    {1}{62.9055pt}\LT@entry 
+    {1}{406.84952pt}}
+\gdef \LT@lii {\LT@entry 
+    {1}{114.12054pt}\LT@entry 
+    {1}{355.63448pt}}
+\@writefile{toc}{\contentsline {section}{\numberline {6.2}Stakeholders and KPIs: Who Cares, and How Will We Know?}{130}{section.6.2}\protected@file@percent }
+\newlabel{sec:inv-kpis}{{6.2}{130}{Stakeholders and KPIs: Who Cares, and How Will We Know?}{section.6.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6.2}{Stakeholders of invoice to payment.}}{130}{table.6.2}\protected@file@percent }
+\newlabel{tab:inv-stakeholders}{{6.2}{130}{Stakeholders of invoice to payment}{table.6.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{KPIs and risks.}{130}{section*.98}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6.3}{KPIs (blue) and risks (red) for invoice to payment.}}{130}{table.6.3}\protected@file@percent }
+\newlabel{tab:inv-kpis}{{6.3}{130}{KPIs (blue) and risks (red) for invoice to payment}{table.6.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6.3}Alternative Designs: What Could We Build?}{131}{section.6.3}\protected@file@percent }
+\newlabel{sec:inv-designs}{{6.3}{131}{Alternative Designs: What Could We Build?}{section.6.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.3.1}The sample as it stands}{131}{subsection.6.3.1}\protected@file@percent }
+\newlabel{lst:expense-graph}{{6.1}{131}{The sample's workflow graph (from \texttt {expense\_agent/agent.py} at commit \texttt {1b20a7a})}{lstlisting.6.1}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {6.1}The sample's workflow graph (from \texttt  {expense\_agent/agent.py} at commit \texttt  {1b20a7a}).}{131}{lstlisting.6.1}\protected@file@percent }
+\gdef \LT@liii {\LT@entry 
+    {1}{14.333pt}\LT@entry 
+    {1}{175.0377pt}\LT@entry 
+    {1}{91.6678pt}\LT@entry 
+    {1}{100.2037pt}\LT@entry 
+    {1}{88.51282pt}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.3.2}The amount-routed design: the sample, adapted to invoices}{132}{subsection.6.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.3.3}The risk-routed design: controls first, review by risk}{132}{subsection.6.3.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6.4}{The risk-routed design as a design table. Every path that releases money passes either a clean deterministic match or a person with authority; bank-detail changes always go to treasury.}}{132}{table.6.4}\protected@file@percent }
+\newlabel{tab:inv-d2}{{6.4}{132}{The risk-routed design as a design table. Every path that releases money passes either a clean deterministic match or a person with authority; bank-detail changes always go to treasury}{table.6.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.3.4}The perfect-match design: touchless only on a perfect match}{133}{subsection.6.3.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6.4}Trade-offs: Which Design Should We Pilot?}{133}{section.6.4}\protected@file@percent }
+\newlabel{sec:inv-tradeoffs}{{6.4}{133}{Trade-offs: Which Design Should We Pilot?}{section.6.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.4.1}Reviewer cost versus error cost}{133}{subsection.6.4.1}\protected@file@percent }
+\newlabel{lst:review-policy}{{6.2}{133}{Comparing review policies on a simulated month (\texttt {ch06/review\_policy.py})}{lstlisting.6.2}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {6.2}Comparing review policies on a simulated month (\texttt  {ch06/review\_policy.py}).}{133}{lstlisting.6.2}\protected@file@percent }
+\gdef \LT@liv {\LT@entry 
+    {3}{87.66693pt}\LT@entry 
+    {1}{53.24995pt}\LT@entry 
+    {3}{44.77776pt}\LT@entry 
+    {1}{60.83379pt}\LT@entry 
+    {3}{43.77776pt}}
+\@writefile{lot}{\contentsline {table}{\numberline {6.5}{Review policies on a simulated month: 9{,}500 invoices, 340 with a problem, \$229{,}600 of exposure.}}{134}{table.6.5}\protected@file@percent }
+\newlabel{tab:review-policies}{{6.5}{134}{Review policies on a simulated month: 9{,}500 invoices, 340 with a problem, \$229{,}600 of exposure}{table.6.5}{}}
+\gdef \LT@lv {\LT@entry 
+    {3}{112.41652pt}\LT@entry 
+    {1}{42.83362pt}\LT@entry 
+    {1}{79.24971pt}\LT@entry 
+    {1}{63.05573pt}\LT@entry 
+    {1}{66.99994pt}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.4.2}Scores and decision}{135}{subsection.6.4.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6.6}{Trade-off table for invoice to payment.}}{135}{table.6.6}\protected@file@percent }
+\newlabel{tab:inv-tradeoff}{{6.6}{135}{Trade-off table for invoice to payment}{table.6.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6.5}Build: How Do We Make It?}{135}{section.6.5}\protected@file@percent }
+\newlabel{sec:inv-build}{{6.5}{135}{Build: How Do We Make It?}{section.6.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.5.1}The workflow}{135}{subsection.6.5.1}\protected@file@percent }
+\newlabel{lst:inv-workflow}{{6.3}{135}{The risk-routed design's workflow (abridged from \texttt {ch06/invoice\_agent/agent.py})}{lstlisting.6.3}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {6.3}The risk-routed design's workflow (abridged from \texttt  {ch06/invoice\_agent/agent.py}).}{135}{lstlisting.6.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.5.2}Designing the checkpoint}{136}{subsection.6.5.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{What does the reviewer see?}{137}{section*.99}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{What may the reviewer decide?}{137}{section*.100}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Who may decide?}{137}{section*.101}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{What if nobody decides?}{137}{section*.102}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Is the reviewer really reviewing?}{137}{section*.103}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.5.3}Failing closed}{137}{subsection.6.5.3}\protected@file@percent }
+\newlabel{lst:strict-parse}{{6.4}{137}{Fail-closed decision parsing (\texttt {ch06/decision.py})}{lstlisting.6.4}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {6.4}Fail-closed decision parsing (\texttt  {ch06/decision.py}).}{137}{lstlisting.6.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6.6}Deploy: How Do We Run It Safely?}{138}{section.6.6}\protected@file@percent }
+\newlabel{sec:inv-deploy}{{6.6}{138}{Deploy: How Do We Run It Safely?}{section.6.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6.7}Evaluate: How Do We Know It Works?}{138}{section.6.7}\protected@file@percent }
+\newlabel{sec:inv-evaluate}{{6.7}{138}{Evaluate: How Do We Know It Works?}{section.6.7}{}}
+\gdef \LT@lvi {\LT@entry 
+    {1}{322.42485pt}\LT@entry 
+    {1}{97.35826pt}\LT@entry 
+    {1}{49.97191pt}}
+\@writefile{lot}{\contentsline {table}{\numberline {6.7}{Evaluation thresholds for the risk-routed design.}}{139}{table.6.7}\protected@file@percent }
+\newlabel{tab:inv-thresholds}{{6.7}{139}{Evaluation thresholds for the risk-routed design}{table.6.7}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6.8}Business Case: Is It Worth It?}{139}{section.6.8}\protected@file@percent }
+\newlabel{sec:inv-business}{{6.8}{139}{Business Case: Is It Worth It?}{section.6.8}{}}
+\@writefile{toc}{\contentsline {paragraph}{Value.}{139}{section*.104}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Pilot: shadow, then partial, then full.}{139}{section*.105}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6.9}Changed Requirement: What If the World Changes?}{140}{section.6.9}\protected@file@percent }
+\newlabel{sec:inv-changed}{{6.9}{140}{Changed Requirement: What If the World Changes?}{section.6.9}{}}
+\@writefile{toc}{\contentsline {section}{Chapter Summary}{141}{section*.106}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{Review Questions}{141}{section*.107}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{Exercises}{141}{section*.108}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{Lab~6: A Checkpoint That Holds}{141}{section*.109}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Goal.}{141}{section*.110}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Steps.}{142}{section*.111}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Deliverable.}{142}{section*.112}\protected@file@percent }
+\@setckpt{ch06/ch06}{
+\setcounter{page}{143}
+\setcounter{equation}{0}
+\setcounter{enumi}{6}
+\setcounter{enumii}{0}
+\setcounter{enumiii}{0}
+\setcounter{enumiv}{0}
+\setcounter{footnote}{0}
+\setcounter{mpfootnote}{0}
+\setcounter{part}{2}
+\setcounter{chapter}{6}
+\setcounter{section}{9}
+\setcounter{subsection}{0}
+\setcounter{subsubsection}{0}
+\setcounter{paragraph}{0}
+\setcounter{subparagraph}{0}
+\setcounter{figure}{0}
+\setcounter{table}{7}
+\setcounter{parentequation}{0}
+\setcounter{LT@tables}{56}
+\setcounter{LT@chunks}{3}
+\setcounter{AM@survey}{0}
+\setcounter{lstnumber}{8}
+\setcounter{tcbbreakpart}{1}
+\setcounter{tcblayer}{0}
+\setcounter{tcolorbox@number}{421}
+\setcounter{tcbrastercolumn}{1}
+\setcounter{tcbrasterrow}{1}
+\setcounter{tcbrasternum}{1}
+\setcounter{tcbraster}{0}
+\setcounter{tcblisting}{0}
+\setcounter{NAT@ctr}{0}
+\setcounter{section@level}{4}
+\setcounter{Item}{208}
+\setcounter{Hfootnote}{3}
+\setcounter{bookmark@seq@number}{186}
+\setcounter{lstlisting}{4}
+}
