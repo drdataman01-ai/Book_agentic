@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.env
+.adk/
+vendor/
+logs/
+meridian/data/*.json
+meridian/data/*.jsonl

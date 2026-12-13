@@ -1,0 +1,7 @@
+IT Equipment
+Document GLOBAL-EQUIP-v5. Version 5, effective 2026-01-01.
+
+1 Purpose. This policy covers it equipment.
+2.1 Each employee receives a laptop that is replaced every 4 years.
+2.2 Employees may claim up to $300 once every three years for a home-office chair.
+3.1 Lost or stolen equipment must be reported to IT within 24 hours.

@@ -1,0 +1,6 @@
+Code of Conduct
+Document GLOBAL-CONDUCT-v6. Version 6, effective 2026-01-01.
+
+1 Purpose. This policy covers code of conduct.
+2.1 Conflicts of interest must be declared to your manager within 30 days.
+3.1 Concerns can be raised confidentially through the Speak Up line.

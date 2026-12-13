@@ -1,0 +1,7 @@
+Business Expenses (United States)
+Document US-EXPENSES-v6. Version 6, effective 2026-01-01.
+
+1 Purpose. This policy covers claiming business expenses.
+2.1 Meal expenses on a business day away from the office are reimbursed up to $60 per day.
+3.1 Expense claims must be submitted within 30 days of the expense.
+4.1 Mileage for a private car used on business is reimbursed at 70 cents per mile.

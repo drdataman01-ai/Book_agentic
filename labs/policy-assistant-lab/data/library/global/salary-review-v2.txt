@@ -1,0 +1,6 @@
+Salary Review (managers only)
+Document GLOBAL-PAYREVIEW-v2. Version 2, effective 2026-01-01.
+
+1 Purpose. This policy covers salary review.
+2.1 The salary review budget for 2027 is 3.5% of the team's base salary.
+2.2 Off-cycle pay rises need approval from the department director and People Operations.

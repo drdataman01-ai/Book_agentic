@@ -1,0 +1,10 @@
+Business Travel
+Document GLOBAL-TRAVEL-v3. Version 3, effective 2026-01-01.
+
+1 Purpose. This policy covers business travel.
+2.1 Flights are booked in economy class, whatever the length of the flight.
+2.2 Hotel rates are reimbursed up to $190 per night, or the local equivalent.
+2.3 Rail travel is booked in standard class.
+2.4 The travel meal allowance is $60 per day on international trips.
+3.1 All business travel must be booked through the company travel portal at least 14 days in advance.
+3.2 Travel insurance is provided by the company for every business trip.

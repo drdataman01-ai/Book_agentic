@@ -1,0 +1,452 @@
+[
+ {
+  "product_id": "P001",
+  "category": "produce",
+  "name": "produce item 1",
+  "price": 2.34,
+  "cost": 1.23,
+  "salvage": 0.37,
+  "shelf_life_days": 2
+ },
+ {
+  "product_id": "P002",
+  "category": "produce",
+  "name": "produce item 2",
+  "price": 7.66,
+  "cost": 4.25,
+  "salvage": 0.0,
+  "shelf_life_days": 3
+ },
+ {
+  "product_id": "P003",
+  "category": "produce",
+  "name": "produce item 3",
+  "price": 6.62,
+  "cost": 3.76,
+  "salvage": 0.56,
+  "shelf_life_days": 2
+ },
+ {
+  "product_id": "P004",
+  "category": "produce",
+  "name": "produce item 4",
+  "price": 4.64,
+  "cost": 2.27,
+  "salvage": 0.68,
+  "shelf_life_days": 3
+ },
+ {
+  "product_id": "P005",
+  "category": "produce",
+  "name": "produce item 5",
+  "price": 4.54,
+  "cost": 2.13,
+  "salvage": 0.0,
+  "shelf_life_days": 1
+ },
+ {
+  "product_id": "P006",
+  "category": "produce",
+  "name": "produce item 6",
+  "price": 7.36,
+  "cost": 3.34,
+  "salvage": 0.0,
+  "shelf_life_days": 2
+ },
+ {
+  "product_id": "P007",
+  "category": "produce",
+  "name": "produce item 7",
+  "price": 6.03,
+  "cost": 2.92,
+  "salvage": 1.31,
+  "shelf_life_days": 1
+ },
+ {
+  "product_id": "P008",
+  "category": "produce",
+  "name": "produce item 8",
+  "price": 1.72,
+  "cost": 1.05,
+  "salvage": 0.0,
+  "shelf_life_days": 1
+ },
+ {
+  "product_id": "P009",
+  "category": "produce",
+  "name": "produce item 9",
+  "price": 1.66,
+  "cost": 1.01,
+  "salvage": 0.0,
+  "shelf_life_days": 2
+ },
+ {
+  "product_id": "P010",
+  "category": "produce",
+  "name": "produce item 10",
+  "price": 7.32,
+  "cost": 2.98,
+  "salvage": 0.89,
+  "shelf_life_days": 2
+ },
+ {
+  "product_id": "P011",
+  "category": "bakery",
+  "name": "bakery item 1",
+  "price": 6.23,
+  "cost": 3.26,
+  "salvage": 0.49,
+  "shelf_life_days": 3
+ },
+ {
+  "product_id": "P012",
+  "category": "bakery",
+  "name": "bakery item 2",
+  "price": 3.71,
+  "cost": 1.89,
+  "salvage": 0.85,
+  "shelf_life_days": 3
+ },
+ {
+  "product_id": "P013",
+  "category": "bakery",
+  "name": "bakery item 3",
+  "price": 3.09,
+  "cost": 1.89,
+  "salvage": 0.28,
+  "shelf_life_days": 3
+ },
+ {
+  "product_id": "P014",
+  "category": "bakery",
+  "name": "bakery item 4",
+  "price": 2.47,
+  "cost": 1.37,
+  "salvage": 0.62,
+  "shelf_life_days": 1
+ },
+ {
+  "product_id": "P015",
+  "category": "bakery",
+  "name": "bakery item 5",
+  "price": 1.73,
+  "cost": 0.85,
+  "salvage": 0.26,
+  "shelf_life_days": 1
+ },
+ {
+  "product_id": "P016",
+  "category": "bakery",
+  "name": "bakery item 6",
+  "price": 7.16,
+  "cost": 4.0,
+  "salvage": 0.0,
+  "shelf_life_days": 1
+ },
+ {
+  "product_id": "P017",
+  "category": "bakery",
+  "name": "bakery item 7",
+  "price": 1.75,
+  "cost": 0.75,
+  "salvage": 0.34,
+  "shelf_life_days": 2
+ },
+ {
+  "product_id": "P018",
+  "category": "bakery",
+  "name": "bakery item 8",
+  "price": 3.55,
+  "cost": 1.77,
+  "salvage": 0.0,
+  "shelf_life_days": 1
+ },
+ {
+  "product_id": "P019",
+  "category": "bakery",
+  "name": "bakery item 9",
+  "price": 7.4,
+  "cost": 4.26,
+  "salvage": 1.92,
+  "shelf_life_days": 1
+ },
+ {
+  "product_id": "P020",
+  "category": "bakery",
+  "name": "bakery item 10",
+  "price": 6.71,
+  "cost": 3.89,
+  "salvage": 0.0,
+  "shelf_life_days": 2
+ },
+ {
+  "product_id": "P021",
+  "category": "meat",
+  "name": "meat item 1",
+  "price": 2.4,
+  "cost": 1.19,
+  "salvage": 0.18,
+  "shelf_life_days": 2
+ },
+ {
+  "product_id": "P022",
+  "category": "meat",
+  "name": "meat item 2",
+  "price": 3.82,
+  "cost": 2.23,
+  "salvage": 0.67,
+  "shelf_life_days": 2
+ },
+ {
+  "product_id": "P023",
+  "category": "meat",
+  "name": "meat item 3",
+  "price": 4.87,
+  "cost": 2.26,
+  "salvage": 0.34,
+  "shelf_life_days": 3
+ },
+ {
+  "product_id": "P024",
+  "category": "meat",
+  "name": "meat item 4",
+  "price": 6.59,
+  "cost": 3.69,
+  "salvage": 1.66,
+  "shelf_life_days": 2
+ },
+ {
+  "product_id": "P025",
+  "category": "meat",
+  "name": "meat item 5",
+  "price": 6.37,
+  "cost": 3.16,
+  "salvage": 0.0,
+  "shelf_life_days": 1
+ },
+ {
+  "product_id": "P026",
+  "category": "meat",
+  "name": "meat item 6",
+  "price": 4.41,
+  "cost": 2.39,
+  "salvage": 1.08,
+  "shelf_life_days": 1
+ },
+ {
+  "product_id": "P027",
+  "category": "meat",
+  "name": "meat item 7",
+  "price": 4.72,
+  "cost": 2.93,
+  "salvage": 0.88,
+  "shelf_life_days": 1
+ },
+ {
+  "product_id": "P028",
+  "category": "meat",
+  "name": "meat item 8",
+  "price": 4.28,
+  "cost": 2.62,
+  "salvage": 0.39,
+  "shelf_life_days": 3
+ },
+ {
+  "product_id": "P029",
+  "category": "meat",
+  "name": "meat item 9",
+  "price": 2.37,
+  "cost": 1.25,
+  "salvage": 0.19,
+  "shelf_life_days": 3
+ },
+ {
+  "product_id": "P030",
+  "category": "meat",
+  "name": "meat item 10",
+  "price": 1.79,
+  "cost": 1.16,
+  "salvage": 0.52,
+  "shelf_life_days": 1
+ },
+ {
+  "product_id": "P031",
+  "category": "deli",
+  "name": "deli item 1",
+  "price": 5.02,
+  "cost": 2.37,
+  "salvage": 0.36,
+  "shelf_life_days": 1
+ },
+ {
+  "product_id": "P032",
+  "category": "deli",
+  "name": "deli item 2",
+  "price": 2.53,
+  "cost": 1.24,
+  "salvage": 0.0,
+  "shelf_life_days": 3
+ },
+ {
+  "product_id": "P033",
+  "category": "deli",
+  "name": "deli item 3",
+  "price": 6.31,
+  "cost": 3.49,
+  "salvage": 1.57,
+  "shelf_life_days": 1
+ },
+ {
+  "product_id": "P034",
+  "category": "deli",
+  "name": "deli item 4",
+  "price": 7.27,
+  "cost": 4.6,
+  "salvage": 0.69,
+  "shelf_life_days": 1
+ },
+ {
+  "product_id": "P035",
+  "category": "deli",
+  "name": "deli item 5",
+  "price": 2.06,
+  "cost": 1.17,
+  "salvage": 0.0,
+  "shelf_life_days": 3
+ },
+ {
+  "product_id": "P036",
+  "category": "deli",
+  "name": "deli item 6",
+  "price": 7.79,
+  "cost": 4.27,
+  "salvage": 1.92,
+  "shelf_life_days": 1
+ },
+ {
+  "product_id": "P037",
+  "category": "deli",
+  "name": "deli item 7",
+  "price": 3.61,
+  "cost": 2.07,
+  "salvage": 0.62,
+  "shelf_life_days": 2
+ },
+ {
+  "product_id": "P038",
+  "category": "deli",
+  "name": "deli item 8",
+  "price": 7.59,
+  "cost": 3.96,
+  "salvage": 0.0,
+  "shelf_life_days": 2
+ },
+ {
+  "product_id": "P039",
+  "category": "deli",
+  "name": "deli item 9",
+  "price": 1.71,
+  "cost": 0.85,
+  "salvage": 0.38,
+  "shelf_life_days": 2
+ },
+ {
+  "product_id": "P040",
+  "category": "deli",
+  "name": "deli item 10",
+  "price": 4.6,
+  "cost": 2.44,
+  "salvage": 1.1,
+  "shelf_life_days": 2
+ },
+ {
+  "product_id": "P041",
+  "category": "prepared",
+  "name": "prepared item 1",
+  "price": 1.69,
+  "cost": 0.87,
+  "salvage": 0.13,
+  "shelf_life_days": 3
+ },
+ {
+  "product_id": "P042",
+  "category": "prepared",
+  "name": "prepared item 2",
+  "price": 5.35,
+  "cost": 2.85,
+  "salvage": 0.0,
+  "shelf_life_days": 2
+ },
+ {
+  "product_id": "P043",
+  "category": "prepared",
+  "name": "prepared item 3",
+  "price": 5.39,
+  "cost": 2.46,
+  "salvage": 0.0,
+  "shelf_life_days": 1
+ },
+ {
+  "product_id": "P044",
+  "category": "prepared",
+  "name": "prepared item 4",
+  "price": 3.88,
+  "cost": 1.73,
+  "salvage": 0.78,
+  "shelf_life_days": 1
+ },
+ {
+  "product_id": "P045",
+  "category": "prepared",
+  "name": "prepared item 5",
+  "price": 1.83,
+  "cost": 0.99,
+  "salvage": 0.15,
+  "shelf_life_days": 2
+ },
+ {
+  "product_id": "P046",
+  "category": "prepared",
+  "name": "prepared item 6",
+  "price": 6.84,
+  "cost": 4.3,
+  "salvage": 1.94,
+  "shelf_life_days": 3
+ },
+ {
+  "product_id": "P047",
+  "category": "prepared",
+  "name": "prepared item 7",
+  "price": 4.35,
+  "cost": 2.3,
+  "salvage": 0.0,
+  "shelf_life_days": 3
+ },
+ {
+  "product_id": "P048",
+  "category": "prepared",
+  "name": "prepared item 8",
+  "price": 5.94,
+  "cost": 2.98,
+  "salvage": 0.89,
+  "shelf_life_days": 1
+ },
+ {
+  "product_id": "P049",
+  "category": "prepared",
+  "name": "prepared item 9",
+  "price": 1.64,
+  "cost": 0.99,
+  "salvage": 0.45,
+  "shelf_life_days": 1
+ },
+ {
+  "product_id": "P050",
+  "category": "prepared",
+  "name": "prepared item 10",
+  "price": 3.97,
+  "cost": 1.69,
+  "salvage": 0.25,
+  "shelf_life_days": 3
+ }
+]

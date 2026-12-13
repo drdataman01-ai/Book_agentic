@@ -1,0 +1,2 @@
+# Only for the Google Cloud steps.
+google-cloud-pubsub==2.44.1

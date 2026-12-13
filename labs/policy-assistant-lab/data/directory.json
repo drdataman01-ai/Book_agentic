@@ -1,0 +1,65 @@
+{
+  "uk.grade4@alderfinch.example": {
+    "country": "UK",
+    "grade": 4,
+    "is_manager": false,
+    "email": "uk.grade4@alderfinch.example",
+    "name": "Uk Grade4"
+  },
+  "uk.grade8@alderfinch.example": {
+    "country": "UK",
+    "grade": 8,
+    "is_manager": false,
+    "email": "uk.grade8@alderfinch.example",
+    "name": "Uk Grade8"
+  },
+  "uk.manager@alderfinch.example": {
+    "country": "UK",
+    "grade": 8,
+    "is_manager": true,
+    "email": "uk.manager@alderfinch.example",
+    "name": "Uk Manager"
+  },
+  "us.grade4@alderfinch.example": {
+    "country": "US",
+    "grade": 4,
+    "is_manager": false,
+    "email": "us.grade4@alderfinch.example",
+    "name": "Us Grade4"
+  },
+  "us.grade8@alderfinch.example": {
+    "country": "US",
+    "grade": 8,
+    "is_manager": false,
+    "email": "us.grade8@alderfinch.example",
+    "name": "Us Grade8"
+  },
+  "us.manager@alderfinch.example": {
+    "country": "US",
+    "grade": 8,
+    "is_manager": true,
+    "email": "us.manager@alderfinch.example",
+    "name": "Us Manager"
+  },
+  "de.grade4@alderfinch.example": {
+    "country": "DE",
+    "grade": 4,
+    "is_manager": false,
+    "email": "de.grade4@alderfinch.example",
+    "name": "De Grade4"
+  },
+  "de.grade8@alderfinch.example": {
+    "country": "DE",
+    "grade": 8,
+    "is_manager": false,
+    "email": "de.grade8@alderfinch.example",
+    "name": "De Grade8"
+  },
+  "de.manager@alderfinch.example": {
+    "country": "DE",
+    "grade": 8,
+    "is_manager": true,
+    "email": "de.manager@alderfinch.example",
+    "name": "De Manager"
+  }
+}

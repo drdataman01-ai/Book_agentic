@@ -1,0 +1,10 @@
+.git
+.venv/
+venv/
+vendor/
+infra/
+eval/
+tests/
+importer/
+__pycache__/
+*.pyc

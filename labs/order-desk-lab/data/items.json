@@ -1,0 +1,42 @@
+{
+ "GV-6": {
+  "name": "6-inch gate valve",
+  "unit_price": 410.0
+ },
+ "GV-8": {
+  "name": "8-inch gate valve",
+  "unit_price": 585.0
+ },
+ "GV-12": {
+  "name": "12-inch gate valve",
+  "unit_price": 1240.0
+ },
+ "BV-6": {
+  "name": "6-inch butterfly valve",
+  "unit_price": 365.0
+ },
+ "BV-10": {
+  "name": "10-inch butterfly valve",
+  "unit_price": 690.0
+ },
+ "HYD-5": {
+  "name": "5-foot fire hydrant",
+  "unit_price": 2150.0
+ },
+ "CPL-6": {
+  "name": "6-inch repair coupling",
+  "unit_price": 96.0
+ },
+ "CPL-8": {
+  "name": "8-inch repair coupling",
+  "unit_price": 128.0
+ },
+ "SDL-2": {
+  "name": "2-inch tapping saddle",
+  "unit_price": 74.0
+ },
+ "MJ-6": {
+  "name": "6-inch mechanical joint kit",
+  "unit_price": 58.0
+ }
+}

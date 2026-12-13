@@ -1,0 +1,6 @@
+Redundancy Selection (managers only)
+Document GLOBAL-REDUNDANCY-v1. Version 1, effective 2026-01-01.
+
+1 Purpose. This policy covers redundancy selection.
+2.1 Redundancy selection uses a scored matrix of skills, performance and attendance.
+2.2 Managers must consult People Operations before any redundancy is announced.

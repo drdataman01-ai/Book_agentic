@@ -1,0 +1,18 @@
+{
+  "intercept": -6.885008338541768,
+  "coef": {
+    "price_variance": 12.3198,
+    "price_over_tolerance": 5.3396,
+    "qty_over": 9.9923,
+    "receipt_missing": 0.5056,
+    "duplicate": 7.6711,
+    "bank_changed": -0.2025,
+    "log_amount": 0.072,
+    "supplier_problem_rate": 12.2288,
+    "supplier_exception_rate": -2.6556,
+    "produce": -1.0422,
+    "new_supplier": -0.1789
+  },
+  "trained_on": "29,046 invoices, August to October 2026",
+  "holdout_auc": 0.995
+}
