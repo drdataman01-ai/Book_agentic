@@ -49,6 +49,10 @@ The seven cases from Chapter~\ref{ch:case-policy} to Chapter~\ref{ch:case-foreca
 
 The appendices cover setup and cost control on Google Cloud (Appendix~A), a mapping from the book's concepts to other agent frameworks (Appendix~B), and templates for the solution graph, trade-off table, decision record and memo (Appendix~C). Course plans and grading rubrics for instructors are on the book's website, together with the labs.
 
+\section*{Use this book with your prompt}
+
+Chapters~\ref{ch:foundations} to~\ref{ch:case-support} are more than background reading; they are a toolkit you can hand to an AI assistant. Suppose you need to deliver an agentic AI system for your own organization. You can start by outlining the business process in plain language: who does the work today, what steps they follow, which decisions they make, and where the delays and errors occur. \textbf{You can then attach Chapters~\ref{ch:foundations} to~\ref{ch:case-support} to your request and ask a large language model (LLM) such as Claude to produce the design solution, the agentic system, and the code.} Because the LLM follows the same method you have learned, you can review its design, question its choices, and refine it with confidence. The remaining chapters then serve as worked examples you can consult when your case resembles one of them.
+
 \section*{One platform, a neutral design}
 
 All cases are built with Google's open-source Agent Development Kit (ADK) and deployed on Google Cloud, so that you move from a local prototype to production on one consistent platform. The design sections, however, do not depend on that choice. Tools are built as MCP servers, an open standard that any compatible client can use; models can be swapped; and Appendix~B shows how each design maps to LangGraph, the OpenAI Agents SDK and the Claude Agent SDK. The frameworks will change. The design method will not.
@@ -63,7 +67,7 @@ A free AI design coach reviews your solution graphs and trade-off tables against
 
 Agent frameworks, model names and cloud services change several times a year. This book was written against the ADK~2.x line, the MCP revision dated 2026-07-28, and the Google Cloud service names introduced in April 2026, giving the earlier name the first time a renamed service appears. Model identifiers are read from configuration rather than written into code, and you should do the same in your own work.
 
-\section*{Acknowledgments}
+%\section*{Acknowledgments}
 
 % TODO: thank reviewers, students who tested the cases, colleagues and family.
 
