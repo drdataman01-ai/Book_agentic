@@ -9,7 +9,7 @@
 \contentsline {chapter}{\numberline {1}From Building Agents to Designing Solutions}{2}{chapter.1}%
 \contentsline {section}{\numberline {1.1}Two Demos on a Friday Afternoon}{2}{section.1.1}%
 \contentsline {paragraph}{Team A}{3}{section*.17}%
-\contentsline {paragraph}{Team B}{4}{section*.18}%
+\contentsline {paragraph}{Team B}{5}{section*.18}%
 \contentsline {subsection}{\numberline {1.1.1}When an agent can act, who answers for it?}{7}{subsection.1.1.1}%
 \contentsline {section}{\numberline {1.2}Why Is Designing Harder Than Building?}{7}{section.1.2}%
 \contentsline {subsection}{\numberline {1.2.1}If building is getting cheap, why is designing not?}{8}{subsection.1.2.1}%

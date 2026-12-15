@@ -49,9 +49,9 @@ Then Cymbal's controller, the person who answers for the company's money, asked 
 
 Team A had only partial answers. The limit was ``in the prompt,'' and so was the policy. The cost was ``probably a few cents.'' And how often did the agent make mistakes? Nobody knew, because there was nothing to compare it against.
 
-Then the controller pointed at the screen. Was the patio chair set really waiting for a refund that had gone missing? It was not. Its line on the order showed a return marked \emph{in transit}, which the customer had started herself on Cymbal's website six days earlier. The carrier had the package, and the order-management system would refund the \$389 automatically as soon as the warehouse scanned it. The customer was impatient, not unpaid (Figure~\ref{fig:patio-story}).
+Then the controller pointed at the screen. Was the patio chair set really waiting for a refund that had gone missing? It was not. \textbf{Its line on the order showed a return marked \emph{in transit}, which the customer had started herself on Cymbal's website six days earlier.} The carrier had the package, and the order-management system would refund the \$389 automatically as soon as the warehouse scanned it. The customer was impatient, not unpaid (Figure~\ref{fig:patio-story}).
 
-So what had the agent actually done? The \$24 for the rose bush was fair, because the bush had been delivered twelve days earlier. But the agent had also given her \$389 that Cymbal was already about to pay her, so she would be refunded twice, and nobody in the room had noticed. In a demo the mistake cost nothing. What would it cost in production? The same mistake, repeated across hundreds of impatient customers each week, would cost real money, and by the time anyone found it the money would already be gone.
+So what had the agent actually done? The \$24 for the rose bush was fair, because the bush had been delivered twelve days earlier. \textbf{But the agent had also given her \$389 that Cymbal was already about to pay her, so she would be refunded twice}, and nobody in the room had noticed. \textbf{The agent had also broken the \$150 limit, because the \$389 refund and the \$413 total each needed a returns specialist's approval, and no person had seen either of them.} In a demo the mistake cost nothing. What would it cost in production? The same mistake, repeated across hundreds of impatient customers each week, would cost real money, and by the time anyone found it the money would already be gone.
 
 \input{fig-team-a}
 
@@ -327,7 +327,7 @@ How does work move through all these systems? It is organized into business proc
 
 Figure~\ref{fig:bank-systems} shows the people and systems behind the patio-set request as Cymbal handles it today, before any AI is involved. How many places must a support agent visit to answer this one customer? The order, its delivery dates and any return already started are in the order-management system. The warehouse system records when a returned package arrives, the conversation is in the CRM, and the return policy is a document in a shared folder.
 
-Where, then, does the support team's time go? Much of the slow, manual work is simply people moving information from one of these places to another, applying Cymbal's rules along the way, and finally starting a return in the order-management system, which then refunds the customer's card.
+Where, then, does the support team's time go? \textbf{Much of the slow, manual work is simply people moving information from one of these places to another,} applying Cymbal's rules along the way, and finally starting a return in the order-management system, which then refunds the customer's card.
 
 \begin{figure}[htbp]
 \centering
