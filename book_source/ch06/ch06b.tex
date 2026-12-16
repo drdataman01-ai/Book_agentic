@@ -53,7 +53,12 @@ root_agent = Workflow(
 )
 \end{lstlisting}
 
-Why a graph? It makes three properties easy to verify by reading: every route out of \texttt{check\_invoice} is named, the only path to \texttt{schedule\_payment} passes either the authority matrix or a recorded approval, and the model nodes (\texttt{extraction\_agent}, \texttt{explanation\_agent}) appear nowhere on the routing decisions.
+Why a graph? It makes three properties easy to verify by reading:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Every route is named.} Every route out of \texttt{check\_invoice} has a name.
+  \item \textbf{Money has one path.} The only path to \texttt{schedule\_payment} passes either the authority matrix or a recorded approval.
+  \item \textbf{Models do not route.} The model nodes (\texttt{extraction\_agent}, \texttt{explanation\_agent}) appear nowhere on the routing decisions.
+\end{itemize}
 
 \subsection{Designing the checkpoint}
 
@@ -136,7 +141,11 @@ Canary catch rate, per reviewer & Clerks & $\ge$ 95\% \\
 \end{xltabular}
 \endgroup
 
-What is special about evaluating a human-in-the-loop system? Two things. First, \emph{the people are part of what is evaluated}: canary catch rates and re-review agreement measure the checkpoint, not just the software. Second, \emph{controls are tested the way auditors test them}. For \risk{Wrong approver}, the test is an attempt by an unauthorized user, and by a requester, to approve through every path, including by editing the payload sent from the review interface.
+What is special about evaluating a human-in-the-loop system? Two things:
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{The people are part of what is evaluated.} Canary catch rates and re-review agreement measure the checkpoint, not just the software.
+  \item \textbf{Controls are tested the way auditors test them.} For \risk{Wrong approver}, the test is an attempt by an unauthorized user, and by a requester, to approve through every path, including by editing the payload sent from the review interface.
+\end{itemize}
 
 \begin{keyidea}
 A control that has not been tried is an assertion, not a control.
@@ -148,9 +157,13 @@ How should the risk score be judged? On the share of problem \textbf{value} that
 \section{Business Case: Is It Worth It?}
 \label{sec:inv-business}
 
-\paragraph{Value.} At about \$2.90 per invoice against \$9.40 today, the risk-routed design frees about \$62{,}000 a month of clerk time at current volume. What will the controller do with that capacity? The intended use is specific: absorb the acquisition's 40\% increase in volume without hiring the four clerks it would otherwise need (about \$260{,}000 a year).
-
-And faster approval? It raises captured early-payment discounts from 35\% to a target of 85\%. On about \$4.6 million a month of discount-eligible spend at 2\%, that is about \$46{,}000 a month, or \$557{,}000 a year, and it rests on a measured input: which invoices miss their discount date today, and why. Losses stay close to what reviewing every invoice would achieve (Table~\ref{tab:review-policies}), and bank-detail fraud is addressed by a control that does not depend on a model at all. Build cost is estimated at \$350{,}000.
+\paragraph{Value.} Where does the value come from?
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{Clerk capacity.} At about \$2.90 per invoice against \$9.40 today, the design frees about \$62{,}000 a month of clerk time at current volume. The intended use is specific: absorb the acquisition's 40\% increase in volume without hiring the four clerks it would otherwise need (about \$260{,}000 a year).
+  \item \textbf{Early-payment discounts.} Faster approval raises captured discounts from 35\% to a target of 85\%. On about \$4.6 million a month of discount-eligible spend at 2\%, that is about \$46{,}000 a month, or \$557{,}000 a year, and it rests on a measured input: which invoices miss their discount date today, and why.
+  \item \textbf{Lower losses.} Losses stay close to what reviewing every invoice would achieve (Table~\ref{tab:review-policies}), and bank-detail fraud is addressed by a control that does not depend on a model at all.
+\end{itemize}
+Build cost is estimated at \$350{,}000.
 
 \begin{quickcheck}
 Which of the value lines above rests on a measured input, and which on an assumption?

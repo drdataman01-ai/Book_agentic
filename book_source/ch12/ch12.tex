@@ -52,7 +52,13 @@ Two years after its first pilot, Harbor runs several agentic solutions, each own
 
 Then, one Tuesday morning, a water main bursts in a city served by Delta Water, one of Harbor's largest customers. Delta's buyer needs 400 stainless ball valves of a specific size, plus fittings, delivered to three sites within 48 hours, and asks for a quote by noon. Who has to answer? Every department, at once.
 
-Sales must price an order far above any standing quote. Operations must find stock across four warehouses, decide whether allocating it to Delta will starve other customers, and consider expediting from a supplier. Finance must check whether the order fits Delta's credit limit or needs a temporary increase. Logistics must confirm that three-site delivery in 48 hours is possible.
+What does each department have to do?
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Sales} must price an order far above any standing quote.
+  \item \textbf{Operations} must find stock across four warehouses, decide whether allocating it to Delta will starve other customers, and consider expediting from a supplier.
+  \item \textbf{Finance} must check whether the order fits Delta's credit limit or needs a temporary increase.
+  \item \textbf{Logistics} must confirm that three-site delivery in 48 hours is possible.
+\end{itemize}
 
 Today this is a morning of phone calls. With each department's agent able to answer its part, it could be an hour. But how should the agents work together?
 
@@ -106,7 +112,14 @@ Call a tool when you need a function. Ask an agent when you need the owning team
 
 The order desk is the ninth case, and its business brief is Delta Water's emergency order. What happens when we apply the rule to that order? We get the design in Table~\ref{tab:cap-order}.
 
-Who does what? The sales \textbf{order-desk agent} coordinates. Credit is a function, a limit check and, above the limit, a request for approval, so finance exposes it as an MCP tool. Allocation needs operations' judgment about other customers and suppliers, and sometimes a planner, so operations exposes an A2A agent. Logistics is a function of the carrier systems, exposed as an MCP tool. And the quote itself is built by the existing quote workflow, which the order-desk agent calls as a sub-agent because sales owns both.
+Who does what?
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Sales coordinates.} The sales \textbf{order-desk agent} runs the request from start to finish.
+  \item \textbf{Credit is an MCP tool.} It is a function, a limit check and, above the limit, a request for approval, so finance exposes it as a tool.
+  \item \textbf{Allocation is an A2A agent.} It needs operations' judgment about other customers and suppliers, and sometimes a planner.
+  \item \textbf{Logistics is an MCP tool.} It is a function of the carrier systems.
+  \item \textbf{The quote is a sub-agent.} The existing quote workflow builds it, and the order-desk agent calls it as a sub-agent because sales owns both.
+\end{itemize}
 
 \begingroup
 \small
@@ -247,9 +260,11 @@ A release that passes its gates still reaches users gradually, in the three stag
 \bottomrule
 \end{xltabular}
 \endgroup
-Rollback must be designed, not assumed. What makes it hard for agents? Two things. The first is \textbf{state compatibility}: a conversation started under one release may resume under another, so session and case formats need versioning and migration. ADK's own release notes show why: sessions written by ADK~2.0 are readable by recent 1.x versions, but not by older ones.
-
-The second is \textbf{side effects}. Can a rolled-back agent un-send an e-mail or un-issue a refund? No. That is one more reason for the expiring holds, idempotency keys and approval gates\index{approval gate} of earlier chapters: they make the world easier to restore.
+Rollback must be designed, not assumed. What makes it hard for agents? Two things:
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{State compatibility.} A conversation started under one release may resume under another, so session and case formats need versioning and migration. ADK's own release notes show why: sessions written by ADK~2.0 are readable by recent 1.x versions, but not by older ones.
+  \item \textbf{Side effects.} Can a rolled-back agent un-send an e-mail or un-issue a refund? No. That is one more reason for the expiring holds, idempotency keys and approval gates\index{approval gate} of earlier chapters: they make the world easier to restore.
+\end{itemize}
 
 \begin{watchout}[Watch out: you cannot roll back an e-mail]
 Rolling back the code does not roll back what the agent already did. Design the side effects to be reversible before you need to reverse them.
@@ -332,11 +347,12 @@ The pod is organized around the deliverables that every case in this book has pr
 \end{xltabular}
 \endgroup
 
-Does a first pilot need seven people? No. A first pilot's pod is smaller, because one person often holds two roles: the solution owner may also act as the process analyst, and the evaluation engineer may also run operations, which gives a pod of four or five.
-
-Which separation is worth keeping from the start? The people who build the agents should not be the only people who evaluate them. An evaluation engineer who did not write the instructions is more likely to find the cases they miss, and the release gates mean something only if the work is not grading itself.
-
-Three partners work with the pod part-time. The platform team supplies the shared foundation, risk and security set the solution's risk tier and review its controls, and the system owners decide what the pod's tools may do to their systems. All three attend the design reviews and release gates, so that problems surface while they are still cheap to fix.
+How big should a pod be, and who should be in it?
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{A first pilot needs four or five people, not seven.} One person often holds two roles: the solution owner may also act as the process analyst, and the evaluation engineer may also run operations.
+  \item \textbf{Builders should not be the only evaluators.} An evaluation engineer who did not write the instructions is more likely to find the cases they miss, and the release gates mean something only if the work is not grading itself.
+  \item \textbf{Three partners work with the pod part-time.} The platform team supplies the shared foundation, risk and security set the solution's risk tier and review its controls, and the system owners decide what the pod's tools may do to their systems. All three attend the design reviews and release gates, so that problems surface while they are still cheap to fix.
+\end{itemize}
 
 \subsection{Who owns what}
 
@@ -385,7 +401,13 @@ A single pod can build one solution well. Is a company with many solutions just 
 \label{fig:cap-org}
 \end{figure}
 
-The figure separates three kinds of team. The pods and the platform team build and run solutions; the review board and risk and security govern them; and the system owners, who existed long before any agent, decide what agents may do to their systems. Why separate them this way? Because it lets Harbor add a fourth or a fifth pod without adding a new connection to every system or a new review queue for every solution.
+The figure separates three kinds of team:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Builders.} The pods and the platform team build and run solutions.
+  \item \textbf{Governors.} The review board and risk and security govern them.
+  \item \textbf{System owners.} They existed long before any agent and decide what agents may do to their systems.
+\end{itemize}
+Why separate them this way? Because it lets Harbor add a fourth or a fifth pod without adding a new connection to every system or a new review queue for every solution.
 
 Technology does not run itself, and agents least of all, because their behavior depends on instructions, knowledge and thresholds that business people understand better than engineers. Table~\ref{tab:cap-raci} is Harbor's assignment of responsibilities, in the familiar form of who is \emph{responsible}, \emph{accountable}, \emph{consulted} and \emph{informed} (RACI).
 
@@ -481,9 +503,11 @@ A portfolio does not appear all at once. It grows, and the order in which the te
 \label{fig:cap-grow}
 \end{figure}
 
-Two choices in this path are easy to get wrong. The first is building the platform too early. Why is that a mistake? A platform built before any pilot has succeeded encodes guesses about what pods will need. That is why Harbor formed its platform team only after the returns pilot had passed its go/no-go criteria, from the engineers who had built the pilot.
-
-The second is letting every pod connect to every system on its own. What is the alternative? When the system owners run one MCP server per system, a new pod connects to servers that already exist, and the number of connections grows with the number of systems rather than with pods times systems.
+Two choices in this path are easy to get wrong:
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{Building the platform too early.} A platform built before any pilot has succeeded encodes guesses about what pods will need. That is why Harbor formed its platform team only after the returns pilot had passed its go/no-go criteria, from the engineers who had built the pilot.
+  \item \textbf{Letting every pod connect to every system on its own.} When the system owners run one MCP server per system instead, a new pod connects to servers that already exist, and the number of connections grows with the number of systems rather than with pods times systems.
+\end{itemize}
 
 % ----------------------------------------------------------------------
 \section{Change Management and Adoption: Will People Use It?}

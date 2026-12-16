@@ -644,6 +644,7 @@ INPUT ./ch02/ch02b.tex
 INPUT ./ch02/ch02b.tex
 INPUT ./ch02/ch02b.tex
 INPUT ch02/ch02b.tex
+INPUT /usr/local/texlive/2024/texmf-dist/fonts/tfm/public/lm/ec-lmtk10.tfm
 INPUT /usr/local/texlive/2024/texmf-dist/tex/latex/listings/lstlang1.sty
 INPUT /usr/local/texlive/2024/texmf-dist/tex/latex/listings/lstlang1.sty
 INPUT /usr/local/texlive/2024/texmf-dist/tex/latex/listings/lstlang1.sty

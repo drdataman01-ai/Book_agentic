@@ -28,7 +28,14 @@ root_agent = Agent(
 )
 \end{lstlisting}
 
-What does the sample do well? A fair critique says so first. It is small enough to read in five minutes. Its infrastructure is code, so the setup can be recreated in another project. Ingestion needs no custom pipeline, model calls retry on transient errors, tests mock the search tool so that the agent can be checked without a live index, and it deploys through ADK's own commands to Cloud Run or Agent Runtime.
+What does the sample do well? A fair critique says so first:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{It is small.} You can read it in five minutes.
+  \item \textbf{Its infrastructure is code}, so the setup can be recreated in another project.
+  \item \textbf{Ingestion needs no custom pipeline}, and model calls retry on transient errors.
+  \item \textbf{Tests mock the search tool}, so the agent can be checked without a live index.
+  \item \textbf{It deploys} through ADK's own commands to Cloud Run or Agent Runtime.
+\end{itemize}
 
 \begin{thinkabout}
 Before reading the critique, look again at Listing~\ref{lst:sample-rag}. If this agent were answering Alder \& Finch's employees tomorrow, what is the first thing that would go wrong?
@@ -84,15 +91,21 @@ The grounded design keeps the sample's skeleton, one agent and one search servic
 \end{xltabular}
 \endgroup
 
-Two choices in the grounded design deserve a comment. Why is the agent Level~4 rather than Level~1? Because good policy answers often need two searches, one for the general rule and one for an exception (``Can I carry over leave?'' needs the leave policy and the year-end memo). The limit of three searches and an explicit stop condition keep that autonomy bounded.
-
-And why is the ticket created only after the employee confirms? It satisfies the protected-writes check for the design's one write action, and it respects the employee. Not everyone who asks about the disciplinary procedure wants a ticket opened automatically.
+Two choices in the grounded design deserve a comment:
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{Why is the agent Level~4 rather than Level~1?} Because good policy answers often need two searches, one for the general rule and one for an exception (``Can I carry over leave?'' needs the leave policy and the year-end memo). The limit of three searches and an explicit stop condition keep that autonomy bounded.
+  \item \textbf{Why is the ticket created only after the employee confirms?} It satisfies the protected-writes check for the design's one write action, and it respects the employee. Not everyone who asks about the disciplinary procedure wants a ticket opened automatically.
+\end{itemize}
 
 \subsection{The curated design: approved answers first}
 
 The curated design adds a layer in front of the grounded design. HR writes and approves answers to the most frequent questions, one per country where the answer differs: about 150 questions and 330 answers. How does a question reach a curated answer? Code compares each incoming question with the curated ones. If the similarity exceeds a threshold and a curated answer exists for the employee's country, that answer is returned with its policy citation; otherwise the question takes the grounded path. Table~\ref{tab:policy-designs} compares all three designs.
 
-The attraction is quality: for the questions that make up most of the volume, the answer is one HR wrote and approved. The cost is maintenance. Every policy change must be checked against every curated answer that cites it, and a curated answer left stale is a confident wrong answer with HR's name on it.
+What does the curated layer bring, and what does it cost?
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{The attraction is quality.} For the questions that make up most of the volume, the answer is one HR wrote and approved.
+  \item \textbf{The cost is maintenance.} Every policy change must be checked against every curated answer that cites it, and a curated answer left stale is a confident wrong answer with HR's name on it.
+\end{itemize}
 
 \begingroup
 \small

@@ -76,7 +76,13 @@ An alert fires at 3 a.m. and wakes the on-call engineer. What do they do in the 
 
 Diagnosis dominates. The on-call engineer, often woken at night, opens dashboards, searches logs, checks what was deployed recently, looks for a runbook and asks in chat whether anyone has seen this before. Acknowledgment is slow at night because the engineer must first understand what the page means.
 
-What does all this cost? Parcelpoint's finance team puts a P1 minute at about \$1{,}200 (lost transactions, courier waiting time, service credits and support load) and a P2 minute at about \$150. At those rates, incidents cost about \$600{,}000 a month. The 99.9\% commitment allows about 43 minutes of downtime a month, and a single median P1 uses more than all of it.
+What does all this cost? Parcelpoint's finance team has put numbers on it:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{A P1 minute costs about \$1{,}200} in lost transactions, courier waiting time, service credits and support load.
+  \item \textbf{A P2 minute costs about \$150.}
+  \item \textbf{Incidents cost about \$600{,}000 a month} at those rates.
+  \item \textbf{One P1 can break the contract.} The 99.9\% commitment allows about 43 minutes of downtime a month, and a single median P1 uses more than all of it.
+\end{itemize}
 
 % ----------------------------------------------------------------------
 \section{Stakeholders and KPIs: Who Cares, and How Will We Know?}
@@ -141,7 +147,13 @@ If every incident opens with a correlated alert group, a brief that states the l
 
 Let's look at the starting point. The \texttt{software-bug-assistant} sample is a conversational assistant for IT support staff and developers. It searches an internal ticket database, finds similar tickets using vector search\index{vector index} in Cloud SQL, reads GitHub issues and pull requests through GitHub's remote MCP server\index{Model Context Protocol (MCP)!server}, and searches the web and Stack Overflow. Its ticket tools are defined declaratively in MCP\index{Model Context Protocol (MCP)} Toolbox for Databases: each tool is a named, parameterized SQL statement, such as \texttt{search-tickets}, \texttt{get-ticket-by-id}, \texttt{update-ticket-status} and \texttt{create-new-ticket}.
 
-What does it do well? Declarative database tools are close to the task-shaped tools of Chapter~\ref{ch:case-support}: each does one thing with typed parameters, and a database owner can review the SQL. Similar-ticket search uses retrieval for what retrieval is good at, the GitHub toolset uses a tool filter, and the README documents local and Cloud Run deployment clearly.
+What does it do well?
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Task-shaped database tools.} Declarative tools are close to the task-shaped tools of Chapter~\ref{ch:case-support}: each does one thing with typed parameters, and a database owner can review the SQL.
+  \item \textbf{Retrieval used well.} Similar-ticket search uses retrieval for what retrieval is good at.
+  \item \textbf{A filtered toolset.} The GitHub toolset uses a tool filter.
+  \item \textbf{Clear deployment.} The README documents local and Cloud Run deployment clearly.
+\end{itemize}
 
 But as a starting point for incident response, it leaves seven gaps:
 \begin{enumerate}[itemsep=2pt]
@@ -247,7 +259,13 @@ And the auto-fix design? It saves more, \emph{if} its wrong actions are rare and
 
 \subsection{Decision}
 
-Expected value alone favors the auto-fix design. Why not choose it, then? Three considerations reverse that for now. First, its advantage rests on an unmeasured parameter, while the triage design's rests mostly on measured ones. Second, its losses are concentrated: a wrong failover can turn a P2 into a P1, the kind of event that ends retailer contracts, and an average does not capture that. Third, the triage design is a step toward the auto-fix design, not a fork, because actions move from Tier~2 to Tier~1 one at a time as their record justifies it. So the decision record\index{decision record} chooses the triage design, with an explicit promotion rule.
+Expected value alone favors the auto-fix design. Why not choose it, then? Three considerations reverse that for now:
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{Its advantage rests on an unmeasured number.} The triage design's case rests mostly on measured inputs.
+  \item \textbf{Its losses are concentrated.} A wrong failover can turn a P2 into a P1, the kind of event that ends retailer contracts, and an average does not capture that.
+  \item \textbf{The triage design is a step toward it, not a fork.} Actions move from Tier~2 to Tier~1 one at a time as their record justifies it.
+\end{itemize}
+So the decision record\index{decision record} chooses the triage design, with an explicit promotion rule.
 
 \begin{keyidea}
 When one design's advantage rests on an error rate nobody has measured, choose the design that measures it, and give the system more autonomy as the evidence comes in.

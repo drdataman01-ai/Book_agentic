@@ -138,7 +138,12 @@ If most disrupted passengers can accept or change their new itinerary, and get c
 
 \subsection{The single-agent design: one disruption agent}
 
-The single-agent design\index{single-agent design} gives one agent tools for bookings, flight options, seat holds, ticket reissue, hotel vouchers, meal vouchers and compensation, in the app and on the website. It is quick to build and flexible. What does that flexibility cost? It concentrates every permission in one place, mixes three jobs with different rules in one instruction, and makes it hard to say at any moment what has been decided and what remains.
+The single-agent design\index{single-agent design} gives one agent tools for bookings, flight options, seat holds, ticket reissue, hotel vouchers, meal vouchers and compensation, in the app and on the website. It is quick to build and flexible. What does that flexibility cost?
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Every permission sits in one place.}
+  \item \textbf{Three jobs with different rules share one instruction.}
+  \item \textbf{Progress is hard to see.} At any moment, it is hard to say what has been decided and what remains.
+\end{itemize}
 
 \subsection{The handoff design: specialized agents, one case}
 
@@ -259,4 +264,10 @@ Maintainability & 0.10 & 2 & 3 & 5 \\
 \end{longtable}
 \endgroup
 
-The single-agent and handoff designs reach similar self-service. What separates them? The single-agent design gets there with one agent holding every permission and no clear record of what has been decided, which shows in reliability and compliance. The self-service design is the most reliable and the easiest to maintain, but it falls short of the break-even. So the decision is the handoff design, with the self-service notification as its first step: passengers who accept the engine's proposal never meet an agent at all.
+How do the three designs compare?
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{The single-agent design} reaches similar self-service to the handoff design, but with one agent holding every permission and no clear record of what has been decided, which shows in reliability and compliance.
+  \item \textbf{The self-service design} is the most reliable and the easiest to maintain, but it falls short of the break-even.
+  \item \textbf{The handoff design} reaches the break-even with each permission where it belongs.
+\end{itemize}
+So the decision is the handoff design, with the self-service notification as its first step: passengers who accept the engine's proposal never meet an agent at all.

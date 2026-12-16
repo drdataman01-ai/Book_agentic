@@ -33,7 +33,12 @@ bad:  ["cites 'geo_distance_km', which is not a top factor", "cites 'hour_of_day
 
 The check is deliberately narrow. It verifies that cited reasons are real, not that the prose around them is accurate; the evaluation measures that second property by sampling.
 
-\paragraph{Bounded reflection.} What happens when a summary fails the check? The agent gets one more try. The guardrail's findings go back to it as specific gaps, such as ``cites hour\_of\_day, which is not a top factor,'' and it rewrites the summary once. This is the \keyterm{reflection}\index{reflection|textbf} pattern, in which a check or a critic reviews a draft and returns gaps for revision. Two rules keep it from drifting into endless polishing. First, the checklist that finds the gaps is also the rubric that evaluates the result, so the loop aims at a fixed target; here the checklist is the list of top factors. Second, the number of rounds has a hard limit: Northgate allows one, while a longer document with several required sections might allow two. Gaps that remain after the last round are not hidden but shown to the person who uses the draft, as the warning on a failing summary is shown to the analyst.
+\paragraph{Bounded reflection.} What happens when a summary fails the check? The agent gets one more try. The guardrail's findings go back to it as specific gaps, such as ``cites hour\_of\_day, which is not a top factor,'' and it rewrites the summary once. This is the \keyterm{reflection}\index{reflection|textbf} pattern, in which a check or a critic reviews a draft and returns gaps for revision. Three rules keep it from drifting into endless polishing:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{The checklist is the rubric.} The checklist that finds the gaps also evaluates the result, so the loop aims at a fixed target; here the checklist is the list of top factors.
+  \item \textbf{The rounds are capped.} Northgate allows one round, while a longer document with several required sections might allow two.
+  \item \textbf{Remaining gaps are shown, not hidden.} Gaps left after the last round are shown to the person who uses the draft, as the warning on a failing summary is shown to the analyst.
+\end{itemize}
 
 % ----------------------------------------------------------------------
 \section{Deploy: How Do We Run It Safely?}
@@ -64,7 +69,11 @@ With about one transaction in 800 fraudulent, a system that declares everything 
 
 \subsection{Delayed labels and time-based splits}
 
-Fraud labels arrive late. A cardholder may dispute a transaction weeks after it happened, and chargebacks can take 60 to 90 days to settle. What follows from that? Two things. First, recent data looks cleaner than it is, because much of last week's fraud is not yet labeled, so evaluation uses a period that ended at least 90 days ago. Second, fraud changes as fraudsters adapt, and a random split of historical data leaks the future into training. So evaluation always trains on an earlier period and tests on a later one.
+Fraud labels arrive late. A cardholder may dispute a transaction weeks after it happened, and chargebacks can take 60 to 90 days to settle. What follows from that?
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{Recent data looks cleaner than it is.} Much of last week's fraud is not yet labeled, so evaluation uses a period that ended at least 90 days ago.
+  \item \textbf{Random splits leak the future.} Fraud changes as fraudsters adapt, so evaluation always trains on an earlier period and tests on a later one.
+\end{itemize}
 
 \begin{quickcheck}
 You evaluate on last week's transactions and the fraud rate looks wonderfully low. What is the likely explanation?
@@ -88,7 +97,12 @@ In production, Northgate monitors the score distribution (to detect drift in the
 \section{Business Case: Is It Worth It?}
 \label{sec:fr-business}
 
-At Northgate's volume, the simulation's difference between unassisted and assisted review is about \$1.6 million a year, mostly from fewer good customers blocked and slightly lower fraud losses. What does the case agent cost? About 1{,}800 summaries a day at a few cents each, plus engineering, comes to under \$150{,}000 a year. And the largest uncertainty? Review time. If summaries save one minute instead of two and a half, most of the benefit disappears, which is exactly what the controlled comparison measures before any threshold changes.
+At Northgate's volume, what is the case worth, and what could undo it?
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{The benefit is about \$1.6 million a year}, the simulation's difference between unassisted and assisted review, mostly from fewer good customers blocked and slightly lower fraud losses.
+  \item \textbf{The cost is under \$150{,}000 a year}, for about 1{,}800 summaries a day at a few cents each, plus engineering.
+  \item \textbf{The largest uncertainty is review time.} If summaries save one minute instead of two and a half, most of the benefit disappears, which is exactly what the controlled comparison measures before any threshold changes.
+\end{itemize}
 
 So the rollout has a particular order: summaries first, with thresholds unchanged, and then, once the comparison confirms review time and accuracy, thresholds recomputed for the new capacity. Changing thresholds before capacity is proven would block fewer customers on the strength of an assumption.
 

@@ -56,7 +56,13 @@ A stranger uploads a PDF, and software reads it to help decide whether to open a
 
 Today an applicant uploads formation documents and an owner's identity document and answers a questionnaire. Twenty-eight onboarding analysts check the documents, run identity verification and sanctions screening through vendor services, resolve possible matches, look for adverse media, rate the risk, and approve, decline or escalate.
 
-How well does this work? Median time to open is 4.5 days, and 38\% of applicants abandon before completion. Analysts spend about 70 minutes per application, much of it reconciling documents with the questionnaire and clearing false-positive sanctions matches. And what did the examiners find? Kestrel's last examination found the risk-rating rationale undocumented in 11\% of sampled files, a finding that must not recur.
+How well does this work? Not well:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Slow opening.} Median time to open an account is 4.5 days.
+  \item \textbf{Lost applicants.} 38\% of applicants abandon before completion.
+  \item \textbf{Heavy manual work.} Analysts spend about 70 minutes per application, much of it reconciling documents with the questionnaire and clearing false-positive sanctions matches.
+  \item \textbf{An examination finding.} Kestrel's last examination found the risk-rating rationale undocumented in 11\% of sampled files, a finding that must not recur.
+\end{itemize}
 
 % ----------------------------------------------------------------------
 \section{Stakeholders and KPIs: Who Cares, and How Will We Know?}
@@ -117,7 +123,12 @@ If documents are read and reconciled automatically, low-risk applicants who pass
 
 \subsection{The single-agent design: one onboarding agent}
 
-In the single-agent design\index{single-agent design}, one agent receives the application, reads the documents, calls identity verification and sanctions screening, searches the web for adverse media, rates the risk, approves low-risk applicants and escalates the rest. Its instruction contains the bank's onboarding policy. It is the design most vendors demonstrate. What is wrong with it? It concentrates every permission in a component that reads untrusted documents, places risk rating, a regulated model, inside a prompt, and makes approvals a model output.
+In the single-agent design\index{single-agent design}, one agent receives the application, reads the documents, calls identity verification and sanctions screening, searches the web for adverse media, rates the risk, approves low-risk applicants and escalates the rest. Its instruction contains the bank's onboarding policy. It is the design most vendors demonstrate. What is wrong with it?
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Every permission sits beside untrusted documents.} The component that reads attacker-controlled text also holds every tool.
+  \item \textbf{A regulated model lives in a prompt.} Risk rating is placed inside the agent's instruction.
+  \item \textbf{Approvals become a model output.}
+\end{itemize}
 
 \subsection{The controls-as-code design: agents as clerks}
 
@@ -207,6 +218,10 @@ Regulatory acceptability & 0.15 & 4 & 5 \\
 
 The controls-as-code design approves only what a fully deterministic rule allows, over checks examiners already accept. Is that new to banks? Not really. Its automated decision is the kind of straight-through processing banks have used for years, now with better document handling, which narrows the regulatory difference with the assist-only design.
 
-So the decision is the controls-as-code design, on two conditions. The BSA/AML officer's sign-off on the approval rule is a precondition. And for the first two months, the rollout behaves like the assist-only design. Why? So that the bank can show examiners a body of analyst-reviewed files that the rule would have approved.
+So the decision is the controls-as-code design, on two conditions:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Sign-off first.} The BSA/AML officer's sign-off on the approval rule is a precondition.
+  \item \textbf{Assist-only to start.} For the first two months, the rollout behaves like the assist-only design. Why? So that the bank can show examiners a body of analyst-reviewed files that the rule would have approved.
+\end{itemize}
 
 The business skill of this case, regulatory risk, does not fit neatly into the expected-cost tables of earlier chapters. Why not? An enforcement action is rare, large and damaging to the bank's ability to grow. It is a tail risk, and averages understate it. How does the design respond? As the constraints above do: by keeping the decisions that could produce it in human hands, and by making every control testable.

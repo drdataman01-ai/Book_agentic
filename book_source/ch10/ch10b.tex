@@ -116,7 +116,13 @@ The final action & The approval or decline entry, which control C5 reconciles wi
 
 \subsection{Guardrails}
 
-Four guardrails\index{guardrail} run in code. The first is the schema check on extraction. The second is a reconciliation check that flags any extracted value that disagrees with the questionnaire. The third filters everything the file agent writes, so that no language about suspicion or reporting reaches a place an applicant could see. The fourth checks that the KYC memo cites evidence for each required element (identity, business purpose, ownership, screening, risk rationale) before an analyst can submit a decision.
+Four guardrails\index{guardrail} run in code:
+\begin{enumerate}[itemsep=1pt]
+  \item \textbf{A schema check} on extraction.
+  \item \textbf{A reconciliation check} that flags any extracted value that disagrees with the questionnaire.
+  \item \textbf{An output filter} on everything the file agent writes, so that no language about suspicion or reporting reaches a place an applicant could see.
+  \item \textbf{A completeness check} that the KYC memo cites evidence for each required element (identity, business purpose, ownership, screening, risk rationale) before an analyst can submit a decision.
+\end{enumerate}
 
 Why does the last one matter so much? Because it addresses \kpi{Documented rationale} directly. The examination finding was about missing rationale, and now the memo cannot be filed without it.
 
@@ -173,7 +179,12 @@ Alongside the controls, the usual quality metrics apply: field-level extraction 
 \section{Business Case: Is It Worth It?}
 \label{sec:kyc-business}
 
-About 60\% of applicants are low risk and pass every check, and the controls-as-code design can open their accounts within hours. What is that worth? If abandonment falls from 38\% to 22\%, about 960 more applicants a month complete. At Kestrel's approval rate and the bank's estimate of first-year value per account, that is several million dollars of annual revenue per monthly cohort, by far the largest benefit. Analyst time falls by about 40\%, and the documentation gap that drew an examination finding is closed by a control rather than by reminders.
+About 60\% of applicants are low risk and pass every check, and the controls-as-code design can open their accounts within hours. What is that worth?
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{More completed applications.} If abandonment falls from 38\% to 22\%, about 960 more applicants a month complete. At Kestrel's approval rate and the bank's estimate of first-year value per account, that is several million dollars of annual revenue per monthly cohort, by far the largest benefit.
+  \item \textbf{Less analyst time.} Analyst time falls by about 40\%.
+  \item \textbf{A closed examination finding.} The documentation gap is closed by a control rather than by reminders.
+\end{itemize}
 
 The rollout has four stages: the assist-only design for two months with the approval rule running in shadow (control C7 in Table~\ref{tab:kyc-controls}); a review of the shadow results with the BSA/AML officer; rule-based approval for the lowest-risk segment; and expansion as the record supports it. The bank tells its examiners about the change in advance and shares the controls matrix.
 

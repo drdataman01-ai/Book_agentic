@@ -248,8 +248,6 @@ Let's call the distance between building an agent and designing a solution the \
   \item[Business justification.] This skill ties the design to the numbers the business already watches, to the cost of each case and each error, and to a rollout plan that fits on one page. Chapter~\ref{ch:business} teaches unit economics\index{unit economics} and the one-page memo\index{one-page memo} with go/no-go criteria\index{go/no-go criteria}.
 \end{description}
 
-Table~\ref{tab:business-words} at the end of the chapter defines the business terms.
-
 \begin{quickcheck}
 In the Friday demo, the controller asked, ``What stops the agent from refunding \$413 on its own, when the policy says that a returns specialist must approve any refund above \$150?'' Which of the five skills does that question test?
 \answer{It tests \textbf{decomposition}, because the limit is a fixed rule that belongs in code, and \textbf{boundaries}, because it asks which actions the agent may take on its own. Team A had left the limit to the model's judgment.}
@@ -293,11 +291,13 @@ The definition leads to the four deliverables in Table~\ref{tab:deliverables}, w
 
 Before we can talk about where AI fits, let's take a quick tour of how a company keeps track of its work. From the inside of its computers, a company is a very large collection of \emph{records}: every customer, product, order, invoice, employee and payment. The software that stores these records and lets people work with them is called an \keyterm{information system}\index{information system|textbf}, and a large company has many, each looking after one area of the business. Their basic building block is a \keyterm{database}\index{database|textbf}, an organized store of records that a computer can search and update quickly. You can think of it as a very large and very strict spreadsheet that many people and programs use at the same time.
 
-Let's meet the systems that appear in almost every chapter. Most companies run an \keyterm{ERP}\index{enterprise resource planning (ERP)|textbf}, short for enterprise resource planning system, which holds products, prices, stock, purchase orders, invoices and the accounts; SAP and Oracle are well-known examples.
-
-A retailer that sells online also runs an \keyterm{order-management system}\index{order-management system|textbf}, which holds every order, its lines, its delivery dates, any returns and every refund. A \textbf{warehouse system} records each package that leaves the shelf and each returned package that the warehouse scans.
-
-Finally, the \keyterm{CRM}\index{customer relationship management (CRM)|textbf}, short for customer relationship management system, holds everything the company knows about its customers, including contacts, past conversations, open requests and complaints. At Cymbal, every support conversation is a case in the CRM.
+Let's meet the systems that appear in almost every chapter:
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{ERP.} Most companies run an \keyterm{ERP}\index{enterprise resource planning (ERP)|textbf}, short for enterprise resource planning system, which holds products, prices, stock, purchase orders, invoices and the accounts. SAP and Oracle are well-known examples.
+  \item \textbf{Order-management system.} A retailer that sells online also runs an \keyterm{order-management system}\index{order-management system|textbf}, which holds every order, its lines, its delivery dates, any returns and every refund.
+  \item \textbf{Warehouse system.} It records each package that leaves the shelf and each returned package that the warehouse scans.
+  \item \textbf{CRM.} The \keyterm{CRM}\index{customer relationship management (CRM)|textbf}, short for customer relationship management system, holds everything the company knows about its customers, including contacts, past conversations, open requests and complaints. At Cymbal, every support conversation is a case in the CRM.
+\end{itemize}
 
 Suppose two screens show different delivery dates for the same order. Which one do you believe? Here is a simple rule. Each fact a company keeps should have one official home, called its \keyterm{system of record}\index{system of record|textbf}, and the date in the system of record is the correct one. A well-designed AI solution reads facts from the system of record and writes its changes back there, and it never keeps its own private copy, because orders ship and refunds are paid all day.
 
@@ -356,18 +356,15 @@ If software is going to help the support team, it must be able to ask the order-
 \label{fig:api}
 \end{figure}
 
-A \keyterm{server}\index{server|textbf} is a program, usually running on a computer in a data center, that waits for requests and answers them. How does another program know what it may ask for? The menu of requests that a system will accept from other programs is called its \keyterm{API}\index{application programming interface (API)|textbf}, short for application programming interface. How about an everyday comparison? In a restaurant you do not walk into the kitchen; you order from the menu. The API is the menu, and the system behind it is the kitchen.
-
-A program sends a \textbf{request}\index{request and response} to an API and receives a \textbf{response}. Some requests only read information, such as the status of an order. Others change it, such as a request to start a return, and those are the ones a designer watches most closely.
-
-Requests and responses are usually written in \keyterm{JSON}\index{JSON|textbf}, a simple text format of labels and values such as \texttt{\{"order": "A20417", "line": "L1", "status": "in\_transit"\}}.
-
-Most of the servers in this book run in \keyterm{the cloud}\index{cloud|textbf}, computers in someone else's data center that a company rents. To \keyterm{deploy}\index{deploy|textbf} a program is to install it on such a server so that others can use it.
-
-Two more ideas keep these connections safe. Every program connects under an account whose \keyterm{permissions}\index{permissions|textbf} decide what it may read and change. How much permission should a program have? My answer is always the same: as little as the job allows. That is the rule of \textbf{least privilege}, and it means that a program answering questions about order status has no business holding permission to start returns.
+A \keyterm{server}\index{server|textbf} is a program, usually running on a computer in a data center, that waits for requests and answers them. How does another program know what it may ask for? The menu of requests that a system will accept from other programs is called its \keyterm{API}\index{application programming interface (API)|textbf}, short for application programming interface. How about an everyday comparison? In a restaurant you do not walk into the kitchen; you order from the menu. The API is the menu, and the system behind it is the kitchen. A few more words complete the picture:
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{Request and response.} A program sends a \textbf{request}\index{request and response} to an API and receives a \textbf{response}. Some requests only read information, such as the status of an order. Others change it, such as a request to start a return, and those are the ones a designer watches most closely.
+  \item \textbf{JSON.} Requests and responses are usually written in \keyterm{JSON}\index{JSON|textbf}, a simple text format of labels and values such as \texttt{\{"order": "A20417", "line": "L1", "status": "in\_transit"\}}.
+  \item \textbf{Cloud and deployment.} Most of the servers in this book run in \keyterm{the cloud}\index{cloud|textbf}, computers in someone else's data center that a company rents. To \keyterm{deploy}\index{deploy|textbf} a program is to install it on such a server so that others can use it.
+  \item \textbf{Permissions and least privilege.} Every program connects under an account whose \keyterm{permissions}\index{permissions|textbf} decide what it may read and change. How much permission should a program have? My answer is always the same: as little as the job allows. That is the rule of \textbf{least privilege}, and it means that a program answering questions about order status has no business holding permission to start returns.
+\end{itemize}
 
 And when something goes wrong, how does anyone find out what happened? Do you remember Team B's record of every step its agent took? That record lives in a \keyterm{log}\index{log|textbf}, a running record of who asked for what, what was changed and what went wrong, and it is what an auditor asks to see.
-
 
 % ----------------------------------------------------------------------
 \section{What Can a Language Model Do on Its Own?}
@@ -381,11 +378,13 @@ Every technology in this book is built around a \keyterm{large language model}\i
 
 That sounds modest, so why does it matter so much? Here is the surprise. Through this one ability, a large enough model learns to read an angry chat message and pick out the order, the items and what the customer wants. It can also summarize, follow written instructions, reason through a short chain of facts, write a polite reply and fill in a form in a strict format.
 
-Two facts about how a model works matter for everything that follows, so let's take them one at a time. First, does a model remember what you told it a minute ago? It does not, because a model has \textbf{no memory} between requests. Each time a program sends it a prompt, the model starts fresh, and the only information it has, beyond what it learned during training, is the text in that prompt. The space available for the prompt is called the \keyterm{context window}\index{context window|textbf}. It is large, but every page placed in it costs time and money.
-
-Second, will a model follow the same instruction the same way every time? Not always, because its output is produced by probability, not by rules. A model that follows an instruction ninety-nine times may still break it the hundredth time, especially when the input is written to mislead it.
-
-What does it cost? Each request to a model, with its response, is a \textbf{model call}, which costs a small amount of money and takes a second or more. Providers charge by the \keyterm{tokens}\index{token|textbf} that go in and come out, where a token is roughly three-quarters of a word. The part of the prompt that gives the model its role and rules is the \textbf{instruction} or \textbf{system prompt}.
+Two facts about how a model works matter for everything that follows, and so does what it costs. Let's take them one at a time:
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{A model has no memory between requests.} Does a model remember what you told it a minute ago? It does not. Each time a program sends it a prompt, the model starts fresh, and the only information it has, beyond what it learned during training, is the text in that prompt. The space available for the prompt is called the \keyterm{context window}\index{context window|textbf}. It is large, but every page placed in it costs time and money.
+  \item \textbf{A model is not fully predictable.} Will it follow the same instruction the same way every time? Not always, because its output is produced by probability, not by rules. A model that follows an instruction ninety-nine times may still break it the hundredth time, especially when the input is written to mislead it.
+  \item \textbf{Every model call has a price.} Each request to a model, with its response, is a \textbf{model call}, which costs a small amount of money and takes a second or more. Providers charge by the \keyterm{tokens}\index{token|textbf} that go in and come out, where a token is roughly three-quarters of a word.
+\end{itemize}
+The part of the prompt that gives the model its role and rules is the \textbf{instruction} or \textbf{system prompt}.
 
 Is a language model on its own enough for business work, then? These two facts explain why it is not. How about a small experiment? Imagine giving the patio-set message to a model with no help at all. Three things would go wrong.
 
@@ -521,12 +520,11 @@ Level & Name & Who decides the next step & Example at Cymbal's returns desk \\
 \end{xltabular}
 \endgroup
 
-What does the table tell a designer? I see two lessons in it.
-
-First, \emph{a real solution mixes levels}. How about Cymbal's returns system, as Team B designed it? Mostly it is a routed workflow, with a single model call to read the request and plain rules for the \$150 limit and the 90-day window. A tool-using agent is reserved for the requests whose path cannot be fixed in advance, such as a message about several items, and it may start a return only within limits that code sets. So instead of asking whether the whole system is an agent, let's ask the question about each step.
-
-
-Second, \emph{autonomy should be earned}. How much should the model decide at each step? Let's answer that question with the following principle, which we will apply in every case.
+What does the table tell a designer? I see two lessons in it:
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{A real solution mixes levels.} How about Cymbal's returns system, as Team B designed it? Mostly it is a routed workflow, with a single model call to read the request and plain rules for the \$150 limit and the 90-day window. A tool-using agent is reserved for the requests whose path cannot be fixed in advance, such as a message about several items, and it may start a return only within limits that code sets. So instead of asking whether the whole system is an agent, let's ask the question about each step.
+  \item \textbf{Autonomy should be earned.} How much should the model decide at each step? Let's answer that question with the following principle, which we will apply in every case.
+\end{itemize}
 
 \begin{principle}[Least sufficient autonomy]\index{least sufficient autonomy|textbf}
 For each step in a process, choose the lowest level of autonomy that meets the step's quality target. Move a step to a higher level only when you can name the requirement that the lower level fails to meet, and only when you can test the higher level.

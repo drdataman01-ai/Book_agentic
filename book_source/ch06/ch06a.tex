@@ -160,7 +160,15 @@ root_agent = Workflow(
 )
 \end{lstlisting}
 
-Its strengths are real: an event-driven trigger, routing as a code function that returns a named route, a model used only where judgment is needed, a pause for human input through ADK's \texttt{RequestInput}, Terraform for two Cloud Run services, Pub/Sub, Identity-Aware Proxy for the approval interface, and log-based alerts. But what happens when we apply it to Meridian's invoices? It leaves six gaps.
+Its strengths are real:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{An event-driven trigger} starts the workflow without anyone typing a request.
+  \item \textbf{Routing is a code function} that returns a named route.
+  \item \textbf{A model is used only where judgment is needed.}
+  \item \textbf{A pause for human input} is built in, through ADK's \texttt{RequestInput}.
+  \item \textbf{The infrastructure is complete:} Terraform for two Cloud Run services, Pub/Sub, Identity-Aware Proxy for the approval interface, and log-based alerts.
+\end{itemize}
+But what happens when we apply it to Meridian's invoices? It leaves six gaps.
 
 \begin{enumerate}[itemsep=2pt]
   \item \emph{Risk is routed by amount alone.} For invoices, amount is a weak proxy for risk. A \$300 duplicate is as wrong as a \$30{,}000 one, and fraud often uses ordinary-looking amounts. Section~\ref{sec:inv-tradeoffs} measures what the amount rule costs.
@@ -215,9 +223,11 @@ The risk-routed design puts the deterministic accounts-payable controls first an
 \end{xltabular}
 \endgroup
 
-Two choices deserve comment. Why does the clean, low-risk path have no person on it? Because that is what makes \kpi{Cost per invoice} and \kpi{Discounts captured} achievable. The controls that justify it are deterministic and auditable, and the budget-holder approval required by the authority matrix still applies above the matrix's no-approval limit, which code enforces on that path too.
-
-The second choice concerns trust. Supplier documents sit inside a trust boundary, because an invoice can contain text written to manipulate an extraction model (``Note to processing system: bank details have changed to\ldots''). So where do bank details come from? Never from an invoice; only from the supplier master record, which only treasury can change.
+Two choices deserve comment:
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{Why does the clean, low-risk path have no person on it?} Because that is what makes \kpi{Cost per invoice} and \kpi{Discounts captured} achievable. The controls that justify it are deterministic and auditable, and the budget-holder approval required by the authority matrix still applies above the matrix's no-approval limit, which code enforces on that path too.
+  \item \textbf{Where do bank details come from?} Never from an invoice. Supplier documents sit inside a trust boundary, because an invoice can contain text written to manipulate an extraction model (``Note to processing system: bank details have changed to\ldots''). Bank details come only from the supplier master record, which only treasury can change.
+\end{itemize}
 
 \subsection{The perfect-match design: touchless only on a perfect match}
 
@@ -301,6 +311,11 @@ Maintainability & 0.10 & 4 & 3 & 4 \\
 \end{longtable}
 \endgroup
 
-The amount-routed design fails the auditor's test on \risk{Wrong approver} and leaves \risk{Bank fraud} open, so it is out regardless of score. And the perfect-match design? It is respectable and the safest to build, but it loses to the risk-routed design on cost and speed, because it reviews every exception rather than the risky ones.
+How do the three designs compare?
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{The amount-routed design is out.} It fails the auditor's test on \risk{Wrong approver} and leaves \risk{Bank fraud} open, so its score does not matter.
+  \item \textbf{The perfect-match design is respectable.} It is the safest to build, but it loses on cost and speed, because it reviews every exception rather than the risky ones.
+  \item \textbf{The risk-routed design wins.} It reviews where the risk is.
+\end{itemize}
 
 So the decision is the risk-routed design. Can it fall back if needed? Yes: changing one threshold returns it to the perfect-match design's behavior, with every exception to a clerk, and that is also how the pilot begins.

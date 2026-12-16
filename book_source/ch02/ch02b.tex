@@ -28,7 +28,12 @@ ch04/code/             # the returns MCP server, built in full in Chapter 5
   tests/               # tests that run the server without a model
 \end{lstlisting}
 
-Three commands make up the development loop. \texttt{adk run returns\_desk} starts a conversation in the terminal. \texttt{adk web} starts a local browser interface that shows every event the agent produces: each model call, tool call and tool result. I find it the fastest way to see why an agent did what it did, and exactly when it took an action. \texttt{adk api\_server} exposes the agent as a local HTTP API, so that you can test it from other programs before deploying.
+Three commands make up the development loop:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{\texttt{adk run returns\_desk}} starts a conversation in the terminal.
+  \item \textbf{\texttt{adk web}} starts a local browser interface that shows every event the agent produces: each model call, tool call and tool result. I find it the fastest way to see why an agent did what it did, and exactly when it took an action.
+  \item \textbf{\texttt{adk api\_server}} exposes the agent as a local HTTP API, so that you can test it from other programs before deploying.
+\end{itemize}
 
 \subsection{How do we give an agent a tool?}
 
@@ -71,7 +76,13 @@ root_agent = Agent(
 )
 \end{lstlisting}
 
-\paragraph{What makes a good docstring?} What does the model see of \texttt{check\_refund\_policy}? Never the body; only the name, the type hints and the docstring. The docstring is therefore part of the design. It should say what the tool does and when to use it, what each argument means including its units, and what each field of the result means. The docstring in Listing~\ref{lst:agent} does all three, in the Google style with \texttt{Args} and \texttt{Returns} sections used throughout the book. How about comparing it with a docstring that does none of them?
+\paragraph{What makes a good docstring?} What does the model see of \texttt{check\_refund\_policy}? Never the body; only the name, the type hints and the docstring. The docstring is therefore part of the design, and it should say three things:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{What the tool does and when to use it.}
+  \item \textbf{What each argument means}, including its units.
+  \item \textbf{What each field of the result means.}
+\end{itemize}
+The docstring in Listing~\ref{lst:agent} does all three, in the Google style with \texttt{Args} and \texttt{Returns} sections used throughout the book. How about comparing it with a docstring that does none of them?
 \begin{lstlisting}[language=Python]
 # Weak: the model must guess the units and the meaning of the result.
 def check_refund_policy(a: float) -> dict:
@@ -97,9 +108,20 @@ Here let's look only at its one tool that acts, \texttt{start\_return}, in Listi
 
 \lstinputlisting[language=Python, caption={The tool that acts, from Cymbal's returns MCP server (\texttt{ch04/code/returns\_server.py}; Chapter~\ref{ch:case-support} explains the whole server line by line).}, label={lst:server}, firstline=79, lastline=117]{code/returns_server.py}
 
-Let's read \texttt{start\_return} slowly, because it is the first tool in the book that changes the world. Where does the refund amount come from? Never from the model. The refund is the price of a line the customer actually bought, worked out by the server. And whose identity does it use? The customer's, from her verified sign-in, not from anything the model types.
+Let's read \texttt{start\_return} slowly, because it is the first tool in the book that changes the world. Two things never come from the model:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{The amount.} The refund is the price of a line the customer actually bought, worked out by the server.
+  \item \textbf{The identity.} The customer comes from her verified sign-in, not from anything the model types.
+\end{itemize}
 
-What does it check before it moves any money? It returns the earlier result for an \texttt{idempotency\_key} it has already seen, so a model that repeats itself cannot pay a customer twice. It refuses a second return for an item already being returned, which is exactly Team A's mistake. It enforces the 90-day window, and it sends any refund above \$150 to a returns specialist, whatever the agent asks for. A tool that changes a system of record should never rely on its caller to have behaved.
+What does it check before it moves any money?
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{No double payment.} It returns the earlier result for an \texttt{idempotency\_key} it has already seen, so a model that repeats itself cannot pay a customer twice.
+  \item \textbf{No second return.} It refuses a second return for an item already being returned, which is exactly Team A's mistake.
+  \item \textbf{The 90-day window.} It refuses items delivered too long ago.
+  \item \textbf{The \$150 limit.} It sends any larger refund to a returns specialist, whatever the agent asks for.
+\end{itemize}
+A tool that changes a system of record should never rely on its caller to have behaved.
 
 Do the docstring rules still apply on the server? Unchanged, because the \texttt{@server.tool()} decorator turns each function's name, type hints and docstring into the description that every client receives. The docstring of \texttt{start\_return} tells the model what the tool does, what happens above \$150, that an item cannot be returned twice and that a retry is safe.
 
@@ -124,7 +146,11 @@ root_agent = Agent(
 )
 \end{lstlisting}
 
-Why does the agent no longer need \texttt{check\_refund\_policy}? Because the server applies the policy at the moment the return is started, so the rule lives in one place. Now look at \texttt{tool\_filter}. A real order-management server may expose tools that cancel orders or change delivery addresses. Should the returns agent see those? No, only the two its job requires. Least privilege starts here, at the boundary. When the server moves to a remote service, only the connection parameters change, to \texttt{StreamableHTTPConnectionParams} with the server's URL and credentials.
+Why does the agent no longer need \texttt{check\_refund\_policy}? Because the server applies the policy at the moment the return is started, so the rule lives in one place. Now look at two details of the connection:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{The tool filter is least privilege.} A real order-management server may expose tools that cancel orders or change delivery addresses. The \texttt{tool\_filter} lets the returns agent see only the two tools its job requires.
+  \item \textbf{Going remote changes only the connection.} When the server moves to a remote service, only the connection parameters change, to \texttt{StreamableHTTPConnectionParams} with the server's URL and credentials.
+\end{itemize}
 
 \begin{quickcheck}
 Next month the order-management team adds a third tool to the server, \texttt{cancel\_order}, for its own staff. Can Cymbal's returns agent call it?
@@ -179,7 +205,11 @@ Delivery & Cloud Build, Artifact Registry & Ch.~\ref{ch:capstone} \\
 \end{xltabular}
 \endgroup
 
-Each service is explained in the case that first uses it. Two words are worth knowing now. A \textbf{managed service} is one that the cloud provider runs and maintains for you, and a \textbf{container} packages a program with everything it needs, so that it runs the same way on any computer.
+Each service is explained in the case that first uses it. Two words are worth knowing now:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Managed service:} a service that the cloud provider runs and maintains for you.
+  \item \textbf{Container:} a package of a program with everything it needs, so that it runs the same way on any computer.
+\end{itemize}
 
 \subsection{Where can an agent run?}
 
@@ -204,12 +234,22 @@ GKE & Full control; fits companies that already run Kubernetes; custom networkin
 \end{xltabular}
 \endgroup
 
-A service that \textbf{scales to zero} runs nothing, and charges nothing, while nobody is using it. \textbf{Operations work} is the ongoing effort of keeping a system running, including updates, security patches and on-call support.
+Two more terms help with the table:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Scales to zero:} the service runs nothing, and charges nothing, while nobody is using it.
+  \item \textbf{Operations work:} the ongoing effort of keeping a system running, including updates, security patches and on-call support.
+\end{itemize}
 
 \subsection{How do we keep the cloud bill under control?}
 
 \begin{watchout}[Watch out: cloud bills do not stop on their own]
-Cloud resources keep charging until someone turns them off, and agents add a new kind of cost: model usage that grows with every conversation and every tool loop. So before you deploy anything, let's set three controls. First, put a billing budget with e-mail alerts on the project. Second, put a hard limit in the agent on the number of model calls and tool calls per request. Third, keep a cleanup script that deletes every resource the lab created. Each case in the repository includes the cleanup script, and Appendix~A explains the other two.
+Cloud resources keep charging until someone turns them off, and agents add a new kind of cost: model usage that grows with every conversation and every tool loop. So before you deploy anything, let's set three controls:
+\begin{enumerate}[itemsep=1pt]
+  \item \textbf{A billing budget} with e-mail alerts on the project.
+  \item \textbf{A hard limit in the agent} on the number of model calls and tool calls per request.
+  \item \textbf{A cleanup script} that deletes every resource the lab created.
+\end{enumerate}
+Each case in the repository includes the cleanup script, and Appendix~A explains the other two.
 
 An agent that can move money needs one more control of the same kind: a daily cap on the total it may credit, enforced by the server, so that a fault cannot drain more than a known amount before someone notices.
 \end{watchout}

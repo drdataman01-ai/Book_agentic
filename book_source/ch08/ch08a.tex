@@ -126,9 +126,12 @@ If analysts receive each flagged transaction with a faithful summary of why the 
 
 \subsection{The agent-judge design: an agent that judges each transaction}
 
-What design does a team new to agents often propose? It gives a model each flagged transaction, the cardholder's history and some tools, and asks whether the transaction is fraud. Why does that fail? It fails the decomposition of Section~\ref{sec:decompose} twice: on whether the step is judgment or a rule, and on what must be known to do it. ``Is this fraud?'' is exactly what a statistical model trained on millions of labeled transactions does well, and what a language model reading a few dozen does poorly and expensively.
-
-And if the agent-judge design sits in the authorization path? Then it also violates \risk{Model in hot path}: authorization needs an answer in 100 milliseconds, every time, which no agent loop\index{agent loop} can promise. We score it only for completeness.
+What design does a team new to agents often propose? It gives a model each flagged transaction, the cardholder's history and some tools, and asks whether the transaction is fraud. Why does that fail?
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{It gives the judgment to the wrong block.} ``Is this fraud?'' is exactly what a statistical model trained on millions of labeled transactions does well, and what a language model reading a few dozen does poorly and expensively. It fails the decomposition of Section~\ref{sec:decompose} on whether the step is judgment or a rule, and on what must be known to do it.
+  \item \textbf{It cannot sit in the authorization path.} There it would violate \risk{Model in hot path}: authorization needs an answer in 100 milliseconds, every time, which no agent loop\index{agent loop} can promise.
+\end{itemize}
+We score the agent-judge design only for completeness.
 
 \subsection{The assistant design: the model scores, the agent assists the analyst}
 
@@ -249,4 +252,9 @@ Maintainability & 0.10 & 3 & 4 & 3 \\
 \end{longtable}
 \endgroup
 
-The verification design catches more fraud, because cardholders resolve many mid-band transactions in seconds. Why does it score lower on privacy and control, then? It opens a new customer-facing channel with its own failure modes, and it depends on another team and on compliance approval. So the decision is the assistant design now, with the verification design as a separate project once the assistant design's evaluation establishes the baseline it would improve on.
+Why not choose the verification design now? It does catch more fraud, because cardholders resolve many mid-band transactions in seconds. But it has two drawbacks:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{A new channel.} It opens a customer-facing channel with its own failure modes, which is why it scores lower on privacy and control.
+  \item \textbf{Dependencies.} It depends on another team and on compliance approval.
+\end{itemize}
+So the decision is the assistant design now, with the verification design as a separate project once the assistant design's evaluation establishes the baseline it would improve on.

@@ -37,7 +37,12 @@ What should the first model call produce? Not a reply, but a form. Let's define 
 
 \lstinputlisting[language=Python, firstline=26, lastline=30, caption={The intake instruction (\texttt{support\_agent/agent.py}).}, label={lst:intake}]{code/support_agent/agent.py}
 
-The intake agent is created in \texttt{make\_desk} (Listing~\ref{lst:make-desk}) with \texttt{output\_schema=RequestForm}. ADK then asks the model for JSON that matches the form, and the desk checks it with \texttt{RequestForm.model\_validate\_json}. What does a form buy us? Every later step reads typed fields instead of free text. \texttt{request\_type} must be one of five values, so step~3's routing is an ordinary \texttt{if} statement. The model also writes \texttt{follow\_up\_question}, because Table~\ref{tab:refund-decomp} gives the wording of a follow-up to the model and the decision to ask it to code. The intake agent has no tools, so this step makes exactly one model call and cannot act.
+The intake agent is created in \texttt{make\_desk} (Listing~\ref{lst:make-desk}) with \texttt{output\_schema=RequestForm}. ADK then asks the model for JSON that matches the form, and the desk checks it with \texttt{RequestForm.model\_validate\_json}. What does a form buy us?
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Typed fields instead of free text.} Every later step reads fields, and \texttt{request\_type} must be one of five values, so step~3's routing is an ordinary \texttt{if} statement.
+  \item \textbf{A clear split of jobs.} The model writes \texttt{follow\_up\_question}, because Table~\ref{tab:refund-decomp} gives the wording of a follow-up to the model and the decision to ask it to code.
+  \item \textbf{No way to act.} The intake agent has no tools, so this step makes exactly one model call and cannot act.
+\end{itemize}
 
 \subsection{Step 3: code checks the form and routes the request}
 
@@ -59,7 +64,14 @@ The returns worker gets three tools from two servers, and nothing else: no CRM t
 
 \lstinputlisting[language=Python, firstline=32, lastline=45, caption={The worker's instruction.}, label={lst:worker}]{code/support_agent/agent.py}
 
-What belongs in an instruction, and what does not? Some lines \emph{set the order of work}: \texttt{get\_return\_options} before \texttt{start\_return}, and one line at a time. One line asks for the \texttt{review\_note} that step~6's specialist will read. One line \emph{says when to stop}: when every item on the form has a return or an explanation, the stopping point that Table~\ref{tab:refund-design} requires of every agent. Now notice what is missing. The instruction does not say ``never refund more than \$150'' or ``items may be returned within 90 days,'' because the returns server enforces those rules. Nor does it ask for a reply to the customer. The worker writes only a case note, which the customer never sees.
+What belongs in an instruction, and what does not?
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{It sets the order of work.} Call \texttt{get\_return\_options} before \texttt{start\_return}, and handle one line at a time.
+  \item \textbf{It asks for the review note} that step~6's specialist will read.
+  \item \textbf{It says when to stop:} when every item on the form has a return or an explanation, the stopping point that Table~\ref{tab:refund-design} requires of every agent.
+  \item \textbf{It leaves out the policy.} It does not say ``never refund more than \$150'' or ``items may be returned within 90 days,'' because the returns server enforces those rules.
+  \item \textbf{It does not ask for a reply.} The worker writes only a case note, which the customer never sees.
+\end{itemize}
 
 \subsection{Callbacks that run on every tool call}
 
@@ -67,7 +79,12 @@ What should happen on every tool call, whatever the model decides? That is a job
 
 \lstinputlisting[language=Python, firstline=7, lastline=24, caption={The worker's callback (\texttt{support\_agent/callbacks.py}).}, label={lst:callbacks}]{code/support_agent/callbacks.py}
 
-\texttt{limit\_tool\_calls} does two jobs. First, it counts tool calls in the session state and refuses the seventh, enforcing the limit of six calls in Table~\ref{tab:refund-design}. Second, it sets the idempotency key for \texttt{start\_return}. Why should code set the key rather than the model? A model asked to invent a unique key may invent a new one on a retry, which defeats the purpose. The callback builds the key from the session, the order, the line and the quantity, so the same request in the same conversation always gets the same key. It changes \texttt{args} in place, and ADK sends the changed arguments to the server. Returning \texttt{None} means ``run the tool as asked,'' while returning a dictionary replaces the tool's result.
+\texttt{limit\_tool\_calls} does two jobs:
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{It limits the calls.} It counts tool calls in the session state and refuses the seventh, enforcing the limit of six calls in Table~\ref{tab:refund-design}.
+  \item \textbf{It sets the idempotency key} for \texttt{start\_return}. Why should code set the key rather than the model? A model asked to invent a unique key may invent a new one on a retry, which defeats the purpose. The callback builds the key from the session, the order, the line and the quantity, so the same request in the same conversation always gets the same key.
+\end{itemize}
+The callback changes \texttt{args} in place, and ADK sends the changed arguments to the server. Returning \texttt{None} means ``run the tool as asked,'' while returning a dictionary replaces the tool's result.
 
 \subsection{Running the agent inside the workflow}
 
@@ -99,7 +116,14 @@ Why placeholders? Because a model that copies a number can copy it wrongly, roun
 
 \lstinputlisting[language=Python, firstline=27, lastline=53, caption={Step~9: the reply check (\texttt{support\_agent/guards.py}).}, label={lst:check}]{code/support_agent/guards.py}
 
-What does the check refuse? A draft that writes an amount or a date itself, cites a policy section the search did not return, claims a return when none was started, or uses a placeholder with no value behind it. Only a draft that passes every check is filled in. Listing~\ref{lst:desk-reply} shows steps~8 and~9 in the workflow.
+What does the check refuse? A draft that does any of these:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{writes an amount or a date itself};
+  \item \textbf{cites a policy section} the search did not return;
+  \item \textbf{claims a return} when none was started;
+  \item \textbf{uses a placeholder} with no value behind it.
+\end{itemize}
+Only a draft that passes every check is filled in. Listing~\ref{lst:desk-reply} shows steps~8 and~9 in the workflow.
 
 \lstinputlisting[language=Python, firstline=121, lastline=134, caption={Steps~8 and~9 in the workflow.}, label={lst:desk-reply}]{code/support_agent/agent.py}
 
@@ -191,7 +215,14 @@ How do we test the desk? The tests in \texttt{tests/test\_guards.py} and \texttt
 
 \lstinputlisting[language=Python, firstline=41, lastline=58, caption={Testing the desk (\texttt{tests/test\_desk\_offline.py}).}, label={lst:desk-tests}]{code/tests/test_desk_offline.py}
 
-The first test checks the \emph{trajectory}, meaning the tools called in order, and that code filled in the amounts. The second checks that the server, not the model, stops the second refund. The third gives the writer a draft that claims a return no tool started, and checks that the customer never sees it. Other tests check each branch of step~3: a message with instructions in it reaches no model, a complaint goes to a person without calling the worker, a missing order number gets the follow-up question, and an order with an open case goes to the person who has it. Let's run the whole suite from \texttt{ch04/code}:
+What do these tests prove?
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{The trajectory is right.} The first test checks the tools called in order, and that code filled in the amounts.
+  \item \textbf{The server stops the second refund}, not the model.
+  \item \textbf{A false claim never reaches the customer.} The third test gives the writer a draft that claims a return no tool started.
+  \item \textbf{Every branch of step~3 works.} A message with instructions in it reaches no model, a complaint goes to a person without calling the worker, a missing order number gets the follow-up question, and an order with an open case goes to the person who has it.
+\end{itemize}
+Let's run the whole suite from \texttt{ch04/code}:
 \begin{lstlisting}[language={}, numbers=none, basicstyle=\ttfamily\small]
 ........................................                                 [100%]
 40 passed in 12.56s

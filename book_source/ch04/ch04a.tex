@@ -137,7 +137,14 @@ Let's start at the top of the server (Listing~\ref{lst:rs-setup}). It is short, 
 
 \lstinputlisting[language=Python, firstline=7, lastline=35, caption={The returns server's setup (\texttt{ch04/code/returns\_server.py}).}, label={lst:rs-setup}]{code/returns_server.py}
 
-What do the imports tell you? \texttt{MCPServer} is the server class of the official MCP Python SDK, version~2; older tutorials call it \texttt{FastMCP}. \texttt{get\_access\_token} reads the token that the server's authentication middleware has already verified for the current request, and \texttt{ToolAnnotations} lets each tool declare whether it reads or writes. \texttt{deployed\_auth} from \texttt{cymbal/auth.py} returns the token verifier that a deployed server needs, and nothing when run locally (Section~\ref{sec:support-deploy} explains it). The last import brings in \texttt{find\_order}, \texttt{returns\_store} and \texttt{decide} from \texttt{cymbal/orders.py}, which stands in for order management and holds the sample orders of Chapter~\ref{ch:foundations}, including order A20417 with its patio chair set and rose bushes.
+What do the imports tell you?
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{\texttt{MCPServer}} is the server class of the official MCP Python SDK, version~2; older tutorials call it \texttt{FastMCP}.
+  \item \textbf{\texttt{get\_access\_token}} reads the token that the server's authentication middleware has already verified for the current request.
+  \item \textbf{\texttt{ToolAnnotations}} lets each tool declare whether it reads or writes.
+  \item \textbf{\texttt{deployed\_auth}} from \texttt{cymbal/auth.py} returns the token verifier that a deployed server needs, and nothing when run locally (Section~\ref{sec:support-deploy} explains it).
+  \item \textbf{\texttt{find\_order}, \texttt{returns\_store} and \texttt{decide}} come from \texttt{cymbal/orders.py}, which stands in for order management and holds the sample orders of Chapter~\ref{ch:foundations}, including order A20417 with its patio chair set and rose bushes.
+\end{itemize}
 
 Where does Cymbal's policy live? In two constants, \texttt{RETURN\_WINDOW} and \texttt{AUTO\_REFUND\_LIMIT}. They appear nowhere else, so changing the limit means changing one line in one server, through that server's release process. \texttt{Reason} is a \texttt{Literal}, a fixed list of allowed values; the SDK turns it into an enumeration in the tool's schema, so a call with \texttt{reason="angry"} is rejected before any of our code runs.
 
@@ -209,7 +216,17 @@ Can we test the servers before any agent exists? We can, and we should. A test c
 
 \lstinputlisting[language=Python, firstline=14, lastline=24, caption={Two of the thirteen returns-server tests (\texttt{tests/test\_returns\_server.py}).}, label={lst:rs-tests}]{code/tests/test_returns_server.py}
 
-The first test is the Chapter~\ref{ch:foundations} story in four lines: customer C-1042 asks to return the patio chair set again, and the server refuses. The second shows that a \$24 refund is approved automatically. Other tests check that a retry with the same key returns the same return, that a \$289 refund waits for review, that an item delivered 120 days ago is refused, and that another customer asking about order A20417 is told it does not exist. The tests in \texttt{test\_review\_and\_payment.py} cover steps~6 and~7: only a token with the review scope can decide a refund, and a refund is paid only once it is both approved and received. Let's run them from \texttt{ch04/code}:
+What do the tests check? Here are the main ones:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{The Chapter~\ref{ch:foundations} story in four lines.} Customer C-1042 asks to return the patio chair set again, and the server refuses.
+  \item \textbf{Small refunds go through.} A \$24 refund is approved automatically.
+  \item \textbf{Retries are safe.} A retry with the same key returns the same return.
+  \item \textbf{The limit holds.} A \$289 refund waits for review.
+  \item \textbf{The window holds.} An item delivered 120 days ago is refused.
+  \item \textbf{Other customers' orders stay hidden.} Another customer asking about order A20417 is told it does not exist.
+  \item \textbf{Steps 6 and 7 are protected.} The tests in \texttt{test\_review\_and\_payment.py} check that only a token with the review scope can decide a refund, and that a refund is paid only once it is both approved and received.
+\end{itemize}
+Let's run them from \texttt{ch04/code}:
 \begin{lstlisting}[language=bash, numbers=none]
 python -m pytest tests/test_returns_server.py tests/test_orders_server.py \
     tests/test_crm_server.py tests/test_review_and_payment.py -q

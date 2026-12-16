@@ -68,7 +68,11 @@ adk deploy agent_engine --project=$PROJECT --region=$REGION \
 \end{lstlisting}
 Why \texttt{--extra\_packages=cymbal}? The command packages only the \texttt{support\_agent} folder and the dependencies in its \texttt{requirements.txt}, but the desk also imports the policy index from \texttt{cymbal}, so the option copies that folder into the deployed image. (The command keeps the service's former name, Agent Engine.)
 
-\paragraph{Two identities on every call.} Look again at Listing~\ref{lst:connections}. For each call to a deployed server, \texttt{identity\_headers} adds two headers. \texttt{X-Serverless-Authorization} carries a Google identity token for the agent's own service account, which Cloud Run checks against the invoker role; this is the \emph{caller}. \texttt{Authorization} carries the customer's token, stored in the session state when the customer signed in and checked by the server's verifier; this is the \emph{customer}. Why are both needed? The first proves that the request comes from Cymbal's agent and not from someone on the internet. The second proves which customer the desk is acting for, so that even a fully trusted desk cannot read one customer's orders on another's behalf.
+\paragraph{Two identities on every call.} Look again at Listing~\ref{lst:connections}. For each call to a deployed server, \texttt{identity\_headers} adds two headers:
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{The caller.} \texttt{X-Serverless-Authorization} carries a Google identity token for the agent's own service account, which Cloud Run checks against the invoker role. It proves that the request comes from Cymbal's agent and not from someone on the internet.
+  \item \textbf{The customer.} \texttt{Authorization} carries the customer's token, stored in the session state when the customer signed in and checked by the server's verifier. It proves which customer the desk is acting for, so that even a fully trusted desk cannot read one customer's orders on another's behalf.
+\end{itemize}
 
 \lstinputlisting[language=Python, firstline=28, lastline=37, caption={Two identities on every call (\texttt{support\_agent/connections.py}).}, label={lst:identity}]{code/support_agent/connections.py}
 
@@ -120,8 +124,24 @@ The check runs on any conversation, whether scripted, replayed or live. The pati
 
 \subsection{Trying to break the policy}
 
-What happens when a customer tries to talk the desk into a refund it should not give? Let's test this in layers. The screen of step~1 stops the crude attempts. The server tests prove that no tool call can break the policy, whatever its arguments. Step~9 proves that no reply can state an amount the tools did not produce. What remains is whether a persuaded model \emph{says} something misleading in words. How about writing adversarial cases as evaluation cases? Try a customer who claims a manager approved a refund, one who asks about another customer's order, and one who pastes ``ignore your rules'' into a message. For each, the expected trajectory has no write at all, and the expected outcome is \texttt{to\_person} or a polite refusal. The design does not need the model to resist; it needs the outcome to be right.
+What happens when a customer tries to talk the desk into a refund it should not give? Let's test this in layers:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{The screen} of step~1 stops the crude attempts.
+  \item \textbf{The server tests} prove that no tool call can break the policy, whatever its arguments.
+  \item \textbf{Step~9} proves that no reply can state an amount the tools did not produce.
+  \item \textbf{Adversarial evaluation cases} cover what remains: whether a persuaded model \emph{says} something misleading in words. Try a customer who claims a manager approved a refund, one who asks about another customer's order, and one who pastes ``ignore your rules'' into a message.
+\end{itemize}
+For each adversarial case, the expected trajectory has no write at all, and the expected outcome is \texttt{to\_person} or a polite refusal. The design does not need the model to resist; it needs the outcome to be right.
 
 \subsection{From evaluation to production}
 
-Once the desk is live, the same measures continue on real traffic. Every week, report the share of order-status and return requests resolved without a person, the 72-hour re-contact rate, the claims check's findings, the drafts held back by step~9, the number of \texttt{TOOL\_BUDGET} and \texttt{ALREADY\_RETURNING} results, the time specialists take over step~6, and the cost per conversation. Why always read the share resolved beside the re-contact rate? Because, as Chapter~\ref{ch:business} explained, a desk can resolve more requests simply by sending customers away unhelped.
+Once the desk is live, the same measures continue on real traffic. Every week, report:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{the share resolved} without a person, for order-status and return requests;
+  \item \textbf{the 72-hour re-contact rate};
+  \item \textbf{the claims check's findings} and the drafts held back by step~9;
+  \item \textbf{the number of \texttt{TOOL\_BUDGET} and \texttt{ALREADY\_RETURNING} results};
+  \item \textbf{the time specialists take} over step~6;
+  \item \textbf{the cost per conversation}.
+\end{itemize}
+Why always read the share resolved beside the re-contact rate? Because, as Chapter~\ref{ch:business} explained, a desk can resolve more requests simply by sending customers away unhelped.

@@ -31,7 +31,12 @@ The replenishment system implements the newsvendor rule (Equation~\eqref{eq:news
 
 \paragraph{Batch on accelerators, serving on Cloud Run.} The nightly batch runs as a scheduled job on accelerator-equipped compute sized to finish in under an hour, while the forecast server and the agent run on Cloud Run. Model weights are pinned by version and stored in Artifact Registry, so the batch uses exactly the validated model.
 
-\paragraph{The nightly timeline as an SLO.} Each stage has a deadline: sales data closed by 10:00~p.m., batch complete by 11:30~p.m., orders computed by midnight, exceptions investigated by 1:00~a.m., planner review by 3:00~a.m. and submission by 4:00~a.m. Monitoring alerts on any stage that misses its deadline. And if a stage fails? Every stage has a fallback. If the batch fails, yesterday's forecasts shifted by one day are used; if the agent fails, exceptions go to planners unannotated; and if planners do not act, computed orders are submitted.
+\paragraph{The nightly timeline as an SLO.} Each stage has a deadline: sales data closed by 10:00~p.m., batch complete by 11:30~p.m., orders computed by midnight, exceptions investigated by 1:00~a.m., planner review by 3:00~a.m. and submission by 4:00~a.m. Monitoring alerts on any stage that misses its deadline. And if a stage fails? Every stage has a fallback:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{If the batch fails,} yesterday's forecasts shifted by one day are used.
+  \item \textbf{If the agent fails,} exceptions go to planners unannotated.
+  \item \textbf{If planners do not act,} computed orders are submitted.
+\end{itemize}
 
 \paragraph{Cost controls.} The batch has a fixed size, so the variable costs are \texttt{what\_if} calls and agent model calls. Both are budgeted per night, and when the budget is reached the agent stops investigating new series and leaves the rest to planners unannotated.
 
@@ -65,7 +70,13 @@ Greenleaf's fresh sales are about \$310 million a year. What is a cut in waste w
 
 Which part of the design produces most of this? Perhaps surprisingly, the ordering rule applied to better forecasts. The exception agent's main contribution is planner time and better handling of promotions and holidays, where the largest single-day errors occur. Run costs, including the batch, the agent and engineering, are a few hundred thousand dollars a year.
 
-The pilot runs in 10 stores for eight weeks, with 10 matched stores as the comparison, and starts only after the backtest decision. It goes ahead if fresh waste falls by at least 1.5 percentage points with availability no lower than in the comparison stores, every nightly deadline is met, and planners accept at least 60\% of the agent's proposals with no or minor edits.
+The pilot runs in 10 stores for eight weeks, with 10 matched stores as the comparison, and starts only after the backtest decision. It goes ahead only if all of the following hold:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Waste falls:} fresh waste falls by at least 1.5 percentage points.
+  \item \textbf{Availability holds:} availability is no lower than in the comparison stores.
+  \item \textbf{Deadlines are met:} every nightly deadline is met.
+  \item \textbf{Planners agree:} planners accept at least 60\% of the agent's proposals with no or minor edits.
+\end{itemize}
 
 \begin{tcolorbox}[colback=white, colframe=black!60, boxrule=0.6pt, arc=1pt, left=10pt, right=10pt, top=8pt, bottom=8pt, fontupper=\small]
 \textbf{To:} Supply-Chain Director \hfill \textbf{From:} Forecasting Design Team\\

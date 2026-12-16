@@ -14,7 +14,13 @@ Before estimating any money, let's write one sentence that says how the design c
 \emph{If return requests are answered in minutes instead of 19 hours, fewer of the customers who ask will stop buying from Cymbal; and if support agents handle only the requests outside the safe zone instead of every request, Cymbal can buy fewer outsourced hours and put its own agents on complaints---without paying out more money that it does not owe.}
 \end{keyidea}
 
-The hypothesis names the mechanism (faster answers, freed agent time), the result (customers kept, fewer paid hours) and the guardrail\index{guardrail} (refunds against policy do not rise). Every number in the value case should map to a clause of the hypothesis. A number that does not is a sign that the case is being padded.
+The hypothesis names three things:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{The mechanism:} faster answers and freed agent time.
+  \item \textbf{The result:} customers kept and fewer paid hours.
+  \item \textbf{The guardrail\index{guardrail}:} refunds against policy do not rise.
+\end{itemize}
+Every number in the value case should map to a clause of the hypothesis. A number that does not is a sign that the case is being padded.
 
 \subsection{Four kinds of benefit}
 
@@ -140,17 +146,21 @@ Here $r_j$ is the share of transactions that reach human step $j$, taking $m_j$ 
 One transaction costs what the machines charge, plus the minutes that people spend on it, plus the mistakes it is expected to cause. The third part is the one most business cases forget.
 \end{keyidea}
 
-A few money terms are worth defining. What does an hour of a person's time really cost? Its \textbf{loaded cost} is salary plus benefits, taxes, office space and equipment, usually well above the hourly wage. The \textbf{expected cost} of an error is how often it happens multiplied by what it costs when it does, so a \$1{,}000 mistake that happens once in a hundred transactions has an expected cost of \$10 per transaction. \textbf{Payback} is how long the savings take to repay the cost of building the solution.
+A few money terms are worth defining:
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{Loaded cost.} What does an hour of a person's time really cost? Its loaded cost is salary plus benefits, taxes, office space and equipment, usually well above the hourly wage.
+  \item \textbf{Expected cost.} The expected cost of an error is how often it happens multiplied by what it costs when it does, so a \$1{,}000 mistake that happens once in a hundred transactions has an expected cost of \$10 per transaction.
+  \item \textbf{Payback.} Payback is how long the savings take to repay the cost of building the solution.
+  \item \textbf{Sensitivity.} Sensitivity describes how much the result changes when one assumption changes. An assumption that can flip the decision with a small change is the one to test first.
+  \item \textbf{Median and 90th percentile.} The median is the middle value, while the 90th percentile is the value that 90\% of cases beat; it describes the slow cases that customers remember.
+\end{itemize}
 
-\textbf{Sensitivity} describes how much the result changes when one assumption changes, and an assumption that can flip the decision with a small change is the one to test first. Finally, the \textbf{median} is the middle value, while the \textbf{90th percentile} is the value that 90\% of cases beat; it describes the slow cases that customers remember.
-
-How will we use Equation~\eqref{eq:unit}? In three ways that recur throughout the cases.
-
-\paragraph{Comparing designs.} Each alternative in a trade-off table gets its own unit cost. Team A's and Team B's designs (Section~\ref{sec:tradeoff}) differ mainly in $r_j$, the share of requests a person handles, and in $p_k$, the money lost through refunds issued when they should not have been. Writing both out turns the vague ``speed versus control'' into a number per request, as Section~\ref{sec:money-tradeoff} shows.
-
-\paragraph{Comparing paths.} Within one design, paths have very different costs. A routed design might resolve 60\% of cases through a cheap path at a few cents and send 40\% to a person at several dollars. The average hides the fact that the economics depend almost entirely on the routing share, so that share becomes a monitored metric.
-
-\paragraph{Scaling.} Run cost grows with volume, platform cost per unit falls with it, and human cost depends on the routing share, not the volume. Writing the equation per unit shows at once what happens at ten times the traffic, a changed requirement that every case asks you to handle.
+How will we use Equation~\eqref{eq:unit}? In three ways that recur throughout the cases:
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{Comparing designs.} Each alternative in a trade-off table gets its own unit cost. Team A's and Team B's designs (Section~\ref{sec:tradeoff}) differ mainly in $r_j$, the share of requests a person handles, and in $p_k$, the money lost through refunds issued when they should not have been. Writing both out turns the vague ``speed versus control'' into a number per request, as Section~\ref{sec:money-tradeoff} shows.
+  \item \textbf{Comparing paths.} Within one design, paths have very different costs. A routed design might resolve 60\% of cases through a cheap path at a few cents and send 40\% to a person at several dollars. The average hides the fact that the economics depend almost entirely on the routing share, so that share becomes a monitored metric.
+  \item \textbf{Scaling.} Run cost grows with volume, platform cost per unit falls with it, and human cost depends on the routing share, not the volume. Writing the equation per unit shows at once what happens at ten times the traffic, a changed requirement that every case asks you to handle.
+\end{itemize}
 
 \subsection{Where model cost does and does not matter}
 
@@ -197,7 +207,12 @@ What lessons hold beyond these particular figures?
   \item \emph{Exit costs belong in the model.} Leaving a vendor means migrating its configuration, evaluation evidence and integrations. Leaving a build costs less, because Cymbal owns the code and its tools are MCP servers that any framework can call.
 \end{itemize}
 
-Is cost the whole decision? No. A vendor usually wins on time to value and on maintenance, while a build usually wins on control, on where the data lives, on the cost of leaving and on how closely it fits the process. These criteria belong in the trade-off table beside the TCO.
+Is cost the whole decision? No. Each option has its own strengths:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{A vendor usually wins} on time to value and on maintenance.
+  \item \textbf{A build usually wins} on control, on where the data lives, on the cost of leaving and on how closely it fits the process.
+\end{itemize}
+These criteria belong in the trade-off table beside the TCO.
 
 The best target can also differ between the parts of one solution. Chapter~\ref{ch:case-support} runs Cymbal's MCP servers on Cloud Run, because they are small, stateless services owned by other teams, and the desk on Agent Runtime, because the desk needs managed sessions. Choose each component's runtime by its shape, and keep the components independent so that each choice can change later.
 
@@ -230,7 +245,12 @@ And a valid return wrongly refused? It costs less in money but more in trust. Th
 
 \subsection{Asymmetric errors}\index{asymmetric error cost|textbf}
 
-Most decisions can go wrong in two directions, and the two rarely cost the same. Let's take the specialist-approval branch in Cymbal's returns server. What does a \textbf{false negative} cost? A refund that should have gone to a specialist but did not risks money Cymbal did not owe, about \$250 when it matters, since these are the larger refunds. And a \textbf{false positive}? A routine refund sent to a specialist unnecessarily costs eight specialist minutes, about \$5, plus some hours of delay for the customer. The first is about fifty times as expensive as the second (Figure~\ref{fig:asym}).
+Most decisions can go wrong in two directions, and the two rarely cost the same. Let's take the specialist-approval branch in Cymbal's returns server:
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{A false negative} is a refund that should have gone to a specialist but did not. It risks money Cymbal did not owe, about \$250 when it matters, since these are the larger refunds.
+  \item \textbf{A false positive} is a routine refund sent to a specialist unnecessarily. It costs eight specialist minutes, about \$5, plus some hours of delay for the customer.
+\end{itemize}
+The first is about fifty times as expensive as the second (Figure~\ref{fig:asym}).
 
 \begin{figure}[htbp]
 \centering
@@ -338,7 +358,11 @@ Discussions of responsible AI\index{responsible AI} often produce long lists of 
 
 The mechanisms are the two ideas from Section~\ref{sec:who-answers}: auditability\index{auditability} supplies the evidence that the standards were met, and accountability\index{accountability} supplies a named owner with the authority to act on it.
 
-Can one layer work without the other? No. A system can be fully auditable and clearly owned and still be unfair, because its records would document every unfair decision perfectly. And a system that meets every standard on launch day can drift unnoticed if nobody reads its records or owns its results.
+Can one layer work without the other? No.
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Mechanisms without standards fail.} A system can be fully auditable and clearly owned and still be unfair, because its records would document every unfair decision perfectly.
+  \item \textbf{Standards without mechanisms fail.} A system that meets every standard on launch day can drift unnoticed if nobody reads its records or owns its results.
+\end{itemize}
 
 \begin{keyidea}
 Auditability and accountability are not everything in responsible AI, but nothing else in responsible AI works without them. The standards say what ``good'' means; the mechanisms make sure someone can check it and someone must act on it.
@@ -367,7 +391,15 @@ How can anyone prove that nothing was changed? Each entry also carries the hash 
 
 \subsection{Accountability: owners, limits and a way back}
 
-Accountability starts with names. Every agent, MCP server, knowledge store and rule in the design table has an \textbf{owner}, and the solution as a whole has one \textbf{solution owner} who answers for its behavior, as a manager answers for a team's work. Who owns what at Cymbal? The vice president of customer experience owns the returns solution, the order-management team owns the returns and orders servers, support operations owns the CRM server and the agent, Finance owns the policy and the \$150 limit, and warehouse operations owns the scans that release refunds. Without these names, the audit trail shows what happened but leaves no one obliged to act on it.
+Accountability starts with names. Every agent, MCP server, knowledge store and rule in the design table has an \textbf{owner}, and the solution as a whole has one \textbf{solution owner} who answers for its behavior, as a manager answers for a team's work. Who owns what at Cymbal?
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{The vice president of customer experience} owns the returns solution.
+  \item \textbf{The order-management team} owns the returns and orders servers.
+  \item \textbf{Support operations} owns the CRM server and the agent.
+  \item \textbf{Finance} owns the policy and the \$150 limit.
+  \item \textbf{Warehouse operations} owns the scans that release refunds.
+\end{itemize}
+Without these names, the audit trail shows what happened but leaves no one obliged to act on it.
 
 Are names enough? Not on their own, because an owner can only answer for what the design lets them control. Four design choices give owners that control, and you have already met each of them.
 \begin{description}[leftmargin=1em,itemsep=3pt]
@@ -377,7 +409,13 @@ Are names enough? Not on their own, because an owner can only answer for what th
   \item[A way back.] Every action has a defined reversal, such as a correcting entry for a refund paid in error, with a message that tells the customer why. Can the money always be recovered? Only by asking the customer for it, which is why the design prevents wrong refunds instead of relying on reversal. Chapter~\ref{ch:capstone} explains why this must be designed in advance: rolling back the code does not roll back what the agent has already done.
 \end{description}
 
-Accountability must also reach the people the solution affects, who are often outside the company. What do they need? To be told when they are dealing with an AI system, to receive a reason they can understand for any decision about them, and to have a clear way to ask a person to review it. This last property is called \keyterm{contestability}\index{contestability|textbf}, and it matters most where the solution decides about customers, as in fraud alerts, identity checks and loan applications.
+Accountability must also reach the people the solution affects, who are often outside the company. What do they need?
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{To be told} when they are dealing with an AI system.
+  \item \textbf{To receive a reason} they can understand for any decision about them.
+  \item \textbf{To have a way to ask a person} to review it.
+\end{itemize}
+This last property is called \keyterm{contestability}\index{contestability|textbf}, and it matters most where the solution decides about customers, as in fraud alerts, identity checks and loan applications.
 
 \subsection{The responsibility check}
 

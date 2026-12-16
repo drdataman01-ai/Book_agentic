@@ -117,7 +117,12 @@ Let's map Cymbal's returns process as it was before any AI was involved (Table~\
 
 Now read the table from the customer's side, with Figure~\ref{fig:time-bar} beside it. What stands out? People's touch time in steps 2, 3, 4 and 6 totals about 7 minutes, with a minute more on average for the specialist's review, yet an e-mail request waits a median of 19 hours for its first answer. Almost all of the delay is waiting in the e-mail queue, which agents work only after chat. And the one request in eight that needs a returns specialist waits 10 more hours for an eight-minute decision.
 
-What does that mean for you as a designer? A design that speeds up the agents' 8 minutes but leaves the queues alone will disappoint, and a business case built on the 8 minutes alone will undersell the redesign. Team B's fifteen-minute target is reachable only because a request inside the policy no longer enters any queue. The map tells you where the value is before you draft a single design.
+What does that mean for you as a designer?
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Speeding up the work alone will disappoint.} A design that speeds up the agents' 8 minutes but leaves the queues alone changes little for the customer.
+  \item \textbf{A case built on the 8 minutes undersells the redesign.} Team B's fifteen-minute target is reachable only because a request inside the policy no longer enters any queue.
+\end{itemize}
+The map tells you where the value is before you draft a single design.
 
 \subsection{Getting honest numbers}
 
@@ -162,9 +167,13 @@ A solution has more than one customer inside the company. Let's separate four ro
 \end{xltabular}
 \endgroup
 
-What follows in practice? First, every \textbf{approver} appears in the design table\index{design table} as a person who decides a step, or as a constraint that every design must respect, and every \textbf{owner} is named next to the server, store or rule they own. If a stakeholder has no place in the design table, either the table or the stakeholder list is wrong.
+What follows in practice? Two things.
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{Every stakeholder has a place in the design table.} Every \textbf{approver} appears in the design table\index{design table} as a person who decides a step, or as a constraint that every design must respect, and every \textbf{owner} is named next to the server, store or rule they own. If a stakeholder has no place in the design table, either the table or the stakeholder list is wrong.
+  \item \textbf{The roles pull in different directions.} The sponsor wants speed, the controller wants control, the support agents want fewer screens and information security wants fewer permissions. What happens to a design that satisfies only the sponsor? An approver blocks it, or its users quietly abandon it.
+\end{itemize}
 
-Second, the roles pull in different directions. The sponsor wants speed, the controller wants control, the support agents want fewer screens and information security wants fewer permissions. What happens to a design that satisfies only the sponsor? An approver blocks it, or its users quietly abandon it. The weights in a trade-off table\index{trade-off table} (Section~\ref{sec:tradeoff}) are really a negotiated settlement among these roles, which is why they must be written down and shown to them. Once a company runs many solutions, these roles become standing teams (Section~\ref{sec:cap-operating}).
+The weights in a trade-off table\index{trade-off table} (Section~\ref{sec:tradeoff}) are really a negotiated settlement among these roles, which is why they must be written down and shown to them. Once a company runs many solutions, these roles become standing teams (Section~\ref{sec:cap-operating}).
 
 % ----------------------------------------------------------------------
 \section{How Will We Know It Worked?}
@@ -212,7 +221,12 @@ Reply amounts or dates that disagree with the systems & Amount-check pass rate &
 \end{xltabular}
 \endgroup
 
-What does the tree do for you? Three jobs. It \emph{explains} to the sponsor why a technical metric matters: every wrong or missing field in the request form triggers a follow-up question, which adds hours to the time to an answer. It \emph{directs} engineering effort to the leaves that move the root most. And it \emph{diagnoses}: when the time to an answer slips, where should you look first? The tree points to specialist queue age and the rate of follow-up questions, not to the model.
+What does the tree do for you? Three jobs:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{It explains.} It shows the sponsor why a technical metric matters: every wrong or missing field in the request form triggers a follow-up question, which adds hours to the time to an answer.
+  \item \textbf{It directs.} It points engineering effort at the leaves that move the root most.
+  \item \textbf{It diagnoses.} When the time to an answer slips, the tree points first to specialist queue age and the rate of follow-up questions, not to the model.
+\end{itemize}
 
 Notice what is \emph{not} in the tree: a generic ``model accuracy.'' Each technical metric belongs to a specific step and has a specific job. A step whose metric connects to no KPI or risk has no reason to exist, which is exactly what the ``why it is there'' column of the design table (Section~\ref{sec:design-table}) demands from the design side.
 
@@ -296,7 +310,19 @@ Resist false precision. A score of 3.95 against 2.90 is not a measurement but a 
 \subsection{Failure walk-through and decision record}
 \label{sec:failure-walk}
 
-What could still go wrong with the chosen design? The \keyterm{failure walk-through}\index{failure walk-through|textbf} goes down the design table row by row and asks four questions: how can this step fail, what would that do to the business, how would we notice, and what would limit the damage? At Cymbal it changed the design in two places, and neither concerned a model. Returned packages can wait days to be scanned at the holiday peak, so the reply now promises the refund ``when we receive the item'' rather than on a fixed day. And because many small returns can add up, the safe-zone rules now count a customer's refunds over 30 days together. A good walk-through looks at failures of tools, data and people, not only of models.
+What could still go wrong with the chosen design? The \keyterm{failure walk-through}\index{failure walk-through|textbf} goes down the design table row by row and asks four questions of each step:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{How can this step fail?}
+  \item \textbf{What would that do to the business?}
+  \item \textbf{How would we notice?}
+  \item \textbf{What would limit the damage?}
+\end{itemize}
+At Cymbal it changed the design in two places, and neither concerned a model:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Honest refund timing.} Returned packages can wait days to be scanned at the holiday peak, so the reply now promises the refund ``when we receive the item'' rather than on a fixed day.
+  \item \textbf{Refunds counted together.} Because many small returns can add up, the safe-zone rules now count a customer's refunds over 30 days together.
+\end{itemize}
+A good walk-through looks at failures of tools, data and people, not only of models.
 
 \label{sec:decision-record}
 Where does the decision go once it is made? Into a short \textbf{decision record}\index{decision record|textbf}, the kind software architects keep to state the context, the decision and its consequences \citep{nygard2011adr}. Because the parts of AI systems change quickly, the record adds \textbf{reversal triggers}\index{reversal trigger|textbf}: observable conditions under which the decision should be reopened. Table~\ref{tab:dr} shows Cymbal's. If you find a record hard to write, an earlier step was skipped.

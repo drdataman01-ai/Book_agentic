@@ -6,11 +6,23 @@
 \section{Build: Where Does Each Piece of State Live?}
 \label{sec:air-build}
 
-The technical focus of this case is state: what the system remembers, where, for how long and who may change it. Why does it matter so much? Because multi-agent designs live or die on this question. When three agents and a person work on the same passenger's problem over an evening, the passenger must never have to repeat herself, no two parties may act on the case at once, and nothing may be remembered longer than it should be.
+The technical focus of this case is state: what the system remembers, where, for how long and who may change it. Why does it matter so much? Because multi-agent designs live or die on this question. When three agents and a person work on the same passenger's problem over an evening, three things must hold:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{The passenger never repeats herself.}
+  \item \textbf{No two parties act on the case at once.}
+  \item \textbf{Nothing is remembered longer than it should be.}
+\end{itemize}
 
 \subsection{Where each piece of state lives}
 
-How does ADK\index{Agent Development Kit (ADK)} organize state? By scope, using prefixes on state keys. Keys without a prefix belong to the current conversation (session), \texttt{user:} keys persist across a user's sessions, \texttt{app:} keys are shared across the application, and \texttt{temp:} keys last only for the current invocation. Beyond session state\index{memory!session state}, Agent Platform\index{Gemini Enterprise Agent Platform}'s Memory Bank can hold longer-term memories across sessions. Are these a design? No, they are tools; Table~\ref{tab:air-state} is the design.
+How does ADK\index{Agent Development Kit (ADK)} organize state? By scope, using prefixes on state keys:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{No prefix:} the key belongs to the current conversation (session).
+  \item \textbf{\texttt{user:}} keys persist across a user's sessions.
+  \item \textbf{\texttt{app:}} keys are shared across the application.
+  \item \textbf{\texttt{temp:}} keys last only for the current invocation.
+\end{itemize}
+Beyond session state\index{memory!session state}, Agent Platform\index{Gemini Enterprise Agent Platform}'s Memory Bank can hold longer-term memories across sessions. Are these a design? No, they are tools; Table~\ref{tab:air-state} is the design.
 
 \begingroup
 \small
@@ -46,7 +58,13 @@ Every handoff moves one object, the case, and changes its owner. Listing~\ref{ls
 
 \lstinputlisting[language=Python, caption={The case object and the handoff function (\texttt{ch09/case.py}).}, label={lst:case}, firstline=2]{code/case.py}
 
-Three rules are enforced here rather than in instructions. There is exactly one owner at a time. Only the transitions in \texttt{ALLOWED} are possible, so the rebooking agent cannot close a case or skip care. And a case cannot move to care without a confirmed itinerary. Let's try both forbidden moves in a test:
+Three rules are enforced here rather than in instructions:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{One owner at a time.} There is exactly one owner of a case.
+  \item \textbf{Only allowed moves.} Only the transitions in \texttt{ALLOWED} are possible, so the rebooking agent cannot close a case or skip care.
+  \item \textbf{No care without an itinerary.} A case cannot move to care without a confirmed itinerary.
+\end{itemize}
+Let's try both forbidden moves in a test:
 \begin{lstlisting}[language={}, numbers=none, frame=none, xleftmargin=1.5em]
 refused: Cannot move to care before a new itinerary is confirmed.
 refused: Handoff rebooking -> closed is not allowed.
@@ -129,9 +147,13 @@ What counts as passing the chaos test?
 \section{Business Case: Is It Worth It?}
 \label{sec:air-business}
 
-Where does the value lie? Mostly in the bad days. Coral Air has about eight major disruptions a year and many smaller ones, and on a major day, moving self-service above the break-even turns hours of queueing into minutes. The airline puts the cost of a poorly handled disruption day (abandoned bookings, overtime, hotel costs from late rebooking, compensation paid in error and lost repeat business) at about \$1.1 million, and that of a well-handled one at about half.
-
-And compensation paid in error alone? At 4\% of 2{,}300 claims and an average of \$350, about \$32{,}000 per major disruption. With build costs estimated at \$900{,}000 and run costs dominated by the platform team's time, payback is expected within the first winter.
+Where does the value lie? Mostly in the bad days. Coral Air has about eight major disruptions a year and many smaller ones, and on a major day, moving self-service above the break-even turns hours of queueing into minutes.
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{A poorly handled disruption day costs about \$1.1 million} in abandoned bookings, overtime, hotel costs from late rebooking, compensation paid in error and lost repeat business.
+  \item \textbf{A well-handled one costs about half.}
+  \item \textbf{Compensation paid in error alone} is about \$32{,}000 per major disruption, at 4\% of 2{,}300 claims and an average of \$350.
+\end{itemize}
+With build costs estimated at \$900{,}000 and run costs dominated by the platform team's time, payback is expected within the first winter.
 
 How do we roll it out? Small disruptions happen weekly, so let's use them: first the push notification and self-service list, then the conversation for one hub, then all hubs before the winter season. Each stage is evaluated on real disruptions against the thresholds above.
 

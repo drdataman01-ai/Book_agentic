@@ -116,7 +116,12 @@ If every series gets a probabilistic forecast and an order set by the economics 
 
 \subsection{The agent-forecaster design: an agent that forecasts and orders}
 
-In the agent design, an agent reads each series' recent sales, the promotion calendar and the weather, and decides an order. It is easy to describe, so why is it wrong? On three counts. Language models are poor numerical forecasters of large numbers of series compared with methods built for the job. At 480{,}000 series a night, the cost would be prohibitive (Section~\ref{sec:fc-tradeoffs}). And its errors would be hard to bound or audit.
+In the agent design, an agent reads each series' recent sales, the promotion calendar and the weather, and decides an order. It is easy to describe, so why is it wrong? On three counts:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Poor forecasting.} Language models are poor numerical forecasters of large numbers of series compared with methods built for the job.
+  \item \textbf{Prohibitive cost.} At 480{,}000 series a night, the cost would be prohibitive (Section~\ref{sec:fc-tradeoffs}).
+  \item \textbf{Unbounded errors.} Its errors would be hard to bound or audit.
+\end{itemize}
 
 \subsection{The foundation-model design: batch forecasts, rules for orders, an agent for exceptions}
 
@@ -216,7 +221,13 @@ agent reviews 100% of series: $    5,760/night, $   2,102,400/year
 agent reviews   2% of series: $      115/night, $      42,048/year
 \end{lstlisting}
 
-At the assumed throughput and price, forecasting every series with a foundation model in a batch costs about a dollar a night. What would it cost to have an agent review every series? About \$2.1 million a year, and at a few seconds per series it would not finish before the trucks leave. Restricting the agent to the 2\% of series flagged as exceptions brings its cost to about \$42{,}000 a year and its run time to minutes when parallelized. The general lesson fits in one line.
+What does each approach cost a night?
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Batch forecasting of every series} with a foundation model costs about a dollar a night at the assumed throughput and price.
+  \item \textbf{An agent reviewing every series} would cost about \$2.1 million a year, and at a few seconds per series it would not finish before the trucks leave.
+  \item \textbf{An agent on the 2\% of flagged exceptions} costs about \$42{,}000 a year, and its run time is minutes when parallelized.
+\end{itemize}
+The general lesson fits in one line.
 
 \begin{keyidea}
 Batch the predictable; reserve agents for the exceptional.

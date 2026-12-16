@@ -41,7 +41,13 @@ Rules:
 - Be brief. Quote numbers exactly as the policy states them.
 \end{lstlisting}
 
-Each rule maps to a gap in the sample or a risk: the first two to \risk{Wrong version}, the citation rule to \kpi{Answer accuracy} and auditability, and the \texttt{NO\_SOURCE} rule to \risk{Silent policy}. What does the instruction \emph{not} do? It does not enforce the search limit or the permission filter. Those live in code.
+How does each rule earn its place?
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{The first two rules} address \risk{Wrong version}.
+  \item \textbf{The citation rule} serves \kpi{Answer accuracy} and auditability.
+  \item \textbf{The \texttt{NO\_SOURCE} rule} addresses \risk{Silent policy}.
+\end{itemize}
+What does the instruction \emph{not} do? It does not enforce the search limit or the permission filter. Those live in code.
 
 \subsection{The permission-aware search tool}
 
@@ -137,7 +143,12 @@ Chapter~\ref{ch:case-support} deployed its MCP servers to Cloud Run and its agen
 
 \subsection{Choosing where it runs}
 
-Which target did the team choose, and why? Cloud Run, for two reasons. The first is identity. Alder \& Finch already protects internal web applications with Identity-Aware Proxy (IAP), which signs users in with the company's identity provider and passes a verified identity to the service, and a Cloud Run service behind IAP fits that pattern without new infrastructure. The second is consistency: the HR directory and ticketing MCP servers\index{Model Context Protocol (MCP)!server} also run on Cloud Run, so the whole solution uses one operational model. Agent Runtime, with managed sessions as its main advantage, would have been a reasonable alternative; Section~\ref{sec:tco} compares the targets' costs.
+Which target did the team choose, and why? Cloud Run, for two reasons:
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{Identity.} Alder \& Finch already protects internal web applications with Identity-Aware Proxy (IAP), which signs users in with the company's identity provider and passes a verified identity to the service. A Cloud Run service behind IAP fits that pattern without new infrastructure.
+  \item \textbf{Consistency.} The HR directory and ticketing MCP servers\index{Model Context Protocol (MCP)!server} also run on Cloud Run, so the whole solution uses one operational model.
+\end{itemize}
+Agent Runtime, with managed sessions as its main advantage, would have been a reasonable alternative; Section~\ref{sec:tco} compares the targets' costs.
 
 \subsection{Steps}
 
@@ -228,7 +239,12 @@ Total & 240 & \\
 
 \subsection{Thresholds and judging}
 
-The thresholds in Table~\ref{tab:policy-thresholds} are part of the pilot's go/no-go\index{go/no-go criteria} criteria and are rerun before every change of model, instruction or index configuration. How is the final answer judged? Two ways: by a model-based judge with a rubric that compares the answer with HR's reference answer, and by HR reviewers on a random 60 questions. Can the model judge be trusted on its own? Only after its verdicts agree with the reviewers' on at least 90\% of the 60; until then, it is not used for routine regression runs.
+The thresholds in Table~\ref{tab:policy-thresholds} are part of the pilot's go/no-go\index{go/no-go criteria} criteria and are rerun before every change of model, instruction or index configuration. How is the final answer judged? Two ways:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{By a model-based judge}, with a rubric that compares the answer with HR's reference answer.
+  \item \textbf{By HR reviewers}, on a random 60 questions.
+\end{itemize}
+Can the model judge be trusted on its own? Only after its verdicts agree with the reviewers' on at least 90\% of the 60; until then, it is not used for routine regression runs.
 
 \begingroup
 \small
@@ -257,4 +273,9 @@ How about running the same set against the sample design? That is part of the la
 
 \subsection{Evaluating without watching employees}
 
-The works council's concern (Section~\ref{sec:policy-kpis}) shapes evaluation in production. The weekly accuracy review samples answers with the employee's identity removed, keeps conversation logs for 30 days and reports only aggregate statistics. Questions that reviewers mark as wrong are rewritten without personal details and added to the evaluation set, so the set grows from real failures without retaining anyone's history.
+The works council's concern (Section~\ref{sec:policy-kpis}) shapes evaluation in production:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Anonymous review.} The weekly accuracy review samples answers with the employee's identity removed.
+  \item \textbf{Short retention.} Conversation logs are kept for 30 days, and only aggregate statistics are reported.
+  \item \textbf{Learning without history.} Questions that reviewers mark as wrong are rewritten without personal details and added to the evaluation set, so the set grows from real failures without retaining anyone's history.
+\end{itemize}

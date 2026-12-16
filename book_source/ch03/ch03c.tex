@@ -6,7 +6,12 @@
 \section{Can We Put Dollars on the Trade-off?}
 \label{sec:money-tradeoff}
 
-Section~\ref{sec:criteria} scored designs on a 1--5 scale for all eight criteria\index{evaluation criteria}. Can some of those scores now become money? With the tools of this chapter, three of them usually can: \textbf{cost} becomes the run-cost term of Equation~\eqref{eq:unit}, \textbf{human workload} becomes the human-time term, and much of \textbf{quality} becomes the expected-error-cost term.
+Section~\ref{sec:criteria} scored designs on a 1--5 scale for all eight criteria\index{evaluation criteria}. Can some of those scores now become money? With the tools of this chapter, three of them usually can:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Cost} becomes the run-cost term of Equation~\eqref{eq:unit}.
+  \item \textbf{Human workload} becomes the human-time term.
+  \item \textbf{Quality} becomes, in large part, the expected-error-cost term.
+\end{itemize}
 
 And the other five? Speed, reliability, security and privacy, control and auditability, and maintainability usually stay as scores. Their value either sits inside a KPI already (speed drives Cymbal's re-contacts and lost customers) or shows up mainly as risk.
 
@@ -38,7 +43,11 @@ Security and privacy (score) & 2 & 4 \\
 \end{longtable}
 \endgroup
 
-Team A's design costs twice as much in model calls, and it resolves fewer requests on its own, 45\% against 55\% in the replay, because its single agent gives up more often on messages about several items. Is that why it loses? No, because run cost is still a few cents next to people's time and error cost. It loses because its error cost is many times higher: a policy in a prompt is broken more often than a policy in code, and a missed return in transit becomes money paid out twice. And it loses because no one can audit why it refunded what it did. The dollar rows make the first point, and the score rows make the second.
+Team A's design costs twice as much in model calls, and it resolves fewer requests on its own, 45\% against 55\% in the replay, because its single agent gives up more often on messages about several items. Is that why it loses? No, because run cost is still a few cents next to people's time and error cost. It loses for two other reasons:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Its error cost is many times higher.} A policy in a prompt is broken more often than a policy in code, and a missed return in transit becomes money paid out twice. The dollar rows show this.
+  \item \textbf{No one can audit why it refunded what it did.} The score rows show this.
+\end{itemize}
 
 % ----------------------------------------------------------------------
 \section{How Do We Try It Safely?}
@@ -86,7 +95,13 @@ Agent satisfaction (weekly 1--5 pulse) & --- & $\ge$ 3.8 \\
 Look at the adoption criterion in Table~\ref{tab:gonogo}. A pilot in which only easy requests go through the system, while agents quietly take every message about several items, will show excellent numbers that will not survive a full launch.
 \end{watchout}
 
-How many outcomes can the pilot have? Three, not two: \cotag{coGreen}{Go} means expand on a stated schedule, \cotag{coAmber}{Iterate} means fix named problems and repeat a shorter pilot, and \cotag{coRed}{No-go} means stop and record why. Planning all three in advance keeps the pilot from drifting into a permanent half-launched state, the most common fate of AI pilots without an owner.
+How many outcomes can the pilot have? Three, not two:
+\begin{itemize}[itemsep=1pt]
+  \item \cotag{coGreen}{Go} means expand on a stated schedule.
+  \item \cotag{coAmber}{Iterate} means fix named problems and repeat a shorter pilot.
+  \item \cotag{coRed}{No-go} means stop and record why.
+\end{itemize}
+Planning all three in advance keeps the pilot from drifting into a permanent half-launched state, the most common fate of AI pilots without an owner.
 
 % ----------------------------------------------------------------------
 \section{How Do We Ask for a Yes?}

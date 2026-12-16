@@ -31,11 +31,22 @@ The book's subtitle names three technologies: RAG, agents and MCP. Every solutio
 \subsection{Plain code: when should the block that never guesses do the work?}
 \label{sec:block-code}
 
-Let's start with the oldest block. Plain code is any logic that a programmer writes and that a test can check exactly. A policy threshold, a currency conversion, a database query and a rule that sends a case to one team or another are all plain code. Why is it so valuable? It is fast, almost free to run, gives the same answer every time and is easy to audit. It is the right block whenever the rule can be written down and the inputs are structured.
+Let's start with the oldest block. Plain code is any logic that a programmer writes and that a test can check exactly. A policy threshold, a currency conversion, a database query and a rule that sends a case to one team or another are all plain code. Why is it so valuable?
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{It is fast and almost free.} A rule in code runs in microseconds and costs nothing per request.
+  \item \textbf{It is deterministic.} It gives the same answer every time for the same input.
+  \item \textbf{It is easy to audit.} Anyone can read the rule and test it line by line.
+\end{itemize}
+Plain code is the right block whenever the rule can be written down and the inputs are structured.
 
 What is the most common mistake in agentic designs? In my experience, it is not too little AI. It is rules hidden inside prompts. When Team A wrote ``never refund more than \$150 without a returns specialist'' into the model's instructions, they turned a rule that code would enforce with certainty into a request that a model follows most of the time. In their own demo, the model did not follow it.
 
-Would capital letters or repetition help? They raise the odds without changing their nature. A rule inside a prompt cannot be unit-tested, and a cleverly worded input can argue around it, such as a customer who writes, ``The store manager already approved this.'' Three lines of code that compare the amount with 150 cannot be persuaded by anything.
+Would capital letters or repetition help? They raise the odds without changing their nature. A rule inside a prompt has two weaknesses that code does not:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{It cannot be unit-tested.} You can only hope the model follows it.
+  \item \textbf{It can be argued around.} A cleverly worded input, such as ``The store manager already approved this,'' may talk the model out of it.
+\end{itemize}
+Three lines of code that compare the amount with 150 cannot be persuaded by anything.
 
 \begin{designnote}
 How can you tell that a rule belongs in code? If a requirement contains the words \emph{never}, \emph{always} or \emph{must}, or contains a number, start by asking whether it belongs in code. A prompt can \emph{explain} a rule to the model so that the model behaves sensibly around it, but code should \emph{enforce} it. And when the rule guards an action that moves money or changes a record, enforce it in the code that performs the action, not only in the code that advises the model.
@@ -50,15 +61,24 @@ How can you tell that a rule belongs in code? If a requirement contains the word
 Why not simply paste all of Cymbal's policy documents into every prompt? Or train the model on them so that it ``knows'' Cymbal? Decide what you think before reading the next paragraph.
 \end{thinkabout}
 
-Neither simpler idea works. A large retailer's policies run to thousands of pages, more than a context window holds, and pasting them all would make every request slow and expensive and would show customers internal procedures they may not see. Training is costly, goes out of date the moment the policy changes, and leaves the model unable to point to the paragraph it relied on.
+Neither simpler idea works:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Pasting everything fails.} A large retailer's policies run to thousands of pages, more than a context window holds. Pasting them all would make every request slow and expensive, and it would show customers internal procedures they may not see.
+  \item \textbf{Training fails.} Training is costly, goes out of date the moment the policy changes, and leaves the model unable to point to the paragraph it relied on.
+\end{itemize}
 
-Retrieval avoids all of these problems. Only a few current passages enter each prompt, the search can respect who may see what, and every answer can cite its source.
+Retrieval avoids all of these problems:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{It stays small.} Only a few current passages enter each prompt.
+  \item \textbf{It respects permissions.} The search can filter out what the person asking may not see.
+  \item \textbf{It cites.} Every answer can point to its source.
+\end{itemize}
 
-\paragraph{How does RAG work?} Let's follow the two phases in Figure~\ref{fig:rag-pipeline}. The first phase, \textbf{indexing}, happens ahead of time and again whenever the documents change. The system splits each document into \keyterm{chunks}\index{chunk|textbf}, passages of a few paragraphs each.
-
-How does the system know what a chunk is about? For every chunk it computes an \keyterm{embedding}\index{embedding|textbf}, a list of numbers that represents what the chunk means. It stores the chunk's text, its embedding and its source details (document, section, version and who may read it) in a searchable store called a \keyterm{vector index}\index{vector index|textbf}.
-
-The second phase, \textbf{answering}, happens every time a question arrives. The system computes an embedding for the question, asks the index for the closest chunks, and removes any chunk that the person asking may not see. It then sends the model a prompt with the instructions, the surviving passages and their sources, and the question. The model writes an answer and cites the passages it used.
+\paragraph{How does RAG work?} Let's follow the two phases in Figure~\ref{fig:rag-pipeline}.
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{Phase 1, indexing.} This happens ahead of time and again whenever the documents change. The system splits each document into \keyterm{chunks}\index{chunk|textbf}, passages of a few paragraphs each. For every chunk it computes an \keyterm{embedding}\index{embedding|textbf}, a list of numbers that represents what the chunk means. It stores the chunk's text, its embedding and its source details (document, section, version and who may read it) in a searchable store called a \keyterm{vector index}\index{vector index|textbf}.
+  \item \textbf{Phase 2, answering.} This happens every time a question arrives. The system computes an embedding for the question, asks the index for the closest chunks, and removes any chunk that the person asking may not see. It then sends the model a prompt with the instructions, the surviving passages and their sources, and the question. The model writes an answer and cites the passages it used.
+\end{itemize}
 
 \begin{figure}[htbp]
 \centering
@@ -158,7 +178,11 @@ Cymbal's finance team extends the return window for the holiday season on Monday
 \answer{The change must appear in the \textbf{indexing} phase, because the vector index holds chunks of the old document until the new version is split, embedded and stored. If nobody re-indexes, the system confidently cites a policy that no longer applies. The \$150 limit stays safe, because it lives in configuration rather than in the documents, but the explanation that customers and returns specialists read would be wrong, which is why someone must own re-indexing.}
 \end{quickcheck}
 
-\paragraph{When is RAG the right block?} RAG is the right block when the system needs \emph{knowledge the model was not trained on}: text that is private, that changes often, or that is too large to put in every prompt. It is often the wrong block for \emph{structured facts with one exact answer}.
+\paragraph{When is RAG the right block?}
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Use RAG for knowledge the model was not trained on.} This means text that is private, that changes often, or that is too large to put in every prompt.
+  \item \textbf{Avoid RAG for structured facts with one exact answer.} An order's price or delivery date is a lookup, not a search.
+\end{itemize}
 
 \begin{watchout}
 The delivery date and price of this customer's hedge trimmer are a database lookup, not a search problem. Semantic search finds records that are \emph{similar} to the question, so using it to find an order line invites the system to return a trimmer from another order, or one bought by another customer. A refund based on that answer would move the wrong amount, or reveal another customer's order.
@@ -189,9 +213,20 @@ How will we know retrieval works? & By checking whether the right passages were 
 \endgroup
 
 \begin{inpractice}[In practice: Do we need RAG when the answer is in a table?]
-If the reference data is a structured table and the question can be turned into a key or a filter, query for the right row instead. A query returns the exact row or nothing, while similarity search returns the \emph{nearest} row, which may be wrong in a way that looks plausible. A query also reads the live table, lets the server enforce who may see which rows, and can be unit-tested.
+If the reference data is a structured table and the question can be turned into a key or a filter, query for the right row instead. Why is a query safer?
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{It is exact.} A query returns the exact row or nothing, while similarity search returns the \emph{nearest} row, which may be wrong in a way that looks plausible.
+  \item \textbf{It is live and controlled.} A query reads the live table and lets the server enforce who may see which rows.
+  \item \textbf{It is testable.} A query can be unit-tested.
+\end{itemize}
 
-My rule of thumb is simple. Use a tool for any fact with one exact answer, retrieval for passages of text, and search only to find the key when the user's words do not contain it. Cymbal follows this rule in steps~3 and~8 of Table~\ref{tab:refund-decomp}: the order lines come from tools, and the policy clause quoted in the reply comes from retrieval.
+My rule of thumb is simple:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Use a tool} for any fact with one exact answer.
+  \item \textbf{Use retrieval} for passages of text.
+  \item \textbf{Use search} only to find the key when the user's words do not contain it.
+\end{itemize}
+Cymbal follows this rule in steps~3 and~8 of Table~\ref{tab:refund-decomp}: the order lines come from tools, and the policy clause quoted in the reply comes from retrieval.
 \end{inpractice}
 
 \subsection{The agent: how can a model ask for actions?}
@@ -201,7 +236,11 @@ My rule of thumb is simple. Use a tool for any fact with one exact answer, retri
 
 Cymbal's \texttt{get\_return\_options} tool, for example, is described as listing what the customer can still return on one order, with each item's price and last return date and any returns already under way. Its \texttt{start\_return} tool starts a return for one order line, which leads to a refund.
 
-When an agent framework sends a prompt to the model, it includes the descriptions of all the tools the model may use. The model then has two choices. It can answer in plain text, or it can reply with a structured request such as ``call \texttt{get\_return\_options} with \texttt{order\_number = "A20417"}.'' A request of this kind is called a \keyterm{tool call}\index{tool call|textbf}.
+When an agent framework sends a prompt to the model, it includes the descriptions of all the tools the model may use. The model then has two choices:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Answer in plain text}, which ends the turn.
+  \item \textbf{Request a tool}, with a structured request such as ``call \texttt{get\_return\_options} with \texttt{order\_number = "A20417"}.'' A request of this kind is called a \keyterm{tool call}\index{tool call|textbf}.
+\end{itemize}
 
 Who actually runs the function? The framework does, not the model. It adds the result to the conversation and sends everything back to the model, which reads the result and makes its next choice.
 
@@ -281,13 +320,34 @@ Pass & \stepbadge{2}\ The model decides & \stepbadge{3}\ Tool call the framework
 \end{xltabular}
 \endgroup
 
-What should you notice in the trace? Every amount in the final answer came from a tool result, not from the model's memory. The decision whether a returns specialist was needed was made inside \texttt{start\_return}, which is plain code on the returns server. And the same server would have refused a return for the patio set, already under way, or for any item outside the 90-day window. The model reasoned and chose the actions, but the actions were fenced.
+What should you notice in the trace?
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Every amount came from a tool.} No figure in the final answer came from the model's memory.
+  \item \textbf{Code decided on the approval.} Whether a returns specialist was needed was decided inside \texttt{start\_return}, which is plain code on the returns server.
+  \item \textbf{The server held the fence.} The same server would have refused a return for the patio set, already under way, or for any item outside the 90-day window.
+\end{itemize}
+The model reasoned and chose the actions, but the actions were fenced.
 
-\paragraph{What is the difference between a tool that reads and a tool that acts?} Two of the trace's tools only \emph{read}, while \texttt{start\_return} \emph{acts}: it changes a system of record and moves money. Why does that matter so much? A read tool that goes wrong produces a wrong answer, which someone may still catch. An action tool that goes wrong has done its damage before anyone looks.
+\paragraph{What is the difference between a tool that reads and a tool that acts?} Two of the trace's tools only \emph{read}, while \texttt{start\_return} \emph{acts}: it changes a system of record and moves money. Why does that matter so much?
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{A read tool that goes wrong} produces a wrong answer, which someone may still catch.
+  \item \textbf{An action tool that goes wrong} has done its damage before anyone looks.
+\end{itemize}
 
-That is why every action tool in this book carries four protections. It enforces its own limits, whatever the model asks for. It refuses to do the same thing twice, so a model that repeats itself cannot pay a customer twice. It writes every call to a log. And a person approves any action above its limit, or any action that leaves the company, before it happens. How many of these did Team A's refund tool have? None, which is how their agent paid out \$389 that nobody had approved.
+That is why every action tool in this book carries four protections:
+\begin{enumerate}[itemsep=1pt]
+  \item \textbf{It enforces its own limits}, whatever the model asks for.
+  \item \textbf{It refuses to do the same thing twice}, so a model that repeats itself cannot pay a customer twice.
+  \item \textbf{It writes every call to a log.}
+  \item \textbf{A person approves} any action above its limit, or any action that leaves the company, before it happens.
+\end{enumerate}
+How many of these did Team A's refund tool have? None, which is how their agent paid out \$389 that nobody had approved.
 
-\paragraph{When is an agent the right block?} An agent is the right block when a step needs \emph{judgment over a path that cannot be fixed in advance}. Working out what a message about several items needs, when one item may already be on its way back and another may be outside the window, needs judgment, because each lookup depends on the last. A plain ``where is my order?'' follows the same steps every time, and a fixed workflow does that job more cheaply and predictably.
+\paragraph{When is an agent the right block?}
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Use an agent when a step needs judgment over a path that cannot be fixed in advance.} Working out what a message about several items needs, when one item may already be on its way back and another may be outside the window, needs judgment, because each lookup depends on the last.
+  \item \textbf{Use a fixed workflow when the steps never vary.} A plain ``where is my order?'' follows the same steps every time, and a workflow does that job more cheaply and predictably.
+\end{itemize}
 
 \paragraph{How do agents fail?} Agents fail in five characteristic ways, and you should expect every one of them. Table~\ref{tab:agent-failures} lists them with a Cymbal example and the usual design response, and the cases teach these responses one at a time.
 
@@ -330,7 +390,12 @@ Let's picture Cymbal with three AI applications (the returns agent, a delivery-c
 
 The \keyterm{Model Context Protocol}\index{Model Context Protocol (MCP)|textbf} is an open standard that removes the tangle \citep{mcp2026spec}. Think of it as a USB-C port for AI applications: any device with the port works with any charger or screen that has one.
 
-Under MCP, each company system is wrapped once by an \keyterm{MCP server}\index{Model Context Protocol (MCP)!server|textbf}, a small program that offers the system's capabilities in the standard form. Each AI application contains an \keyterm{MCP client}\index{Model Context Protocol (MCP)!client|textbf} that can talk to any MCP server. Three applications and three systems now need three servers and three clients. And when a fourth application arrives? It uses all three servers with no new integration work (right side of Figure~\ref{fig:mcp-nm}).
+How does MCP work?
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{One server per system.} Each company system is wrapped once by an \keyterm{MCP server}\index{Model Context Protocol (MCP)!server|textbf}, a small program that offers the system's capabilities in the standard form.
+  \item \textbf{One client per application.} Each AI application contains an \keyterm{MCP client}\index{Model Context Protocol (MCP)!client|textbf} that can talk to any MCP server.
+\end{itemize}
+Three applications and three systems now need three servers and three clients. And when a fourth application arrives? It uses all three servers with no new integration work (right side of Figure~\ref{fig:mcp-nm}).
 
 \begin{figure}[htbp]
 \centering
@@ -372,7 +437,12 @@ Under MCP, each company system is wrapped once by an \keyterm{MCP server}\index{
 \label{fig:mcp-nm}
 \end{figure}
 
-\paragraph{What are the host, the client and the server?} MCP names the parts of a connection in Figure~\ref{fig:mcp-arch}. The \keyterm{host}\index{Model Context Protocol (MCP)!host|textbf} is the application in which the model runs, such as an ADK agent, a desktop assistant or a code editor. Inside the host, an MCP \textbf{client} manages the connection to one MCP \textbf{server}, so a host that uses three servers contains three clients. The server is owned by the team responsible for the system behind it, and it decides which capabilities to offer and to whom.
+\paragraph{What are the host, the client and the server?} MCP names the parts of a connection in Figure~\ref{fig:mcp-arch}:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Host.} The \keyterm{host}\index{Model Context Protocol (MCP)!host|textbf} is the application in which the model runs, such as an ADK agent, a desktop assistant or a code editor.
+  \item \textbf{Client.} Inside the host, an MCP client manages the connection to one server, so a host that uses three servers contains three clients.
+  \item \textbf{Server.} The server is owned by the team responsible for the system behind it, and it decides which capabilities to offer and to whom.
+\end{itemize}
 
 Is the model ever connected to order management directly? Never. It sees only the descriptions the servers publish, and every request passes through a server that can check permissions, enforce limits and log what happened.
 
@@ -416,7 +486,12 @@ Is the model ever connected to order management directly? Never. It sees only th
 \item \textbf{Clear ownership.} The team that knows order management owns its server, decides which tools it offers and what limits each enforces, and can test those tools without any model involved.
 \end{itemize}
 
-Is MCP free? Not quite. A server is one more service to run and keep up to date, and each request takes one extra step. A server written by someone else deserves the same care as any outside code, because its tool descriptions and results enter the model's prompt and can carry hidden instructions \citep{greshake2023injection}. For a small prototype in which one agent reads one system, a tool written directly in the agent's code may be simpler.
+Is MCP free? Not quite. It has three costs worth knowing:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{One more service.} A server must be run and kept up to date, and each request takes one extra step.
+  \item \textbf{Outside servers need care.} A server written by someone else deserves the same care as any outside code, because its tool descriptions and results enter the model's prompt and can carry hidden instructions \citep{greshake2023injection}.
+  \item \textbf{Overkill for tiny prototypes.} When one agent reads one system, a tool written directly in the agent's code may be simpler.
+\end{itemize}
 
 \paragraph{Is an MCP server an agent?} No, and in most designs it contains no language model at all. It is an ordinary program, and what sits behind each capability can be as simple as a database query, an API call or a few lines of plain code.
 
@@ -441,7 +516,12 @@ Prompt & A reusable message template with blanks to fill in & The user or the ap
 \end{xltabular}
 \endgroup
 
-\paragraph{Where does an MCP server run?} It can run as a local program beside the client, talking through standard input and output (the \textbf{stdio} transport), or as a remote web service (the \textbf{Streamable HTTP} transport). The protocol is versioned by date, and the revision of 2026-07-28 made the core protocol stateless, so each request carries everything the server needs \citep{mcp2026spec}. Why should a designer care? Because a remote MCP server can then be deployed, scaled and secured behind an ordinary load balancer like any other web service.
+\paragraph{Where does an MCP server run?} It can run in one of two ways:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Locally}, as a program beside the client that talks through standard input and output (the \textbf{stdio} transport).
+  \item \textbf{Remotely}, as a web service (the \textbf{Streamable HTTP} transport).
+\end{itemize}
+The protocol is versioned by date, and the revision of 2026-07-28 made the core protocol stateless, so each request carries everything the server needs \citep{mcp2026spec}. Why should a designer care? Because a remote MCP server can then be deployed, scaled and secured behind an ordinary load balancer like any other web service.
 
 \paragraph{Why does MCP matter for design?} MCP gives us a natural \textbf{boundary}. Deciding what goes into a server, and what each tool promises, is the same kind of decision as designing the interface of any shared service. Chapter~\ref{ch:case-support} is devoted to tool design.
 
@@ -451,7 +531,12 @@ What does the worst MCP server look like? It offers a single tool called \texttt
 
 A related protocol, \keyterm{Agent2Agent (A2A)}\index{Agent2Agent (A2A)|textbf}, covers a different boundary: agents built and run by different teams or companies. MCP connects an agent to tools and information, while A2A connects an agent to other agents. Chapter~\ref{ch:capstone} uses it to connect agents owned by different departments.
 
-How many agents should one solution have? In a \keyterm{single-agent design}\index{single-agent design|textbf}, one agent handles the whole process and holds every tool it might need, as Team A's agent did. In a \keyterm{multi-agent design}\index{multi-agent design|textbf}, the work is divided among several agents, each with a narrow job and only the tools it requires, and they hand work to one another or are coordinated by code; agents of different teams talk through A2A. A single agent is quicker to build, but its permissions are the sum of everything it might ever do, and it is hard to test because every input can take every path. Is a single agent a mistake, then? Not in itself. Team B's one agent, which Chapter~\ref{ch:case-support} builds, sits inside a workflow written in code and holds only three narrow tools. Chapters~\ref{ch:case-airline} and~\ref{ch:case-kyc} each compare a single-agent design with a multi-agent one.
+How many agents should one solution have? There are two answers:
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{Single-agent design.} In a \keyterm{single-agent design}\index{single-agent design|textbf}, one agent handles the whole process and holds every tool it might need, as Team A's agent did. It is quicker to build, but its permissions are the sum of everything it might ever do, and it is hard to test because every input can take every path.
+  \item \textbf{Multi-agent design.} In a \keyterm{multi-agent design}\index{multi-agent design|textbf}, the work is divided among several agents, each with a narrow job and only the tools it requires. They hand work to one another or are coordinated by code, and agents of different teams talk through A2A.
+\end{itemize}
+Is a single agent a mistake, then? Not in itself. Team B's one agent, which Chapter~\ref{ch:case-support} builds, sits inside a workflow written in code and holds only three narrow tools. Chapters~\ref{ch:case-airline} and~\ref{ch:case-kyc} each compare a single-agent design with a multi-agent one.
 
 \subsection{Which block should I choose?}
 
@@ -477,7 +562,12 @@ Block & What it supplies & Use it when & Warning sign that you chose wrong \\
 \end{xltabular}
 \endgroup
 
-Two more components appear in every design. What happens when a person needs to look at the work? A \keyterm{human checkpoint}\index{human checkpoint|textbf} is a point where the system stops and a person approves, edits or rejects it. And what catches a policy breach automatically? A \keyterm{guardrail}\index{guardrail|textbf} is an automatic check, usually in code, that inspects inputs or outputs and blocks or repairs anything that breaks a policy. Both appear as steps in the design tables of Section~\ref{sec:design-table}.
+Two more components appear in every design:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Human checkpoint.} A \keyterm{human checkpoint}\index{human checkpoint|textbf} is a point where the system stops and a person approves, edits or rejects its work.
+  \item \textbf{Guardrail.} A \keyterm{guardrail}\index{guardrail|textbf} is an automatic check, usually in code, that inspects inputs or outputs and blocks or repairs anything that breaks a policy.
+\end{itemize}
+Both appear as steps in the design tables of Section~\ref{sec:design-table}.
 
 \begin{quickcheck}
 Use Table~\ref{tab:blocks} to choose a block for each of three needs at Cymbal: (a) refusing any refund above \$150 that lacks a returns specialist's approval, (b) answering ``What does your policy say about returning live plants?'', and (c) starting a return that refunds a customer's card.
@@ -487,7 +577,14 @@ Use Table~\ref{tab:blocks} to choose a block for each of three needs at Cymbal: 
 \subsection{How do the blocks work together?}
 \label{sec:blocks-together}
 
-How do the blocks fit together in Team B's design? Let's look again at Figure~\ref{fig:refund-sketch}. The \texttt{returns\_desk} agent works out what the customer needs and chooses the next tool. Plain code in the returns server enforces the \$150 limit, the 90-day window and the one-refund-per-item rule. Retrieval supplies the policy clause and its version, and MCP servers reach order management and the CRM and start the return. Section~\ref{sec:decompose} shows how to arrive at this assignment, and Section~\ref{sec:adk} builds a first version of the agent.
+How do the blocks fit together in Team B's design? Let's look again at Figure~\ref{fig:refund-sketch}:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{The agent} (\texttt{returns\_desk}) works out what the customer needs and chooses the next tool.
+  \item \textbf{Plain code} in the returns server enforces the \$150 limit, the 90-day window and the one-refund-per-item rule.
+  \item \textbf{Retrieval} supplies the policy clause and its version.
+  \item \textbf{MCP servers} reach order management and the CRM and start the return.
+\end{itemize}
+Section~\ref{sec:decompose} shows how to arrive at this assignment, and Section~\ref{sec:adk} builds a first version of the agent.
 
 % ----------------------------------------------------------------------
 \section{How Do We Break a Process into Steps?}
@@ -526,12 +623,12 @@ Table~\ref{tab:refund-decomp} shows the result. The first two columns describe t
 \endgroup
 
 Three decisions in the table deserve a pause, because they are exactly the decisions Team A did not make.
-
-First, \emph{the model never sets an amount}. Where does the refund figure come from, then? The tool that starts a return takes no amount at all. The refund is the price of an order line, worked out by the server, and in step~8 code fills in every amount in the reply. The risk of an invented figure on a movement of money disappears at almost no cost.
-
-Second, \emph{policy is enforced in code, in one place, and explained by retrieval}. The \$150 limit and the 90-day window are constants in the returns server, changed only through its tested release process, and applied the moment a return is started. Then why retrieve the policy at all? So that the reply in step~8 can show the customer which section and version applied. The code never reads it.
-
-Third, \emph{the agent acts on its own inside a fence, and two people stand at its edges}. Within the policy, no person is involved, and that is where the design gets its speed. The returns specialist approves refunds above the limit because Cymbal wants control over larger sums. A support agent takes every complaint and every customer who asks for a person, because Cymbal has promised that customers can always reach one. Each checkpoint exists because a specific decision belongs to a specific person, not because the model is untrustworthy in general.
+\begin{itemize}[itemsep=3pt]
+  \item \textbf{The model never sets an amount.} The tool that starts a return takes no amount at all. The refund is the price of an order line, worked out by the server, and in step~8 code fills in every amount in the reply. The risk of an invented figure on a movement of money disappears at almost no cost.
+  \item \textbf{Policy is enforced in code, in one place, and explained by retrieval.} The \$150 limit and the 90-day window are constants in the returns server, changed only through its tested release process and applied the moment a return is started. Then why retrieve the policy at all? So that the reply in step~8 can show the customer which section and version applied; the code never reads it.
+  \item \textbf{The agent acts on its own inside a fence, and two people stand at its edges.} Within the policy, no person is involved, and that is where the design gets its speed. The returns specialist approves refunds above the limit, because Cymbal wants control over larger sums. A support agent takes every complaint and every customer who asks for a person, because Cymbal has promised that customers can always reach one.
+\end{itemize}
+Each checkpoint exists because a specific decision belongs to a specific person, not because the model is untrustworthy in general.
 
 \begin{keyidea}
 The model reads, investigates and writes the words. Code supplies every amount and enforces every rule. Retrieval explains the policy and cites it. The agent acts on its own only inside the limits that code draws, and people make the decisions that belong to them.
@@ -556,7 +653,12 @@ A sketch is the beginning of a design, not the end. Before Team B could defend t
 \end{enumerate}
 \end{thinkabout}
 
-How much does one request cost? Let's make a first estimate. A request costs the model's few cents plus the people's minutes, priced at Cymbal's blended \$0.62 a minute for a support agent or a returns specialist, plus \$0.45 of contact-centre software for every request a person handles. Today a return request takes about eight minutes of people's time.
+How much does one request cost? Let's make a first estimate from three ingredients:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Model cost:} a few cents per request.
+  \item \textbf{People's time:} priced at Cymbal's blended \$0.62 a minute for a support agent or a returns specialist. Today a return request takes about eight minutes of people's time.
+  \item \textbf{Software:} \$0.45 of contact-centre software for every request a person handles.
+\end{itemize}
 
 What changes under Team B's design? Table~\ref{tab:case-cost} works it out. A replay of 2{,}000 past return conversations suggests that the design will resolve about 55\% of requests with no person. The rest reach a person, who needs about a minute and a half more than today to catch up on what the system has done.
 
@@ -580,9 +682,12 @@ Team B's design, with only a third of requests resolved without a person & \$0.0
 \end{xltabular}
 \endgroup
 
-Team B's design roughly halves the cost of a request while adding only about a cent of model cost. So where are the real risks? Look at the last two rows. A model that costs ten times as much as planned adds five cents to a request, but a design that resolves fewer requests on its own than planned loses most of the saving.
-
-The second risk is the cost of errors, which the table leaves out. For a returns agent it matters more than for most designs, because a wrong refund is money that has already left the company. Chapter~\ref{ch:business} shows how to estimate it.
+Team B's design roughly halves the cost of a request while adding only about a cent of model cost. So where are the real risks?
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Model price is a small risk.} A model that costs ten times as much as planned adds only five cents to a request (the last two rows of the table).
+  \item \textbf{Automation rate is a big risk.} A design that resolves fewer requests on its own than planned loses most of the saving.
+  \item \textbf{The cost of errors is the biggest risk}, and the table leaves it out. For a returns agent it matters more than for most designs, because a wrong refund is money that has already left the company. Chapter~\ref{ch:business} shows how to estimate it.
+\end{itemize}
 
 \begin{quickcheck}
 Team B's design saves about \$2.55 on each request. How many requests' savings does a single wrong \$389 refund, like Team A's, wipe out?
@@ -611,7 +716,11 @@ Each of the four columns has a simple rule.
   \item[Why it is there.] Write the business measure the step improves or the risk it guards against. \emph{Every step must earn its place}, so a step with nothing in this column is missing its reason or should go.
 \end{description}
 
-Let's write Team B's design in this format (Table~\ref{tab:refund-design}). Its last column refers to three measures and three risks. The measures are the pilot's: \textbf{answer time}, from 19 hours for e-mail to under fifteen minutes; \textbf{people's time}, from about 8 minutes per request to under 5; and \textbf{refunds against policy}, from 2.2\% to under 0.5\%. The risks are a \emph{wrong refund} that the policy does not allow, an action on the \emph{wrong customer's} order, and a \textbf{mismatch} between an amount or date in the reply and what the systems actually did.
+Let's write Team B's design in this format (Table~\ref{tab:refund-design}). Its last column refers to three measures and three risks.
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Measures.} \emph{Answer time} falls from 19 hours for e-mail to under fifteen minutes; \emph{people's time} falls from about 8 minutes per request to under 5; and \emph{refunds against policy} fall from 2.2\% to under 0.5\%.
+  \item \textbf{Risks.} The risks are a \emph{wrong refund} that the policy does not allow, an action on the \emph{wrong customer's} order, and a \emph{mismatch} between an amount or date in the reply and what the systems actually did.
+\end{itemize}
 
 \begingroup
 \small
@@ -639,7 +748,12 @@ Let's write Team B's design in this format (Table~\ref{tab:refund-design}). Its 
 \end{xltabular}
 \endgroup
 
-What does the table make explicit that the sketch left vague? Three things. Code, not the model, decides whether a returns specialist is needed. Every agent has a defined stopping point, and the only agent that loops has a limit on its calls. And the only step that moves money, step 7, follows a tool that takes no amount, applies the policy itself and refuses a second refund for the same item.
+What does the table make explicit that the sketch left vague? Three things:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Code decides on approval.} Code, not the model, decides whether a returns specialist is needed.
+  \item \textbf{Every agent stops.} Every agent has a defined stopping point, and the only agent that loops has a limit on its calls.
+  \item \textbf{Money moves only through a fenced tool.} The only step that moves money, step 7, follows a tool that takes no amount, applies the policy itself and refuses a second refund for the same item.
+\end{itemize}
 
 \subsection{Eight checks before a review}
 \label{sec:checks}
@@ -659,4 +773,12 @@ When is a design table complete? When it passes the eight checks below. Each cat
 \end{description}
 \end{tryit}
 
-Is a complete design a good one? Not necessarily. A complete design can still be too costly, too slow or aimed at the wrong problem; the checks only make it explicit enough to be judged, and Chapter~\ref{ch:business} shows how to judge it. Each agent, MCP server and guardrail also gets a short specification called a \keyterm{component card}\index{component card|textbf}: its purpose, inputs and outputs, autonomy and stopping point, tools, quality target, cost and time budget, and what happens when it fails. Chapter~\ref{ch:case-policy} shows a complete card.
+Is a complete design a good one? Not necessarily. A complete design can still be too costly, too slow or aimed at the wrong problem; the checks only make it explicit enough to be judged, and Chapter~\ref{ch:business} shows how to judge it. Each agent, MCP server and guardrail also gets a short specification called a \keyterm{component card}\index{component card|textbf}, which states:
+\begin{itemize}[itemsep=1pt]
+  \item its \textbf{purpose}, inputs and outputs;
+  \item its \textbf{autonomy} and stopping point;
+  \item its \textbf{tools};
+  \item its \textbf{quality target}, cost and time budget;
+  \item and \textbf{what happens when it fails}.
+\end{itemize}
+Chapter~\ref{ch:case-policy} shows a complete card.
