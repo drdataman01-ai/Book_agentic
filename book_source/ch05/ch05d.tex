@@ -8,7 +8,7 @@
 
 \subsection{The value case}
 
-The value case\index{value case} uses the method of Chapter~\ref{ch:business}, with every input marked measured or assumed in \texttt{ch05/value\_ch04.py}. Its base result (Table~\ref{tab:policy-value}) is modest, and it is worth understanding why.
+Let's build the value case\index{value case} with the method of Chapter~\ref{ch:business}, marking every input as measured or assumed in \texttt{ch05/value\_ch04.py}. Its base result (Table~\ref{tab:policy-value}) is modest, and it is worth understanding why.
 
 \begin{thinkabout}
 The floor case\index{floor case} pays back in about 18 months. For an HR tool, is that good or bad? What else would you want to know before answering?
@@ -38,11 +38,11 @@ Run cost & $-94{,}000$ & 48{,}000 questions at \$0.02; platform; 0.3 engineer; 0
 Three features of the case are typical of information products:
 \begin{itemize}[itemsep=2pt]
   \item \emph{Most of the cost is people, not models.} Of the \$94{,}000 run cost, under \$1{,}000 is search and model calls. The rest is the engineer who keeps the system healthy and the HR curator who keeps metadata right. A team that budgets only for compute will be surprised.
-  \item \emph{The case swings on one assumed rate.} At a 30\% resolution rate the net value is about \$9{,}700 a year; at 70\% it is about \$148{,}000. The pilot must measure this rate honestly, using the seven-day rule.
-  \item \emph{The largest benefit is not in the floor.} Employees spend about 12 minutes searching and filing each ticket before any waiting begins. If half of those tickets are no longer needed, about \$225{,}000 a year of engineers' time is freed---more than the whole floor case. It is left out of the floor because it is diffuse and hard to redeploy, but it belongs in the memo as upside, along with the reduced legal exposure from wrong answers about pay and leave.
+  \item \emph{The case swings on one assumed rate.} At a 30\% resolution rate the net value is about \$9{,}700 a year, and at 70\% it is about \$148{,}000. The pilot must measure this rate honestly, using the seven-day rule.
+  \item \emph{The largest benefit is not in the floor.} Employees spend about 12 minutes searching and filing each ticket before any waiting begins. If half of those tickets are no longer needed, about \$225{,}000 a year of engineers' time is freed, more than the whole floor case. It stays out of the floor because it is diffuse and hard to redeploy, but it belongs in the memo as upside, along with the reduced legal exposure from wrong answers about pay and leave.
 \end{itemize}
 
-A sponsor deciding on an 18-month payback with significant upside and a strong risk argument has a reasonable decision to make. A sponsor shown only the upside would have been misled.
+Is an 18-month payback good enough? With significant upside and a strong risk argument, the sponsor has a reasonable decision to make. A sponsor shown only the upside would have been misled.
 
 \subsection{Pilot plan}
 
@@ -102,7 +102,7 @@ Share of UK employees who used it at least twice & --- & $\ge$ 40\% \\
 \section{Changed Requirement: What If the World Changes?}
 \label{sec:policy-changed}
 
-Choose one of the following changes. Redo the design table, the trade-off table, the failure walk-through and the memo. State which earlier decisions survive unchanged and which do not.
+How about testing the design against a changing world? Choose one of the following changes. Redo the design table, the trade-off table, the failure walk-through and the memo, and state which earlier decisions survive unchanged and which do not.
 
 \begin{enumerate}[itemsep=3pt]
   \item \textbf{A new constraint from the works council.} The German works council requires that no question text from German employees be stored at all, even for 30 days, and that no evaluation use real German questions. How do you keep measuring \kpi{Answer accuracy} for German employees? Does this change the deployment, the evaluation, or the design itself?
@@ -114,6 +114,7 @@ Choose one of the following changes. Redo the design table, the trade-off table,
 \section*{Chapter Summary}
 \addcontentsline{toc}{section}{Chapter Summary}
 
+Let's look back at what this case taught.
 \begin{itemize}[itemsep=2pt]
   \item The \texttt{rag-agent-search} sample is a sound starting point that leaves six decisions open: grounding, citations, user identity, access control, freshness and evaluation.
   \item For information products, deflection is a trap unless it counts only resolved questions and is paired with sampled accuracy.
@@ -121,7 +122,7 @@ Choose one of the following changes. Redo the design table, the trade-off table,
   \item When designs tie within the noise and one extends the other, build the smaller first and let the pilot's data decide on the extension.
   \item A first deployment should settle residency, least privilege, pinned model versions, private access and event-driven freshness.
   \item Measure retrieval separately from answers. Leakage is measured at retrieval, because a restricted passage that reaches the model has already crossed its boundary.
-  \item Information products often have modest hard-dollar cases whose costs are mostly people; lead with the floor and present diffuse time savings and risk reduction as upside.
+  \item Information products often have modest hard-dollar cases whose costs are mostly people. Lead with the floor, and present diffuse time savings and risk reduction as upside.
 \end{itemize}
 
 \section*{Review Questions}
@@ -156,7 +157,7 @@ Choose one of the following changes. Redo the design table, the trade-off table,
 \section*{Lab~\thechapter: Deploy and Measure the Policy Assistant}
 \addcontentsline{toc}{section}{Lab~\thechapter: Deploy and Measure the Policy Assistant}
 
-\paragraph{Goal.} Deploy the sample design and the grounded design against the same synthetic policy library, run the evaluation set against both, and explain the difference in terms of design decisions.
+\paragraph{Goal.} Let's deploy the sample design and the grounded design against the same synthetic policy library, run the evaluation set against both, and explain the difference in terms of design decisions.
 
 \paragraph{Time.} About three hours, including about 30 minutes waiting for infrastructure.
 

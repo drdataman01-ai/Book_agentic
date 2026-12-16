@@ -20,7 +20,7 @@ Deliverables & Design tables, threat model, permission matrix, audit trail, cont
 \end{caseglance}
 
 \begin{chapterquestions}
-By the end of this case you will be able to answer these questions:
+Let's begin with five questions. By the end of this case, you will be able to answer each of them:
 \begin{enumerate}[leftmargin=*,itemsep=2pt]
   \item How do attackers reach an agentic system, including through the documents it reads?
   \item How do you give each agent and tool only the access it needs, and show that on one page?
@@ -31,7 +31,7 @@ By the end of this case you will be able to answer these questions:
 \end{chapterquestions}
 
 \begin{beforeyoustart}
-\textbf{The business.} Kestrel Bank opens accounts for small businesses online. What must a bank in the United States do before it opens an account? The law requires it to know who it is dealing with. This is called \emph{know your customer}, or KYC. The bank must also take part in the fight against \emph{money laundering}, which is making criminal money look legitimate, and the checks for this are called \emph{anti-money laundering}, or AML. Who checks that the bank did all this? Government \emph{examiners} visit banks regularly and test whether these checks were done and recorded properly.
+\textbf{The business.} Kestrel Bank opens accounts for small businesses online. What must a bank in the United States do before it opens an account? The law requires it to know who it is dealing with, which is called \emph{know your customer}, or KYC. The bank must also help fight \emph{money laundering}, making criminal money look legitimate, and these checks are called \emph{anti-money laundering}, or AML. Who checks that the bank did all this? Government \emph{examiners}, who visit banks regularly and test whether the checks were done and recorded properly.
 
 \textbf{What the checks involve.} The bank verifies the business and the people who really own it, called \emph{beneficial owners}. It checks everyone against \emph{sanctions lists}, which are government lists of people and organizations banks must not serve. It searches for \emph{adverse media}, which is negative news, gives the customer a \emph{risk rating}, and applies extra checks, called \emph{enhanced due diligence}, to higher-risk customers.
 
@@ -44,20 +44,19 @@ By the end of this case you will be able to answer these questions:
 \pw{Control.} A safeguard that a company can show is in place and working, together with a test that proves it.
 \end{beforeyoustart}
 
-
 % ----------------------------------------------------------------------
 \section{Business Brief: What Is Going Wrong Today?}
 \label{sec:kyc-brief}
 
-Kestrel Bank serves small businesses entirely online, and about 6{,}000 businesses apply for accounts each month. Every application must pass the checks described above before an account is opened. What does the law add? It sets two specifics: a beneficial owner is generally anyone owning 25\% or more, plus one person with significant control, and records must be kept for at least five years. Examiners test all of it.
+Let's meet Kestrel Bank. It serves small businesses entirely online, and about 6{,}000 businesses apply for accounts each month. Every application must pass the checks described above before an account is opened. The law adds two specifics: a beneficial owner is generally anyone owning 25\% or more, plus one person with significant control, and records must be kept for at least five years. Examiners test all of it.
 
 \begin{thinkabout}
 A stranger uploads a PDF, and software reads it to help decide whether to open a bank account. What could that PDF say to the software? Keep your answer in mind for the threat model later in the chapter.
 \end{thinkabout}
 
-Today an applicant uploads formation documents, an owner's identity document and answers a questionnaire. Twenty-eight onboarding analysts check the documents, run identity verification and sanctions screening through vendor services, resolve possible matches, look for adverse media, rate the risk, and approve, decline or escalate.
+Today an applicant uploads formation documents and an owner's identity document and answers a questionnaire. Twenty-eight onboarding analysts check the documents, run identity verification and sanctions screening through vendor services, resolve possible matches, look for adverse media, rate the risk, and approve, decline or escalate.
 
-How well does this work? Median time to open is 4.5 days, and 38\% of applicants abandon before completion. Analysts spend about 70 minutes per application, much of it reconciling documents with the questionnaire and clearing false-positive sanctions matches. And what did the examiners find? Kestrel's last examination found the risk-rating rationale undocumented in 11\% of sampled files---a finding that must not recur.
+How well does this work? Median time to open is 4.5 days, and 38\% of applicants abandon before completion. Analysts spend about 70 minutes per application, much of it reconciling documents with the questionnaire and clearing false-positive sanctions matches. And what did the examiners find? Kestrel's last examination found the risk-rating rationale undocumented in 11\% of sampled files, a finding that must not recur.
 
 % ----------------------------------------------------------------------
 \section{Stakeholders and KPIs: Who Cares, and How Will We Know?}
@@ -118,15 +117,15 @@ If documents are read and reconciled automatically, low-risk applicants who pass
 
 \subsection{The single-agent design: one onboarding agent}
 
-In the single-agent design\index{single-agent design}, one agent receives the application, reads the documents, calls identity verification and sanctions screening, searches the web for adverse media, rates the risk and approves low-risk applicants, escalating the rest. Its instruction contains the bank's onboarding policy. It is the design most vendors demonstrate. What is wrong with it? It concentrates every permission in a component that reads untrusted documents, places risk rating---a regulated model---inside a prompt, and makes approvals a model output.
+In the single-agent design\index{single-agent design}, one agent receives the application, reads the documents, calls identity verification and sanctions screening, searches the web for adverse media, rates the risk, approves low-risk applicants and escalates the rest. Its instruction contains the bank's onboarding policy. It is the design most vendors demonstrate. What is wrong with it? It concentrates every permission in a component that reads untrusted documents, places risk rating, a regulated model, inside a prompt, and makes approvals a model output.
 
 \subsection{The controls-as-code design: agents as clerks}
 
-The controls-as-code design is a multi-agent design\index{multi-agent design} in which code, not the agents, coordinates the work. It treats the bank's AML program as a set of controls and asks, for each, whether code, a model or a person should perform it. Table~\ref{tab:kyc-d2} writes it down as a design table\index{design table}.
+The controls-as-code design is a multi-agent design\index{multi-agent design} in which code, not the agents, coordinates the work. It treats the bank's AML program as a set of controls and asks, for each, whether code, a model or a person should perform it. Let's write it as a design table\index{design table} (Table~\ref{tab:kyc-d2}).
 \begin{itemize}[itemsep=1pt]
   \item A \textbf{document agent} (Level~1) extracts fields from uploaded documents into strict schemas. It runs inside a trust boundary with \emph{no tools at all}: it receives document contents and returns structured fields, nothing else.
   \item \textbf{Code} reconciles extracted fields with the questionnaire, checks beneficial-ownership completeness (do the owners listed add up, is a control person named), and calls identity verification and sanctions screening through vendor MCP servers\index{Model Context Protocol (MCP)!server}.
-  \item A \textbf{screening agent} (Level~4, read-only) helps with possible sanctions matches and adverse media: it gathers the vendor's match details and searches a licensed news database, and writes a match analysis. It never clears a match.
+  \item A \textbf{screening agent} (Level~4, read-only) helps with possible sanctions matches and adverse media. It gathers the vendor's match details, searches a licensed news database and writes a match analysis. It never clears a match.
   \item The \textbf{risk rating} is the bank's validated model, run as code.
   \item \textbf{Routing in code}: an applicant who is low risk, fully verified, with no screening hits, no open questions and complete beneficial ownership is approved by rule. Every other file goes to an analyst, assembled by a \textbf{file agent} that writes the KYC memo with citations to the evidence.
   \item \emph{People decide} every decline, every enhanced-due-diligence case, every match clearance and every escalation to the financial-intelligence unit. The system never contacts the applicant about screening or suspicion.
@@ -170,12 +169,12 @@ The assist-only design is the controls-as-code design without automatic approval
 
 This case has more constraints than any other in the book, and they remove options before any scoring:
 \begin{itemize}[itemsep=1pt]
-  \item The risk-rating methodology is a validated model under the bank's model risk management; it cannot be replaced by a prompt. The single-agent design, which rates risk in its instruction, fails here.
-  \item Only people may clear a possible sanctions match, decide on enhanced due diligence, decline, or refer suspicion. The single-agent design's escalation is the model's choice, so it fails here too.
+  \item The risk-rating methodology is a validated model under the bank's model risk management, and a prompt cannot replace it. The single-agent design, which rates risk in its instruction, fails here.
+  \item Only people may clear a possible sanctions match, decide on enhanced due diligence, decline or refer suspicion. In the single-agent design, escalation is the model's choice, so it fails here too.
   \item Records must allow an examiner to reconstruct every decision. The single-agent design can log its outputs, but its reasons are a model's narrative, not the application of a documented rule.
 \end{itemize}
 
-The single-agent design is out. The comparison is between the controls-as-code design and the assist-only design, and it is a real business decision: how much of the onboarding flow may run without a person, given that the bank's regulators will examine exactly that.
+So the single-agent design is out. What remains is a real business decision between the controls-as-code and assist-only designs: how much of the onboarding flow may run without a person, given that the bank's regulators will examine exactly that?
 
 \begin{keyidea}
 Constraints remove designs before any scoring. A design that breaks a law or a validated-model rule does not get a lower score; it is out.
@@ -206,8 +205,8 @@ Regulatory acceptability & 0.15 & 4 & 5 \\
 \end{longtable}
 \endgroup
 
-The controls-as-code design approves only what a fully deterministic rule allows, over checks examiners already accept. Is that new to banks? Its automated decision is the kind of straight-through processing that banks have used for years, now with better document handling, which narrows the regulatory difference with the assist-only design.
+The controls-as-code design approves only what a fully deterministic rule allows, over checks examiners already accept. Is that new to banks? Not really. Its automated decision is the kind of straight-through processing banks have used for years, now with better document handling, which narrows the regulatory difference with the assist-only design.
 
-The decision is the controls-as-code design, but with two conditions. The BSA/AML officer's sign-off on the approval rule is a precondition. And the rollout begins with the assist-only design's behavior for the first two months. Why? So that the bank can show examiners a body of analyst-reviewed files that the rule would have approved.
+So the decision is the controls-as-code design, on two conditions. The BSA/AML officer's sign-off on the approval rule is a precondition. And for the first two months, the rollout behaves like the assist-only design. Why? So that the bank can show examiners a body of analyst-reviewed files that the rule would have approved.
 
-The business skill of this case---regulatory risk---does not fit neatly into the expected-cost tables of earlier chapters. Why not? An enforcement action is rare, large and damaging to the bank's ability to grow; it is a tail risk, and averages understate it. How does the design respond? It treats tail risks the way the constraints above do: by keeping the decisions that could produce them in human hands, and by making every control testable.
+The business skill of this case, regulatory risk, does not fit neatly into the expected-cost tables of earlier chapters. Why not? An enforcement action is rare, large and damaging to the bank's ability to grow. It is a tail risk, and averages understate it. How does the design respond? As the constraints above do: by keeping the decisions that could produce it in human hands, and by making every control testable.

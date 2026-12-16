@@ -5,9 +5,10 @@
 \section*{Chapter Summary}
 \addcontentsline{toc}{section}{Chapter Summary}
 
+Let's look back at what we built.
 \begin{itemize}[itemsep=2pt]
   \item The returns desk builds every step of Figure~\ref{fig:refund-sketch} in the block the figure assigns to it, and every row of Table~\ref{tab:refund-design} maps to one piece of code (Table~\ref{tab:support-design}).
-  \item Three MCP servers, each with its owner, enforce identity and policy: the returns server checks every return in a fixed order, keeps the policy in two constants and hides the specialist's tool behind a scope; order management pays only when a return is approved and received.
+  \item Three MCP servers, each with its owner, enforce identity and policy: the returns server checks every return in a fixed order, keeps the policy in two constants and hides the specialist's tool behind a scope, and order management pays only when a return is approved and received.
   \item The desk is a workflow agent: code runs the steps in order, two single model calls fill in the form and draft the reply, and only step~4 is an agent, with three tools and at most six calls.
   \item Code, not a model, screens the message, routes the request, sets the idempotency key, writes every amount and date, checks each draft and records every case.
   \item Scripted models let you run the real workflow, guardrails and servers with no model and no cost; the chapter's 40 tests run in about fifteen seconds.
@@ -30,7 +31,7 @@
 \section*{Lab~\thechapter: Build, Break and Deploy the Returns Desk}
 \addcontentsline{toc}{section}{Lab~\thechapter: Build, Break and Deploy the Returns Desk}
 
-\paragraph{Goal.} Run every step of the returns desk on your own computer, change it, prove with tests that the policy still holds, and deploy it.
+\paragraph{Goal.} Let's run every step of the returns desk on your own computer, change it, prove with tests that the policy still holds, and deploy it.
 
 \paragraph{Time.} About three hours, of which the first two need no cloud account.
 

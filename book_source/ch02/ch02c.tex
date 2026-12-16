@@ -5,7 +5,7 @@
 \section*{Chapter Summary: The Questions, Answered}
 \addcontentsline{toc}{section}{Chapter Summary}
 
-The chapter opened with six questions. Here are their answers in brief.
+The chapter opened with six questions. Let's answer them in brief.
 
 \begin{description}[style=nextline, leftmargin=0pt, itemsep=6pt]
   \item[How do plain code, RAG, agents and MCP work, and how does each of them fail?] Plain code enforces rules and computes amounts exactly, and it fails only when a rule is put in a prompt instead. RAG places the passages closest in meaning to a question in the prompt, and it fails when the search misses or the index is stale. An agent is a model in a loop that requests tool calls, and it fails by choosing the wrong tool, making unsupported claims, looping, drifting or overreaching. MCP wraps each system once in a server owned by the system's team, and its main risk is an untrusted server whose tool descriptions carry hidden instructions.

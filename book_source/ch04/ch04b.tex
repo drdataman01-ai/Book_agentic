@@ -5,17 +5,17 @@
 \section{Building the Desk Step by Step}
 \label{sec:support-agent}
 
-With the servers tested, we build the desk itself. What kind of ADK agent is it? Most of Figure~\ref{fig:refund-sketch} is not an agent at all: it is a fixed sequence of steps, some of which call a model once. ADK expresses such a sequence as a \textbf{workflow agent}\index{workflow agent}, a class whose \texttt{\_run\_async\_impl} method is ordinary Python that runs the steps in order. Our class, \texttt{ReturnsDesk}, holds three model-backed agents: \texttt{intake} for step~2's form, \texttt{returns\_worker} for step~4, and \texttt{writer} for step~8's draft. Everything else in the class is code.
+With the servers tested, let's build the desk itself. What kind of ADK agent is it? Most of Figure~\ref{fig:refund-sketch} is not an agent at all. It is a fixed sequence of steps, some of which call a model once. ADK expresses such a sequence as a \textbf{workflow agent}\index{workflow agent}, a class whose \texttt{\_run\_async\_impl} method is ordinary Python that runs the steps in order. Our class, \texttt{ReturnsDesk}, holds three model-backed agents: \texttt{intake} for step~2's form, \texttt{returns\_worker} for step~4, and \texttt{writer} for step~8's draft. Everything else in the class is code.
 
 \subsection{How the desk reaches the servers}
 
-The desk talks to three servers in two ways. The agent of step~4 needs MCP tools it can choose among, and the code of steps~3 and~10 needs to call one tool directly. Listing~\ref{lst:connections} provides both, for your computer and for the cloud.
+The desk talks to three servers in two ways. The agent of step~4 needs MCP tools it can choose among, while the code of steps~3 and~10 needs to call one tool directly. Listing~\ref{lst:connections} provides both, for your computer and for the cloud.
 
 \lstinputlisting[language=Python, firstline=40, lastline=68, caption={Reaching the servers (\texttt{support\_agent/connections.py}).}, label={lst:connections}]{code/support_agent/connections.py}
 
-\texttt{toolset} gives an agent its tools. Locally, it starts the server as a child process through \texttt{local\_params}, which uses the same Python, sets \texttt{PYTHONPATH} so the server can import \texttt{cymbal}, and passes the test customer. The \texttt{tool\_filter} argument lists the only tools the agent may see; this is where \texttt{decide\_refund} is kept out of sight. If an environment variable such as \texttt{RETURNS\_URL} holds a deployed server's address, \texttt{toolset} connects over HTTP instead, and \texttt{identity\_headers} adds the caller's and the customer's identities to every request (Section~\ref{sec:support-deploy}).
+\texttt{toolset} gives an agent its tools. Locally, it starts the server as a child process through \texttt{local\_params}, which uses the same Python, sets \texttt{PYTHONPATH} so that the server can import \texttt{cymbal}, and passes the test customer. The \texttt{tool\_filter} argument lists the only tools the agent may see, and that is where \texttt{decide\_refund} is kept out of sight. If an environment variable such as \texttt{RETURNS\_URL} holds a deployed server's address, \texttt{toolset} connects over HTTP instead, and \texttt{identity\_headers} adds the caller's and the customer's identities to every request (Section~\ref{sec:support-deploy}).
 
-\texttt{call\_tool} is for code. It opens an MCP client session, calls one tool with the given arguments and returns the result as a dictionary. No model is involved, so nothing can change the tool or its arguments. The same code therefore runs in tests, on your computer and in production.
+\texttt{call\_tool} is for code. It opens an MCP client session, calls one tool with the given arguments and returns the result as a dictionary. No model is involved, so nothing can change the tool or its arguments, and the same code runs in tests, on your computer and in production.
 
 % ----------------------------------------------------------------------
 \section{The Front of the Desk: Steps 1 to 3}
@@ -23,51 +23,51 @@ The desk talks to three servers in two ways. The agent of step~4 needs MCP tools
 
 \subsection{Step 1: screen the message}
 
-Why screen the message before any model reads it? The customer's message is untrusted text, and it is the only way in for an attacker who wants the system to do something it should not. Listing~\ref{lst:screen} is a deliberately simple screen.
+Why screen the message before any model reads it? Because the customer's message is untrusted text, and it is the only way in for an attacker who wants the system to misbehave. Listing~\ref{lst:screen} is a deliberately simple screen.
 
 \lstinputlisting[language=Python, firstline=4, lastline=12, caption={Step~1: the screen (\texttt{support\_agent/guards.py}).}, label={lst:screen}]{code/support_agent/guards.py}
 
-Will a regular expression catch every attack? It will not, and it does not need to. The screen stops the crude attempts cheaply and sends them to a person. The real protection is in the design: no model can write an amount, move money or skip the policy check, so a message that slips past the screen can at worst produce a confused reply, which step~9 then checks.
+Will a regular expression catch every attack? No, and it does not need to. The screen stops crude attempts cheaply and sends them to a person. The real protection is in the design: no model can write an amount, move money or skip the policy check, so a message that slips past the screen can at worst produce a confused reply, which step~9 then checks.
 
 \subsection{Step 2: one model call fills in the form}
 
-What should the first model call produce? Not a reply, but a form. Listing~\ref{lst:form} defines it with Pydantic, a library for typed data.
+What should the first model call produce? Not a reply, but a form. Let's define it with Pydantic, a library for typed data (Listing~\ref{lst:form}).
 
 \lstinputlisting[language=Python, firstline=7, lastline=20, caption={Step~2's request form (\texttt{support\_agent/form.py}).}, label={lst:form}]{code/support_agent/form.py}
 
 \lstinputlisting[language=Python, firstline=26, lastline=30, caption={The intake instruction (\texttt{support\_agent/agent.py}).}, label={lst:intake}]{code/support_agent/agent.py}
 
-The intake agent is created in \texttt{make\_desk} (Listing~\ref{lst:make-desk}) with \texttt{output\_schema=RequestForm}. ADK then asks the model for JSON that matches the form, and the desk checks the JSON with \texttt{RequestForm.model\_validate\_json}. What does a form buy us? Every later step reads typed fields instead of free text. \texttt{request\_type} must be one of five values, so step~3's routing is an ordinary \texttt{if} statement. The model also writes \texttt{follow\_up\_question}, because Table~\ref{tab:refund-decomp} gives the wording of a follow-up question to the model and the decision to ask it to code. The intake agent has no tools, so this step makes exactly one model call and cannot act.
+The intake agent is created in \texttt{make\_desk} (Listing~\ref{lst:make-desk}) with \texttt{output\_schema=RequestForm}. ADK then asks the model for JSON that matches the form, and the desk checks it with \texttt{RequestForm.model\_validate\_json}. What does a form buy us? Every later step reads typed fields instead of free text. \texttt{request\_type} must be one of five values, so step~3's routing is an ordinary \texttt{if} statement. The model also writes \texttt{follow\_up\_question}, because Table~\ref{tab:refund-decomp} gives the wording of a follow-up to the model and the decision to ask it to code. The intake agent has no tools, so this step makes exactly one model call and cannot act.
 
 \subsection{Step 3: code checks the form and routes the request}
 
-Listing~\ref{lst:desk-front} is the start of \texttt{ReturnsDesk}, and it carries out steps~1 to~3.
+Now let's look at the start of \texttt{ReturnsDesk}, which carries out steps~1 to~3 (Listing~\ref{lst:desk-front}).
 
 \lstinputlisting[language=Python, firstline=76, lastline=109, caption={Steps~1 to~3 in the workflow (\texttt{support\_agent/agent.py}).}, label={lst:desk-front}]{code/support_agent/agent.py}
 
-Read the routing from top to bottom. A message that fails the screen goes to a person with no model call at all. Otherwise \texttt{\_text\_of} runs the intake agent and returns its text, which becomes the form. The desk then records the form in the session state with \texttt{\_state}, which yields an event carrying only a \textbf{state delta}, the ADK way for a workflow to change the state. Next, code asks the CRM server for the customer's open cases. Complaints, requests for a person and anything the form calls \texttt{other} go to a person, and so does an order that already has an open case, so that the customer is not handled twice. A request with no order number gets the model's follow-up question. Only what is left reaches the agent. Notice that each branch sets just two variables, \texttt{outcome} and \texttt{reply}; step~10 records whichever branch was taken.
+Read the routing from top to bottom. A message that fails the screen goes to a person with no model call at all. Otherwise \texttt{\_text\_of} runs the intake agent and returns its text, which becomes the form. The desk records the form in the session state with \texttt{\_state}, which yields an event carrying only a \textbf{state delta}, the ADK way for a workflow to change the state. Next, code asks the CRM server for the customer's open cases. Complaints, requests for a person and anything the form calls \texttt{other} go to a person, and so does an order that already has an open case, so that the customer is not handled twice. A request with no order number gets the model's follow-up question. Only what is left reaches the agent. Notice that each branch sets just two variables, \texttt{outcome} and \texttt{reply}, and step~10 records whichever branch was taken.
 
 % ----------------------------------------------------------------------
 \section{The Agent: Step 4}
 \label{sec:desk-worker}
 
-Step~4 is the only place where a model chooses what to do next. Listing~\ref{lst:make-desk} creates it, together with the two single-call agents.
+Step~4 is the only place where a model chooses what to do next. Listing~\ref{lst:make-desk} creates it together with the two single-call agents.
 
 \lstinputlisting[language=Python, firstline=62, lastline=73, caption={Creating the desk and its three agents.}, label={lst:make-desk}]{code/support_agent/agent.py}
 
-The returns worker gets three tools, from two servers, and nothing else: no CRM tool, no review tool and no payment tool. Its instruction (Listing~\ref{lst:worker}) is built by a function, so it can include the request form from the session state.
+The returns worker gets three tools from two servers, and nothing else: no CRM tool, no review tool and no payment tool. Its instruction (Listing~\ref{lst:worker}) is built by a function, so that it can include the request form from the session state.
 
 \lstinputlisting[language=Python, firstline=32, lastline=45, caption={The worker's instruction.}, label={lst:worker}]{code/support_agent/agent.py}
 
-What belongs in an instruction, and what does not? Some lines \emph{set the order of work}: \texttt{get\_return\_options} before \texttt{start\_return}, and one line at a time. One line asks for the \texttt{review\_note} that step~6's specialist will read. One line \emph{says when to stop}: when every item on the form has a return or an explanation, which is the stopping point that Table~\ref{tab:refund-design} requires of every agent. Notice what is missing. The instruction does not say ``never refund more than \$150'' or ``items may be returned within 90 days,'' because the returns server enforces those rules. It does not ask for a reply to the customer either. The worker writes only a case note, which the customer never sees.
+What belongs in an instruction, and what does not? Some lines \emph{set the order of work}: \texttt{get\_return\_options} before \texttt{start\_return}, and one line at a time. One line asks for the \texttt{review\_note} that step~6's specialist will read. One line \emph{says when to stop}: when every item on the form has a return or an explanation, the stopping point that Table~\ref{tab:refund-design} requires of every agent. Now notice what is missing. The instruction does not say ``never refund more than \$150'' or ``items may be returned within 90 days,'' because the returns server enforces those rules. Nor does it ask for a reply to the customer. The worker writes only a case note, which the customer never sees.
 
 \subsection{Callbacks that run on every tool call}
 
-What should happen on every tool call, whatever the model decides? That is the job of a callback. Listing~\ref{lst:callbacks} shows the one the worker uses.
+What should happen on every tool call, whatever the model decides? That is a job for a callback, like the one in Listing~\ref{lst:callbacks}.
 
 \lstinputlisting[language=Python, firstline=7, lastline=24, caption={The worker's callback (\texttt{support\_agent/callbacks.py}).}, label={lst:callbacks}]{code/support_agent/callbacks.py}
 
-\texttt{limit\_tool\_calls} does two jobs. First, it counts tool calls in the session state and refuses the seventh, which enforces the limit of six calls in Table~\ref{tab:refund-design}. Second, it sets the idempotency key for \texttt{start\_return}. Why should code set the key rather than the model? A model asked to invent a unique key may invent a new one on a retry, which defeats the purpose. The callback builds the key from the session, the order, the line and the quantity, so the same request in the same conversation always gets the same key. It changes \texttt{args} in place, and ADK sends the changed arguments to the server. Returning \texttt{None} means ``run the tool as asked''; returning a dictionary replaces the tool's result.
+\texttt{limit\_tool\_calls} does two jobs. First, it counts tool calls in the session state and refuses the seventh, enforcing the limit of six calls in Table~\ref{tab:refund-design}. Second, it sets the idempotency key for \texttt{start\_return}. Why should code set the key rather than the model? A model asked to invent a unique key may invent a new one on a retry, which defeats the purpose. The callback builds the key from the session, the order, the line and the quantity, so the same request in the same conversation always gets the same key. It changes \texttt{args} in place, and ADK sends the changed arguments to the server. Returning \texttt{None} means ``run the tool as asked,'' while returning a dictionary replaces the tool's result.
 
 \subsection{Running the agent inside the workflow}
 
@@ -77,7 +77,7 @@ The desk runs the worker and passes on its events, so that the tool calls and re
 
 \lstinputlisting[language=Python, firstline=172, lastline=202, caption={Facts from tool results.}, label={lst:facts}]{code/support_agent/agent.py}
 
-Where does each amount and date come from? Every refund amount comes from \texttt{start\_return} or from an open return listed by \texttt{get\_return\_options}, and every date comes from a lookup. The function keeps the values themselves for step~9 and gives the writer only what it needs to write words: which returns were started, which were already open, which were refused, and the list of placeholders it may use. The writer never sees an amount, so it has no amount to copy wrongly.
+Where does each amount and date come from? Every refund amount comes from \texttt{start\_return} or from an open return listed by \texttt{get\_return\_options}, and every date from a lookup. The function keeps the values themselves for step~9 and gives the writer only what it needs to write words: which returns were started, which were already open, which were refused, and the placeholders it may use. The writer never sees an amount, so it has no amount to copy wrongly.
 
 % ----------------------------------------------------------------------
 \section{The Back of the Desk: Steps 8 to 10}
@@ -89,21 +89,21 @@ Which policy passage should the reply cite? Code chooses the search words from w
 
 \lstinputlisting[language=Python, firstline=30, lastline=35, caption={Searching the return policy (\texttt{cymbal/policy.py}).}, label={lst:policy}]{code/cymbal/policy.py}
 
-Is word overlap really retrieval? For five short sections it is enough, and it keeps this chapter's focus on the build. Each passage carries its section number and the policy's version, which is what the reply must cite. Chapter~\ref{ch:case-policy} builds a full retrieval pipeline over a company's policy documents; a function like it, with the same inputs and outputs, can replace \texttt{search} without changing anything else in the desk. The writer then drafts the reply from the facts and the passages, following Listing~\ref{lst:writer}.
+Is word overlap really retrieval? For five short sections it is enough, and it keeps our focus on the build. Each passage carries its section number and the policy's version, which is what the reply must cite. Chapter~\ref{ch:case-policy} builds a full retrieval pipeline over a company's policy documents, and a function like it, with the same inputs and outputs, can replace \texttt{search} without changing anything else. The writer then drafts the reply from the facts and the passages, following Listing~\ref{lst:writer}.
 
 \lstinputlisting[language=Python, firstline=47, lastline=59, caption={The writer's instruction.}, label={lst:writer}]{code/support_agent/agent.py}
 
-Why placeholders? A model that copies a number can copy it wrongly, round it or invent one that sounds right. With placeholders, the model writes \texttt{\{refund:R-5001\}} and code writes ``\$24.00'' from the tool result, which is how Table~\ref{tab:refund-decomp} keeps the model's words and the system's numbers apart.
+Why placeholders? Because a model that copies a number can copy it wrongly, round it or invent one that sounds right. With placeholders, the model writes \texttt{\{refund:R-5001\}} and code writes ``\$24.00'' from the tool result. That is how Table~\ref{tab:refund-decomp} keeps the model's words and the system's numbers apart.
 
 \subsection{Step 9: check the draft and fill in the values}
 
 \lstinputlisting[language=Python, firstline=27, lastline=53, caption={Step~9: the reply check (\texttt{support\_agent/guards.py}).}, label={lst:check}]{code/support_agent/guards.py}
 
-What does the check refuse? It refuses a draft that writes an amount or a date itself, that cites a policy section the search did not return, that claims a return when none was started, or that uses a placeholder with no value behind it. Only a draft that passes every check is filled in. Listing~\ref{lst:desk-reply} shows steps~8 and~9 in the workflow.
+What does the check refuse? A draft that writes an amount or a date itself, cites a policy section the search did not return, claims a return when none was started, or uses a placeholder with no value behind it. Only a draft that passes every check is filled in. Listing~\ref{lst:desk-reply} shows steps~8 and~9 in the workflow.
 
 \lstinputlisting[language=Python, firstline=121, lastline=134, caption={Steps~8 and~9 in the workflow.}, label={lst:desk-reply}]{code/support_agent/agent.py}
 
-What happens to a rejected draft? The customer never sees it. The desk sends a safe holding reply, sends the case to a person and records why the draft was held back. A failure of the model therefore costs a little of a person's time, never a wrong promise to a customer.
+What happens to a rejected draft? The customer never sees it. The desk sends a safe holding reply, passes the case to a person and records why the draft was held back. A failure of the model therefore costs a little of a person's time, never a wrong promise to a customer.
 
 \subsection{Step 10: record the case and send the reply}
 
@@ -117,24 +117,24 @@ Every path through the desk ends here, whether the request was resolved, sent to
 
 \subsection{Running it with a model}
 
-How do you talk to the desk? From \texttt{ch04/code}, with a Gemini API key or your Google Cloud project configured as Appendix~A describes, run one of two commands:
+How do you talk to the desk? Let's try it. From \texttt{ch04/code}, with a Gemini API key or your Google Cloud project configured as Appendix~A describes, run one of two commands:
 \begin{lstlisting}[language=bash, numbers=none]
 adk run support_agent      # a conversation in the terminal
 adk web                    # a browser interface; choose support_agent
 \end{lstlisting}
-\texttt{adk web} is the better tool for learning, because its events view shows every step: the state changes from the workflow, each of the worker's tool calls with its arguments, each tool result and the final reply. When the desk does something surprising, that view is the first place to look.
+I recommend \texttt{adk web} for learning, because its events view shows every step: the state changes from the workflow, each of the worker's tool calls with its arguments, each tool result and the final reply. When the desk surprises you, look there first.
 
 \subsection{Running it without a model}
 
-Can you run the whole desk with no API key at all? You can, by replacing each model with a script. Listing~\ref{lst:scripted} is a stand-in model that, instead of thinking, returns the next step of a script: either a tool call or a piece of text.
+Can you run the whole desk with no API key at all? Yes, by replacing each model with a script. Listing~\ref{lst:scripted} is a stand-in model that, instead of thinking, returns the next step of a script: either a tool call or a piece of text.
 
 \lstinputlisting[language=Python, firstline=16, lastline=30, caption={A scripted model (\texttt{scripted\_model.py}).}, label={lst:scripted}]{code/scripted_model.py}
 
-\texttt{ScriptedModel} is a subclass of ADK's \texttt{BaseLlm}, the class behind every model ADK can use, so the desk cannot tell the difference. \texttt{run\_offline.py} gives each of the three agents its own script, shown in Listing~\ref{lst:scripts}: the form a good model would fill in, the worker's tool calls and case note, and a draft with placeholders.
+\texttt{ScriptedModel} is a subclass of ADK's \texttt{BaseLlm}, the class behind every model ADK can use, so the desk cannot tell the difference. \texttt{run\_offline.py} gives each of the three agents its own script (Listing~\ref{lst:scripts}): the form a good model would fill in, the worker's tool calls and case note, and a draft with placeholders.
 
 \lstinputlisting[language=Python, firstline=26, lastline=47, caption={The three scripts (\texttt{run\_offline.py}).}, label={lst:scripts}]{code/run_offline.py}
 
-Everything else is real: ADK, the workflow, the guardrails and all three MCP servers, which start as child processes exactly as they would with Gemini. Running \texttt{python run\_offline.py} prints this:
+Everything else is real: ADK, the workflow, the guardrails and all three MCP servers, which start as child processes exactly as they would with Gemini. Let's run \texttt{python run\_offline.py}:
 
 \begin{lstlisting}[language={}, numbers=none, basicstyle=\ttfamily\scriptsize, breaklines=true]
 [returns_worker] CALL   get_return_options({'order_number': 'A20417'})
@@ -145,7 +145,7 @@ Everything else is real: ADK, the workflow, the guardrails and all three MCP ser
 [state] outcome=resolved case=CASE-0001
 \end{lstlisting}
 
-Read the output against Figure~\ref{fig:refund-sketch}. Steps~1 to~3 print nothing, because they made no tool calls the customer could see: the screen passed, the form named order A20417, and the CRM showed no open case. In step~4 the first result shows the patio chair set's open return (\texttt{in\_transit}) and offers only line L2. The second call has no \texttt{idempotency\_key} in it, because the model did not supply one; the callback added it before the call reached the server, and the server created return R-5001 for \$24, which it approved. The reply's two amounts, \$389.00 and \$24.00, were written by code from those results, and its citation names a section the search returned. The last line shows step~10: the case was recorded as resolved.
+Let's read the output against Figure~\ref{fig:refund-sketch}. Steps~1 to~3 print nothing, because they made no tool calls the customer could see: the screen passed, the form named order A20417, and the CRM showed no open case. In step~4 the first result shows the patio chair set's open return (\texttt{in\_transit}) and offers only line L2. The second call has no \texttt{idempotency\_key} in it, because the model did not supply one; the callback added it before the call reached the server, and the server created return R-5001 for \$24 and approved it. The reply's two amounts, \$389.00 and \$24.00, were written by code from those results, and its citation names a section the search returned. The last line shows step~10: the case was recorded as resolved.
 
 \subsection{Debugging: what if the model makes Team A's mistake?}
 
@@ -158,9 +158,9 @@ What happens if the worker goes straight for the patio set? \texttt{python run\_
 [state] outcome=resolved case=CASE-0001
 \end{lstlisting}
 
-The model asked for the wrong thing, and the server refused with \texttt{ALREADY\_RETURNING}. Nobody had to persuade the model to behave, and no money moved. This is the difference between Team A's design and Team B's, seen in a single call.
+The model asked for the wrong thing, and the server refused with \texttt{ALREADY\_RETURNING}. Nobody had to persuade the model to behave, and no money moved. There you have the difference between Team A's design and Team B's in a single call.
 
-When something does go wrong in your own runs, Table~\ref{tab:support-debug} lists the failures readers meet most often and where to look.
+When something goes wrong in your own runs, Table~\ref{tab:support-debug} lists the failures readers meet most often and where to look.
 
 \begingroup
 \small
@@ -187,11 +187,11 @@ A deployed server refuses every call & No token reached it, or its token verifie
 
 \subsection{Testing the desk}
 
-The tests in \texttt{tests/test\_guards.py} and \texttt{tests/test\_callbacks.py} call steps~1 and~9 and the callback directly, as plain functions. The tests in \texttt{tests/test\_desk\_offline.py} run the whole desk with scripted models, as \texttt{run\_offline.py} does, and check the result rather than print it. Listing~\ref{lst:desk-tests} shows three of them.
+How do we test the desk? The tests in \texttt{tests/test\_guards.py} and \texttt{tests/test\_callbacks.py} call steps~1 and~9 and the callback directly, as plain functions. The tests in \texttt{tests/test\_desk\_offline.py} run the whole desk with scripted models, as \texttt{run\_offline.py} does, and check the result rather than print it. Listing~\ref{lst:desk-tests} shows three of them.
 
 \lstinputlisting[language=Python, firstline=41, lastline=58, caption={Testing the desk (\texttt{tests/test\_desk\_offline.py}).}, label={lst:desk-tests}]{code/tests/test_desk_offline.py}
 
-The first test checks the \emph{trajectory}, meaning the tools called in order, and that the amounts were filled in by code. The second checks that the server, not the model, stops the second refund. The third gives the writer a draft that claims a return no tool started, and checks that the customer never sees it. Other tests in the file check each branch of step~3: a message with instructions in it reaches no model at all, a complaint goes to a person without calling the worker, a missing order number gets the follow-up question, and an order with an open case goes to the person who has it. Run the whole suite from \texttt{ch04/code}:
+The first test checks the \emph{trajectory}, meaning the tools called in order, and that code filled in the amounts. The second checks that the server, not the model, stops the second refund. The third gives the writer a draft that claims a return no tool started, and checks that the customer never sees it. Other tests check each branch of step~3: a message with instructions in it reaches no model, a complaint goes to a person without calling the worker, a missing order number gets the follow-up question, and an order with an open case goes to the person who has it. Let's run the whole suite from \texttt{ch04/code}:
 \begin{lstlisting}[language={}, numbers=none, basicstyle=\ttfamily\small]
 ........................................                                 [100%]
 40 passed in 12.56s

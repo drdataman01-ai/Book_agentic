@@ -1,0 +1,15 @@
+\begin{thebibliography}{1}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Schluntz and Zhang(2024)]{anthropic2024effective}
+Erik Schluntz and Barry Zhang.
+\newblock Building effective agents.
+\newblock Anthropic Engineering, 2024.
+\newblock URL
+  \url{https://www.anthropic.com/engineering/building-effective-agents}.
+
+\end{thebibliography}

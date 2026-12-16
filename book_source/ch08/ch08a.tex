@@ -20,7 +20,7 @@ Deliverables & Design tables, threshold and capacity model, scoring server, expl
 \end{caseglance}
 
 \begin{chapterquestions}
-By the end of this case you will be able to answer these questions:
+Let's begin with five questions. By the end of this case, you will be able to answer each of them:
 \begin{enumerate}[leftmargin=*,itemsep=2pt]
   \item Where should a language model sit in a fraud system, and where must it never sit?
   \item How do you offer a statistical anomaly model to an agent as an MCP\index{Model Context Protocol (MCP)} tool, with its score and its reasons?
@@ -31,7 +31,7 @@ By the end of this case you will be able to answer these questions:
 \end{chapterquestions}
 
 \begin{beforeyoustart}
-\textbf{The business.} Northgate is a \emph{card issuer}: the bank that gives customers their credit cards. What happens every time a card is used online? The shop asks Northgate, within about a tenth of a second, whether to accept the payment. This request is called an \emph{authorization}. Purchases made online or in an app, where the physical card is not shown, are called \emph{card-not-present} transactions. Why do they matter here? They are where most card fraud happens.
+\textbf{The business.} Northgate is a \emph{card issuer}, the bank that gives customers their credit cards. What happens every time a card is used online? The shop asks Northgate, within about a tenth of a second, whether to accept the payment. This request is an \emph{authorization}. Purchases made online or in an app, where the physical card is not shown, are \emph{card-not-present} transactions, and that is where most card fraud happens.
 
 \textbf{How fraud is caught today.} A statistical \emph{fraud-scoring model}, trained on years of past transactions, gives each payment a score for how suspicious it looks. Rules then accept the payment, decline it, or accept it and put it in a \emph{queue} for a human \emph{fraud analyst} to check afterward. There are always more suspicious payments than analysts can check.
 
@@ -44,16 +44,15 @@ By the end of this case you will be able to answer these questions:
 \pw{Explanation.} A short note for the analyst saying why a payment was flagged. It must match what the scoring model actually used.
 \end{beforeyoustart}
 
-
-From this chapter on, cases are designed from a blank page. There is no sample to critique; the first alternative is the design an inexperienced team would most likely propose, and the design table of Chapter~\ref{ch:blocks} and the trade-off table of Chapter~\ref{ch:business} do the rest.
+From this chapter on, let's design each case from a blank page. There is no sample to critique. The first alternative is the design an inexperienced team would most likely propose, and the design table of Chapter~\ref{ch:blocks} and the trade-off table of Chapter~\ref{ch:business} do the rest.
 
 % ----------------------------------------------------------------------
 \section{Business Brief: What Is Going Wrong Today?}
 \label{sec:fr-brief}
 
-Northgate issues credit cards to 3.2 million cardholders, and about 600{,}000 card-not-present transactions arrive each day. How fast must Northgate answer? It must answer each authorization within about 100 milliseconds, so the scoring model and rules described above make every decision at the moment of payment, and analysts see only what the rules put in the queue.
+Let's meet Northgate. It issues credit cards to 3.2 million cardholders, and about 600{,}000 card-not-present transactions arrive each day. How fast must it answer? Within about 100 milliseconds per authorization, so the scoring model and rules make every decision at the moment of payment, and analysts see only what the rules put in the queue.
 
-Fourteen fraud analysts work each shift. What does an analyst do with a queued transaction? She opens the cardholder's history, compares the transaction with the cardholder's usual behavior, checks the merchant, and decides. If fraud is likely, she blocks the card and arranges a new one. A review takes about six minutes. Can the analysts keep up? The queue is always longer than their capacity, and transactions not reached before the end of the shift are released unreviewed.
+Fourteen fraud analysts work each shift. What does an analyst do with a queued transaction? She opens the cardholder's history, compares the transaction with the cardholder's usual behavior, checks the merchant and decides. If fraud is likely, she blocks the card and arranges a new one. A review takes about six minutes. Can the analysts keep up? No. The queue is always longer than their capacity, and transactions not reached before the end of the shift are released unreviewed.
 
 \begin{thinkabout}
 Which mistake would you rather make: block a good customer's card, or let a fraudulent purchase through? How many good customers would you be willing to block to stop one fraud?
@@ -62,11 +61,11 @@ Which mistake would you rather make: block a good customer's card, or let a frau
 The economics are asymmetric in a way that dominates every design choice:
 \begin{itemize}[itemsep=1pt]
   \item A \textbf{missed fraud} costs Northgate the transaction amount (for card-not-present fraud, the issuer usually bears it) plus about \$25 of chargeback handling.
-  \item A \emph{wrongly declined or blocked good customer} costs much less per case---about \$6 in calls and goodwill---but there are many more good customers than fraudsters, and some of them stop using the card.
+  \item A \emph{wrongly declined or blocked good customer} costs much less per case, about \$6 in calls and goodwill, but good customers far outnumber fraudsters, and some of them stop using the card.
   \item An \textbf{analyst review} costs about \$0.70 a minute.
 \end{itemize}
 
-Fraud losses run at about 9 basis points (0.09\%) of card-not-present volume; the head of fraud wants them lower without declining more good customers, and the analysts' queue has grown 30\% in a year.
+Fraud losses run at about 9 basis points (0.09\%) of card-not-present volume. The head of fraud wants them lower without declining more good customers, and the analysts' queue has grown 30\% in a year.
 
 % ----------------------------------------------------------------------
 \section{Stakeholders and KPIs: Who Cares, and How Will We Know?}
@@ -115,7 +114,7 @@ Fraud losses run at about 9 basis points (0.09\%) of card-not-present volume; th
 \end{xltabular}
 \endgroup
 
-\kpi{Fraud losses} and \kpi{Wrongly blocked} are a pair in the sense of Chapter~\ref{ch:business}: any design can cut fraud by declining more, and any design can please customers by declining less.
+\kpi{Fraud losses} and \kpi{Wrongly blocked} are a pair in the sense of Chapter~\ref{ch:business}. Why must they be paired? Because any design can cut fraud by declining more, and any design can please customers by declining less.
 
 \begin{keyidea}[The value hypothesis, in one sentence]
 If analysts receive each flagged transaction with a faithful summary of why the model flagged it and the context they would otherwise gather by hand, they will review substantially more transactions per hour; with more review capacity, fewer transactions need to be blocked outright, so fraud losses and wrongly blocked customers can fall together.
@@ -127,17 +126,17 @@ If analysts receive each flagged transaction with a faithful summary of why the 
 
 \subsection{The agent-judge design: an agent that judges each transaction}
 
-What design does a team new to agents often propose? It gives a model each flagged transaction, the cardholder's history and some tools, and asks it whether the transaction is fraud. Why does that fail? It fails the decomposition of Section~\ref{sec:decompose} on two counts: whether the step is judgment or a rule, and what must be known to do it. The judgment ``is this fraud?'' is exactly what a statistical model trained on millions of labeled transactions does well, and what a language model reading a few dozen does poorly and expensively.
+What design does a team new to agents often propose? It gives a model each flagged transaction, the cardholder's history and some tools, and asks whether the transaction is fraud. Why does that fail? It fails the decomposition of Section~\ref{sec:decompose} twice: on whether the step is judgment or a rule, and on what must be known to do it. ``Is this fraud?'' is exactly what a statistical model trained on millions of labeled transactions does well, and what a language model reading a few dozen does poorly and expensively.
 
-And what if the agent-judge design is placed in the authorization path? Then it also violates \risk{Model in hot path}: authorization needs an answer in 100 milliseconds, every time, which no agent loop\index{agent loop} can promise. We score the agent-judge design for completeness.
+And if the agent-judge design sits in the authorization path? Then it also violates \risk{Model in hot path}: authorization needs an answer in 100 milliseconds, every time, which no agent loop\index{agent loop} can promise. We score it only for completeness.
 
 \subsection{The assistant design: the model scores, the agent assists the analyst}
 
-The assistant design assigns each block to what it does best. Table~\ref{tab:fr-d2} writes it down as a design table\index{design table}.
+The assistant design assigns each block to what it does best. Let's write it as a design table\index{design table} (Table~\ref{tab:fr-d2}).
 \begin{itemize}[itemsep=1pt]
   \item The \textbf{scoring model} stays in the authorization path, served with low latency by the authorization platform. It is also exposed, read-only, through an MCP server\index{Model Context Protocol (MCP)!server} owned by fraud analytics, which returns for any transaction its score, the model version and the features that contributed most to the score (its \emph{attributions}).
-  \item \textbf{Code} applies two thresholds: above the block threshold, the card is blocked at once; between the review and block thresholds, the transaction is approved and queued for review. Both thresholds are configuration, owned by fraud strategy and set by the analysis in Section~\ref{sec:fr-tradeoffs}.
-  \item For each queued transaction, a \textbf{case agent} (Level~4, at most eight tool calls\index{tool call}) gathers what an analyst would: the attributions, the cardholder's recent transactions and devices, the merchant's fraud history, and similar confirmed cases. It writes a \textbf{case summary}: the facts, the model's top factors in plain language, and what is unusual against the cardholder's own history.
+  \item \textbf{Code} applies two thresholds. Above the block threshold, the card is blocked at once; between the review and block thresholds, the transaction is approved and queued for review. Both thresholds are configuration, owned by fraud strategy and set by the analysis in Section~\ref{sec:fr-tradeoffs}.
+  \item For each queued transaction, a \textbf{case agent} (Level~4, at most eight tool calls\index{tool call}) gathers what an analyst would: the attributions, the cardholder's recent transactions and devices, the merchant's fraud history and similar confirmed cases. It writes a \textbf{case summary}: the facts, the model's top factors in plain language, and what is unusual against the cardholder's own history.
   \item A \textbf{faithfulness guardrail\index{guardrail}} checks that every reason the summary cites is one of the model's top factors (Section~\ref{sec:fr-build}). Summaries that fail are regenerated once, then shown with a warning.
   \item The \emph{analyst} decides, through the existing case tool. The agent has no write tools.
 \end{itemize}
@@ -165,9 +164,9 @@ The assistant design assigns each block to what it does best. Table~\ref{tab:fr-
 
 \subsection{The verification design: ask the cardholder}
 
-The verification design adds a step to the assistant design. For transactions in a middle band, the system asks the cardholder through the bank's own app, with a push notification, ``Did you make this purchase?'' A ``yes'' clears the transaction without an analyst, and a ``no'' blocks the card at once.
+The verification design adds a step to the assistant design. For transactions in a middle band, the system asks the cardholder through the bank's own app, with a push notification: ``Did you make this purchase?'' A ``yes'' clears the transaction without an analyst, and a ``no'' blocks the card at once.
 
-Who writes the message? The verification message is a fixed template sent through the authenticated app channel---never free text written by a model, and never by SMS or e-mail, which fraudsters imitate. What does this design need from others? It needs compliance approval for customer contact and engineering work by the mobile team. Table~\ref{tab:fr-designs} compares the three designs.
+Who writes that message? Nobody, in the moment: it is a fixed template sent through the authenticated app channel, never free text written by a model, and never by SMS or e-mail, which fraudsters imitate. The design also needs compliance approval for customer contact and work from the mobile team. Table~\ref{tab:fr-designs} compares the three designs.
 
 \begingroup
 \small
@@ -195,7 +194,7 @@ Customer contact & None & None & A fixed push message in the bank's own app \\
 
 \subsection{Thresholds under asymmetric costs and limited capacity}
 
-The business skill of this case is choosing thresholds when errors cost different amounts and the review budget is fixed. How do you find the best thresholds? Listing~\ref{lst:fraud-policy} simulates a day of card-not-present transactions with a realistic, imperfect score, and searches for the block and review thresholds that minimize total daily cost: missed fraud, wrongly blocked customers and analyst time. Analysts work the review queue from the highest score down until their capacity runs out.
+The business skill of this case is choosing thresholds when errors cost different amounts and the review budget is fixed. How do we find the best ones? Let's simulate a day of card-not-present transactions with a realistic, imperfect score, and search for the block and review thresholds that minimize total daily cost: missed fraud, wrongly blocked customers and analyst time (Listing~\ref{lst:fraud-policy}). Analysts work the review queue from the highest score down until their capacity runs out.
 
 \lstinputlisting[language=Python, caption={Block and review thresholds under capacity (\texttt{ch08/fraud\_policy.py}, core).}, label={lst:fraud-policy}, firstline=6, lastline=36]{code/fraud_policy.py}
 
@@ -210,19 +209,19 @@ with case summary (3.5 min/alert)  review>=0.05 block>=0.60  reviewed  1800  cau
 no review: block >= 0.70           cost $85,681/day
 \end{lstlisting}
 
-Four things in this output generalize.
+What in this output generalizes? Four things.
 \begin{itemize}[itemsep=2pt]
   \item \emph{Capacity, not the review threshold, decides what is reviewed.} Because the queue is worked from the top and always exceeds capacity, the optimal review threshold sinks to the bottom of the search range; what matters is how many items analysts can reach. That is why the case agent targets review time.
-  \item \emph{Faster review moves the block threshold.} With case summaries, analysts review 1{,}800 transactions instead of 1{,}050, so fewer need to be blocked blindly: the optimal block threshold rises from 0.55 to 0.60 and wrongly blocked customers fall from 839 to 294 a day. \kpi{Wrongly blocked} improves because of an assistant to \kpi{Reviews per hour}---a connection that only the joint optimization reveals.
+  \item \emph{Faster review moves the block threshold.} With case summaries, analysts review 1{,}800 transactions instead of 1{,}050, so fewer need to be blocked blindly: the optimal block threshold rises from 0.55 to 0.60, and wrongly blocked customers fall from 839 to 294 a day. \kpi{Wrongly blocked} improves because an assistant improves \kpi{Reviews per hour}, a connection that only the joint optimization reveals.
   \item \emph{The asymmetry sets the shape.} Because a missed fraud costs about \$160 on average and a wrongly blocked customer about \$6, the optimizer blocks aggressively when review capacity is short. Change the friction cost and the optimum moves; Exercise~4 asks you to find where.
-  \item \emph{The model's quality is the ceiling.} Even the best policy catches only about two-thirds of fraud cases, because the simulated score is deliberately imperfect. No amount of agent assistance changes that; a better scoring model does.
+  \item \emph{The model's quality is the ceiling.} Even the best policy catches only about two-thirds of fraud cases, because the simulated score is deliberately imperfect. No agent assistance changes that; only a better scoring model does.
 \end{itemize}
 
 \begin{keyidea}
 The agent is not a substitute for the model. It makes people faster; only a better model makes the fraud signal better.
 \end{keyidea}
 
-At Northgate's volumes, the difference between the first two rows is about \$4{,}500 a day, or \$1.6 million a year, before counting the retention value of 545 fewer wrongly blocked customers each day.
+What is that worth? At Northgate's volumes, the difference between the first two rows is about \$4{,}500 a day, or \$1.6 million a year, before counting the retention value of 545 fewer wrongly blocked customers each day.
 
 \subsection{Scores and decision}
 
@@ -250,4 +249,4 @@ Maintainability & 0.10 & 3 & 4 & 3 \\
 \end{longtable}
 \endgroup
 
-The verification design catches more fraud, because many mid-band transactions are resolved by the cardholder in seconds. Why does it score lower on privacy and control, then? It introduces a new customer-facing channel with its own failure modes, and it depends on another team and on compliance approval. The decision is the assistant design now, with the verification design as a separate project once the assistant design's evaluation establishes the baseline it would improve on.
+The verification design catches more fraud, because cardholders resolve many mid-band transactions in seconds. Why does it score lower on privacy and control, then? It opens a new customer-facing channel with its own failure modes, and it depends on another team and on compliance approval. So the decision is the assistant design now, with the verification design as a separate project once the assistant design's evaluation establishes the baseline it would improve on.

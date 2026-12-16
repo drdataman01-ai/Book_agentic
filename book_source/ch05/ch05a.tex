@@ -20,7 +20,7 @@ Deliverables & Design tables for three designs, trade-off table, deployed assist
 \end{caseglance}
 
 \begin{chapterquestions}
-By the end of this case you will be able to answer these questions:
+Let's begin with five questions. By the end of this case, you will be able to answer each of them:
 \begin{enumerate}[leftmargin=*,itemsep=2pt]
   \item How well does a published Google RAG\index{retrieval-augmented generation (RAG)} sample hold up against the eight checks of Section~\ref{sec:checks}?
   \item How do you define KPIs for a product whose output is information, without falling into the deflection trap?
@@ -31,7 +31,7 @@ By the end of this case you will be able to answer these questions:
 \end{chapterquestions}
 
 \begin{beforeyoustart}
-\textbf{The business.} Alder \& Finch is a large engineering firm. Like most companies, it has a human resources team (here called People Operations) that writes the rules employees live by. How much holiday do they get? What may they claim as travel expenses? When may they work from home? These rules are written down as \emph{policy documents} on the company's internal website, the \emph{intranet}. And when employees cannot find an answer? They open a \emph{ticket}, which is a request logged in a help-desk system, and wait for an HR specialist to reply.
+\textbf{The business.} Alder \& Finch is a large engineering firm. Like most companies, it has a human resources team (here called People Operations) that writes the rules employees live by. How much holiday do they get? What may they claim as travel expenses? When may they work from home? These rules are written down as \emph{policy documents} on the company's internal website, the \emph{intranet}. And when employees cannot find an answer, they open a \emph{ticket}, a request logged in a help-desk system, and wait for an HR specialist to reply.
 
 \textbf{Why it is harder than it sounds.} The right answer depends on who is asking. A rule may differ by country, because employment law differs, and by \emph{grade}, which is an employee's level in the company. Some documents are restricted to managers. Policies also change every month, so an answer based on last year's version is wrong.
 
@@ -44,26 +44,25 @@ By the end of this case you will be able to answer these questions:
 \pw{Cloud Run.} A Google Cloud service that runs a program for us and adds or removes copies of it as traffic changes.
 \end{beforeyoustart}
 
-
-This case follows the nine-section template introduced in Chapter~\ref{ch:foundations}, and the first alternative design is a Google sample exactly as published. Chapter~\ref{ch:case-support} built an agent for a company you already knew, from a design already chosen. What is different here? This is the first case that applies the whole template, and the first in which the company, its process and its sample are all new, so it goes more slowly than later ones and explains some steps that later cases will take for granted.
+This case follows the nine-section template introduced in Chapter~\ref{ch:foundations}, and its first alternative design is a Google sample exactly as published. What is different from Chapter~\ref{ch:case-support}? There we built an agent for a company you already knew, from a design already chosen. Here the company, its process and its sample are all new, and this is the first case to apply the whole template. So let's go a little more slowly than in later cases.
 
 % ----------------------------------------------------------------------
 \section{Business Brief: What Is Going Wrong Today?}
 \label{sec:policy-brief}
 
 \begin{thinkabout}
-Think about the last time you needed a company rule, such as how much leave you had left or whether a flight could be business class. Did you search the intranet, ask a colleague, or open a ticket? Your answer already describes the problem this case sets out to solve.
+Think about the last time you needed a company rule, such as how much leave you had left or whether a flight could be business class. Did you search the intranet, ask a colleague or open a ticket? Your answer already describes the problem this case sets out to solve.
 \end{thinkabout}
 
 \subsection{The company}
 
-Alder \& Finch designs bridges, water systems and industrial plants. Its 3{,}200 employees work from offices in the United States (about 2{,}000), the United Kingdom (700) and Germany (500), and many spend weeks at a time on client sites. The People Operations team---Alder \& Finch's name for human resources---maintains about 340 policy documents on the intranet. Roughly 25 of them change each month.
+Let's meet the company. Alder \& Finch designs bridges, water systems and industrial plants. Its 3{,}200 employees work from offices in the United States (about 2{,}000), the United Kingdom (700) and Germany (500), and many spend weeks at a time on client sites. People Operations maintains about 340 policy documents on the intranet, and roughly 25 of them change each month.
 
-Policies differ by country, as employment law requires. Annual leave, parental leave, sick pay and pension contributions are set separately for each country. Do they differ in other ways too? Some policies also differ by grade: the travel policy, for example, allows business-class flights over six hours only from grade 7 upward. And some documents are restricted. The guidance on performance calibration and the disciplinary procedure, among others, are for people managers only.
+Policies differ by country, as employment law requires: annual leave, parental leave, sick pay and pension contributions are set separately for each. Do they differ in other ways too? Some differ by grade; the travel policy, for example, allows business-class flights over six hours only from grade 7 upward. And some documents, such as the guidance on performance calibration and the disciplinary procedure, are for people managers only.
 
 \subsection{The pain}
 
-Employees find the intranet hard to search, so they ask. About 2{,}600 policy questions a month arrive at the People Operations service desk as tickets, and four HR generalists answer them. People Operations' director, who is the sponsor of this case, describes three problems.
+Employees find the intranet hard to search, so they ask. About 2{,}600 policy questions a month arrive at the People Operations service desk as tickets, and four HR generalists answer them. People Operations' director, the sponsor of this case, describes three problems.
 
 \begin{enumerate}[itemsep=1pt]
   \item \textbf{Slow answers.} The median ticket waits 1.8 business days for an answer. Engineers on client sites, who often need an answer about travel or expenses before they can book, find this unworkable.
@@ -73,7 +72,7 @@ Employees find the intranet hard to search, so they ask. About 2{,}600 policy qu
 
 \subsection{The current process}
 
-Table~\ref{tab:policy-map} maps the process today. Where does the time go? The median touch time\index{touch time and wait time} per ticket is 11 minutes, and nearly all of the 1.8 days is queue time. The two error points match the audit. The first is an answer that uses the wrong country's or an outdated version of a policy (5.1\% of tickets), and the second is a confident answer to a question the policies do not actually address (1.9\%).
+Table~\ref{tab:policy-map} maps the process today. Where does the time go? The median touch time\index{touch time and wait time} per ticket is 11 minutes, and nearly all of the 1.8 days is queue time. The two error points match the audit: an answer that uses the wrong country's or an outdated version of a policy (5.1\% of tickets), and a confident answer to a question the policies do not actually address (1.9\%).
 
 \begingroup
 \small
@@ -96,7 +95,7 @@ Table~\ref{tab:policy-map} maps the process today. Where does the time go? The m
 \end{xltabular}
 \endgroup
 
-One step on the map is easy to overlook: the nine minutes an employee spends searching the intranet before giving up. It never appears in the HR budget, but across 2{,}600 tickets a month it is about 390 hours of engineers' time, and it does not count the employees who give up without asking.
+One step on the map is easy to overlook: the nine minutes an employee spends searching the intranet before giving up. It never appears in the HR budget, but across 2{,}600 tickets a month it adds up to about 390 hours of engineers' time, not counting those who give up without asking.
 
 % ----------------------------------------------------------------------
 \section{Stakeholders and KPIs: Who Cares, and How Will We Know?}
@@ -124,26 +123,26 @@ One step on the map is easy to overlook: the nine minutes an employee spends sea
 \end{xltabular}
 \endgroup
 
-The works council deserves attention early. Its concern is not whether the assistant gives good answers but whether it could be used to track individual employees---who asked about parental leave, who asked about the disciplinary procedure. That concern becomes a constraint on logging and evaluation, and Section~\ref{sec:policy-changed} returns to it.
+I would pay attention to the works council early. Its concern is not whether the assistant gives good answers, but whether it could be used to track individual employees: who asked about parental leave, who asked about the disciplinary procedure. That concern becomes a constraint on logging and evaluation, and Section~\ref{sec:policy-changed} returns to it.
 
 \subsection{The deflection trap}
 
-The most common KPI for an information assistant is \keyterm{deflection}\index{deflection|textbf}: the share of questions answered without a human. It is a tempting KPI because it is easy to count and maps directly to labor savings.
+What is the most common KPI for an information assistant? It is \keyterm{deflection}\index{deflection|textbf}, the share of questions answered without a human. It is tempting, because it is easy to count and maps directly to labor savings.
 
 \begin{watchout}[Watch out: the deflection trap]
 Deflection violates the pairing rule from Chapter~\ref{ch:business}. An assistant that answers every question confidently, right or wrong, has a deflection rate of 100\%. So does an assistant so frustrating that employees give up and ask a colleague instead.
 \end{watchout}
 
-To be a usable KPI, deflection must be defined so that it counts only questions that were actually resolved, and it must be paired with a measure of whether the answers were right. Alder \& Finch adopted these definitions:
+To be usable, deflection must count only questions that were actually resolved, and it must be paired with a measure of whether the answers were right. Alder \& Finch adopted these definitions:
 \begin{itemize}[itemsep=1pt]
   \item \emph{Resolved without HR}: the assistant answered, and the same employee did not open an HR ticket on the same topic within seven days.
   \item \textbf{Answer accuracy}: the share of answers judged correct by an HR reviewer, on a weekly random sample of 100 answered questions.
 \end{itemize}
-The seven-day rule catches the employee who asked the assistant, did not believe it, and asked HR anyway. The sampled review catches the employee who believed a wrong answer---the more expensive failure, because no one notices it until a wrong expense claim or a miscalculated leave balance surfaces months later.
+The seven-day rule catches the employee who asked the assistant, did not believe it and asked HR anyway. The sampled review catches the employee who believed a wrong answer, which is the more expensive failure, because no one notices it until a wrong expense claim or a miscalculated leave balance surfaces months later.
 
 \subsection{KPIs and risks}
 
-Table~\ref{tab:policy-kpis} lists the three KPIs and three risks. Each has a short name that the rest of the chapter uses, shown in blue for a KPI and red for a risk.
+Table~\ref{tab:policy-kpis} lists the three KPIs and three risks. Each has a short name that the rest of the chapter uses, in blue for a KPI and red for a risk.
 
 \begingroup
 \small
@@ -167,11 +166,11 @@ Table~\ref{tab:policy-kpis} lists the three KPIs and three risks. Each has a sho
 \end{xltabular}
 \endgroup
 
-Notice that \risk{Wrong version} and \risk{Silent policy} are exactly the two error points on the process map\index{current-process map}. The assistant is not being asked to be perfect; it is being asked to beat the current process on the errors the current process actually makes.
+Notice that \risk{Wrong version} and \risk{Silent policy} are exactly the two error points on the process map\index{current-process map}. Is the assistant being asked to be perfect? No. It is being asked to beat the current process on the errors the current process actually makes.
 
 \subsection{KPI tree and value hypothesis}
 
-The KPI tree\index{key performance indicator (KPI)!KPI tree} links these to step metrics that the evaluation in Section~\ref{sec:policy-evaluate} will measure. What drives \kpi{Answer accuracy}? It depends on retrieval recall (did the right document reach the model?), on filtering (was it the right country's version?) and on citation precision (did the answer use only what was retrieved?). \risk{Silent policy} depends on abstention recall (did the assistant decline when nothing relevant was found?). \risk{Restricted leak} depends on leakage (was any restricted document ever retrieved for an unentitled user?). We draw this tree as an exercise.
+The KPI tree\index{key performance indicator (KPI)!KPI tree} links these to step metrics that Section~\ref{sec:policy-evaluate} will measure. What drives \kpi{Answer accuracy}? Retrieval recall (did the right document reach the model?), filtering (was it the right country's version?) and citation precision (did the answer use only what was retrieved?). \risk{Silent policy} depends on abstention recall (did the assistant decline when nothing relevant was found?), and \risk{Restricted leak} on leakage (was any restricted document ever retrieved for an unentitled user?). How about drawing this tree yourself? It is one of the exercises.
 
 \begin{keyidea}[The value hypothesis, in one sentence]
 If employees can get a correct, cited answer for their own country and grade within a minute, at least half of today's policy tickets will not be needed, HR generalists will each gain back more than a day a week, and wrong answers will fall---without exposing restricted documents.

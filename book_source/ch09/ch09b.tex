@@ -6,11 +6,11 @@
 \section{Build: Where Does Each Piece of State Live?}
 \label{sec:air-build}
 
-The technical focus of this case is state: what the system remembers, where, for how long, and who may change it. Why does it matter so much? Multi-agent designs live or die on this question. When three agents and a person work on the same passenger's problem over an evening, the passenger must never have to repeat themselves, no two parties may act on the case at once, and nothing may be remembered longer than it should be.
+The technical focus of this case is state: what the system remembers, where, for how long and who may change it. Why does it matter so much? Because multi-agent designs live or die on this question. When three agents and a person work on the same passenger's problem over an evening, the passenger must never have to repeat herself, no two parties may act on the case at once, and nothing may be remembered longer than it should be.
 
 \subsection{Where each piece of state lives}
 
-How does ADK\index{Agent Development Kit (ADK)} organize state? It distinguishes state by scope, using prefixes on state keys. Keys without a prefix belong to the current conversation (session); \texttt{user:} keys persist across a user's sessions; \texttt{app:} keys are shared across the application; and \texttt{temp:} keys last only for the current invocation. Beyond session state\index{memory!session state}, Agent Platform\index{Gemini Enterprise Agent Platform}'s Memory Bank can hold longer-term memories across sessions. Are these a design? They are tools, not a design; Table~\ref{tab:air-state} is the design.
+How does ADK\index{Agent Development Kit (ADK)} organize state? By scope, using prefixes on state keys. Keys without a prefix belong to the current conversation (session), \texttt{user:} keys persist across a user's sessions, \texttt{app:} keys are shared across the application, and \texttt{temp:} keys last only for the current invocation. Beyond session state\index{memory!session state}, Agent Platform\index{Gemini Enterprise Agent Platform}'s Memory Bank can hold longer-term memories across sessions. Are these a design? No, they are tools; Table~\ref{tab:air-state} is the design.
 
 \begingroup
 \small
@@ -38,31 +38,31 @@ Disruption-wide facts (cancelled flights, hotel allocation) & \texttt{app:} stat
 The case is not in the session. Sessions hold conversations; the case lives in a system of record that every channel and every person can see.
 \end{keyidea}
 
-The most important decision in the table is the first. Why? A session belongs to a conversation, and a passenger may start in the app, continue on the phone with a person, and come back to the app later. If the case lived in the app's session, could the contact-centre agent see it? It could not. The case store is therefore a system of record, and sessions point to it.
+The most important decision in the table is the first. Why? A session belongs to a conversation, and a passenger may start in the app, continue on the phone with a person and come back to the app later. If the case lived in the app's session, could the contact-centre agent see it? No. So the case store is a system of record, and sessions point to it.
 
 \subsection{The handoff contract}
 
-Every handoff moves one object---the case---and changes its owner. Listing~\ref{lst:case} defines the object and the one function allowed to change its owner.
+Every handoff moves one object, the case, and changes its owner. Listing~\ref{lst:case} defines the object and the one function allowed to change its owner.
 
 \lstinputlisting[language=Python, caption={The case object and the handoff function (\texttt{ch09/case.py}).}, label={lst:case}, firstline=2]{code/case.py}
 
-Three rules are enforced here rather than in instructions: there is exactly one owner at a time; only the transitions in \texttt{ALLOWED} are possible, so the rebooking agent cannot close a case or skip care; and a case cannot move to care without a confirmed itinerary. A test that tries both forbidden moves:
+Three rules are enforced here rather than in instructions. There is exactly one owner at a time. Only the transitions in \texttt{ALLOWED} are possible, so the rebooking agent cannot close a case or skip care. And a case cannot move to care without a confirmed itinerary. Let's try both forbidden moves in a test:
 \begin{lstlisting}[language={}, numbers=none, frame=none, xleftmargin=1.5em]
 refused: Cannot move to care before a new itinerary is confirmed.
 refused: Handoff rebooking -> closed is not allowed.
 rebooking rebooking_agent ['intake_agent -> rebooking_agent: wants earliest flight, aisle']
 \end{lstlisting}
-The history field gives the next owner---agent or person---the reason for each handoff in one line, so the passenger does not have to explain again.
+The history field gives the next owner, agent or person, the reason for each handoff in one line, so the passenger does not have to explain again.
 
 \subsection{Holding scarce seats}
 
-In a disruption, seats on the next flights are the scarcest thing in the system, and thousands of passengers want them at once. How does the design keep two passengers from getting the same seat? The reservation server's \texttt{hold\_seats} tool places a hold that expires after ten minutes, returns a hold ID, and is idempotent per case: a repeated call returns the existing hold. \texttt{reissue} accepts only a live hold ID.
+In a disruption, seats on the next flights are the scarcest thing in the system, and thousands of passengers want them at once. How do we keep two passengers from getting the same seat? The reservation server's \texttt{hold\_seats} tool places a hold that expires after ten minutes, returns a hold ID and is idempotent per case, so a repeated call returns the existing hold. \texttt{reissue} accepts only a live hold ID.
 
-Does the rebooking agent ever promise a seat? It never does. It says the seat is held until a stated time, and the reissue either succeeds or the agent offers the next option. This turns \risk{Seat not issued} from a model behavior into an inventory rule: agents describe holds; they never promise seats.
+Does the rebooking agent ever promise a seat? Never. It says the seat is held until a stated time, and the reissue either succeeds or the agent offers the next option. This turns \risk{Seat not issued} from a model behavior into an inventory rule: agents describe holds; they never promise seats.
 
 \subsection{Compensation in code}
 
-Whether a passenger is owed compensation under EU261, and how much, is defined by law. Listing~\ref{lst:eu261} is a simplified version of the rule for cancellations. The real rule has more conditions and is interpreted by courts; Coral Air's legal team owns the production version and its tests.
+Whether a passenger is owed compensation under EU261, and how much, is defined by law. Listing~\ref{lst:eu261} is a simplified version of the rule for cancellations. The real rule has more conditions and is interpreted by courts, and Coral Air's legal team owns the production version and its tests.
 
 \lstinputlisting[language=Python, caption={Simplified EU261 cancellation compensation (\texttt{ch09/eu261.py}).}, label={lst:eu261}, firstline=4, lastline=20]{code/eu261.py}
 
@@ -73,7 +73,7 @@ Whether a passenger is owed compensation under EU261, and how much, is defined b
 (5200, False, 'technical', 0, 3.0) -> 300 EUR
 \end{lstlisting}
 
-The care agent's job is to \emph{explain} the result: why a storm is an extraordinary circumstance that removes the obligation, what the passenger is still entitled to (care, rerouting or refund), and how to claim. It cannot change the amount. Last year's 4\% of claims paid in error came from people applying the rule under pressure; code does not feel pressure.
+So what is the care agent's job? To \emph{explain} the result: why a storm is an extraordinary circumstance that removes the obligation, what the passenger is still entitled to (care, rerouting or refund), and how to claim. It cannot change the amount. Last year's 4\% of claims paid in error came from people applying the rule under pressure, and code does not feel pressure.
 
 \begin{tryit}
 Run the four cases above through \texttt{eu261.py} by hand, then change the cause of the first one from \texttt{technical} to \texttt{weather}. Write the one-paragraph explanation the care agent should give that passenger, without changing the amount.
@@ -83,18 +83,18 @@ Run the four cases above through \texttt{eu261.py} by hand, then change the caus
 \section{Deploy: How Do We Run It Safely?}
 \label{sec:air-deploy}
 
-The agents run on Agent Runtime, whose managed sessions suit long, interrupted conversations; the case store is a managed database owned by the contact-centre platform team; the reservation server runs on Cloud Run in front of the reservation system. Three surge-specific decisions:
+The agents run on Agent Runtime, whose managed sessions suit long, interrupted conversations. The case store is a managed database owned by the contact-centre platform team, and the reservation server runs on Cloud Run in front of the reservation system. A surge adds three decisions:
 \begin{itemize}[itemsep=1pt]
-  \item \emph{Pre-warming.} A disruption is declared before the surge arrives. The declaration event raises minimum instances for the agents and servers, so that the first thousand conversations do not wait for capacity.
-  \item \emph{Back-pressure.} The reservation system has a fixed capacity for searches and holds. The reservation server enforces a rate limit and returns a structured ``busy, retry in $n$ seconds'' error that the agent turns into a short wait message, rather than letting thousands of agent loops overload the core system.
-  \item \emph{One active channel per case.} When a contact-centre agent opens a case, the case store marks it as owned by that person, and the app conversation tells the passenger that a colleague is handling it. Two parties never act on the same booking at once.
+  \item \emph{Pre-warming.} A disruption is declared before the surge arrives, and the declaration event raises minimum instances for the agents and servers, so that the first thousand conversations do not wait for capacity.
+  \item \emph{Back-pressure.} The reservation system has a fixed capacity for searches and holds. The reservation server enforces a rate limit and returns a structured ``busy, retry in $n$ seconds'' error, which the agent turns into a short wait message, rather than letting thousands of agent loops overload the core system.
+  \item \emph{One active channel per case.} When a contact-centre agent opens a case, the case store marks it as owned by that person, and the app tells the passenger that a colleague is handling it. Two parties never act on the same booking at once.
 \end{itemize}
 
 % ----------------------------------------------------------------------
 \section{Evaluate: How Do We Know It Works?}
 \label{sec:air-evaluate}
 
-A disruption cannot be scheduled for testing, so how is the handoff design evaluated? It is evaluated by simulation. The harness replays last February's storm: 9{,}600 synthetic passengers drawn from the real bookings' profile, each with a persona (constraints, special needs, patience, language), interact with the handoff design through a simulated app while the harness plays the reservation system with real inventory constraints. Can the simulated passengers be trusted? Persona simulators are themselves language models, so their behavior is checked against a sample of real disruption transcripts before the results are trusted.
+A disruption cannot be scheduled for testing, so how do we evaluate the handoff design? By simulation. The harness replays last February's storm: 9{,}600 synthetic passengers drawn from the real bookings' profile, each with a persona (constraints, special needs, patience, language), interact with the design through a simulated app while the harness plays the reservation system with real inventory constraints. Can the simulated passengers be trusted? Persona simulators are themselves language models, so their behavior is checked against a sample of real disruption transcripts before the results are trusted.
 
 \begingroup
 \small
@@ -129,11 +129,11 @@ What counts as passing the chaos test?
 \section{Business Case: Is It Worth It?}
 \label{sec:air-business}
 
-Where does the value lie? It lies mostly in the bad days. Coral Air has about eight major disruptions a year and many smaller ones. On a major day, moving self-service above the break-even turns hours of queueing into minutes. The airline estimates the cost of a poorly handled disruption day---abandoned bookings, overtime, hotel costs from late rebooking, compensation paid in error and lost repeat business---at about \$1.1 million, and that of a well-handled one at about half.
+Where does the value lie? Mostly in the bad days. Coral Air has about eight major disruptions a year and many smaller ones, and on a major day, moving self-service above the break-even turns hours of queueing into minutes. The airline puts the cost of a poorly handled disruption day (abandoned bookings, overtime, hotel costs from late rebooking, compensation paid in error and lost repeat business) at about \$1.1 million, and that of a well-handled one at about half.
 
-How much is compensation paid in error alone? At 4\% of 2{,}300 claims and an average of \$350, it is about \$32{,}000 per major disruption. With build costs estimated at \$900{,}000 and run costs dominated by the contact-centre platform team's time, payback is expected within the first winter.
+And compensation paid in error alone? At 4\% of 2{,}300 claims and an average of \$350, about \$32{,}000 per major disruption. With build costs estimated at \$900{,}000 and run costs dominated by the platform team's time, payback is expected within the first winter.
 
-The rollout uses small disruptions, which happen weekly: first the push notification and self-service list (the self-service design's part), then the conversation for one hub, then all hubs before the winter season. Each stage is evaluated on real disruptions against the thresholds above.
+How do we roll it out? Small disruptions happen weekly, so let's use them: first the push notification and self-service list, then the conversation for one hub, then all hubs before the winter season. Each stage is evaluated on real disruptions against the thresholds above.
 
 \begin{tcolorbox}[colback=white, colframe=black!60, boxrule=0.6pt, arc=1pt, left=10pt, right=10pt, top=8pt, bottom=8pt, fontupper=\small]
 \textbf{To:} Chief Customer Officer \hfill \textbf{From:} Disruption Design Team\\
@@ -165,6 +165,7 @@ The rollout uses small disruptions, which happen weekly: first the push notifica
 % ----------------------------------------------------------------------
 \section*{Chapter Summary}
 \addcontentsline{toc}{section}{Chapter Summary}
+Let's look back at what this case taught.
 
 \begin{itemize}[itemsep=2pt]
   \item In a surge, the value of automation is non-linear: below the break-even share, queues grow for hours; above it, they nearly vanish.
@@ -198,7 +199,7 @@ The rollout uses small disruptions, which happen weekly: first the push notifica
 \section*{Lab~\thechapter: Surviving the Storm}
 \addcontentsline{toc}{section}{Lab~\thechapter: Surviving the Storm}
 
-\paragraph{Goal.} Build the handoff design's three agents with the case store and handoff contract, and run a scaled-down storm replay.
+\paragraph{Goal.} Let's build the handoff design's three agents with the case store and handoff contract, and run a scaled-down storm replay.
 
 \paragraph{Steps.}
 \begin{enumerate}[itemsep=2pt]

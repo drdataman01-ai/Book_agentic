@@ -8,7 +8,7 @@
 \label{ch:business}
 
 \begin{chapterquestions}
-By the end of this chapter you will be able to answer these questions:
+Let's begin with eight questions. By the end of this chapter, you will be able to answer each of them:
 \begin{enumerate}[leftmargin=*,itemsep=2pt]
   \item Where do the time, the money and the mistakes in today's process actually go?
   \item Who cares about this solution, and what does each of them need from it?
@@ -25,7 +25,7 @@ By the end of this chapter you will be able to answer these questions:
 \section{What Did the Sponsor Actually Read?}
 \label{sec:business-question}
 
-In Chapter~\ref{ch:foundations}, Cymbal's vice president of customer experience chose Team~B's returns design over Team~A's. The technical reasons were real: rules in code, a server that refuses a second refund for the same item, policy text cited by section and version, and a returns specialist approving large refunds. But did the vice president read the code? She did not. What she read was one page that answered the four questions in Table~\ref{tab:four-questions}.
+Let's go back to Cymbal for a moment. In Chapter~\ref{ch:foundations}, the vice president of customer experience chose Team~B's returns design over Team~A's. The technical reasons were real: rules in code, a server that refuses a second refund for the same item, cited policy text, and a returns specialist approving large refunds. But did the vice president read the code? Of course not. She read one page that answered the four questions in Table~\ref{tab:four-questions}.
 
 \begingroup
 \small
@@ -47,32 +47,32 @@ In Chapter~\ref{ch:foundations}, Cymbal's vice president of customer experience 
 \end{xltabular}
 \endgroup
 
-Chapters~\ref{ch:foundations} and~\ref{ch:blocks} showed why Team B's design was sound technically. What does a sponsor need in addition? This chapter supplies it: where the KPIs come from, how to compare a design with the alternatives, how to put money on it, how to price errors, and how to propose a rollout someone can say yes to. These are the skills that turn a technically sound design into a funded one.
+Chapters~\ref{ch:foundations} and~\ref{ch:blocks} showed why Team B's design was technically sound. What else does a sponsor need? That is what this chapter supplies: where the KPIs come from, how to compare a design with the alternatives, how to put money on it, how to price errors, and how to propose a rollout someone can say yes to. These skills turn a sound design into a funded one.
 
-Are they only business skills? They are also design skills in their own right. A value case regularly changes the design, because it reveals which step carries the money and which risk deserves the most protection.
+Are they only business skills? I would argue they are design skills too. A value case often changes the design, because it reveals which step carries the money and which risk deserves the most protection.
 
-How is the chapter organized? It follows the order in which a design meets the business. The process map and the KPIs set the goal and the measures, and the stakeholder roles name who must agree. The trade-off table compares the design with the alternatives, and the decision record writes the choice down. The value case, unit economics and the cost of errors put money on that comparison. The responsibility check confirms that every action can be traced and has an owner. Finally, the pilot plan and the memo turn a recorded decision into an approved one. We return to Cymbal's returns desk throughout the chapter, so that every tool can be shown on a case you already know.
+The chapter follows the order in which a design meets the business: the process map and KPIs, the stakeholders, the comparison of designs, the money, the responsibility check, and finally the pilot and the memo. We stay with Cymbal's returns desk throughout, so that every tool is shown on a case you already know.
 
 % ----------------------------------------------------------------------
 \section{Where Does the Time Go Today?}
 \label{sec:process-map}
 
 \begin{thinkabout}
-Cymbal's people spend about 8 minutes on a return request, yet a customer who writes by e-mail waits 19 hours for an answer. If you could shrink only one thing, the 8 minutes or everything else, which would you choose? Hold that thought until you have seen the map.
+Cymbal's people spend about 8 minutes on a return request, yet a customer who writes by e-mail waits 19 hours for an answer. If you could shrink only one of them, the 8 minutes or everything else, which would you choose? Hold that thought until you have seen the map.
 \end{thinkabout}
 
-Every claim a design makes is a claim of \emph{change}: faster, cheaper, fewer errors. Change from what? The \keyterm{current-process map}\index{current-process map|textbf} is the answer. It records how the work is done today---who does each step, how long it takes, how long it waits, what it costs, and where it goes wrong---so that the design's claims can be checked against a baseline rather than against a hope.
+Every claim a design makes is a claim of \emph{change}: faster, cheaper, fewer errors. Change from what? The \keyterm{current-process map}\index{current-process map|textbf} answers that. It records how the work is done today (who does each step, how long it takes, how long it waits, what it costs and where it goes wrong), so that the design's claims can be checked against a baseline rather than a hope.
 
 \subsection{Steps, times and error points}
 
-The simplest map is a table with one row for each step of the work, in the order the work flows. Each row says who performs the step, and three further columns turn an ordinary list of steps into a business tool:
+The simplest map is a table with one row per step, in the order the work flows. Each row says who performs the step, and three more columns turn a list of steps into a business tool:
 \begin{itemize}[itemsep=1pt]
   \item \textbf{Touch time}\index{touch time and wait time|textbf}: how long someone actually works on the step.
   \item \textbf{Wait time}: how long the work sits before the step starts. In knowledge work, waiting usually dwarfs working.
   \item \textbf{Error points}: where mistakes enter, with a rate if one can be measured.
 \end{itemize}
 
-Table~\ref{tab:cymbal-map} maps Cymbal's returns process as it was before any AI was involved. The data came from three sources: the contact-centre platform's timestamps, a two-week time log kept by the support agents and returns specialists, and the audit of 400 contacts by Cymbal's finance team.
+Let's map Cymbal's returns process as it was before any AI was involved (Table~\ref{tab:cymbal-map}). The data came from three sources: the contact-centre platform's timestamps, a two-week time log kept by the support agents and returns specialists, and an audit of 400 contacts by Cymbal's finance team.
 
 \begingroup
 \small
@@ -115,21 +115,21 @@ Table~\ref{tab:cymbal-map} maps Cymbal's returns process as it was before any AI
 \label{fig:time-bar}
 \end{figure}
 
-Read the table from the customer's side, and look at Figure~\ref{fig:time-bar}. What stands out? Two facts do. First, people's touch time in steps 2, 3, 4 and 6 totals about 7 minutes, with a minute more on average for the specialist's review, but a request that arrives by e-mail waits a median of 19 hours for its first answer. Almost all of the delay is waiting in the e-mail queue, which agents work only after chat. Second, the one request in eight that needs a returns specialist waits 10 more hours for an eight-minute decision.
+Now read the table from the customer's side, with Figure~\ref{fig:time-bar} beside it. What stands out? People's touch time in steps 2, 3, 4 and 6 totals about 7 minutes, with a minute more on average for the specialist's review, yet an e-mail request waits a median of 19 hours for its first answer. Almost all of the delay is waiting in the e-mail queue, which agents work only after chat. And the one request in eight that needs a returns specialist waits 10 more hours for an eight-minute decision.
 
-What does that mean for a designer? Any design that speeds up the agents' 8 minutes but leaves the queues alone will disappoint, and any business case built on the 8 minutes alone will undersell the redesign. Team B's target of fifteen minutes is reachable only because a request inside the policy no longer enters any queue at all. The map tells the designer where the value is before a single design is drafted.
+What does that mean for you as a designer? A design that speeds up the agents' 8 minutes but leaves the queues alone will disappoint, and a business case built on the 8 minutes alone will undersell the redesign. Team B's fifteen-minute target is reachable only because a request inside the policy no longer enters any queue. The map tells you where the value is before you draft a single design.
 
 \subsection{Getting honest numbers}
 
 Process maps fail in two familiar ways. They show the process as the policy manual describes it rather than as it is done, and they show averages that hide the cases that matter. Three habits help:
 \begin{itemize}[itemsep=1pt]
-  \item \emph{Prefer system timestamps to estimates.} People underestimate waiting and overestimate their own speed. CRM, ticketing and ERP systems record when work arrived and when it moved.
-  \item \emph{Report medians and tails.} The median says what a typical case experiences; the 90th percentile says what the angriest customer experiences. Both belong in the baseline.
-  \item \emph{Sample for errors.} Error rates are rarely recorded. Pull a random sample of finished work---200 to 500 items is usually enough for rates of a few percent---and have someone who knows the rules check each one. Cymbal's finance team did exactly this, and it was the only reason anyone knew that 2.2\% of refunds were granted against policy.
+  \item \emph{Prefer system timestamps to estimates.} People underestimate waiting and overestimate their own speed, while CRM, ticketing and ERP systems record when work arrived and when it moved.
+  \item \emph{Report medians and tails.} The median says what a typical case experiences, and the 90th percentile says what the angriest customer experiences. Both belong in the baseline.
+  \item \emph{Sample for errors.} Error rates are rarely recorded. Pull a random sample of 200 to 500 finished items and have someone who knows the rules check each one. That is exactly how Cymbal's finance team learned that 2.2\% of refunds were granted against policy.
 \end{itemize}
 
 \begin{designnote}
-Baseline measurement is not a formality. If the baseline is not measured before the pilot, it cannot be measured afterward: the old process is gone, and memories improve with time. Budget a week for it in every project plan.
+Baseline measurement is not a formality. If you do not measure the baseline before the pilot, you cannot measure it afterward: the old process is gone, and memories improve with time. Budget a week for it in every project plan.
 \end{designnote}
 
 % ----------------------------------------------------------------------
@@ -140,7 +140,7 @@ Baseline measurement is not a formality. If the baseline is not measured before 
 Who at Cymbal might quietly hope that this project fails, and why? It is a slightly uncomfortable question, but asking it early is much cheaper than discovering the answer after launch.
 \end{thinkabout}
 
-A solution has more than one customer inside the company. It helps to distinguish four roles\index{stakeholder roles (sponsor, users, approvers, owners)|textbf}, because each one needs something different from the design. Table~\ref{tab:stakeholders} lists them for Cymbal's returns design.
+A solution has more than one customer inside the company. Let's separate four roles\index{stakeholder roles (sponsor, users, approvers, owners)|textbf}, because each needs something different from the design. Table~\ref{tab:stakeholders} lists them for Cymbal's returns design.
 
 \begingroup
 \small
@@ -162,9 +162,9 @@ A solution has more than one customer inside the company. It helps to distinguis
 \end{xltabular}
 \endgroup
 
-What follows in practice? Two consequences do. First, every \textbf{approver} appears in the design table\index{design table} as a person who decides a step, or as a constraint that every design must respect, and every \textbf{owner} is named next to the server, store or rule that they own. If a stakeholder has no place in the design table, either the table or the stakeholder list is wrong.
+What follows in practice? First, every \textbf{approver} appears in the design table\index{design table} as a person who decides a step, or as a constraint that every design must respect, and every \textbf{owner} is named next to the server, store or rule they own. If a stakeholder has no place in the design table, either the table or the stakeholder list is wrong.
 
-Second, the roles often pull in different directions. The sponsor wants speed; the controller wants control; the support agents want fewer screens; information security wants fewer permissions. What happens to a design that satisfies only the sponsor? It will be blocked by an approver or quietly abandoned by its users. The weights in a trade-off table\index{trade-off table} (Section~\ref{sec:tradeoff}) are, in practice, a negotiated settlement among these roles, which is why they must be written down and shown to them. Once a company runs many solutions, these roles become standing teams; Section~\ref{sec:cap-operating} shows how a company can organize them.
+Second, the roles pull in different directions. The sponsor wants speed, the controller wants control, the support agents want fewer screens and information security wants fewer permissions. What happens to a design that satisfies only the sponsor? An approver blocks it, or its users quietly abandon it. The weights in a trade-off table\index{trade-off table} (Section~\ref{sec:tradeoff}) are really a negotiated settlement among these roles, which is why they must be written down and shown to them. Once a company runs many solutions, these roles become standing teams (Section~\ref{sec:cap-operating}).
 
 % ----------------------------------------------------------------------
 \section{How Will We Know It Worked?}
@@ -172,24 +172,24 @@ Second, the roles often pull in different directions. The sponsor wants speed; t
 
 \subsection{What makes a good KPI}
 
-A \keyterm{key performance indicator}\index{key performance indicator (KPI)|textbf} is a number that tells the sponsor whether the business result is changing. Good KPIs for an AI solution share five properties:
+A \keyterm{key performance indicator}\index{key performance indicator (KPI)|textbf} is a number that tells the sponsor whether the business result is changing. What makes a good one? In my experience, good KPIs for an AI solution share five properties:
 \begin{enumerate}[itemsep=1pt]
-  \item \emph{Business-facing:} the sponsor already cares about it, or would recognize it at once (turnaround, cost per case, error rate, revenue), rather than a technical proxy (model accuracy).
+  \item \emph{Business-facing:} the sponsor already cares about it (turnaround, cost per case, error rate, revenue), rather than a technical proxy such as model accuracy.
   \item \emph{Measured today:} it has a baseline from the process map.
   \item \emph{Movable by the solution:} the design plausibly changes it, and the change can be attributed to the design rather than to the season or a price change.
   \item \emph{Paired:} every KPI that rewards speed or volume has a partner that guards quality, so the solution cannot win one by losing the other.
-  \item \emph{Few:} three to five per case. More than that and none of them steers anything.
+  \item \emph{Few:} three to five per case. With more, none of them steers anything.
 \end{enumerate}
 
 \begin{watchout}[Watch out: the KPI that rewards failure]
 AI solutions break the pairing rule easily. A measure such as ``tickets closed without a human'' rises happily if the system closes tickets wrongly. Left unpaired, it will report success while customers grow angrier every week.
 \end{watchout}
 
-Cymbal therefore pairs its two speed measures, time to an answer and people's minutes per request, with two quality guards. The first is the rate of refunds against policy. The second is the \emph{re-contact rate}, the share of customers who write again within 72 hours about the same return. What if the system ever bought speed by paying out money Cymbal does not owe, or by telling customers their problem was solved when it was not? The guards would show it at once.
+So Cymbal pairs its two speed measures, time to an answer and people's minutes per request, with two quality guards: the rate of refunds against policy, and the \emph{re-contact rate}, the share of customers who write again within 72 hours about the same return. What if the system bought speed by paying out money Cymbal does not owe, or by telling customers their problem was solved when it was not? The guards would show it at once.
 
 \subsection{The KPI tree}
 
-KPIs live at the top of an organization's attention, while models and tools live at the bottom. What connects the two? A \keyterm{KPI tree}\index{key performance indicator (KPI)!KPI tree|textbf} does. Its root is the business result, its middle layer holds the operational measures that drive the result, and its leaves are technical metrics, each owned by one step of the design. The tree is easiest to read as a table, with one row for each operational measure. Table~\ref{tab:kpi-tree} shows Cymbal's.
+KPIs live at the top of an organization's attention, while models and tools live at the bottom. What connects the two? A \keyterm{KPI tree}\index{key performance indicator (KPI)!KPI tree|textbf}. Its root is the business result, its middle layer holds the operational measures that drive the result, and its leaves are technical metrics, each owned by one step of the design. The tree is easiest to read as a table with one row per operational measure, like Cymbal's in Table~\ref{tab:kpi-tree}.
 
 \begingroup
 \small
@@ -212,20 +212,20 @@ Reply amounts or dates that disagree with the systems & Amount-check pass rate &
 \end{xltabular}
 \endgroup
 
-What does the tree do for you? It does three jobs. It \emph{explains} to the sponsor why a technical metric matters: the accuracy of the request form matters because every wrong or missing field triggers a follow-up question to the customer, which adds hours to the time to an answer. It \emph{directs} engineering effort to the leaves that move the root most. And it \emph{diagnoses}: when the time to an answer slips, where should you look first? The tree points to specialist queue age and the rate of follow-up questions, not to the model.
+What does the tree do for you? Three jobs. It \emph{explains} to the sponsor why a technical metric matters: every wrong or missing field in the request form triggers a follow-up question, which adds hours to the time to an answer. It \emph{directs} engineering effort to the leaves that move the root most. And it \emph{diagnoses}: when the time to an answer slips, where should you look first? The tree points to specialist queue age and the rate of follow-up questions, not to the model.
 
-Notice also what is \emph{not} in the tree. Where is ``model accuracy''? There is no generic measure of that kind. Each technical metric belongs to a specific step and has a specific job. A step whose metric does not connect to any KPI or risk is a step without a reason to exist. The ``why it is there'' column of the design table in Section~\ref{sec:design-table} makes the same demand from the design side.
+Notice what is \emph{not} in the tree: a generic ``model accuracy.'' Each technical metric belongs to a specific step and has a specific job. A step whose metric connects to no KPI or risk has no reason to exist, which is exactly what the ``why it is there'' column of the design table (Section~\ref{sec:design-table}) demands from the design side.
 
 % ----------------------------------------------------------------------
 \section{How Do We Compare Designs and Record the Choice?}
 \label{sec:design-tools}
 
-A design table, as in Section~\ref{sec:design-table}, says what a design is. Can it say which design is best? It cannot, because a sponsor usually sees two or three complete designs and must choose one. This section gives you three tools for that choice: eight fixed criteria and a trade-off table to compare the designs, a failure walk-through to test the favorite, and a decision record to write the choice down. Every case in Part~II uses all three.
+A design table says what a design is. Can it say which design is best? No, and a sponsor usually sees two or three complete designs and must choose one. Let's add three tools for that choice: eight fixed criteria and a trade-off table to compare the designs, a failure walk-through to test the favorite, and a decision record to write the choice down. Every case in Part~II uses all three.
 
 \subsection{Criteria and the trade-off table}
 \label{sec:criteria}
 
-How do you choose among two or three designs fairly? You need fixed yardsticks. Every case uses the same eight criteria\index{evaluation criteria|textbf}, so that nobody quietly drops the one on which a favorite design looks worst. Table~\ref{tab:criteria} defines each criterion by what a score of 1 and a score of 5 look like, and by how it will eventually be measured.
+How do you choose among designs fairly? You need fixed yardsticks. Every case uses the same eight criteria\index{evaluation criteria|textbf}, so that nobody quietly drops the one on which a favorite design looks worst. Table~\ref{tab:criteria} defines each by what a score of 1 and a score of 5 look like, and by how it will eventually be measured.
 
 \begingroup
 \small
@@ -251,10 +251,10 @@ Human workload & Adds work or moves it to a scarcer role & People handle only re
 \end{xltabular}
 \endgroup
 
-Are all requirements criteria? Some are \textbf{constraints}\index{constraint (versus criterion)|textbf} instead. A legal or policy rule, such as ``a returns specialist approves refunds above \$150,'' rules a design out however well it scores, so constraints are checked first and only the surviving designs are scored. Most scores at design time are estimates, which each case later replaces with measurements.
+Are all requirements criteria? No; some are \textbf{constraints}\index{constraint (versus criterion)|textbf}. A legal or policy rule, such as ``a returns specialist approves refunds above \$150,'' rules a design out however well it scores, so we check constraints first and score only the surviving designs. Most scores at design time are estimates, which each case later replaces with measurements.
 
 \label{sec:tradeoff}
-Table~\ref{tab:tradeoff}\index{trade-off table|textbf} scores Team A's design from Chapter~\ref{ch:foundations} against Team B's design in Table~\ref{tab:refund-design}. In Team B's design, a return starts at once only when the policy check passes, the refund is no more than \$150, the reading step is confident and the customer has not been flagged for frequent returns. These conditions define the \textbf{safe zone}\index{safe zone|textbf}, and everything outside it goes to a person. Where do the weights come from? They come from the business, not from the designer's taste: Cymbal's sponsor cares most about speed and correct refunds, the controller adds weight to auditability, and maintainability matters least because the policy's limits live in the returns server. The weighted score of design $d$ is
+Let's score Team A's design against Team B's (Table~\ref{tab:tradeoff}\index{trade-off table|textbf}). In Team B's design, a return starts at once only when the policy check passes, the refund is no more than \$150, the reading step is confident and the customer has not been flagged for frequent returns. These conditions define the \textbf{safe zone}\index{safe zone|textbf}, and everything outside it goes to a person. Where do the weights come from? From the business, not the designer's taste: Cymbal's sponsor cares most about speed and correct refunds, the controller adds weight to auditability, and maintainability matters least because the policy's limits live in the returns server. The weighted score of design $d$ is
 \begin{equation}
   S_d = \sum_{c=1}^{8} w_c \, s_{d,c}, \qquad \sum_{c=1}^{8} w_c = 1,
   \label{eq:weighted}
@@ -287,7 +287,7 @@ Human workload & 0.10 & 5 & 4 \\
 \end{longtable}
 \endgroup
 
-Team B's design leads by about a point, but every score is an estimate. So how wrong would the weights have to be to change the answer? The script \texttt{ch03/tradeoff.py} draws ten thousand sets of weights around the chosen ones and counts the winners, and Team B's design wins every time. Team A's design would take the lead only if the weight on speed rose from 0.20 to 0.61, or the weight on human workload from 0.10 to 0.57, which no sponsor who answers for Cymbal's money would accept. Section~\ref{sec:money-tradeoff} later replaces several of these scores with money.
+Team B's design leads by about a point, but every score is an estimate. How wrong would the weights have to be to change the answer? The script \texttt{ch03/tradeoff.py} draws ten thousand sets of weights around the chosen ones and counts the winners, and Team B wins every time. Team A would take the lead only if the weight on speed rose from 0.20 to 0.61, or the weight on human workload from 0.10 to 0.57, which no sponsor who answers for Cymbal's money would accept. Section~\ref{sec:money-tradeoff} later replaces several of these scores with money.
 
 \begin{designnote}
 Resist false precision. A score of 3.95 against 2.90 is not a measurement but a way of making your assumptions visible. If small changes in the weights flip the decision, say so, and decide on the factor that flips it.
@@ -296,10 +296,10 @@ Resist false precision. A score of 3.95 against 2.90 is not a measurement but a 
 \subsection{Failure walk-through and decision record}
 \label{sec:failure-walk}
 
-What could still go wrong with the chosen design? The \keyterm{failure walk-through}\index{failure walk-through|textbf} goes down its design table row by row and asks four questions of each row: how can this step fail, what would that do to the business, how would we notice, and what would limit the damage? For Cymbal it changed the design in two places, and neither concerned a model. Returned packages can wait days to be scanned at the holiday peak, so the reply now promises the refund ``when we receive the item'' rather than on a fixed day. And because many small returns can add up, the safe-zone rules now count a customer's refunds over 30 days together. A good walk-through looks at failures of tools, data and people, not only at failures of models.
+What could still go wrong with the chosen design? The \keyterm{failure walk-through}\index{failure walk-through|textbf} goes down the design table row by row and asks four questions: how can this step fail, what would that do to the business, how would we notice, and what would limit the damage? At Cymbal it changed the design in two places, and neither concerned a model. Returned packages can wait days to be scanned at the holiday peak, so the reply now promises the refund ``when we receive the item'' rather than on a fixed day. And because many small returns can add up, the safe-zone rules now count a customer's refunds over 30 days together. A good walk-through looks at failures of tools, data and people, not only of models.
 
 \label{sec:decision-record}
-Where does the decision go once it is made? It goes into a short \textbf{decision record}\index{decision record|textbf}, the kind software architects keep to state the context, the decision and its consequences \citep{nygard2011adr}. Because the components of AI systems change quickly, the record adds \textbf{reversal triggers}\index{reversal trigger|textbf}: observable conditions under which the decision should be reopened. Table~\ref{tab:dr} shows Cymbal's. If a record is hard to write, an earlier step was skipped.
+Where does the decision go once it is made? Into a short \textbf{decision record}\index{decision record|textbf}, the kind software architects keep to state the context, the decision and its consequences \citep{nygard2011adr}. Because the parts of AI systems change quickly, the record adds \textbf{reversal triggers}\index{reversal trigger|textbf}: observable conditions under which the decision should be reopened. Table~\ref{tab:dr} shows Cymbal's. If you find a record hard to write, an earlier step was skipped.
 
 \begingroup
 \small

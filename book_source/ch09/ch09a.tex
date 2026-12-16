@@ -20,18 +20,18 @@ Deliverables & Design tables, surge model, handoff contract, compensation rules,
 \end{caseglance}
 
 \begin{chapterquestions}
-By the end of this case you will be able to answer these questions:
+Let's begin with five questions. By the end of this case, you will be able to answer each of them:
 \begin{enumerate}[leftmargin=*,itemsep=2pt]
   \item Why can the value of automation jump suddenly in a surge, and how does queueing theory show it?
   \item How do several agents hand a passenger's case to one another without losing it or fighting over it?
-  \item Where should each piece of state live---conversation, case, user or application---and for how long?
+  \item Where should each piece of state live (conversation, case, user or application), and for how long?
   \item How do you hold scarce seats safely while thousands of passengers want them at once?
   \item Why should legal entitlements such as compensation be computed in code and only explained by agents?
 \end{enumerate}
 \end{chapterquestions}
 
 \begin{beforeyoustart}
-\textbf{The business.} Coral Air is a regional airline. What happens when bad weather or a closed runway forces it to cancel flights? Thousands of passengers suddenly need help at once. This is called a \emph{disruption}. Each passenger needs a new \emph{itinerary} (the list of flights they will take), and some need a hotel, meals or transport while they wait, which the airline must provide. Are they owed anything more? Under European law, known as \emph{EU261}, many are also owed a fixed cash \emph{compensation} that depends on the distance and the reason for the cancellation.
+\textbf{The business.} Coral Air is a regional airline. What happens when bad weather or a closed runway forces it to cancel flights? Thousands of passengers suddenly need help at once, an event called a \emph{disruption}. Each passenger needs a new \emph{itinerary} (the list of flights they will take), and some need a hotel, meals or transport while they wait, which the airline must provide. Under European law, known as \emph{EU261}, many are also owed a fixed cash \emph{compensation} that depends on the distance and the reason for the cancellation.
 
 \textbf{Words in this chapter.}
 \pw{Surge.} A sudden, short burst of demand far above normal.
@@ -42,16 +42,15 @@ By the end of this case you will be able to answer these questions:
 \pw{Cycle time.} How long it takes from the start of a case to its finish, here from the cancellation to a passenger's confirmed new trip.
 \end{beforeyoustart}
 
-
 % ----------------------------------------------------------------------
 \section{Business Brief: What Is Going Wrong Today?}
 \label{sec:air-brief}
 
-How bad can a winter day get? On a bad one, such as a storm over a hub or a closed runway, Coral Air may cancel a hundred flights or more. Last February a single storm cancelled 120 flights and disrupted about 9{,}600 passengers in an afternoon. Each of them needed a new itinerary, and many also needed a hotel, meals, ground transport or compensation under EU Regulation 261/2004.
+How bad can a winter day get? On a bad one, with a storm over a hub or a closed runway, Coral Air may cancel a hundred flights or more. Last February a single storm cancelled 120 flights and disrupted about 9{,}600 passengers in an afternoon. Each needed a new itinerary, and many also needed a hotel, meals, ground transport or compensation under EU Regulation 261/2004.
 
-Coral Air's reservation system already includes an automatic \textbf{re-accommodation} engine: when a flight is cancelled, it moves passengers to the next available flight according to rules. Why isn't that enough? The automatic choice often does not suit the passenger, because it is the wrong day, the wrong airport, or splits a family. About 60\% of disrupted passengers contact the airline to change it, ask about hotels, or ask about compensation, and most of them contact it in the first two hours.
+Coral Air's reservation system already has an automatic \textbf{re-accommodation} engine, which moves passengers from a cancelled flight to the next available flight according to rules. Why isn't that enough? Because the automatic choice often does not suit the passenger: it is the wrong day or the wrong airport, or it splits a family. About 60\% of disrupted passengers contact the airline to change it or to ask about hotels or compensation, and most do so in the first two hours.
 
-The contact centre can bring about 120 agents online at short notice; a disruption call takes about 11 minutes. Table~\ref{tab:air-today} summarizes last February's storm from the contact-centre and reservation logs.
+The contact centre can bring about 120 agents online at short notice, and a disruption call takes about 11 minutes. Table~\ref{tab:air-today} summarizes last February's storm from the contact-centre and reservation logs.
 
 \begin{thinkabout}
 About 5{,}800 passengers contact the airline, 120 agents are available, and each call takes 11 minutes. Before doing any arithmetic, guess: how long does the last caller of the afternoon wait?
@@ -139,17 +138,17 @@ If most disrupted passengers can accept or change their new itinerary, and get c
 
 \subsection{The single-agent design: one disruption agent}
 
-The single-agent design\index{single-agent design} gives one agent tools for bookings, flight options, seat holds, ticket reissue, hotel vouchers, meal vouchers and compensation, available in the app and on the website. It is quick to build and flexible. What does that flexibility cost? It concentrates every permission in one place, mixes three jobs with different rules in one instruction, and makes it hard to say at any moment what has been decided and what remains.
+The single-agent design\index{single-agent design} gives one agent tools for bookings, flight options, seat holds, ticket reissue, hotel vouchers, meal vouchers and compensation, in the app and on the website. It is quick to build and flexible. What does that flexibility cost? It concentrates every permission in one place, mixes three jobs with different rules in one instruction, and makes it hard to say at any moment what has been decided and what remains.
 
 \subsection{The handoff design: specialized agents, one case}
 
-The handoff design is a multi-agent design\index{multi-agent design}. It divides the work into the stages a good human agent goes through, and gives each stage an agent with only the tools and instructions it needs. Table~\ref{tab:air-d2} writes it down as a design table\index{design table}.
+The handoff design is a multi-agent design\index{multi-agent design}. It divides the work into the stages a good human agent goes through, and gives each stage an agent with only the tools and instructions it needs. Let's write it as a design table\index{design table} (Table~\ref{tab:air-d2}).
 \begin{itemize}[itemsep=1pt]
   \item When operations control cancels a flight, an \textbf{event} creates a \textbf{case} for each booking and sends a push notification with the re-accommodation engine's proposal and three buttons: accept, change, or talk to us. ``Accept'' confirms without any agent.
-  \item ``Change'' or ``talk to us'' opens a conversation with the \textbf{intake agent} (Level~1), which confirms identity through the signed-in app, records needs (``travelling with an infant'', ``must be in Lisbon by Friday''), and routes. Any special-assistance need hands the case to a person at once.
+  \item ``Change'' or ``talk to us'' opens a conversation with the \textbf{intake agent} (Level~1), which confirms identity through the signed-in app, records needs (``travelling with an infant,'' ``must be in Lisbon by Friday'') and routes. Any special-assistance need hands the case to a person at once.
   \item The \textbf{rebooking agent} (Level~4) searches options through the reservation server, places an expiring \textbf{hold} on the seats the passenger likes, and reissues the ticket only after the passenger confirms.
-  \item The \textbf{care agent} (Level~1) issues hotel and meal vouchers within rules, and explains compensation. Whether compensation is owed, and how much, is computed by a \textbf{code step} from the case facts, never by a model.
-  \item Each handoff moves a typed \textbf{case object} to the next owner. Any agent can hand the case to a person; a person can hand it back.
+  \item The \textbf{care agent} (Level~1) issues hotel and meal vouchers within rules and explains compensation. Whether compensation is owed, and how much, is computed by a \textbf{code step} from the case facts, never by a model.
+  \item Each handoff moves a typed \textbf{case object} to the next owner. Any agent can hand the case to a person, and a person can hand it back.
 \end{itemize}
 
 \begingroup
@@ -177,7 +176,7 @@ The handoff design is a multi-agent design\index{multi-agent design}. It divides
 
 \subsection{The self-service design: notification and a web page, no agents}
 
-The self-service design keeps only the first step of the handoff design and a self-service web page. Passengers receive the proposal and can accept it or pick from a list of alternatives, and everything else goes to the contact centre. It is cheap, predictable and fast to build. Where does it fall short? The passengers who need to explain a constraint---``I can fly from either airport, but I need to be there by Friday''---still call. Table~\ref{tab:air-designs} compares the three designs.
+The self-service design keeps only the first step of the handoff design plus a self-service web page. Passengers receive the proposal and can accept it or pick from a list of alternatives, and everything else goes to the contact centre. It is cheap, predictable and fast to build. Where does it fall short? The passengers who need to explain a constraint, such as ``I can fly from either airport, but I need to be there by Friday,'' still call. Table~\ref{tab:air-designs} compares the three designs.
 
 \begingroup
 \small
@@ -206,7 +205,7 @@ Self-service share (est.) & 70\% & 70\% & 50\% \\
 
 \subsection{Why the value is non-linear}
 
-The business skill of this case is customer experience and cycle time, and in a surge the two are governed by queueing. Listing~\ref{lst:surge} computes waiting with the Erlang~C formula, the classic model of a contact centre \citep{gans2003callcenters}, for the first two hours after the storm, when 65\% of contacts arrive.
+The business skill of this case is customer experience and cycle time, and in a surge both are governed by queueing. Let's compute waiting with the Erlang~C formula, the classic model of a contact centre \citep{gans2003callcenters}, for the first two hours after the storm, when 65\% of contacts arrive (Listing~\ref{lst:surge}).
 
 \lstinputlisting[language=Python, caption={Waiting in the first wave (\texttt{ch09/surge.py}).}, label={lst:surge}, firstline=6, lastline=36]{code/surge.py}
 
@@ -222,15 +221,15 @@ self-service  40%: backlog after wave   937 calls, last caller waits about  4.7 
 self-service  55%: backlog after wave   376 calls, last caller waits about  2.9 h from the start
 \end{lstlisting}
 
-The output carries the most important lesson of the case. What happens below about 65\% self-service? Demand in the first wave exceeds what 120 agents can serve, and a queue builds that takes hours to clear. The steady-state formula reports an unbounded wait, and a simple backlog calculation puts the last caller's wait between three and eighteen hours. And above it? Waiting almost disappears.
+The output carries the most important lesson of the case. What happens below about 65\% self-service? Demand in the first wave exceeds what 120 agents can serve, and a queue builds that takes hours to clear. The steady-state formula reports an unbounded wait, and a simple backlog calculation puts the last caller's wait between three and eighteen hours. And above 65\%? Waiting almost disappears.
 
-Is value proportional to automation, then? It is not: the last ten points of self-service before the break-even are worth far more than the first ten. A design that reaches 55\% is still a bad day for passengers, while one that reaches 70\% is an ordinary one.
+Is value proportional to automation, then? Not at all. The last ten points of self-service before the break-even are worth far more than the first ten. A design that reaches 55\% still makes a bad day for passengers, while one that reaches 70\% makes an ordinary one.
 
 \begin{keyidea}
 In a surge, value is not proportional to automation. Below the break-even share, queues grow for hours; just above it, they nearly vanish.
 \end{keyidea}
 
-That is why the self-service design alone is not enough. The re-accommodation engine's proposals are accepted by about 35\% of passengers; a better list of alternatives on the web lifts that to perhaps 50\%. Reaching 65--70\% requires handling the passengers who need to explain a constraint, which is what the handoff design's conversation does.
+That is why the self-service design alone is not enough. About 35\% of passengers accept the re-accommodation engine's proposals, and a better list of alternatives on the web lifts that to perhaps 50\%. Reaching 65--70\% requires handling the passengers who need to explain a constraint, which is exactly what the handoff design's conversation does.
 
 \subsection{Scores and decision}
 
@@ -260,4 +259,4 @@ Maintainability & 0.10 & 2 & 3 & 5 \\
 \end{longtable}
 \endgroup
 
-The single-agent design and the multi-agent handoff design reach similar self-service. What separates them? The single-agent design does it with one agent holding every permission and no clear record of what has been decided, which shows in reliability and compliance. The self-service design is the most reliable and the easiest to maintain, but it falls short of the break-even. The decision is the handoff design, with the self-service design's notification as its first step: passengers who accept the engine's proposal never meet an agent at all.
+The single-agent and handoff designs reach similar self-service. What separates them? The single-agent design gets there with one agent holding every permission and no clear record of what has been decided, which shows in reliability and compliance. The self-service design is the most reliable and the easiest to maintain, but it falls short of the break-even. So the decision is the handoff design, with the self-service notification as its first step: passengers who accept the engine's proposal never meet an agent at all.

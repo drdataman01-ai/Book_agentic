@@ -7,64 +7,64 @@
 
 \subsection{The scoring server}
 
-The anomaly-scoring model already exists; the design question is how to expose it to the case agent. The scoring MCP server, owned by fraud analytics, offers three read-only tools:
+The anomaly-scoring model already exists, so the design question is how to expose it to the case agent. The scoring MCP server, owned by fraud analytics, offers these read-only tools:
 \begin{itemize}[itemsep=1pt]
-  \item \texttt{explain\_score(transaction\_id)} returns the score recorded at authorization, the model version, and the five features with the largest attributions, each with its value and the cardholder's typical value. It does not rescore: the analyst must see why the transaction was flagged \emph{then}, by the model in production \emph{then}.
+  \item \texttt{explain\_score(transaction\_id)} returns the score recorded at authorization, the model version and the five features with the largest attributions, each with its value and the cardholder's typical value. Why does it not rescore? Because the analyst must see why the transaction was flagged \emph{then}, by the model in production \emph{then}.
   \item \texttt{similar\_cases(transaction\_id, k)} returns up to ten confirmed cases with similar attribution profiles, with outcomes.
-  \item \texttt{score(features)} is not exposed. The agent has no reason to score hypothetical transactions, and a tool that lets it do so would invite it to search for inputs that change the answer.
+  \item \texttt{score(features)} is deliberately not exposed. The agent has no reason to score hypothetical transactions, and such a tool would invite it to search for inputs that change the answer.
 \end{itemize}
 Attributions come from the model team's standard explanation method for the model type (for tree ensembles, typically Shapley-value attributions). The method is part of the model's validated documentation, which matters in a regulated setting: model risk management must be able to say what the explanations mean.
 
 \subsection{The case agent and its summary}
 
-The case agent's instruction describes a fixed summary structure: \emph{what happened} (amount, merchant, channel, time); \emph{why it was flagged}, in plain language, citing the model's factors in the form \texttt{\{factor:amount\_vs\_history\}}; \emph{what is unusual for this cardholder}; and \emph{similar cases} with outcomes. Does the agent say whether the transaction is fraud? It is told not to state a conclusion. As in Chapter~\ref{ch:case-invoice}, the system lays out evidence, and the person decides.
+The case agent's instruction describes a fixed summary structure: \emph{what happened} (amount, merchant, channel, time); \emph{why it was flagged}, in plain language, citing the model's factors in the form \texttt{\{factor:amount\_vs\_history\}}; \emph{what is unusual for this cardholder}; and \emph{similar cases} with outcomes. Does the agent say whether the transaction is fraud? No, it is told not to state a conclusion. As in Chapter~\ref{ch:case-invoice}, the system lays out evidence, and the person decides.
 
 \subsection{Faithfulness}
 
-When is an explanation \keyterm{faithful}\index{faithfulness|textbf}? It is faithful if the reasons it gives are the reasons the model used. Why is an unfaithful explanation so dangerous? A plausible but unfaithful explanation---``unusual location at night'' when the model in fact reacted to a new device and a large amount---is worse than none, because it directs the analyst's attention to the wrong evidence (\risk{Unfaithful reason}). Listing~\ref{lst:faithful} is the guardrail: it parses the factors cited in a summary and rejects any that are not among the model's top factors for that transaction.
+When is an explanation \keyterm{faithful}\index{faithfulness|textbf}? When the reasons it gives are the reasons the model used. Why is an unfaithful explanation so dangerous? A plausible but unfaithful one, such as ``unusual location at night'' when the model in fact reacted to a new device and a large amount, is worse than none, because it points the analyst at the wrong evidence (\risk{Unfaithful reason}). Listing~\ref{lst:faithful} is the guardrail: it parses the factors cited in a summary and rejects any that are not among the model's top factors for that transaction.
 
 \lstinputlisting[language=Python, caption={The faithfulness guardrail (\texttt{ch08/faithfulness.py}).}, label={lst:faithful}, firstline=2, lastline=21]{code/faithfulness.py}
 
-On two summaries for a transaction whose top factors are the amount relative to history, a new device and merchant risk:
+Let's try it on two summaries for a transaction whose top factors are the amount relative to history, a new device and merchant risk:
 \begin{lstlisting}[language={}, numbers=none, frame=none, xleftmargin=1.5em]
 good: ok
 bad:  ["cites 'geo_distance_km', which is not a top factor", "cites 'hour_of_day', which is not a top factor"]
 \end{lstlisting}
 
-The check is deliberately narrow. It verifies that cited reasons are real; it does not verify that the prose around them is accurate. The evaluation measures that second property by sampling.
+The check is deliberately narrow. It verifies that cited reasons are real, not that the prose around them is accurate; the evaluation measures that second property by sampling.
 
-\paragraph{Bounded reflection.} What happens when a summary fails the check? The agent gets one more try: the guardrail's findings go back to it as specific gaps, such as ``cites hour\_of\_day, which is not a top factor,'' and it rewrites the summary once. This is the \keyterm{reflection}\index{reflection|textbf} pattern, in which a check or a critic reviews a draft and returns gaps for revision. Two rules keep it from drifting into endless polishing. First, the checklist that finds the gaps is also the rubric that evaluates the result, so the loop aims at a fixed target rather than at general improvement; here the checklist is the list of top factors. Second, the number of rounds has a hard limit. Northgate allows one; a longer document, such as a report with several required sections, might allow two. Gaps that remain after the last round are not hidden. They are shown to the person who uses the draft, as the warning on a summary that still fails is shown to the analyst.
+\paragraph{Bounded reflection.} What happens when a summary fails the check? The agent gets one more try. The guardrail's findings go back to it as specific gaps, such as ``cites hour\_of\_day, which is not a top factor,'' and it rewrites the summary once. This is the \keyterm{reflection}\index{reflection|textbf} pattern, in which a check or a critic reviews a draft and returns gaps for revision. Two rules keep it from drifting into endless polishing. First, the checklist that finds the gaps is also the rubric that evaluates the result, so the loop aims at a fixed target; here the checklist is the list of top factors. Second, the number of rounds has a hard limit: Northgate allows one, while a longer document with several required sections might allow two. Gaps that remain after the last round are not hidden but shown to the person who uses the draft, as the warning on a failing summary is shown to the analyst.
 
 % ----------------------------------------------------------------------
 \section{Deploy: How Do We Run It Safely?}
 \label{sec:fr-deploy}
 
-\paragraph{Out of the hot path.} The authorization path is untouched: same model, same serving infrastructure, same latency. The case agent runs on Cloud Run, triggered by queue events, in a project with no network route to the authorization systems. If it fails, analysts work the queue as they do today.
+\paragraph{Out of the hot path.} The authorization path is untouched: same model, same serving infrastructure, same latency. The case agent runs on Cloud Run, triggered by queue events, in a project with no network route to the authorization systems. And if it fails? Analysts work the queue as they do today.
 
-\paragraph{Data minimization.} The card-history server returns masked card numbers, no full names, and only the last 90 days of transactions. Summaries are stored with the case, under the same access controls and retention rules as the rest of the case record, and never in general-purpose logs. Model calls are made to a model hosted within Northgate's cloud tenancy, under terms that exclude training on Northgate's data.
+\paragraph{Data minimization.} The card-history server returns masked card numbers, no full names and only the last 90 days of transactions. Summaries are stored with the case, under the same access controls and retention rules as the rest of the case record, never in general-purpose logs. Model calls go to a model hosted within Northgate's cloud tenancy, under terms that exclude training on Northgate's data.
 
-\paragraph{Model risk management.} In banking, any model used in decisions is subject to model risk management: documented purpose and limitations, independent validation, and ongoing monitoring \citep{fed2011sr117}. The scoring model already has this. Does the case agent count as a model? It is not making the decision, but it influences one, so Northgate's model risk team treats it as a model too. The instruction, the model version, the tools and the faithfulness check are documented, and the evaluation below is its validation evidence. Any change of model or instruction triggers revalidation, proportionate to the change.
+\paragraph{Model risk management.} In banking, any model used in decisions is subject to model risk management: documented purpose and limitations, independent validation and ongoing monitoring \citep{fed2011sr117}. The scoring model already has this. Does the case agent count as a model? It does not make the decision, but it influences one, so Northgate's model risk team treats it as a model too. The instruction, the model version, the tools and the faithfulness check are documented, and the evaluation below is its validation evidence. Any change of model or instruction triggers revalidation, proportionate to the change.
 
 % ----------------------------------------------------------------------
 \section{Evaluate: How Do We Know It Works?}
 \label{sec:fr-evaluate}
 
-Evaluation is the technical focus of this case, and fraud is where naive evaluation fails most visibly.
+Evaluation is the technical focus of this case, and fraud is where naive evaluation fails most visibly. Let's see why.
 
 \subsection{Why accuracy is useless here}
 
 \begin{watchout}[Watch out: 99.9\% accurate and useless]
 With about one transaction in 800 fraudulent, a system that declares everything legitimate is 99.9\% accurate. Accuracy, and most metrics that average over all transactions, say almost nothing.
-\end{watchout} Useful metrics are tied to decisions and costs:
+\end{watchout} So what should we measure? Metrics tied to decisions and costs:
 \begin{itemize}[itemsep=1pt]
-  \item \emph{fraud value caught within the review budget}---of the money at risk, how much reaches a block or an analyst who can act;
-  \item \textbf{false-positive ratio}---good customers declined or blocked per fraud caught;
+  \item \emph{fraud value caught within the review budget}: of the money at risk, how much reaches a block or an analyst who can act;
+  \item \textbf{false-positive ratio}: good customers declined or blocked per fraud caught;
   \item \emph{total cost}, as in Listing~\ref{lst:fraud-policy}, plotted against thresholds as a \textbf{cost curve}, so that the sensitivity of the optimum is visible.
 \end{itemize}
 
 \subsection{Delayed labels and time-based splits}
 
-Fraud labels arrive late. A cardholder may dispute a transaction weeks after it happened, and chargebacks can take 60 to 90 days to settle. What follows from that? Two consequences do. First, recent data looks cleaner than it is: if you evaluate on last week's transactions, much of last week's fraud is not yet labeled, so evaluation uses a period that ended at least 90 days ago. Second, fraud changes as fraudsters adapt. A random split of historical data leaks the future into training, so evaluation always trains on an earlier period and tests on a later one.
+Fraud labels arrive late. A cardholder may dispute a transaction weeks after it happened, and chargebacks can take 60 to 90 days to settle. What follows from that? Two things. First, recent data looks cleaner than it is, because much of last week's fraud is not yet labeled, so evaluation uses a period that ended at least 90 days ago. Second, fraud changes as fraudsters adapt, and a random split of historical data leaks the future into training. So evaluation always trains on an earlier period and tests on a later one.
 
 \begin{quickcheck}
 You evaluate on last week's transactions and the fraud rate looks wonderfully low. What is the likely explanation?
@@ -73,24 +73,24 @@ You evaluate on last week's transactions and the fraud rate looks wonderfully lo
 
 \subsection{Evaluating the agent}
 
-The case agent is evaluated on what it changes for analysts, in three parts.
+How do we evaluate the case agent? On what it changes for analysts, in three parts.
 \begin{enumerate}[itemsep=2pt]
-  \item \textbf{Offline checks} on 2{,}000 historical cases: faithfulness pass rate (target 99\% after one regeneration); sampled accuracy of the prose by senior analysts (target 97\%); and no full card numbers or names in any summary.
-  \item \emph{A controlled comparison.} For two weeks, analysts are randomly assigned cases with and without summaries. Measured: minutes per review, decision accuracy against the eventual label, and agreement with senior reviewers. The value case\index{value case} requires that review time fall to about 3.5 minutes \emph{without} a fall in decision accuracy; a faster but less accurate review moves cost from analysts to losses.
-  \item \textbf{Automation bias.} Analysts are shown, without being told, a small number of summaries with a seeded unfaithful reason. The share of analysts who follow the wrong reason to a wrong decision measures how much they rely on the summary rather than check it. If it is high, the summary design changes---for example, to show the model's raw factors beside the prose.
+  \item \textbf{Offline checks} on 2{,}000 historical cases: faithfulness pass rate (target 99\% after one regeneration), sampled accuracy of the prose by senior analysts (target 97\%), and no full card numbers or names in any summary.
+  \item \emph{A controlled comparison.} For two weeks, analysts are randomly assigned cases with and without summaries, and we measure minutes per review, decision accuracy against the eventual label, and agreement with senior reviewers. The value case\index{value case} requires review time to fall to about 3.5 minutes \emph{without} a fall in decision accuracy; a faster but less accurate review merely moves cost from analysts to losses.
+  \item \textbf{Automation bias.} Analysts are shown, without being told, a few summaries with a seeded unfaithful reason. The share who follow the wrong reason to a wrong decision measures how much they rely on the summary rather than check it. If it is high, the summary design changes, for example to show the model's raw factors beside the prose.
 \end{enumerate}
 
 \subsection{Monitoring}
 
-In production, Northgate monitors the score distribution (to detect drift in the transactions or the model), the review queue's depth and age, minutes per review, the faithfulness pass rate, and---as labels arrive---fraud value caught and false-positive ratio by month. The thresholds are recomputed quarterly from the latest labeled data, and immediately if the score distribution shifts.
+In production, Northgate monitors the score distribution (to detect drift in the transactions or the model), the review queue's depth and age, minutes per review, the faithfulness pass rate and, as labels arrive, fraud value caught and false-positive ratio by month. Thresholds are recomputed quarterly from the latest labeled data, and immediately if the score distribution shifts.
 
 % ----------------------------------------------------------------------
 \section{Business Case: Is It Worth It?}
 \label{sec:fr-business}
 
-At Northgate's volume, the simulation's difference between unassisted and assisted review is about \$1.6 million a year, mostly from fewer good customers blocked and slightly lower fraud losses. What does the case agent cost to run? About 1{,}800 summaries a day at a few cents each, plus engineering, comes to under \$150{,}000 a year. Where is the largest uncertainty? It is review time: if summaries save one minute instead of two and a half, most of the benefit disappears. The controlled comparison measures exactly that before any threshold is changed.
+At Northgate's volume, the simulation's difference between unassisted and assisted review is about \$1.6 million a year, mostly from fewer good customers blocked and slightly lower fraud losses. What does the case agent cost? About 1{,}800 summaries a day at a few cents each, plus engineering, comes to under \$150{,}000 a year. And the largest uncertainty? Review time. If summaries save one minute instead of two and a half, most of the benefit disappears, which is exactly what the controlled comparison measures before any threshold changes.
 
-The rollout therefore has a particular order: summaries first, with thresholds unchanged; then, after the comparison confirms review time and accuracy, thresholds recomputed for the new capacity. Changing thresholds before capacity is proven would block fewer customers on the strength of an assumption.
+So the rollout has a particular order: summaries first, with thresholds unchanged, and then, once the comparison confirms review time and accuracy, thresholds recomputed for the new capacity. Changing thresholds before capacity is proven would block fewer customers on the strength of an assumption.
 
 \begin{tcolorbox}[colback=white, colframe=black!60, boxrule=0.6pt, arc=1pt, left=10pt, right=10pt, top=8pt, bottom=8pt, fontupper=\small]
 \textbf{To:} Head of Fraud Strategy \hfill \textbf{From:} Fraud Design Team\\
@@ -122,6 +122,7 @@ The rollout therefore has a particular order: summaries first, with thresholds u
 % ----------------------------------------------------------------------
 \section*{Chapter Summary}
 \addcontentsline{toc}{section}{Chapter Summary}
+Let's look back at what this case taught.
 
 \begin{itemize}[itemsep=2pt]
   \item Keep language models out of latency-critical decision paths. Put them where they save human time or add judgment that statistical models cannot.
@@ -156,7 +157,7 @@ The rollout therefore has a particular order: summaries first, with thresholds u
 \section*{Lab~\thechapter: Evaluating What Matters}
 \addcontentsline{toc}{section}{Lab~\thechapter: Evaluating What Matters}
 
-\paragraph{Goal.} Build the scoring server and the case agent on a synthetic labeled dataset, and produce an evaluation a model risk manager would accept.
+\paragraph{Goal.} Let's build the scoring server and the case agent on a synthetic labeled dataset, and produce an evaluation that a model risk manager would accept.
 
 \paragraph{Steps.}
 \begin{enumerate}[itemsep=2pt]

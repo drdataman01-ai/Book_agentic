@@ -6,11 +6,11 @@
 \section{Can We Put Dollars on the Trade-off?}
 \label{sec:money-tradeoff}
 
-Section~\ref{sec:criteria} scored designs on a 1--5 scale for all eight criteria\index{evaluation criteria}. Can some of those scores now become money? With the tools of this chapter, three of the criteria usually can be replaced by money per transaction: \textbf{cost} becomes the run-cost term of Equation~\eqref{eq:unit}, \textbf{human workload} becomes the human-time term, and much of \textbf{quality} becomes the expected-error-cost term.
+Section~\ref{sec:criteria} scored designs on a 1--5 scale for all eight criteria\index{evaluation criteria}. Can some of those scores now become money? With the tools of this chapter, three of them usually can: \textbf{cost} becomes the run-cost term of Equation~\eqref{eq:unit}, \textbf{human workload} becomes the human-time term, and much of \textbf{quality} becomes the expected-error-cost term.
 
-What about the other five? Speed, reliability, security and privacy, control and auditability, and maintainability usually stay as scores. Their value is either already inside a KPI (speed drives Cymbal's re-contacts and lost customers) or shows up mainly as risk.
+And the other five? Speed, reliability, security and privacy, control and auditability, and maintainability usually stay as scores. Their value either sits inside a KPI already (speed drives Cymbal's re-contacts and lost customers) or shows up mainly as risk.
 
-A mixed table, with a dollar row and score rows, is more honest than an all-score table. It shows the sponsor exactly what money is at stake, and keeps the judgment calls visible as judgment calls. Table~\ref{tab:money} applies the idea to Team~A's and Team~B's returns designs from Chapter~\ref{ch:foundations}.
+I find a mixed table, with a dollar row and score rows, more honest than an all-score table. It shows the sponsor exactly what money is at stake and keeps the judgment calls visible as judgment calls. Let's apply it to Team~A's and Team~B's returns designs (Table~\ref{tab:money}).
 
 \begingroup
 \small
@@ -38,7 +38,7 @@ Security and privacy (score) & 2 & 4 \\
 \end{longtable}
 \endgroup
 
-Team A's design costs twice as much in model calls, and it resolves fewer requests on its own, 45\% against 55\% in the replay, because its single agent gives up more often on messages about several items. Is that why it loses? Neither is the main reason, because run cost is still a few cents next to people's time and error cost. It loses because its error cost is many times higher. A policy in a prompt is broken more often than a policy in code, and a return already in transit, missed, becomes money paid out twice. It also loses because no one can audit why it refunded what it did. The dollar rows make the first point, and the score rows make the second.
+Team A's design costs twice as much in model calls, and it resolves fewer requests on its own, 45\% against 55\% in the replay, because its single agent gives up more often on messages about several items. Is that why it loses? No, because run cost is still a few cents next to people's time and error cost. It loses because its error cost is many times higher: a policy in a prompt is broken more often than a policy in code, and a missed return in transit becomes money paid out twice. And it loses because no one can audit why it refunded what it did. The dollar rows make the first point, and the score rows make the second.
 
 % ----------------------------------------------------------------------
 \section{How Do We Try It Safely?}
@@ -48,14 +48,14 @@ Team A's design costs twice as much in model calls, and it resolves fewer reques
 Imagine the pilot ends and the numbers look wonderful. What could make those wonderful numbers misleading? List two possibilities before you read the six parts of a good pilot plan.
 \end{thinkabout}
 
-No sponsor should be asked to approve a full launch on the strength of a design document. The usual request is for a \keyterm{pilot}\index{pilot|textbf}: a limited, time-boxed trial with a decision at the end. A good pilot plan has six parts.
+Should a sponsor approve a full launch on the strength of a design document? No sponsor should be asked to. The usual request is for a \keyterm{pilot}\index{pilot|textbf}, a limited, time-boxed trial with a decision at the end. A good pilot plan has six parts.
 
 \begin{enumerate}[itemsep=2pt]
-  \item \emph{Scope.} Who and what is in the pilot, and who is not. Cymbal: return and refund requests by chat and e-mail from signed-in customers, for items bought online; a daily cap of \$3{,}000 on the total refunded without a person, after which automatic refunds stop until the next day.
-  \item \emph{Comparison.} What will the pilot results be compared against? At Cymbal, requests are assigned at random, by the last digit of the conversation number, either to the new design or to today's process, over the same four weeks. Randomizing makes the two groups alike in everything the team did not think to measure, such as the mix of items and the weather that sends gardeners back to the store. Without any comparison group, a seasonal fall in re-contacts would be credited to the AI.
-  \item \emph{Duration.} How long should the pilot run? It should run long enough to measure the most uncertain benefit, or at least to say plainly that it cannot be measured yet. Four weeks gives roughly 4{,}500 pilot requests. That is plenty to measure time to an answer, people's minutes and refunds against policy, and enough to detect a moderate change in re-contacts, but far too short to see customers lost, which shows over months. The plan says so: the pilot can confirm the floor case, and the repeat purchases of pilot customers will be tracked for six months afterward to test the growth case.
+  \item \emph{Scope.} Who and what is in the pilot, and who is not. At Cymbal: return and refund requests by chat and e-mail from signed-in customers, for items bought online, with a daily cap of \$3{,}000 on the total refunded without a person.
+  \item \emph{Comparison.} What will the results be compared against? Cymbal assigns requests at random, by the last digit of the conversation number, either to the new design or to today's process, over the same four weeks. Randomizing makes the two groups alike in everything the team did not think to measure, such as the mix of items and the weather that sends gardeners back to the store. Without a comparison group, a seasonal fall in re-contacts would be credited to the AI.
+  \item \emph{Duration.} Long enough to measure the most uncertain benefit, or at least to say plainly that it cannot be measured yet. Four weeks gives roughly 4{,}500 pilot requests, plenty to measure time to an answer, people's minutes and refunds against policy, and enough to detect a moderate change in re-contacts, but far too short to see customers lost. The plan says so: the pilot can confirm the floor case, and pilot customers' repeat purchases will be tracked for six months to test the growth case.
   \item \emph{Go/no-go criteria.}\index{go/no-go criteria|textbf} Stated in advance, measurable, and tied to KPIs and error budgets (Table~\ref{tab:gonogo}). Criteria agreed after the results are known are not criteria.
-  \item \emph{Stop rules.}\index{stop rule|textbf} Conditions that halt the pilot at once, before the scheduled decision: any refund above \$150 issued without a returns specialist's approval; any action on another customer's order; any customer data exposure.
+  \item \emph{Stop rules.}\index{stop rule|textbf} Conditions that halt the pilot at once: any refund above \$150 issued without a specialist's approval, any action on another customer's order, or any exposure of customer data.
   \item \emph{Owner.} One named person who makes the go/no-go call and owns the solution afterward. Committees review; owners decide.
 \end{enumerate}
 
@@ -83,16 +83,16 @@ Agent satisfaction (weekly 1--5 pulse) & --- & $\ge$ 3.8 \\
 \endgroup
 
 \begin{watchout}[Watch out: the easy-requests pilot]
-Note the adoption criterion in Table~\ref{tab:gonogo}. A pilot in which only the easy requests, such as single items well inside the window, go through the system while agents quietly take every message about several items will show excellent numbers that will not survive a full launch.
+Look at the adoption criterion in Table~\ref{tab:gonogo}. A pilot in which only easy requests go through the system, while agents quietly take every message about several items, will show excellent numbers that will not survive a full launch.
 \end{watchout}
 
-How many outcomes can the pilot have? It has three, not two: \cotag{coGreen}{Go} means expand on a stated schedule, \cotag{coAmber}{Iterate} means fix named problems and repeat a shorter pilot, and \cotag{coRed}{No-go} means stop and record why. Why plan for all three in advance? Doing so keeps the pilot from drifting into a permanent half-launched state, which is the most common fate of AI pilots that have no owner.
+How many outcomes can the pilot have? Three, not two: \cotag{coGreen}{Go} means expand on a stated schedule, \cotag{coAmber}{Iterate} means fix named problems and repeat a shorter pilot, and \cotag{coRed}{No-go} means stop and record why. Planning all three in advance keeps the pilot from drifting into a permanent half-launched state, the most common fate of AI pilots without an owner.
 
 % ----------------------------------------------------------------------
 \section{How Do We Ask for a Yes?}
 \label{sec:memo}
 
-Every case in this book ends with a memo to the executive sponsor, and every memo follows the same outline.\index{one-page memo|textbf} Why only one page? The limit is a discipline, not a formatting rule: if the case cannot be made in a page, it is not yet clear, and an executive will not read the second page anyway. Figure~\ref{fig:memo} is Cymbal's.
+Every case in this book ends with a one-page memo to the executive sponsor, and every memo follows the same outline.\index{one-page memo|textbf} Why only one page? Because if the case cannot be made in a page, it is not yet clear, and an executive will not read the second page anyway. Figure~\ref{fig:memo} is Cymbal's.
 
 \begin{figure}[htbp]
 \begin{tcolorbox}[colback=white, colframe=black!60, boxrule=0.6pt, arc=1pt, left=10pt, right=10pt, top=8pt, bottom=8pt, fontupper=\small]
@@ -123,20 +123,20 @@ Every case in this book ends with a memo to the executive sponsor, and every mem
 Read the memo in Figure~\ref{fig:memo} as the vice president would, in under two minutes. Can you say what she is being asked to approve, what it costs, what she gets, and what could go wrong? If you can, the memo works.
 \end{tryit}
 
-Five features of the memo are deliberate and should be copied:
+Five features of the memo are deliberate, and I suggest you copy them:
 \begin{itemize}[itemsep=1pt]
   \item The \emph{recommendation comes first}, with the money and the decision requested.
   \item The \emph{problem is stated in the sponsor's numbers}, from the process map.
   \item \emph{What changes} is described in business terms. Words like \textbf{agent}, \textbf{RAG\index{retrieval-augmented generation (RAG)}} and \textbf{MCP\index{Model Context Protocol (MCP)}} do not appear; the design table is an attachment for those who want it.
   \item The \emph{value is split into floor and upside}, with the source of each.
-  \item The memo \emph{ends with what the sponsor must do}, including the decision that only she can make: what to do with the freed capacity, without which the labor benefit stays on paper.
+  \item The memo \emph{ends with what the sponsor must do}, including the decision only she can make: what to do with the freed capacity, without which the labor benefit stays on paper.
 \end{itemize}
 
 % ----------------------------------------------------------------------
 \section{The Business Layer in Every Case}
 \label{sec:business-in-cases}
 
-Chapter~\ref{ch:case-support} is a build chapter: it takes the design that this chapter chose for Cymbal and turns it into working code. From Chapter~\ref{ch:case-policy} onward, each case applies this chapter in the same places of the chapter template:
+Chapter~\ref{ch:case-support} is a build chapter: it turns the design this chapter chose for Cymbal into working code. From Chapter~\ref{ch:case-policy} onward, you will meet this chapter's tools in the same places of every case:
 \begin{itemize}[itemsep=1pt]
   \item Section 1, \emph{business brief and current process}: the process map with times, costs and error points.
   \item Section 2, \emph{stakeholders, KPIs and value hypothesis}: the four stakeholder roles, a KPI tree, and the hypothesis in one sentence.
@@ -144,22 +144,23 @@ Chapter~\ref{ch:case-support} is a build chapter: it takes the design that this 
   \item Section 4, \emph{trade-offs}: the trade-off table, unit economics per design, with money rows where they can be measured, and the decision record.
   \item Section 8, \emph{business case and rollout}: the value case with its tornado analysis, error budgets, the responsibility check, the pilot plan and the memo, whose ``Risks and safeguards'' paragraph summarizes the check for the sponsor.
 \end{itemize}
-Each case also has a \textbf{business skill} it emphasizes. Chapter~\ref{ch:case-policy}, for example, focuses on defining KPIs for a solution whose output is information rather than transactions, and each later case takes up a skill of its own.
+Each case also emphasizes one \textbf{business skill}. Chapter~\ref{ch:case-policy}, for example, defines KPIs for a solution whose output is information rather than transactions.
 
 % ----------------------------------------------------------------------
 \section*{Chapter Summary}
 \addcontentsline{toc}{section}{Chapter Summary}
 
+Let's look back at what this chapter added to your toolkit.
 \begin{itemize}[itemsep=2pt]
-  \item A current-process map with one row per step and its touch times, wait times and error points is the baseline for every claim a design makes. Measure it before the pilot; it cannot be measured afterward.
-  \item Designs are scored on eight fixed criteria with weights from the business, and checking how sensitive the result is to the weights matters more than the totals. A failure walk-through tests the chosen design, and a decision record states the choice and the triggers that would reopen it.
-  \item Sponsors, users, approvers and owners each need different things; each approver appears in the design table as a person who decides or as a constraint, and each owner is named next to what they own.
-  \item Good KPIs are business-facing, measured today, movable by the design, paired with a quality guard, and few. A KPI tree links them to the metrics of individual steps in the design.
-  \item A value case separates growth, labor capacity, error reduction and risk reduction. Lead with the floor case built from measured inputs; use tornado analysis to find the assumption the case rests on, and design the pilot to test it.
+  \item A current-process map with one row per step and its touch times, wait times and error points is the baseline for every claim a design makes. Measure it before the pilot, because it cannot be measured afterward.
+  \item Designs are scored on eight fixed criteria with weights from the business, and how sensitive the result is to the weights matters more than the totals. A failure walk-through tests the chosen design, and a decision record states the choice and the triggers that would reopen it.
+  \item Sponsors, users, approvers and owners each need different things. Each approver appears in the design table as a person who decides or as a constraint, and each owner is named next to what they own.
+  \item Good KPIs are business-facing, measured today, movable by the design, paired with a quality guard, and few. A KPI tree links them to the metrics of individual steps.
+  \item A value case separates growth, labor capacity, error reduction and risk reduction. Lead with the floor case built from measured inputs, use tornado analysis to find the assumption the case rests on, and design the pilot to test it.
   \item Unit economics (Equation~\ref{eq:unit}) give a cost per transaction by design and by path, including expected error cost. Model cost is often the smallest term.
-  \item When error costs are asymmetric, choose thresholds that minimize expected cost, not error count; where a rule can decide exactly, prefer the rule. Error budgets turn quality hopes into commitments.
-  \item Responsible AI has two layers: standards (validity, safety, security, fairness and privacy) and the mechanisms that enforce them, auditability and accountability. An agentic solution needs an audit trail of the whole chain, linked by one trace identifier, and a named owner for the solution and each of its parts; Chapter~\ref{ch:case-kyc} builds such a trail in its lab. The responsibility check confirms both before a design goes to the sponsor.
-  \item A pilot needs scope, a comparison group, enough duration, go/no-go criteria agreed in advance, stop rules and a single owner. The one-page memo makes the case to the sponsor in the sponsor's terms.
+  \item When error costs are asymmetric, choose thresholds that minimize expected cost, not error count, and where a rule can decide exactly, prefer the rule. Error budgets turn quality hopes into commitments.
+  \item Responsible AI has two layers: standards (validity, safety, security, fairness and privacy) and the mechanisms that enforce them, auditability and accountability. An agentic solution needs an audit trail of the whole chain, linked by one trace identifier, and a named owner for the solution and each part; Chapter~\ref{ch:case-kyc} builds such a trail in its lab.
+  \item A pilot needs scope, a comparison group, enough duration, go/no-go criteria agreed in advance, stop rules and a single owner. The one-page memo makes the case in the sponsor's terms.
 \end{itemize}
 
 \section*{Review Questions}

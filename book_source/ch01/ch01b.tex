@@ -7,18 +7,10 @@
 \section{What Does It Take to Reach Production?}
 \label{sec:lifecycle}
 
-What separates a demo from a system that people rely on every day? Every case follows the same lifecycle, shown in Figure~\ref{fig:lifecycle}: design, local build, tools via MCP, knowledge, evaluation, deployment, state and memory, security, observability, and operations. A demo stops after the second or third stage. A production system needs all ten.
+What separates a demo from a system that people rely on every day? Let's look at the whole journey. Every case follows the ten-stage lifecycle in Figure~\ref{fig:lifecycle}. A demo stops after the second or third stage, but a production system needs all ten.
 
-\begin{keyidea}
-A demo proves that something \emph{can} work. Production proves that it \emph{keeps} working, safely and affordably, when real people use it every day.
-\end{keyidea}
+How will you learn ten stages? Don't worry, because you will not learn them all at once. Each case goes deep on one stage, its \textbf{technical focus}, and briefly applies the stages already taught. By the last chapter you will have practiced every stage in depth once and in summary many times.
 
-How will you learn ten stages? Each case goes deep on one stage, its \textbf{technical focus}, and briefly applies the stages already taught. By the last chapter you will have practiced every stage in depth once and in summary many times.
-
-\begin{quickcheck}
-Look at Figure~\ref{fig:lifecycle}. Which stages had Team A reached on the Friday afternoon, and which stage did they skip?
-\answer{Team A had reached the local build (stage~2) and had connected tools (stage~3), although not through MCP servers owned by the teams behind each system. They skipped stage~1, design, which is where the controller's questions would have been answered. Everything from evaluation onward was still ahead of them, which is why nobody knew how often the agent was wrong.}
-\end{quickcheck}
 
 \begin{figure}[htbp]
 \centering
@@ -50,26 +42,23 @@ Look at Figure~\ref{fig:lifecycle}. Which stages had Team A reached on the Frida
 \node[ch, below=1mm of s9] {Ch.~\ref{ch:case-incident}};
 \node[ch, below=1mm of s10] {Ch.~\ref{ch:capstone}};
 \end{tikzpicture}
-\caption{The production lifecycle used in every case, with the chapters that go deep on each stage. Blue is designing, green is building and testing, and purple is running the system in production. Human-in-the-loop design (Chapter~\ref{ch:case-invoice}) and cost and latency (Chapter~\ref{ch:case-forecast}) cut across several stages.}
+\caption{The production lifecycle used in every case, with the chapters that go deep on each stage. Blue is designing, green is building and testing, and purple is running the system in production.}
 \label{fig:lifecycle}
 \end{figure}
 
 \section{How Should You Read This Book?}
 \label{sec:how-to-use}
 
-\paragraph{Do I need to be a programmer?} The \textbf{design track}---the business brief, design tables, trade-offs and business case---needs no programming. The \textbf{build track} adds the ADK implementation and Google Cloud deployment. MBA and executive-education readers can follow the design track alone and treat the build sections as demonstrations. Computer science, data science and information systems readers should do both.
+\paragraph{Do I need to be a programmer?} No, you do not. The \textbf{design track}---the business brief, design tables, trade-offs and business case---needs no programming. The \textbf{build track} adds the ADK implementation and Google Cloud deployment. Business readers can follow the design track alone, and technical readers should do both.
 
-\paragraph{How is each case organized?} Chapter~\ref{ch:case-support} is different: it builds Team B's returns desk of Figure~\ref{fig:refund-sketch} step by step, from the MCP servers to deployment and evaluation, so that you see every part of a working system before you design one. Chapters~\ref{ch:case-policy} to~\ref{ch:case-forecast} share the same nine sections: business brief and current process; stakeholders, KPIs and value hypothesis\index{value hypothesis}; alternative designs; trade-offs; build; deploy; evaluate; business case and rollout; and a changed-requirement exercise. Once you have worked through one case you will know where to find everything in the next.
+\paragraph{How is each case organized?} Chapter~\ref{ch:case-support} builds Team B's returns desk of Figure~\ref{fig:refund-sketch} step by step, so that you see every part of a working system before you design one. Chapters~\ref{ch:case-policy} to~\ref{ch:case-forecast} share the same nine sections: business brief and current process; stakeholders, KPIs and value hypothesis\index{value hypothesis}; alternative designs; trade-offs; build; deploy; evaluate; business case and rollout; and a changed-requirement exercise. Once you have worked through one case, you will know where to find everything in the next.
 
-\paragraph{How do the cases get harder?} Part~II holds all nine cases. The first (Chapter~\ref{ch:case-support}) is the build chapter described above. In the next three (Chapters~\ref{ch:case-policy}--\ref{ch:case-incident}) each case starts from a published Google ADK sample, pinned to a fixed version. Your first alternative design is the sample as it stands, and your job is to critique it and redesign it for a specific business. In the next four (Chapters~\ref{ch:case-fraud}--\ref{ch:case-forecast}) you design from a blank page. The ninth (Chapter~\ref{ch:capstone}) is an order desk that joins several designs across departments.
+\paragraph{How do the cases get harder?} After the build chapter, the next three cases (Chapters~\ref{ch:case-policy}--\ref{ch:case-incident}) each start from a published Google ADK sample, pinned to a fixed version, and your job is to critique it and redesign it for a specific business. In the next four (Chapters~\ref{ch:case-fraud}--\ref{ch:case-forecast}) you design from a blank page, so I recommend doing at least one sample-based case first, because critiquing a working design is the best preparation for designing one. The last (Chapter~\ref{ch:capstone}) joins several designs across departments.
 
-\begin{youmightask}{Do I have to read the chapters in order?}
-Read Chapters~\ref{ch:foundations} to~\ref{ch:business} first and in order, because they are the foundations that every case relies on. After that, we recommend Chapter~\ref{ch:case-support}, which builds the design of Part~I. Chapters~\ref{ch:case-policy} to~\ref{ch:case-forecast} share one template, so you can choose among them to suit your interests or your course. We do recommend working through at least one of the three cases that start from a Google sample (Chapters~\ref{ch:case-policy} to~\ref{ch:case-incident}) before any of Chapters~\ref{ch:case-fraud} to~\ref{ch:case-forecast}, because critiquing a working design is the best preparation for designing one from a blank page.
-\end{youmightask}
 
-\paragraph{Where is the code?} All code lives in the companion GitHub repository, with each case's dependencies pinned, setup and cleanup scripts, and sample data. The printed listings are excerpts chosen to show design decisions; the repository has the complete, tested code and is updated as ADK and Google Cloud change.
+\paragraph{What else do I need to know?} Read Chapters~\ref{ch:foundations} to~\ref{ch:business} first and in order, then Chapter~\ref{ch:case-support}; after that, choose the cases that suit you. All code lives in the companion GitHub repository, and the printed listings are excerpts chosen to show design decisions.
 
-\paragraph{What if I am new to the field?} You do not need any background in AI or information systems. Terms are explained where they first matter, each case opens with a box that describes its industry and process in everyday language, and the index shows in bold the page where each term is explained.
+\paragraph{What if I am new to the field?} Then you are in the right place. Terms are explained where they first matter, and the index shows in bold the page where each term is explained.
 
 \paragraph{What do the boxes mean?} Table~\ref{tab:boxes} lists the colored boxes the book uses.
 
@@ -99,49 +88,18 @@ Read Chapters~\ref{ch:foundations} to~\ref{ch:business} first and in order, beca
 
 \paragraph{What do the colors in the figures mean?} Diagrams of designs use the same colors throughout. \colorbox{agentfill}{Blue} marks a step that uses a language model, \colorbox{codefill}{grey} marks ordinary code, \colorbox{mcpfill}{green} marks an MCP server or tool, \colorbox{ragfill}{amber} marks document search (RAG), and \colorbox{humanfill}{pink} with a double border marks a person.
 
-\paragraph{What do the business words mean?} Table~\ref{tab:business-words} explains the business words that appear most often, and Chapter~\ref{ch:business} teaches how to use them.
-
-\begingroup
-\small
-\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}X@{}}
-\caption{Business words used throughout the book, in plain language.}\label{tab:business-words}\\
-\toprule
-\rowcolor{coHead} Word & What it means \\
-\midrule
-\endfirsthead
-\toprule
-\rowcolor{coHead} Word & What it means \\
-\midrule
-\endhead
-Sponsor\index{sponsor} & The executive who owns the business problem, pays for the solution and decides whether it goes ahead. At Cymbal, the vice president of customer experience is the sponsor. \\
-Stakeholder\index{stakeholder} & Anyone affected by the solution or able to block it, such as the people who do the work today, their managers, finance, risk, security and the customers. \\
-KPI\index{key performance indicator (KPI)} & A \emph{key performance indicator} is a number the business already watches to judge whether things are getting better, such as the hours a customer waits for an answer about a refund. \\
-Margin\index{margin} & The difference between what a product sells for and what it costs, usually given as a percentage of the price. A large discount can push the margin too low. \\
-Unit economics\index{unit economics} & The cost and benefit of handling one unit of work, such as one return request, one invoice or one customer contact. \\
-Cost of an error\index{cost of an error} & What a mistake costs the business. Different mistakes usually cost very different amounts, and good designs take this into account. \\
-False positive and false negative\index{false positive}\index{false negative} & The two directions a yes-or-no decision can go wrong. A \emph{false positive} raises an alarm that was not needed; a \emph{false negative} misses something that should have been caught. \\
-Latency\index{latency} & How long the system takes to respond. \\
-Pilot\index{pilot} & A small, time-limited trial of a solution with real users, run before the company commits to it fully. \\
-Go/no-go criteria\index{go/no-go criteria} & Conditions, agreed before a pilot starts, that decide whether the solution continues or stops. \\
-Audit trail\index{audit trail} & A complete, trustworthy record of who or what did each thing, when, and on what evidence, so that an auditor or regulator can check it later. \\
-Compliance\index{compliance} & Following the laws, regulations and internal policies that apply to a business. \\
-Production\index{production} & The live environment where real users and real money are involved, as opposed to a test or a demo. \\
-\bottomrule
-\end{xltabular}
-\endgroup
-
 
 \section*{Chapter Summary: The Questions, Answered}
 \addcontentsline{toc}{section}{Chapter Summary}
 
-The chapter opened with five questions. Here are their answers in brief.
+The chapter opened with five questions. Let's answer them in brief.
 
 \begin{description}[style=nextline, leftmargin=0pt, itemsep=6pt]
-  \item[Two agents could both move money. Why did the smaller, plainer one win funding?] Because Team B had designed a solution and fenced its agent's actions with code, while Team A had built an agent. Team B could also show what its agent did and why, and it could say who answered for the result; these two properties, auditability and accountability, are the core of responsible AI. Building has become cheap, but designing has not, and closing this \textbf{design gap} takes five skills: decomposition, boundaries, trade-offs, production and business justification. Every case produces a design table, a trade-off table, a working deployment and a one-page memo.
-  \item[What systems does a company run on, and how do programs talk to one another?] Facts live in systems of record such as order management, the ERP and the CRM, and programs reach them by sending requests to their APIs. Some requests only read; others change a record.
-  \item[What can a language model do on its own, and what can it not do without help?] It can read, summarize, follow instructions and write. On its own it does not know the company, cannot act, has no standard way to reach company systems and cannot guarantee rules or arithmetic. RAG, agents with tools, MCP and plain code fill these four gaps, and Chapter~\ref{ch:blocks} explains each of them.
-  \item[How much should we let the model decide?] Autonomy is a spectrum that runs from rules only to multi-agent systems. Choose the least autonomy that meets each step's quality target, and make the higher level earn its place, above all when a step can change a system of record.
-  \item[What does it take to reach production, and how is this book organized?] A demo stops after two or three of the ten stages of the production lifecycle, while a production system needs all ten. Each case goes deep on one stage and applies the others briefly. Read Chapters~\ref{ch:foundations} to~\ref{ch:business} first; after that, every case follows the same nine-section template, with a design track that needs no programming and a build track that adds code and deployment.
+  \item[Two agents could both move money. Why did the smaller, plainer one win funding?] Because Team B had designed a solution and fenced its agent's actions with code, while Team A had built an agent. Team B could also show everything its agent did and say who answered for the result; auditability and accountability are the core of responsible AI. Closing the \textbf{design gap} takes five skills: decomposition, boundaries, trade-offs, production and business justification.
+  \item[What systems does a company run on, and how do programs talk to one another?] Facts live in systems of record such as order management, the ERP and the CRM, and programs reach them through APIs. Some requests only read; others change a record.
+  \item[What can a language model do on its own, and what can it not do without help?] It can read, summarize, follow instructions and write, but on its own it does not know the company, cannot act, has no standard way to reach company systems and cannot guarantee rules or arithmetic. RAG, agents with tools, MCP and plain code fill these four gaps.
+  \item[How much should we let the model decide?] Choose the least autonomy that meets each step's quality target, and make a higher level earn its place, above all when a step can change a system of record.
+  \item[What does it take to reach production, and how is this book organized?] A demo stops after two or three of the ten stages of the production lifecycle, while a production system needs all ten. Each case goes deep on one stage, with a design track that needs no programming and a build track that adds code and deployment.
 \end{description}
 
 \section*{Review Questions}

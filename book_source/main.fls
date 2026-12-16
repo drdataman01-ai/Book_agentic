@@ -610,7 +610,6 @@ INPUT ./ch01/ch01b.tex
 INPUT ./ch01/ch01b.tex
 INPUT ./ch01/ch01b.tex
 INPUT ch01/ch01b.tex
-INPUT /usr/local/texlive/2024/texmf-dist/fonts/tfm/public/lm/ec-lmri10.tfm
 INPUT ./infographic/infographic01.pdf
 INPUT ./infographic/infographic01.pdf
 INPUT ./infographic/infographic01.pdf
@@ -696,6 +695,7 @@ INPUT ch03/ch03b.tex
 INPUT ./ch03/code/value_case.py
 INPUT ./ch03/code/value_case.py
 INPUT ch03/code/value_case.py
+INPUT /usr/local/texlive/2024/texmf-dist/fonts/tfm/public/lm/ec-lmri10.tfm
 INPUT ./ch03/code/tco.py
 INPUT ./ch03/code/tco.py
 INPUT ch03/code/tco.py
