@@ -1,0 +1,8 @@
+# Pinned for the Chapter 10 agent, MCP servers, warehouse and tests.
+google-adk==2.16.1
+mcp==2.3.0
+google-cloud-bigquery==3.47.2
+duckdb==2.0.1
+sqlglot==30.41.0
+pytest==8.4.2
+python-dotenv

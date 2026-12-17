@@ -1,4 +1,4 @@
-"""The citation guardrail as an after-model callback (Listing 5.4).
+"""The citation guardrail as an after-model callback (Listing 5.5).
 
 This is the completed version of app/guards.py. Copy it over the skeleton
 with `python use_solution.py` if you get stuck.

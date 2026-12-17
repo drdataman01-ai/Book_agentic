@@ -1,4 +1,4 @@
-"""The three agents of the controls-as-code design (Table 10.2).
+"""The three agents of the controls-as-code design (Table 11.3).
 
 The document agent reads untrusted documents, so it has no tools at all and
 can only return the Extraction schema. The screening agent is read-only and

@@ -1,4 +1,4 @@
-"""Two guardrails on what the file agent writes (Section 10.5).
+"""Two guardrails on what the file agent writes (Section 11.5).
 
 The completeness check: every required element of the KYC memo must be
 present and cite evidence, or the analyst cannot file a decision. The

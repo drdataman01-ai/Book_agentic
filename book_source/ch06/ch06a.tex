@@ -31,18 +31,16 @@ Let's begin with five questions. By the end of this case, you will be able to an
 \end{chapterquestions}
 
 \begin{beforeyoustart}
-\textbf{The business.} Meridian Foods buys food from about 1{,}900 suppliers and must pay them. This work is called \emph{accounts payable}. How does a payment come about? When Meridian orders goods, it issues a \emph{purchase order}, which states what it is buying, how many and at what price. When the goods arrive, the warehouse records a \emph{goods receipt}. Later the supplier sends an \emph{invoice}, its bill.
+\textbf{The business.} Meridian Foods buys food from about 1{,}900 suppliers and must pay them, which is called \emph{accounts payable}. When Meridian orders goods, it issues a \emph{purchase order} stating what it is buying, how many and at what price. When the goods arrive, the warehouse records a \emph{goods receipt}, and later the supplier sends an \emph{invoice}. Before paying, a clerk checks that the three documents agree, which is called the \emph{three-way match}. An invoice that disagrees becomes an \emph{exception} that someone must sort out.
 
-What does a clerk check before paying? That the three documents agree, which is called the \emph{three-way match}. And if they disagree, for example because the invoice price is higher than the agreed price? Then the invoice becomes an \emph{exception} that someone must sort out.
-
-\textbf{What can go wrong.} Paying the same invoice twice, paying more than was agreed, paying a fake supplier, or paying late and missing a discount that some suppliers offer for early payment. Each costs real money, which is why people stay involved in this process.
+\textbf{What can go wrong.} Paying the same invoice twice, paying more than was agreed, paying a fake supplier, or paying late and missing a discount for early payment. Each costs real money.
 
 \textbf{Words in this chapter.}
 \pw{Event-driven.} The workflow starts by itself when something happens, here when an invoice arrives, rather than when a person types a request.
 \pw{Human checkpoint.} A point where the workflow pauses until a person approves, changes or rejects what it proposes.
 \pw{Approval matrix.} The company's rule for who must approve a payment, usually by amount and department.
-\pw{Graph workflow.} A workflow drawn as boxes (steps) and arrows (which step comes next). ADK~2 can run such a workflow directly, including a pause that waits for a person.
-\pw{Shadow mode.} Running the new system alongside the clerks, recording what it \emph{would} have done without letting it pay anyone, so that it can be checked safely before it touches money.
+\pw{Graph workflow.} A workflow drawn as steps and arrows, which ADK~2 runs directly, including a pause that waits for a person.
+\pw{Shadow mode.} Running the new system alongside the clerks and recording what it \emph{would} have done, without letting it pay anyone.
 \end{beforeyoustart}
 
 % ----------------------------------------------------------------------
@@ -51,39 +49,12 @@ What does a clerk check before paying? That the three documents agree, which is 
 
 Let's meet the company. Meridian Foods supplies restaurants, schools and hospitals from four warehouses. It buys from about 1{,}900 suppliers and receives about 9{,}500 supplier invoices a month, worth about \$23 million. Invoices arrive as PDF attachments to a shared mailbox (71\%), through a supplier portal (18\%) or as structured electronic invoices (11\%).
 
-\begin{thinkabout}
-Before reading on, make a guess. Which costs Meridian more each month: the clerks' time, the early-payment discounts it misses, or the money lost to duplicates, overcharges and fraud? The rest of the chapter puts numbers on all three.
-\end{thinkabout}
-
-Eleven accounts-payable clerks process them. Table~\ref{tab:inv-process} shows the steps, from the clerks' time log and the ERP's timestamps.
-
-\begingroup
-\small
-\begin{xltabular}{\textwidth}{@{}c>{\raggedright\arraybackslash}p{4.2cm}r>{\raggedright\arraybackslash}X@{}}
-\caption{Meridian's invoice process today. Median touch time per invoice; 24\% of invoices are exceptions.}\label{tab:inv-process}\\
-\toprule
-\rowcolor{coHead} \# & Step & Minutes & Notes \\
-\midrule
-\endfirsthead
-\toprule
-\rowcolor{coHead} \# & Step & Minutes & Notes \\
-\midrule
-\endhead
-1 & Key invoice data into the ERP & 4.0 & PDF invoices only; 2.1\% keying errors \\
-2 & Three-way match: invoice vs.\ purchase order vs.\ goods receipt & 3.5 & 24\% fail: price, quantity or missing receipt \\
-3 & Resolve exception with buyer or warehouse & 18.0 & Exceptions only; median wait 4 days \\
-4 & Route for approval & 1.5 & Approval matrix by amount and cost centre \\
-5 & Schedule payment & 1.0 & Weekly payment run \\
-\bottomrule
-\end{xltabular}
-\endgroup
-
-Weighted by how often each step occurs, a clerk spends about 12.5 minutes per invoice, roughly \$9.40 at a loaded \$0.75 a minute, and the median invoice takes 11 days from receipt to approval. What follows for the business? Three problems:
+Eleven accounts-payable clerks key each PDF into the ERP, run the three-way match, chase the 24\% of invoices that fail it with the buyer or the warehouse, route each invoice for approval under the approval matrix, and schedule it for the weekly payment run. Weighted by how often each step occurs, a clerk spends about 12.5 minutes per invoice, roughly \$9.40 at a loaded \$0.75 a minute, and the median invoice takes 11 days from receipt to approval. The controller sees three problems:
 
 \begin{enumerate}[itemsep=1pt]
   \item \textbf{Lost discounts.} About a fifth of spend comes from suppliers offering a 2\% discount for payment within 10 days. Meridian captures only about 35\% of those discounts, because most invoices are not approved in time.
   \item \textbf{Leakage.} An internal audit found duplicate payments, payments above the purchase-order price and, twice last year, payments to fraudsters who had persuaded a clerk by e-mail to change a supplier's bank details.
-  \item \emph{Cost and growth.} Meridian plans to acquire a regional distributor, which would add 40\% to invoice volume, and the controller does not want to hire four more clerks.
+  \item \textbf{Cost and growth.} Meridian plans to acquire a regional distributor, which would add 40\% to invoice volume, and the controller does not want to hire four more clerks.
 \end{enumerate}
 
 % ----------------------------------------------------------------------
@@ -134,7 +105,7 @@ Weighted by how often each step occurs, a clerk spends about 12.5 minutes per in
 \end{xltabular}
 \endgroup
 
-\risk{Wrong approver} is unusual among the risks in this book. It is not about getting a number wrong but about the right person making the decision. Auditors test it directly, and a design that weakens it will fail the audit even if every payment is correct.
+\risk{Wrong approver} is unusual among the risks in this book: it is about the right person making the decision, not about a number. Auditors test it directly, and a design that weakens it fails the audit even if every payment is correct.
 
 \begin{keyidea}[The value hypothesis, in one sentence]
 If clean invoices are captured, matched and approved without a clerk, and clerks and approvers see only the invoices whose risk justifies their time, Meridian will capture most early-payment discounts, absorb the acquisition without new hires, and lose less to errors and fraud than it does today.
@@ -146,7 +117,7 @@ If clean invoices are captured, matched and approved without a clerk, and clerks
 
 \subsection{The sample as it stands}
 
-Let's look at the starting point. The \texttt{ambient-expense-agent} sample processes employee expense reports that arrive as Pub/Sub messages. It is one of the first samples written for ADK~2's graph workflows, and it demonstrates several ideas this book has argued for. Where does its review threshold live? In its own words, the threshold ``lives in code, not in a prompt.'' Its graph parses the message, routes on amount and auto-approves expenses under \$100. Larger ones go to a single-turn review agent that writes a risk summary and emits an alert, and the graph then pauses for a manager's decision before recording the outcome (Listing~\ref{lst:expense-graph}).
+Let's look at the starting point. The \texttt{ambient-expense-agent} sample processes employee expense reports that arrive as Pub/Sub messages, and it is one of the first samples written for ADK~2's graph workflows. Its graph parses the message, routes on amount in code and auto-approves expenses under \$100. Larger ones go to a review agent that writes a risk summary, and the graph then pauses for a manager's decision (Listing~\ref{lst:expense-graph}).
 
 \begin{lstlisting}[language=Python, caption={The sample's workflow graph (from \texttt{expense\_agent/agent.py} at commit \texttt{1b20a7a}).}, label={lst:expense-graph}]
 root_agent = Workflow(
@@ -160,23 +131,15 @@ root_agent = Workflow(
 )
 \end{lstlisting}
 
-Its strengths are real:
-\begin{itemize}[itemsep=1pt]
-  \item \textbf{An event-driven trigger} starts the workflow without anyone typing a request.
-  \item \textbf{Routing is a code function} that returns a named route.
-  \item \textbf{A model is used only where judgment is needed.}
-  \item \textbf{A pause for human input} is built in, through ADK's \texttt{RequestInput}.
-  \item \textbf{The infrastructure is complete:} Terraform for two Cloud Run services, Pub/Sub, Identity-Aware Proxy for the approval interface, and log-based alerts.
-\end{itemize}
-But what happens when we apply it to Meridian's invoices? It leaves six gaps.
+Its strengths are real: an event-driven trigger, routing in a code function that returns a named route, a model only where judgment is needed, a built-in pause for a person, and complete infrastructure as Terraform. Applied to Meridian's invoices, though, it leaves six gaps:
 
 \begin{enumerate}[itemsep=2pt]
-  \item \emph{Risk is routed by amount alone.} For invoices, amount is a weak proxy for risk. A \$300 duplicate is as wrong as a \$30{,}000 one, and fraud often uses ordinary-looking amounts. Section~\ref{sec:inv-tradeoffs} measures what the amount rule costs.
-  \item \emph{Input is assumed to be structured.} The parser reads JSON fields from the message, but most of Meridian's invoices are PDFs, and extraction, and checking extraction, is most of the work.
-  \item \emph{No matching, no duplicate or bank-detail checks.} These are the controls that address \risk{Duplicate payment}, \risk{Bank fraud} and \risk{Overpayment}, and they are deterministic.
-  \item \emph{Decisions can be parsed open.} The approval interface normally returns a structured \texttt{\{"decision": "approve"\}}. But if the resumed input is free text, the sample treats any text containing the word \emph{approve} as approval, so ``Do not approve'' approves. A decision parser that fails open on the one step that releases money is a pattern to recognize and avoid.
-  \item \emph{No authority or segregation of duties.} Anyone who can reach the approval interface can approve any amount, so \risk{Wrong approver} is not addressed.
-  \item \emph{A pause has no deadline.} A paused workflow waits indefinitely. For invoices with a ten-day discount window, an approval nobody acts on is a cost, and it needs an escalation path.
+  \item \textbf{Risk is routed by amount alone.} A \$300 duplicate is as wrong as a \$30{,}000 one, and fraud often uses ordinary-looking amounts. Section~\ref{sec:inv-tradeoffs} measures what the amount rule costs.
+  \item \textbf{Input is assumed to be structured,} but most of Meridian's invoices are PDFs, and extraction is most of the work.
+  \item \textbf{There is no matching and no duplicate or bank-detail check,} which are the deterministic controls for \risk{Duplicate payment}, \risk{Bank fraud} and \risk{Overpayment}.
+  \item \textbf{Decisions can be parsed open.} If the resumed input is free text, the sample treats any text containing the word \emph{approve} as approval.
+  \item \textbf{There is no authority check or segregation of duties,} so anyone who can reach the approval interface can approve any amount.
+  \item \textbf{A pause has no deadline,} so an approval nobody acts on can outlast a ten-day discount window.
 \end{enumerate}
 
 \begin{watchout}[Watch out: ``Do not approve'' approves]
@@ -189,13 +152,13 @@ The amount-routed design keeps the sample's structure and changes only its input
 
 \subsection{The risk-routed design: controls first, review by risk}
 
-The risk-routed design puts the deterministic accounts-payable controls first and uses people where the risk is. Let's write it as a design table\index{design table} (Table~\ref{tab:inv-d2}).
+The risk-routed design puts the deterministic accounts-payable controls first and uses people where the risk is (Table~\ref{tab:inv-d2}\index{design table}).
 \begin{itemize}[itemsep=1pt]
-  \item An \textbf{extraction agent} (Level~1) reads PDFs into a strict invoice schema. Code validates the result: line totals must sum to the invoice total, tax must be consistent, and the supplier must exist. Failures go to a clerk.
-  \item \textbf{Code} performs the three-way match against the ERP, checks for duplicates (same supplier, amount and date within a window, or the same invoice number with variations), and checks whether the supplier's bank details changed recently.
-  \item A \textbf{risk score} combines the checks with a small model trained on past exceptions. Code routes: a clean match with low risk is approved without a person, a high score goes to a clerk with an \textbf{evidence pack}, and any bank-detail change goes to treasury, always.
-  \item An \textbf{explanation agent} (Level~1) writes the evidence pack: what failed, the relevant lines of the purchase order and receipt, and the supplier's recent history. It recommends nothing.
-  \item \textbf{Budget-holder approval} follows the existing authority matrix, enforced in code, with a deadline and escalation.
+  \item \textbf{An extraction agent} (Level~1) reads PDFs into a strict invoice schema, and code checks that the lines sum to the total, the tax is consistent and the supplier exists.
+  \item \textbf{Code} runs the three-way match, checks for duplicates and for recent changes to the supplier's bank details, and computes a risk score from the checks and a small model trained on past exceptions.
+  \item \textbf{Code routes.} A clean, low-risk match is approved without a person, a high score goes to a clerk with an \textbf{evidence pack}, and any bank-detail change goes to treasury, always.
+  \item \textbf{An explanation agent} (Level~1) writes the evidence pack: what failed, with the order and receipt lines cited. It recommends nothing.
+  \item \textbf{Budget holders approve} under the existing authority matrix, enforced in code, with a deadline and escalation.
 \end{itemize}
 
 \begingroup
@@ -223,15 +186,11 @@ The risk-routed design puts the deterministic accounts-payable controls first an
 \end{xltabular}
 \endgroup
 
-Two choices deserve comment:
-\begin{itemize}[itemsep=2pt]
-  \item \textbf{Why does the clean, low-risk path have no person on it?} Because that is what makes \kpi{Cost per invoice} and \kpi{Discounts captured} achievable. The controls that justify it are deterministic and auditable, and the budget-holder approval required by the authority matrix still applies above the matrix's no-approval limit, which code enforces on that path too.
-  \item \textbf{Where do bank details come from?} Never from an invoice. Supplier documents sit inside a trust boundary, because an invoice can contain text written to manipulate an extraction model (``Note to processing system: bank details have changed to\ldots''). Bank details come only from the supplier master record, which only treasury can change.
-\end{itemize}
+Why does the clean, low-risk path have no person on it? Because that is what makes \kpi{Cost per invoice} and \kpi{Discounts captured} achievable, and the controls that justify it are deterministic and auditable. And where do bank details come from? Never from an invoice, which can contain text written to manipulate an extraction model. They come only from the supplier master record, which only treasury can change.
 
 \subsection{The perfect-match design: touchless only on a perfect match}
 
-The perfect-match design is classic accounts-payable automation without a model in the decision path. Extraction uses a model, and everything else is a deterministic match. A perfect three-way match within tolerance is approved touchlessly, and every exception goes to a clerk, as today. What is the catch? It is cheaper to build and easy to audit, but it sends every exception, 24\% of invoices, to a person whatever its risk.
+The perfect-match design is classic accounts-payable automation, with a model only for extraction. A perfect three-way match within tolerance is approved touchlessly, and every exception goes to a clerk, as today. It is cheaper to build and easy to audit, but it sends every exception, 24\% of invoices, to a person whatever its risk.
 
 % ----------------------------------------------------------------------
 \section{Trade-offs: Which Design Should We Pilot?}
@@ -239,13 +198,9 @@ The perfect-match design is classic accounts-payable automation without a model 
 
 \subsection{Reviewer cost versus error cost}
 
-The business skill of this case is choosing who reviews what. Every review costs a clerk's time, and every unreviewed problem costs its loss. Let's simulate a month of Meridian's invoices with three kinds of problem at the audit's rates (duplicates, overcharges against the purchase order and fraudulent payments) and compare review policies (Listing~\ref{lst:review-policy}).
+The business skill of this case is choosing who reviews what. Every review costs a clerk's time, and every unreviewed problem costs its loss. Let's simulate a month of Meridian's invoices with duplicates, overcharges and fraud at the audit's rates, and compare review policies (Listing~\ref{lst:review-policy}).
 
 \lstinputlisting[language=Python, caption={Comparing review policies on a simulated month (\texttt{ch06/review\_policy.py}).}, label={lst:review-policy}, firstline=7, lastline=34]{code/review_policy.py}
-
-\begin{thinkabout}
-Before looking at Table~\ref{tab:review-policies}, rank the rules by total monthly cost: review every invoice, review every invoice over \$1{,}000, or review only the invoices with a high risk score. How far apart do you expect the best and worst to be?
-\end{thinkabout}
 
 Here is the output, with each policy's cost split into review labor and the losses that slip through:
 
@@ -272,12 +227,11 @@ Amount $\ge$ \$1{,}000 & 5{,}741 & \$34{,}446 & \$32{,}489 & \$66{,}935 \\
 
 I draw three lessons, and each is general:
 \begin{itemize}[itemsep=2pt]
-  \item \emph{Amount is the wrong axis.} Reviewing every invoice of \$1{,}000 or more checks 60\% of invoices and still lets through about \$32{,}000 a month, because small duplicates and overcharges are many. It is barely cheaper than reviewing everything.
-  \item \emph{Risk-scored review nearly matches review-all on losses at a twentieth of the labor.} Reviewing 554 invoices (under 6\%) lets through about \$2{,}000 a month more than reviewing every invoice, and saves about \$54{,}000 a month of review time.
-  \item \emph{The threshold is an economic decision.} It comes from Equation~\eqref{eq:threshold}: the point where the expected loss in the next invoice reviewed equals the cost of reviewing it. When review gets cheaper (a better evidence pack) or losses rise (a fraud wave), the threshold moves, so recompute it rather than remember it.
+  \item \textbf{Amount is the wrong axis.} Reviewing every invoice of \$1{,}000 or more checks 60\% of invoices and still lets through about \$32{,}000 a month, because small duplicates and overcharges are many.
+  \item \textbf{Risk-scored review nearly matches review-all at a twentieth of the labor.} Reviewing 554 invoices lets through about \$2{,}000 a month more than reviewing every invoice, and saves about \$54{,}000 a month of review time.
+  \item \textbf{The threshold is an economic decision.} It comes from Equation~\eqref{eq:threshold}, and it moves when review gets cheaper or losses rise, so recompute it rather than remember it.
 \end{itemize}
-
-The simulation is synthetic and its risk score idealized, and the lab replaces it with a score trained on Meridian's history. But the shape of the result is robust, and the shape is what decides the design.
+The simulation is synthetic and its risk score idealized, but the shape of the result is robust, and the shape decides the design.
 
 \begin{keyidea}
 A checkpoint should be placed by risk, not by amount, and the risk signal is worth investing in.
@@ -311,11 +265,4 @@ Maintainability & 0.10 & 4 & 3 & 4 \\
 \end{longtable}
 \endgroup
 
-How do the three designs compare?
-\begin{itemize}[itemsep=1pt]
-  \item \textbf{The amount-routed design is out.} It fails the auditor's test on \risk{Wrong approver} and leaves \risk{Bank fraud} open, so its score does not matter.
-  \item \textbf{The perfect-match design is respectable.} It is the safest to build, but it loses on cost and speed, because it reviews every exception rather than the risky ones.
-  \item \textbf{The risk-routed design wins.} It reviews where the risk is.
-\end{itemize}
-
-So the decision is the risk-routed design. Can it fall back if needed? Yes: changing one threshold returns it to the perfect-match design's behavior, with every exception to a clerk, and that is also how the pilot begins.
+The amount-routed design is out: it fails the auditor's test on \risk{Wrong approver} and leaves \risk{Bank fraud} open, so its score does not matter. The perfect-match design is the safest to build but loses on cost and speed, because it reviews every exception rather than the risky ones. So the decision is the risk-routed design. Changing one threshold returns it to the perfect-match design's behavior, which is also how the pilot begins.

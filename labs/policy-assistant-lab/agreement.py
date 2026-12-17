@@ -1,4 +1,4 @@
-"""How often does the automatic judge agree with HR reviewers? (Section 5.5)
+"""How often does the automatic judge agree with HR reviewers? (Section 5.7)
 
     python report.py eval/records-grounded-gemini.jsonl --review 60
     # HR reviewers fill in human_verdict (correct or wrong) in the CSV, then:

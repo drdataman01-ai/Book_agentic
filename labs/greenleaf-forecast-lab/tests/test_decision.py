@@ -1,4 +1,4 @@
-"""The decision rule, written before the backtest (Section 11.6)."""
+"""The decision rule, written before the backtest (Section 12.6)."""
 from greenleaf.decision import decide
 
 

@@ -1,4 +1,4 @@
-"""Check an evidence pack against the documents it cites (Table 6.7, sixth row).
+"""Check an evidence pack against the documents it cites (Table 6.6, sixth row).
 
 A finding is supported when every line it cites exists, and what it says
 failed is one of the controls that actually failed. The explanation agent

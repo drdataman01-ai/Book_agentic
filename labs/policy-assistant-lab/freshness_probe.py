@@ -1,4 +1,4 @@
-"""Measure publish-to-answerable time, the freshness threshold of Table 5.10.
+"""Measure publish-to-answerable time, the freshness threshold of Table 5.6.
 
     python freshness_probe.py                 # after python publish.py ...
     POLICY_SEARCH=agent_search python freshness_probe.py --every 60
@@ -6,7 +6,7 @@
 It searches as an employee who should see the new version, with that
 employee's filter, until the new document ID is retrieved, and reports the
 time since publication. In production the same probe runs every hour for
-each newly published version (failure walk-through, Table 5.8).
+each newly published version (failure walk-through, Table 5.5).
 """
 import argparse
 import json

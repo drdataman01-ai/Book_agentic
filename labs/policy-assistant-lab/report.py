@@ -1,10 +1,10 @@
-"""Turn evaluation records into Table 5.10's metrics and compare designs.
+"""Turn evaluation records into Table 5.6's metrics and compare designs.
 
     python report.py eval/records-sample-offline.jsonl eval/records-grounded-offline.jsonl
     python report.py eval/records-grounded-gemini.jsonl --review 60
 
 --review N writes a CSV of N answered questions for HR reviewers to judge
-(Section 5.5), and agreement.py compares their verdicts with the automatic judge.
+(Section 5.7), and agreement.py compares their verdicts with the automatic judge.
 """
 import argparse
 import csv

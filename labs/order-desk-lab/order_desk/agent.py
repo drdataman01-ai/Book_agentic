@@ -4,7 +4,7 @@
     DESK_MODEL=offline adk web .              # the same, with the stand-in model
 
 A release pins everything that can change the desk's behavior: the model, the
-prompt version, the tool versions and the evaluation sets (Section 12.2).
+prompt version, the tool versions and the evaluation sets (Section 13.2).
   - Allocation (operations) is an A2A agent: request_allocation calls it with a
     deadline and a fallback, as the rep it acts for (allocation_client.py).
   - Credit (finance) and delivery options (logistics) are MCP tools.

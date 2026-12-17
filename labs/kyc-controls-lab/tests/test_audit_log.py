@@ -1,4 +1,4 @@
-"""Listing 10.1: the hash chain catches edits, deletions and reordering."""
+"""Listing 11.1: the hash chain catches edits, deletions and reordering."""
 import copy
 
 from kestrel.audit_log import GENESIS, append, verify

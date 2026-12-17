@@ -1,7 +1,7 @@
 """A stand-in for the licensed news database, behind a query filter.
 
 Before any query leaves, dates of birth, ID and tax numbers are stripped
-from it, so applicant identifiers never reach an outside service (Table 10.3).
+from it, so applicant identifiers never reach an outside service (Table 11.5).
 """
 import re
 

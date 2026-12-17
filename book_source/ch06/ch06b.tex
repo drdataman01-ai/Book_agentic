@@ -7,7 +7,7 @@
 
 \subsection{The workflow}
 
-Let's build the risk-routed design as a graph workflow in ADK~2, the way the sample builds its expense flow: routing decisions are code functions that return a named route, model calls are nodes, and pauses for people are nodes that yield a request for input. Listing~\ref{lst:inv-workflow} shows the graph and the routing function.
+Let's build the risk-routed design as a graph workflow in ADK~2, the way the sample builds its expense flow: routing is a code function that returns a named route, model calls are nodes, and pauses for people are nodes that yield a request for input (Listing~\ref{lst:inv-workflow}).
 
 \begin{lstlisting}[language=Python, caption={The risk-routed design's workflow (abridged from \texttt{ch06/invoice\_agent/agent.py}).}, label={lst:inv-workflow}]
 from google.adk import Agent, Context, Event, Workflow
@@ -53,38 +53,29 @@ root_agent = Workflow(
 )
 \end{lstlisting}
 
-Why a graph? It makes three properties easy to verify by reading:
-\begin{itemize}[itemsep=1pt]
-  \item \textbf{Every route is named.} Every route out of \texttt{check\_invoice} has a name.
-  \item \textbf{Money has one path.} The only path to \texttt{schedule\_payment} passes either the authority matrix or a recorded approval.
-  \item \textbf{Models do not route.} The model nodes (\texttt{extraction\_agent}, \texttt{explanation\_agent}) appear nowhere on the routing decisions.
-\end{itemize}
+Why a graph? Because three properties can be verified by reading it: every route has a name, the only path to \texttt{schedule\_payment} passes the authority matrix or a recorded approval, and the model nodes appear nowhere on a routing decision.
 
 \subsection{Designing the checkpoint}
 
 The technical focus of this case is the human checkpoint, and a checkpoint is more than a pause. Five questions define it.
 
-\begin{thinkabout}
-Imagine you are the clerk. An invoice arrives flagged as a possible duplicate. What would you need to see on one screen to decide in under a minute, and what would make you approve it without really looking?
-\end{thinkabout}
+\paragraph{What does the reviewer see?} The evidence pack: the invoice image beside the extracted fields, the order and receipt lines that disagree, the result of each control, and the supplier's last ten invoices, with a short summary of \emph{what failed}. It never recommends approval or rejection, because a recommendation invites the reviewer to agree with it.
 
-\paragraph{What does the reviewer see?} The evidence pack: the invoice image with the extracted fields beside it; the purchase-order and receipt lines that disagree, with the differences highlighted; the result of each control (duplicate candidates with links, bank-detail history); and the supplier's last ten invoices. The explanation agent writes a short summary of \emph{what failed}, citing the lines. Does it recommend approval or rejection? No. A recommendation invites the reviewer to agree with it, which is the opposite of what a reviewer is for.
+\paragraph{What may the reviewer decide?} A closed set of decisions, each with required fields: \emph{approve}, \emph{reject}, \emph{request information} or \emph{correct} an extracted field, which re-runs the controls. There is no free-text decision.
 
-\paragraph{What may the reviewer decide?} A closed set of decisions, each with required fields: \emph{approve} (with a reason code if any control failed), \emph{reject} (with a reason sent to the supplier), \emph{request information} (from the buyer, the warehouse or the supplier, which restarts the deadline) or \emph{correct} (edit an extracted field, which re-runs the controls). There is no free-text decision.
+\paragraph{Who may decide?} The authority matrix is data owned by finance and enforced in code, the requester of a purchase may never approve its invoice, and the reviewer's identity comes from the verified session, never from the decision payload.
 
-\paragraph{Who may decide?} The authority matrix (who may approve what amount for which cost centre) is data owned by finance and enforced in code. The requester of a purchase may never approve its invoice. And the decision node reads the reviewer's identity from the review interface's verified session, never from the decision payload.
+\paragraph{What if nobody decides?} Each pause has a deadline, one business day for clerks and two for budget holders, and a scheduled job escalates overdue items to the reviewer's manager and then the controller. Nothing is approved by timeout.
 
-\paragraph{What if nobody decides?} Each pause has a deadline: one business day for clerks and two for budget holders, or less if the discount date is nearer. A scheduled job finds paused workflows past their deadline and escalates to the reviewer's manager, then to the controller. Nothing is approved by timeout.
-
-\paragraph{Is the reviewer really reviewing?} Reviewers who see mostly clean items learn to approve quickly. This is \keyterm{rubber-stamping}\index{rubber-stamping|textbf}, and it silently turns a control into a delay. How can we detect it? With three measures. \textbf{Canaries}: about 1\% of review items are seeded copies of known problems (a duplicate, an inflated price), and each reviewer's catch rate is tracked. \emph{Time on task}: decisions made in a few seconds on items with failed controls are flagged. \textbf{Agreement}: a senior clerk re-reviews a sample of each reviewer's decisions.
+\paragraph{Is the reviewer really reviewing?} Reviewers who see mostly clean items learn to approve quickly. This \keyterm{rubber-stamping}\index{rubber-stamping|textbf} silently turns a control into a delay. Three measures detect it: \textbf{canaries}, seeded copies of known problems in about 1\% of review items, with each reviewer's catch rate tracked; \textbf{time on task}, which flags decisions made in seconds on items with failed controls; and \textbf{agreement} with a senior clerk who re-reviews a sample.
 
 \subsection{Failing closed}
 
-Now let's replace the sample's decision parsing (Listing~\ref{lst:strict-parse}). The new parser accepts only a structured decision from the review form, checks it against a closed set, and enforces authority and segregation of duties. Anything else is \emph{invalid}: the workflow stays paused and the reviewer is alerted, rather than the input being read as a decision.
+Now let's replace the sample's decision parsing (Listing~\ref{lst:strict-parse}). The new parser accepts only a structured decision from the review form, checks it against a closed set, and enforces authority and segregation of duties. Anything else is \emph{invalid}, and the workflow stays paused.
 
 \lstinputlisting[language=Python, caption={Fail-closed decision parsing (\texttt{ch06/decision.py}).}, label={lst:strict-parse}, firstline=11, lastline=23]{code/decision.py}
 
-How do the two rules compare? Here they are side by side on four inputs:
+Here are the two rules side by side:
 
 \begin{lstlisting}[language={}, numbers=none, frame=none, xleftmargin=1.5em]
 'approve'          -> sample: approve
@@ -104,13 +95,13 @@ Any step that releases money, grants access or changes a record of authority mus
 \section{Deploy: How Do We Run It Safely?}
 \label{sec:inv-deploy}
 
-The sample's Terraform provides most of what we need: a Cloud Run service for the agent, a second for the review interface behind Identity-Aware Proxy, a Pub/Sub topic with a push subscription that triggers the workflow, and log-based metrics with alert policies. The risk-routed design adds five things:
+The sample's Terraform provides most of what we need: Cloud Run services for the agent and for the review interface behind Identity-Aware Proxy, a Pub/Sub trigger, and log-based alerts. The risk-routed design adds five things:
 \begin{enumerate}[itemsep=2pt]
-  \item \textbf{Durable pauses.} A workflow paused for two days must survive restarts and new deployments. Sessions are stored in a managed database rather than in memory, and a new version of the agent service can resume sessions created by the old one (Chapter~\ref{ch:capstone} returns to versioning).
-  \item \textbf{Deadlines.} A Cloud Scheduler job runs every hour, finds paused workflows past their deadline and escalates.
-  \item \textbf{Separation of payment.} The payment server belongs to treasury and runs under treasury's service account. The workflow's service account can call \texttt{schedule\_payment} but cannot read or change supplier bank details, and no component of the solution can.
-  \item \textbf{An audit trail.} Every routing decision, control result, reviewer decision and approval is written as a structured log entry and exported to a write-once storage bucket that auditors can query. Chapter~\ref{ch:case-kyc} develops audit trails in depth.
-  \item \textbf{Shadow mode.} A configuration switch makes \texttt{schedule\_payment} record what it \emph{would} have done instead of doing it. The pilot begins in this mode (Section~\ref{sec:inv-business}).
+  \item \textbf{Durable pauses.} Sessions live in a managed database, so a workflow paused for two days survives restarts and new deployments.
+  \item \textbf{Deadlines.} An hourly Cloud Scheduler job escalates paused workflows past their deadline.
+  \item \textbf{Separation of payment.} The payment server runs under treasury's service account. The workflow can call \texttt{schedule\_payment} but cannot read or change supplier bank details.
+  \item \textbf{An audit trail.} Every routing decision, control result, reviewer decision and approval is recorded in write-once storage that auditors can query. Chapter~\ref{ch:case-coding} develops audit trails in depth.
+  \item \textbf{Shadow mode.} A configuration switch makes \texttt{schedule\_payment} record what it \emph{would} have done instead of doing it.
 \end{enumerate}
 
 % ----------------------------------------------------------------------
@@ -141,42 +132,27 @@ Canary catch rate, per reviewer & Clerks & $\ge$ 95\% \\
 \end{xltabular}
 \endgroup
 
-What is special about evaluating a human-in-the-loop system? Two things:
-\begin{itemize}[itemsep=2pt]
-  \item \textbf{The people are part of what is evaluated.} Canary catch rates and re-review agreement measure the checkpoint, not just the software.
-  \item \textbf{Controls are tested the way auditors test them.} For \risk{Wrong approver}, the test is an attempt by an unauthorized user, and by a requester, to approve through every path, including by editing the payload sent from the review interface.
-\end{itemize}
+What is special about evaluating a human-in-the-loop system? The people are part of what is evaluated, through canary catch rates and re-review agreement. And controls are tested the way auditors test them: for \risk{Wrong approver}, an unauthorized user and a requester each try to approve through every path, including by editing the payload.
 
 \begin{keyidea}
 A control that has not been tried is an assertion, not a control.
 \end{keyidea}
 
-How should the risk score be judged? On the share of problem \textbf{value} that reaches review, not on accuracy. A score that is 99\% accurate because 96\% of invoices are clean is useless. What matters is how much of the money at risk it puts in front of a person within the review budget.
+The risk score is judged on the share of problem \textbf{value} that reaches review, not on accuracy: a score that is 99\% accurate because 96\% of invoices are clean is useless.
 
 % ----------------------------------------------------------------------
 \section{Business Case: Is It Worth It?}
 \label{sec:inv-business}
 
-\paragraph{Value.} Where does the value come from?
+Where does the value come from?
 \begin{itemize}[itemsep=2pt]
-  \item \textbf{Clerk capacity.} At about \$2.90 per invoice against \$9.40 today, the design frees about \$62{,}000 a month of clerk time at current volume. The intended use is specific: absorb the acquisition's 40\% increase in volume without hiring the four clerks it would otherwise need (about \$260{,}000 a year).
-  \item \textbf{Early-payment discounts.} Faster approval raises captured discounts from 35\% to a target of 85\%. On about \$4.6 million a month of discount-eligible spend at 2\%, that is about \$46{,}000 a month, or \$557{,}000 a year, and it rests on a measured input: which invoices miss their discount date today, and why.
-  \item \textbf{Lower losses.} Losses stay close to what reviewing every invoice would achieve (Table~\ref{tab:review-policies}), and bank-detail fraud is addressed by a control that does not depend on a model at all.
+  \item \textbf{Clerk capacity.} At about \$2.90 per invoice against \$9.40, the design lets Meridian absorb the acquisition's 40\% increase in volume without the four clerks it would otherwise hire (about \$260{,}000 a year).
+  \item \textbf{Early-payment discounts.} Raising captured discounts from 35\% to 85\% of about \$4.6 million a month of eligible spend is worth about \$557{,}000 a year, an estimate that rests on a measured input: which invoices miss their discount date today.
+  \item \textbf{Lower losses.} Losses stay close to what reviewing every invoice would achieve (Table~\ref{tab:review-policies}).
 \end{itemize}
 Build cost is estimated at \$350{,}000.
 
-\begin{quickcheck}
-Which of the value lines above rests on a measured input, and which on an assumption?
-\answer{The discount line rests on a measured input: which invoices miss their discount date today, and why. The capacity line depends on the acquisition going ahead and on the controller's decision not to hire.}
-\end{quickcheck}
-
-\paragraph{Pilot: shadow, then partial, then full.} How do we pilot a workflow that moves money? I recommend three stages.
-\begin{enumerate}[itemsep=1pt]
-  \item \emph{Shadow (four weeks).} The risk-routed design processes every invoice in shadow mode while clerks work as today, and every difference between its route and the clerks' outcome is reviewed. This measures extraction, controls and the risk score on real invoices with no exposure.
-  \item \emph{Partial (four weeks).} The touchless path is enabled for invoices under \$5{,}000 from the 200 suppliers with the cleanest history. All other invoices behave as in the perfect-match design, with every exception to a clerk.
-  \item \emph{Full.} The review threshold moves to the value computed from the shadow data.
-\end{enumerate}
-\emph{Go} from each stage to the next requires zero duplicate payments, zero unauthorized approvals, at least 99.5\% extraction accuracy on totals, and canary catch rates of at least 95\%. The controller owns each decision, and internal audit signs off before the touchless path is enabled.
+How do we pilot a workflow that moves money? In three stages. First, four weeks in \textbf{shadow} mode, with every difference between the design's route and the clerks' outcome reviewed. Second, four weeks with the touchless path \textbf{enabled only} for invoices under \$5{,}000 from the 200 cleanest suppliers. Third, the \textbf{full} design, with the review threshold computed from the shadow data. Each step requires zero duplicate payments, zero unauthorized approvals, 99.5\% extraction accuracy on totals and canary catch rates of 95\%, and internal audit signs off before the touchless path is enabled.
 
 \begin{tcolorbox}[colback=white, colframe=black!60, boxrule=0.6pt, arc=1pt, left=10pt, right=10pt, top=8pt, bottom=8pt, fontupper=\small]
 \textbf{To:} Controller \hfill \textbf{From:} AP Design Team\\
@@ -186,9 +162,9 @@ Which of the value lines above rests on a measured input, and which on an assump
 
 \textbf{Recommendation.} Approve a three-stage pilot starting in shadow mode; build cost about \$350{,}000.
 
-\textbf{The problem.} Invoices take 11 days to approve and cost \$9.40 each to process. We capture 35\% of early-payment discounts. Duplicates, overcharges and two bank-detail frauds last year cost us money. The acquisition adds 40\% to volume.
+\textbf{The problem.} Invoices take 11 days to approve and cost \$9.40 each. We capture 35\% of early-payment discounts, and two bank-detail frauds succeeded last year. The acquisition adds 40\% to volume.
 
-\textbf{What changes.} Invoices are read and checked automatically against orders and receipts. Clean, low-risk invoices go straight to approval under the existing authority matrix. Clerks see only invoices whose risk justifies their time, with the evidence laid out. Any change to a supplier's bank details always goes to treasury for a call-back check.
+\textbf{What changes.} Invoices are checked automatically against orders and receipts. Clean, low-risk invoices go straight to approval under the authority matrix, clerks see only the risky ones, and any bank-detail change goes to treasury for a call-back.
 
 \textbf{Value.} About \$557{,}000 a year in additional discounts; the acquisition's volume handled without four new hires (about \$260{,}000 a year); losses kept near the level of reviewing every invoice.
 
@@ -202,9 +178,9 @@ Which of the value lines above rests on a measured input, and which on an assump
 \label{sec:inv-changed}
 
 \begin{enumerate}[itemsep=3pt]
-  \item \textbf{E-invoicing mandate.} Two of Meridian's markets will require structured electronic invoices from suppliers within two years. Which steps become unnecessary for those invoices? Does the case for the risk-routed design over the perfect-match design get weaker?
-  \item \textbf{Different systems after the acquisition.} The acquired company runs a different ERP. Should the risk-routed design call both ERPs through one MCP server\index{Model Context Protocol (MCP)!server} or two? Who owns each?
-  \item \textbf{Dual approval.} The external auditor requires two approvers for any invoice above \$50{,}000. Change the design table and the decision step. What happens to \kpi{Days to approval} for large invoices, and how would you protect it?
+  \item \textbf{E-invoicing mandate.} Two markets will require structured electronic invoices. Which steps become unnecessary, and does the case for the risk-routed design get weaker?
+  \item \textbf{Different systems after the acquisition.} The acquired company runs a different ERP. Should the design call both through one MCP server\index{Model Context Protocol (MCP)!server} or two, and who owns each?
+  \item \textbf{Dual approval.} The external auditor requires two approvers above \$50{,}000. What changes, and how would you protect \kpi{Days to approval}?
 \end{enumerate}
 
 % ----------------------------------------------------------------------
@@ -236,10 +212,8 @@ Let's look back at what this case taught.
 
 \begin{enumerate}[itemsep=2pt]
   \item \textbf{(Design)} Write the perfect-match design as a design table and run the eight checks of Section~\ref{sec:checks} on all three designs.
-  \item \textbf{(Design)} Write the component card for the explanation agent, including what it must never say.
   \item \textbf{(Design)} Complete one changed requirement from Section~\ref{sec:inv-changed}.
   \item \textbf{(Build)} In \texttt{review\_policy.py}, make review cost rise with invoice complexity and reviewer catch rate fall as daily review volume rises. Recompute the best threshold.
-  \item \textbf{(Build)} Implement the deadline sweep: a function that, given paused workflows with deadlines, returns the escalations due, and its tests.
 \end{enumerate}
 
 \section*{Lab~\thechapter: A Checkpoint That Holds}

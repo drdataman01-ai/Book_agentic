@@ -4,7 +4,7 @@
         await onboarding.run(application)
 
 Vendors are reached through their MCP servers (started here, or at
-IDENTITY_URL / SANCTIONS_URL). The audit trail is Listing 10.1's hash
+IDENTITY_URL / SANCTIONS_URL). The audit trail is Listing 11.1's hash
 chain; entries name the actor precisely and refer to evidence by ID and
 hash, never by content. The account system's own record of each outcome is
 kept separately, in outcomes, so that control C5 can reconcile the two.

@@ -1,8 +1,8 @@
-# Lab 11: Beat the Baseline
+# Lab 12: Beat the Baseline
 
-This repository is the lab for Chapter 11 of *Designing Agentic AI Solutions: Ten Business Cases with RAG, Agents, and MCP* by Chris Kuo (Innovation Press). It backtests a time-series foundation model against two statistical baselines on two years of synthetic daily sales for Greenleaf Markets, applies the decision rule written before the backtest, and serves the winner's forecasts through an MCP server.
+This repository is the lab for Chapter 12 of *Designing Agentic AI Solutions: Ten Business Cases with RAG, Agents, and MCP* by Chris Kuo (Innovation Press). It backtests a time-series foundation model against two statistical baselines on two years of synthetic daily sales for Greenleaf Markets, applies the decision rule written before the backtest, and serves the winner's forecasts through an MCP server.
 
-The lab follows Section 11.6 of the book. Orders for fresh products are set by the newsvendor rule at each product's critical ratio, so the forecasters are compared on the pinball loss of exactly that quantile and, most directly, on the profit that ordering it would have earned. The forecast server has two tools: `get_forecast` reads stored results and never runs a model, and `what_if` reruns the foundation model for one series with a promotion's discount and display, under a nightly budget.
+The lab follows Section 12.6 of the book. Orders for fresh products are set by the newsvendor rule at each product's critical ratio, so the forecasters are compared on the pinball loss of exactly that quantile and, most directly, on the profit that ordering it would have earned. The forecast server has two tools: `get_forecast` reads stored results and never runs a model, and `what_if` reruns the foundation model for one series with a promotion's discount and display, under a nightly budget.
 
 Everything runs on your own computer without a GPU, an API key or a cloud account. The backtest takes about 25 seconds.
 

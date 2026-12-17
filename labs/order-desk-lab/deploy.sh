@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Optional: run operations' allocation agent and the two MCP servers on Cloud Run (Section 12.4).
+# Optional: run operations' allocation agent and the two MCP servers on Cloud Run (Section 13.4).
 #
 #   PROJECT_ID=your-project ./deploy.sh
 #

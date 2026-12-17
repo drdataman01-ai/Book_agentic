@@ -1,4 +1,4 @@
-"""Lab step 4: produce the evidence for controls C1, C2, C3 and C5 (Table 10.5).
+"""Lab step 4: produce the evidence for controls C1, C2, C3 and C5 (Table 11.7).
 
     python run_all.py && python evidence_pack.py
 
@@ -143,7 +143,7 @@ def c5(trail, outcomes):
     for cid, outcome in outcomes.items():
         if derived.get(cid) != outcome:
             mismatches.append(cid)
-    lines = [f"Entries: {len(trail)}", f"Chain verification (Listing 10.1 verify): first break at {brk}",
+    lines = [f"Entries: {len(trail)}", f"Chain verification (Listing 11.1 verify): first break at {brk}",
              f"Cases in the account system: {len(outcomes)}; outcomes derived from the trail alone: {len(derived)}",
              f"Mismatches between the trail and the account system: {len(mismatches)} {mismatches[:10]}"]
     return lines, brk is None and not mismatches, f"chain intact ({len(trail)} entries); {len(mismatches)} mismatches"

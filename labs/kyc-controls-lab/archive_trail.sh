@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Optional: keep a copy of the audit trail in write-once storage (Section 10.6).
+# Optional: keep a copy of the audit trail in write-once storage (Section 11.6).
 #
 #   PROJECT_ID=your-project ./archive_trail.sh
 #

@@ -183,7 +183,7 @@ Outcome & \cellcolor{coRedBg}Not funded & \cellcolor{coGreenBg}Funded \\
 \end{xltabular}
 \endgroup
 
-Let's look closely at the auditability row, because it is the one that decided the afternoon. When the controller pointed at the \$389 refund, Team A could only guess, while Team B could have answered from its record of every step its agent took. That is the first lesson of this book, and you will meet it again in every case. An agentic system acts on its own, so the business must be able to know everything it does: what it read, what it decided, what it changed and on whose authority. A system that cannot show this is a demo, however well it performs.
+Let's look closely at the auditability row, because it is the one that decided the afternoon. When the controller pointed at the \$389 refund, Team A could only guess, while Team B could have answered from its record of every step its agent took. That is the first lesson of this book, and you will meet it again in every case. An agentic system acts on its own, so the business must be able to know everything it does: what it read, what it decided, what it changed and on whose authority. A system that cannot show this is a demo, however well it performs. Chapter~\ref{ch:case-coding} shows how to build that record so that it answers an auditor's questions: as tables of what the agent was given and what it produced.
 
 Let me be clear that Team B did not win on skill. Both teams were skilled, and both agents could act without a person. Team B won because it had \emph{designed a solution}. It decided which actions the agent could take on its own and fenced them with code, chose each component on purpose, compared its choice with an alternative, and tied the whole thing to a business result that someone could check. Team A had \emph{built an agent} and hoped that the business case would follow. This book is about doing what Team B did, again and again, for real business problems.
 
@@ -364,7 +364,7 @@ A \keyterm{server}\index{server|textbf} is a program, usually running on a compu
   \item \textbf{Permissions and least privilege.} Every program connects under an account whose \keyterm{permissions}\index{permissions|textbf} decide what it may read and change. How much permission should a program have? My answer is always the same: as little as the job allows. That is the rule of \textbf{least privilege}, and it means that a program answering questions about order status has no business holding permission to start returns.
 \end{itemize}
 
-And when something goes wrong, how does anyone find out what happened? Do you remember Team B's record of every step its agent took? That record lives in a \keyterm{log}\index{log|textbf}, a running record of who asked for what, what was changed and what went wrong, and it is what an auditor asks to see.
+And when something goes wrong, how does anyone find out what happened? Do you remember Team B's record of every step its agent took? That record lives in a \keyterm{log}\index{log|textbf}, a running record of who asked for what, what was changed and what went wrong, and it is what an auditor asks to see. A log records events in the order they happened; Chapter~\ref{ch:case-coding} adds the tables that let an auditor ask questions across thousands of decisions at once.
 
 % ----------------------------------------------------------------------
 \section{What Can a Language Model Do on Its Own?}

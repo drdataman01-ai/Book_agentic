@@ -1,4 +1,4 @@
-"""What the forecast server's tools do (Section 11.5), separate from the MCP plumbing.
+"""What the forecast server's tools do (Section 12.5), separate from the MCP plumbing.
 
 get_forecast reads stored results from the nightly batch and never runs a model.
 what_if reruns the foundation model for one series with a promotion's discount

@@ -1,4 +1,4 @@
-"""The forecast server, owned by supply-chain analytics, as an MCP server (Chapter 11).
+"""The forecast server, owned by supply-chain analytics, as an MCP server (Chapter 12).
 
     python publish_forecasts.py           # the nightly batch fills the store first
     python forecast_server.py             # streamable HTTP on port 8093

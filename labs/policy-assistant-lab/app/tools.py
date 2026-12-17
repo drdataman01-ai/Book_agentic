@@ -1,4 +1,4 @@
-"""Profile loading and the permission-aware search tool (Listing 5.3).
+"""Profile loading and the permission-aware search tool (Listing 5.4).
 
 LAB STEP 4: complete build_filter and search_policies, then run
     python -m pytest tests/test_tools.py -q

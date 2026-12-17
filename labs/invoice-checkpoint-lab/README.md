@@ -113,7 +113,7 @@ python shadow_run.py               # about two minutes on a laptop
 python shadow_report.py
 ```
 
-`shadow_run.py` forces shadow mode: payments are recorded as "would pay" and nothing is paid. `shadow_report.py` joins the audit log with the answer key, which the workflow never saw. It prints Table 6.5 for your run, recommends the review threshold with the lowest total cost, and reports the thresholds of Table 6.7 that a shadow run can measure. Run the shadow month again with the threshold it recommends, and compare the two runs:
+`shadow_run.py` forces shadow mode: payments are recorded as "would pay" and nothing is paid. `shadow_report.py` joins the audit log with the answer key, which the workflow never saw. It prints Table 6.4 for your run, recommends the review threshold with the lowest total cost, and reports the thresholds of Table 6.6 that a shadow run can measure. Run the shadow month again with the threshold it recommends, and compare the two runs:
 
 ```bash
 REVIEW_THRESHOLD=0.122 python shadow_run.py && python shadow_report.py

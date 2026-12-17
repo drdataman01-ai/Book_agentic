@@ -1,77 +1,80 @@
 % ======================================================================
-% Chapter 10 -- Case: KYC/AML Customer Onboarding
+% Chapter 10 -- Case: Hospital Coding with an Auditable Record
 % Designing Agentic AI Solutions, Chris Kuo
 % Part A: brief, KPIs, designs, trade-offs
 % ======================================================================
 
-\chapter{Case: KYC and AML Onboarding}
-\label{ch:case-kyc}
+\chapter{Case: Hospital Coding with an Auditable Record}
+\label{ch:case-coding}
 
 \begin{caseglance}
 \begin{tabularx}{\linewidth}{@{}>{\bfseries}p{3.4cm}X@{}}
-Company & Kestrel Bank, a US digital bank for small businesses \\
-Process & Opening business accounts: know-your-customer (KYC) and anti-money-laundering (AML) checks \\
+Company & Larkspur Health, a three-hospital system in the US Midwest \\
+Process & Coding inpatient stays: assigning diagnosis codes from the chart for the hospital's claims \\
 Starting point & Original design, from a blank page \\
-Technical focus & Security and governance \\
-Business skill & Regulatory risk and audit readiness \\
-Patterns & Approval gate; router; retrieve-then-answer; guardrails throughout \\
-Deliverables & Design tables, threat model, permission matrix, audit trail, control tests, memo
+Technical focus & Auditability: input and output tables in BigQuery \\
+Business skill & Audit readiness as a cost: pricing reconstruction, recalls and silent drift \\
+Patterns & Freeze, then act; agent proposes, code checks, person decides; replay before release \\
+Deliverables & Design tables, table designs, controls written as queries, a reconstruction, a replay report, memo
 \end{tabularx}
 \end{caseglance}
 
 \begin{chapterquestions}
 Let's begin with five questions. By the end of this case, you will be able to answer each of them:
 \begin{enumerate}[leftmargin=*,itemsep=2pt]
-  \item How do attackers reach an agentic system, including through the documents it reads?
-  \item How do you give each agent and tool only the access it needs, and show that on one page?
-  \item Which decisions may be automated, which only assisted, and which are reserved to people by law or policy?
-  \item How do you build an audit trail that records who or what decided, on what evidence and under which version, and that reveals tampering?
-  \item How do you present an agentic design to an examiner as a set of controls, each with a test?
+  \item Why is a log of what an agent did not enough to answer an auditor, and what do input and output tables add?
+  \item How do you freeze what an agent reads, so that a decision can be explained years later even after the record it read has changed?
+  \item How do you design an output table: what one row means, how it is keyed, and what it must record besides the answer?
+  \item How do you write controls as queries, and what can they prove and not prove?
+  \item How do you use the same tables to replay a change before release, and to recall decisions after a mistake is found?
 \end{enumerate}
 \end{chapterquestions}
 
 \begin{beforeyoustart}
-\textbf{The business.} Kestrel Bank opens accounts for small businesses online. What must a bank in the United States do before it opens an account? The law requires it to know who it is dealing with, which is called \emph{know your customer}, or KYC. The bank must also help fight \emph{money laundering}, making criminal money look legitimate, and these checks are called \emph{anti-money laundering}, or AML. Who checks that the bank did all this? Government \emph{examiners}, who visit banks regularly and test whether the checks were done and recorded properly.
+\textbf{The business.} When a patient is admitted to a US hospital and later discharged, the hospital sends a claim to the patient's insurer or to Medicare. For an inpatient stay, Medicare does not pay for each test and each day separately. It pays a fixed amount per stay, which depends on the \emph{diagnosis-related group} (DRG) that the stay falls into. The group depends mainly on the codes that describe why the patient was there and what else was wrong with them.
 
-\textbf{What the checks involve.} The bank verifies the business and the people who really own it, called \emph{beneficial owners}. It checks everyone against \emph{sanctions lists}, which are government lists of people and organizations banks must not serve. It searches for \emph{adverse media}, which is negative news, gives the customer a \emph{risk rating}, and applies extra checks, called \emph{enhanced due diligence}, to higher-risk customers.
+\textbf{Who assigns the codes.} Certified \emph{coders} in the hospital's health information management (HIM) department read the chart after discharge and assign codes from ICD-10-CM, the US version of the international classification of diseases. A code may be assigned only when the treating provider, such as a physician, has documented the condition. Notes by other clinicians, such as a dietitian's assessment or a nurse's observation, can add detail but cannot establish a diagnosis on their own.
+
+\textbf{Who checks.} Insurers and government auditors review samples of claims and ask the hospital to show the documentation behind each code. Money paid for a code the chart did not support must be refunded, and a hospital that knowingly bills unsupported codes faces far worse than a refund.
 
 \textbf{Words in this chapter.}
-\pw{False-positive match.} A sanctions check that flags an innocent person, usually because their name resembles a listed name. Clearing these by hand takes much of the analysts' time.
-\pw{Threat model.} A structured list of the ways an attacker could harm a system, and the defense against each.
-\pw{Prompt injection.} Hidden instructions placed in a document or message that a model reads, written to make it misbehave. An uploaded PDF can carry them.
-\pw{Least privilege and permission matrix.} Each agent and tool gets only the access it needs; a permission matrix shows who may do what on one page.
-\pw{Audit trail.} A complete record of who or what decided each thing, on what evidence and under which version, kept so that an examiner can check it later and any tampering would show.
-\pw{Control.} A safeguard that a company can show is in place and working, together with a test that proves it.
+\pw{Principal and secondary diagnoses.} The principal diagnosis is the condition chiefly responsible for the admission. Secondary diagnoses are other conditions that affected the stay. A severe secondary diagnosis can move a stay into a higher-paying group.
+\pw{Upcoding and undercoding.} Billing codes that the chart does not support, which overpays the hospital, or missing codes that it does support, which underpays it.
+\pw{Snapshot.} A frozen copy of exactly what a system read at a given moment, kept so that the moment can be examined later.
+\pw{Input table and output table.} An input table holds what an agent was given; an output table holds what it produced, one row per decision, in a fixed shape.
+\pw{Grain.} What one row of a table stands for, such as ``one proposed code for one stay in one run''.
+\pw{Manifest.} A row written at the end of a run that describes the run: its versions, its counts and a hash of everything it wrote.
+\pw{Replay and recall.} A replay runs a changed system on exactly the input an earlier run read. A recall finds every past decision affected by a mistake discovered later.
 \end{beforeyoustart}
 
 % ----------------------------------------------------------------------
 \section{Business Brief: What Is Going Wrong Today?}
-\label{sec:kyc-brief}
+\label{sec:coding-brief}
 
-Let's meet Kestrel Bank. It serves small businesses entirely online, and about 6{,}000 businesses apply for accounts each month. Every application must pass the checks described above before an account is opened. The law adds two specifics: a beneficial owner is generally anyone owning 25\% or more, plus one person with significant control, and records must be kept for at least five years. Examiners test all of it.
+Let's meet Larkspur Health. It runs three hospitals, Larkspur Regional, Millbrook and Cedar Falls, which together discharge about 15{,}600 inpatients a year, or about 300 a week. Six certified inpatient coders code every stay before its claim can be sent. A typical inpatient chart takes a coder 28 minutes: about a dozen documents, from the history and physical written on admission through the progress notes, nursing and dietitian notes and laboratory reports to the discharge summary.
 
 \begin{thinkabout}
-A stranger uploads a PDF, and software reads it to help decide whether to open a bank account. What could that PDF say to the software? Keep your answer in mind for the threat model later in the chapter.
+A physician signs an addendum to a discharge summary two days after the stay was coded and billed. The addendum adds a serious diagnosis. Six months later an auditor asks why the claim did not include it, or, if the claim was later corrected, why the first claim did not. What would you need to have kept in order to answer?
 \end{thinkabout}
 
-Today an applicant uploads formation documents and an owner's identity document and answers a questionnaire. Twenty-eight onboarding analysts check the documents, run identity verification and sanctions screening through vendor services, resolve possible matches, look for adverse media, rate the risk, and approve, decline or escalate.
-
-How well does this work? Not well:
+How well does coding work today? Four problems have reached the chief financial officer:
 \begin{itemize}[itemsep=1pt]
-  \item \textbf{Slow opening.} Median time to open an account is 4.5 days.
-  \item \textbf{Lost applicants.} 38\% of applicants abandon before completion.
-  \item \textbf{Heavy manual work.} Analysts spend about 70 minutes per application, much of it reconciling documents with the questionnaire and clearing false-positive sanctions matches.
-  \item \textbf{An examination finding.} Kestrel's last examination found the risk-rating rationale undocumented in 11\% of sampled files, a finding that must not recur.
+  \item \textbf{Slow coding.} The median stay waits 4.2 days after discharge for final coding, so about \$1.3 million of finished care is waiting for a claim at any time.
+  \item \textbf{Accuracy.} Larkspur's quarterly internal audit grouped 94\% of sampled stays correctly. The errors run in both directions, and the overpayments are the dangerous ones.
+  \item \textbf{An audit Larkspur could not answer.} Last year a large payer's DRG validation audit asked for the coding basis of 40 claims. Assembling each answer took an average of 11 working days, because nobody could say which documents had existed when the stay was coded. For 6 of the 40, the chart had changed after billing, and Larkspur could not show that its coders had coded what was there at the time. It lost all six.
+  \item \textbf{A vendor's pitch.} A vendor has offered an ``autonomous coding'' agent that reads the chart through the EHR's interface and sends claims for any stay it codes with high confidence. The demonstration was fast and impressive.
 \end{itemize}
+
+The third problem is the one this chapter is about. Larkspur's coding was not careless. Its record of the coding was incomplete, and an incomplete record costs money even when the work was right.
 
 % ----------------------------------------------------------------------
 \section{Stakeholders and KPIs: Who Cares, and How Will We Know?}
-\label{sec:kyc-kpis}
+\label{sec:coding-kpis}
 
 \begingroup
 \small
 \begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}X@{}}
-\caption{Stakeholders of onboarding. Approvers carry unusual weight in this case.}\label{tab:kyc-stakeholders}\\
+\caption{Stakeholders of inpatient coding. Approvers again carry unusual weight.}\label{tab:coding-stakeholders}\\
 \toprule
 \rowcolor{coHead} Role & Who it is \\
 \midrule
@@ -80,19 +83,19 @@ How well does this work? Not well:
 \rowcolor{coHead} Role & Who it is \\
 \midrule
 \endhead
-\cotag{coBlue}{Sponsor} & The chief operating officer. \\
-\cotag{coGreen}{Users} & Applicants and onboarding analysts. \\
-\cotag{coAmber}{Approvers} & The BSA/AML officer, who is personally accountable for the bank's program; compliance; model risk management; information security; and, indirectly, the bank's examiners. \\
-\cotag{coPurple}{Owners} & The onboarding operations team, the financial-crimes compliance team (screening rules and risk model) and the platform team. \\
+\cotag{coBlue}{Sponsor} & The chief financial officer. \\
+\cotag{coGreen}{Users} & Inpatient coders and clinical documentation integrity (CDI) specialists, who ask physicians to clarify unclear documentation. \\
+\cotag{coAmber}{Approvers} & The HIM director, who answers for coding; the coding compliance officer; internal audit; the privacy officer; and, indirectly, every payer and government auditor who reviews Larkspur's claims. \\
+\cotag{coPurple}{Owners} & HIM coding standards (the code set and the review procedure), the EHR team (the chart), the data platform team (the warehouse) and revenue integrity (the release to billing). \\
 \bottomrule
 \end{xltabular}
 \endgroup
 
-\paragraph{KPIs and risks.} Table~\ref{tab:kyc-kpis} lists them.
+\paragraph{KPIs and risks.} Table~\ref{tab:coding-kpis} lists them. Notice that two of the KPIs are about the record rather than the codes.
 \begingroup
 \small
 \begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}X@{}}
-\caption{KPIs (blue) and risks (red) for onboarding.}\label{tab:kyc-kpis}\\
+\caption{KPIs (blue) and risks (red) for inpatient coding.}\label{tab:coding-kpis}\\
 \toprule
 \rowcolor{coHead} Name & Definition and target \\
 \midrule
@@ -101,51 +104,59 @@ How well does this work? Not well:
 \rowcolor{coHead} Name & Definition and target \\
 \midrule
 \endhead
-\kpi{Time to open} & Median time to open for low-risk applicants: under one business day, from 4.5. \\
-\kpi{Abandonment} & Applicants who abandon: under 22\%, from 38\%. \\
-\kpi{Analyst minutes} & Analyst minutes per application: down 40\%. \\
-\kpi{Documented rationale} & Files with complete, documented risk rationale on examination sampling: 100\%. \\
-\risk{Sanctioned party} & Opening an account for a sanctioned party, or for one whose beneficial owners were not identified. \\
-\risk{Document injection} & An agent manipulated by content in an uploaded document. \\
-\risk{Data exposure} & Personal or confidential data exposed or retained beyond need. \\
-\risk{Reserved decision} & A decision reserved to a person made, or effectively made, by a system---including any communication that discloses a suspicious-activity report, which US law prohibits. \\
+\kpi{Coding lag} & Median days from discharge to final coding: under 1.5, from 4.2. \\
+\kpi{Coder minutes} & Coder minutes per inpatient stay: down at least 40\% from 28. \\
+\kpi{DRG accuracy} & Share of audited stays grouped correctly: at least 98\%, from 94\%. \\
+\kpi{Time to reconstruct} & Time to produce the full coding basis of one claim for an auditor: under one hour, from 11 working days. \\
+\kpi{Reconciled runs} & Share of agent runs whose controls all pass before any coder sees them: 100\%. \\
+\risk{Upcoding} & A code the chart does not support reaches a claim. \\
+\risk{Undercoding} & A code the chart supports is left off a claim. \\
+\risk{Unexplainable claim} & A claim whose coding basis cannot be reconstructed as it was when the claim was sent. \\
+\risk{Silent drift} & A change of model, prompt or code set moves coding, and nobody notices until an auditor does. \\
+\risk{Data exposure} & Patient information exposed beyond the people and systems that need it. \\
 \bottomrule
 \end{xltabular}
 \endgroup
 
 \begin{keyidea}[The value hypothesis, in one sentence]
-If documents are read and reconciled automatically, low-risk applicants who pass every deterministic check are approved by rule within hours, and analysts receive every other file fully assembled with a written rationale, Kestrel will open accounts faster, lose fewer applicants, and pass examination sampling on documentation---without weakening any control.
+If an agent proposes codes from a frozen copy of each chart, citing the passages that support each code, and coders decide with those citations in front of them, Larkspur will code faster and more accurately, and will be able to answer any auditor's question about any claim with a query instead of an investigation.
 \end{keyidea}
 
 % ----------------------------------------------------------------------
 \section{Alternative Designs: What Could We Build?}
-\label{sec:kyc-designs}
+\label{sec:coding-designs}
 
-\subsection{The single-agent design: one onboarding agent}
+\subsection{The autonomous design: the vendor's agent}
 
-In the single-agent design\index{single-agent design}, one agent receives the application, reads the documents, calls identity verification and sanctions screening, searches the web for adverse media, rates the risk, approves low-risk applicants and escalates the rest. Its instruction contains the bank's onboarding policy. It is the design most vendors demonstrate. What is wrong with it?
+In the autonomous design, one agent reads each chart through the EHR's interface as soon as the patient is discharged, assigns codes, and sends the claim directly whenever its confidence is above 0.9. Stays below the threshold go to a coder. Each run is logged: the prompt, the reply and the confidence. It is the fastest design and the cheapest to run. What is wrong with it?
 \begin{itemize}[itemsep=1pt]
-  \item \textbf{Every permission sits beside untrusted documents.} The component that reads attacker-controlled text also holds every tool.
-  \item \textbf{A regulated model lives in a prompt.} Risk rating is placed inside the agent's instruction.
-  \item \textbf{Approvals become a model output.}
+  \item \textbf{It reads a moving target.} The agent reads the live chart, which keeps changing after discharge. Nothing records what the chart said at the moment the agent read it.
+  \item \textbf{Confidence is not evidence.} A score of 0.93 tells an auditor nothing about which passage supports which code.
+  \item \textbf{Nobody decides the confident claims.} The stays most likely to be overpaid are those where the agent is confidently wrong, and those are exactly the ones no person sees.
 \end{itemize}
 
-\subsection{The controls-as-code design: agents as clerks}
+\subsection{The logged-assist design: coders decide, and everything is logged}
 
-The controls-as-code design is a multi-agent design\index{multi-agent design} in which code, not the agents, coordinates the work. It treats the bank's AML program as a set of controls and asks, for each, whether code, a model or a person should perform it. Let's write it as a design table\index{design table} (Table~\ref{tab:kyc-d2}).
+The logged-assist design keeps the coder in charge. The agent reads the live chart, proposes codes and writes a structured log entry per stay to Cloud Logging, with the prompt, the reply and the tool calls. The coder accepts or changes each code in the coding application, which keeps its own history. It is the design most teams build first, because it adds an agent to the existing process without changing anything else.
+
+Can an auditor be answered from it? Yes, but slowly, and that is its weakness. To explain a claim, someone must find the stay's log entry, rebuild the chart as it stood at that moment from the EHR's own change history, and match each code to a passage by reading. The record exists in pieces, in three systems, in three shapes.
+
+\subsection{The tables design: the agent reads one table and writes another}
+
+The tables design keeps the coder in charge too, and changes what the agent reads and writes. Let's write it as a design table\index{design table} (Table~\ref{tab:coding-d3}).
 \begin{itemize}[itemsep=1pt]
-  \item A \textbf{document agent} (Level~1) extracts fields from uploaded documents into strict schemas. It runs inside a trust boundary with \emph{no tools at all}: it receives document contents and returns structured fields, nothing else.
-  \item \textbf{Code} reconciles extracted fields with the questionnaire, checks beneficial-ownership completeness (do the owners listed add up, is a control person named), and calls identity verification and sanctions screening through vendor MCP servers\index{Model Context Protocol (MCP)!server}.
-  \item A \textbf{screening agent} (Level~4, read-only) helps with possible sanctions matches and adverse media. It gathers the vendor's match details, searches a licensed news database and writes a match analysis. It never clears a match.
-  \item The \textbf{risk rating} is the bank's validated model, run as code.
-  \item \textbf{Routing in code}: an applicant who is low risk, fully verified, with no screening hits, no open questions and complete beneficial ownership is approved by rule. Every other file goes to an analyst, assembled by a \textbf{file agent} that writes the KYC memo with citations to the evidence.
-  \item \emph{People decide} every decline, every enhanced-due-diligence case, every match clearance and every escalation to the financial-intelligence unit. The system never contacts the applicant about screening or suspicion.
+  \item \textbf{Code freezes each chart} at the start of coding. A snapshot job reads every signed document through the EHR team's MCP server\index{Model Context Protocol (MCP)!server}, splits it into passages, gives each passage an ID, and writes the result to an input table with a hash per stay.
+  \item \textbf{A coding agent} (Level~4, read-only) receives one stay's snapshot from the input table, never from the EHR. It looks codes up through the coding standards team's code-set server and replies with codes in a fixed JSON shape, each citing passage IDs. It has no write tool.
+  \item \textbf{Code checks every line} and writes every line to an output table, passed or blocked, with the reasons. It writes a manifest row last.
+  \item \textbf{A coder decides} every line, and every code a coder adds cites a passage too. The decisions are appended to a table, never updated.
+  \item \textbf{Code releases} the final codes to billing and records what it released.
+  \item \textbf{Controls written as queries} run on every run, and any change to the agent is replayed on a frozen batch before release.
 \end{itemize}
 
 \begingroup
 \small
 \begin{xltabular}{\textwidth}{@{}c>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{3.0cm}@{}}
-\caption{The controls-as-code design as a design table. The document agent has no tools; approval is a rule over deterministic checks; every adverse decision is a person's.}\label{tab:kyc-d2}\\
+\caption{The tables design as a design table. The agent reads only the input table and proposes only; every line is checked and kept; a coder decides every claim.}\label{tab:coding-d3}\\
 \toprule
 \rowcolor{coHead} \# & Step & Done by & Uses & Why it is there \\
 \midrule
@@ -154,41 +165,35 @@ The controls-as-code design is a multi-agent design\index{multi-agent design} in
 \rowcolor{coHead} \# & Step & Done by & Uses & Why it is there \\
 \midrule
 \endhead
-1 & The applicant uploads documents and fills in the form. Both are untrusted & \tagPerson\ Applicant & Upload portal & --- \\
-2 & Extract fields into strict schemas & \tagAgent\ Document agent, Level 1, no tools at all & The document contents only & \kpi{Analyst minutes} \risk{Document injection} \\
-3 & Check the extraction against the schema & \tagGuardrail & The schemas & \risk{Document injection} \\
-4 & Reconcile with the questionnaire, check beneficial ownership, verify identity and screen sanctions & \tagCode & Vendor servers (Compliance): \texttt{verify\_identity}, \texttt{screen\_sanctions} & \risk{Sanctioned party} \\
-5 & Analyze possible sanctions matches and adverse media. It never clears a match & \tagAgent\ Screening agent, Level 4, read-only & Vendor match details; licensed news server & \kpi{Analyst minutes} \\
-6 & Rate the risk & \tagCode\ The validated model, version 7 & Risk model (Financial-crimes compliance) & \kpi{Documented rationale} \\
-7 & Route. Low risk, verified, no hits and complete ownership: open by rule. Otherwise: step 8 & \tagCode & All check results & \kpi{Time to open} \\
-8 & Assemble the file and write the KYC memo, with citations to the evidence & \tagAgent\ File agent & The case file & \kpi{Documented rationale} \\
-9 & Decide: approve, decline, clear a match or order enhanced due diligence & \tagPerson\ Onboarding analyst & The memo and the match analysis & \risk{Sanctioned party} \risk{Reserved decision} \\
-10 & Refer suspicion to the financial-intelligence unit & \tagPerson\ Analyst & --- & \risk{Reserved decision} \\
+1 & Freeze each chart as of the start of coding: every signed document, split into passages, with a hash per stay & \tagCode\ Snapshot job & EHR server (EHR team): \texttt{chart\_documents} & \risk{Unexplainable claim} \\
+2 & Propose codes, each citing passage IDs; look codes up & \tagAgent\ Coding agent, Level 4, read-only, at most 12 lookups & The stay's snapshot from the input table; code-set server (HIM): \texttt{search\_codes} & \kpi{Coder minutes} \kpi{Coding lag} \\
+3 & Check every line: billable code, passages in this stay's snapshot, at least one written by a provider, one principal & \tagGuardrail & The code set and the snapshot & \risk{Upcoding} \\
+4 & Write every line, passed or blocked, then the manifest & \tagCode & Output tables in BigQuery & \kpi{Reconciled runs} \\
+5 & Accept, resequence or reject each line; add missing codes, citing a passage; query the physician when unclear & \tagPerson\ Certified coder & The lines with their passages & \kpi{DRG accuracy} \risk{Upcoding} \risk{Undercoding} \\
+6 & Release the final codes to billing and record what was released & \tagCode\ Release job & Billing system & \kpi{Coding lag} \\
+7 & Test the run's tables with seven controls; replay any change before release & \tagCode, owned by internal audit and compliance & All the tables & \risk{Silent drift} \kpi{Time to reconstruct} \\
 \bottomrule
 \end{xltabular}
 \endgroup
 
-\subsection{The assist-only design}
-
-The assist-only design is the controls-as-code design without automatic approval: every file, however clean, goes to an analyst, already assembled. It is the most conservative design and the easiest to explain to examiners.
+How is this different from the logged-assist design? The steps a person can see are almost the same: an agent proposes, a coder decides. What differs is the shape of the record. In the logged-assist design, the record is a by-product, written as the work happens, in whatever form each system writes. In the tables design, the record is the interface. The agent cannot read anything that is not already in the input table, and nothing it proposes exists anywhere but in the output table.
 
 % ----------------------------------------------------------------------
 \section{Trade-offs: Which Design Should We Pilot?}
-\label{sec:kyc-tradeoffs}
+\label{sec:coding-tradeoffs}
 
 \subsection{Constraints first}
 
-This case has more constraints than any other in the book, and they remove options before any scoring:
+Two constraints come from compliance before any scoring:
 \begin{itemize}[itemsep=1pt]
-  \item The risk-rating methodology is a validated model under the bank's model risk management, and a prompt cannot replace it. The single-agent design, which rates risk in its instruction, fails here.
-  \item Only people may clear a possible sanctions match, decide on enhanced due diligence, decline or refer suspicion. In the single-agent design, escalation is the model's choice, so it fails here too.
-  \item Records must allow an examiner to reconstruct every decision. The single-agent design can log its outputs, but its reasons are a model's narrative, not the application of a documented rule.
+  \item Every billed code must be traceable to the documentation that supported it \emph{when the claim was sent}. The autonomous design cannot meet this, because it never records what the chart said when the agent read it.
+  \item During the pilot, a certified coder decides every claim. The autonomous design sends claims without one.
 \end{itemize}
 
-So the single-agent design is out. What remains is a real business decision between the controls-as-code and assist-only designs: how much of the onboarding flow may run without a person, given that the bank's regulators will examine exactly that?
+So the autonomous design is out, however fast it is. Its speed is real, and the tables design keeps the door open to it: once the tables show, over months, which kinds of stay the agent codes correctly, a later design can let those through with a lighter review. That is least sufficient autonomy\index{least sufficient autonomy} applied over time. Autonomy is earned with evidence, and the tables are where the evidence accumulates.
 
 \begin{keyidea}
-Constraints remove designs before any scoring. A design that breaks a law or a validated-model rule does not get a lower score; it is out.
+A log tells you what happened, in order. A table lets you ask questions across every decision at once. Auditors ask the second kind of question.
 \end{keyidea}
 
 \subsection{Scores and decision}
@@ -196,32 +201,30 @@ Constraints remove designs before any scoring. A design that breaks a law or a v
 \begingroup
 \small
 \begin{longtable}{@{}lccc@{}}
-\caption{Trade-off table for onboarding (the single-agent design removed by constraints).}\label{tab:kyc-tradeoff}\\
+\caption{Trade-off table for inpatient coding (the autonomous design removed by constraints).}\label{tab:coding-tradeoff}\\
 \toprule
-\rowcolor{coHead} & Weight & Controls as code & Assist only \\
+\rowcolor{coHead} & Weight & Logged assist & Tables \\
 \midrule
 \endfirsthead
 \toprule
-\rowcolor{coHead} & Weight & Controls as code & Assist only \\
+\rowcolor{coHead} & Weight & Logged assist & Tables \\
 \midrule
 \endhead
-Speed and abandonment & 0.25 & 5 & 3 \\
-Analyst workload & 0.15 & 5 & 3 \\
-Control and auditability & 0.25 & 4 & 5 \\
-Security & 0.20 & 5 & 5 \\
-Regulatory acceptability & 0.15 & 4 & 5 \\
+Coder time and coding lag & 0.25 & 4 & 4 \\
+Accuracy and upcoding risk & 0.25 & 4 & 5 \\
+Control and auditability & 0.25 & 2 & 5 \\
+Cost to build and run & 0.10 & 5 & 3 \\
+Ability to change safely & 0.15 & 2 & 5 \\
 \midrule
-\rowcolor{coAmberBg} Weighted score & 1.00 & 4.60 & 4.20 \\
+\rowcolor{coAmberBg} Weighted score & 1.00 & 3.30 & 4.55 \\
 \bottomrule
 \end{longtable}
 \endgroup
 
-The controls-as-code design approves only what a fully deterministic rule allows, over checks examiners already accept. Is that new to banks? Not really. Its automated decision is the kind of straight-through processing banks have used for years, now with better document handling, which narrows the regulatory difference with the assist-only design.
+Why does the tables design score higher on accuracy, when both designs put a coder on every claim? Because its checks run on structured citations before the coder sees the lines. A line that cites a dietitian's note alone, or a passage from another patient's chart, reaches the coder already flagged. In the logged-assist design, the coder would have to notice each of these by reading.
 
-So the decision is the controls-as-code design, on two conditions:
-\begin{itemize}[itemsep=1pt]
-  \item \textbf{Sign-off first.} The BSA/AML officer's sign-off on the approval rule is a precondition.
-  \item \textbf{Assist-only to start.} For the first two months, the rollout behaves like the assist-only design. Why? So that the bank can show examiners a body of analyst-reviewed files that the rule would have approved.
-\end{itemize}
+Why does it score so much higher on the ability to change safely? Because of replay. Every model, prompt and code set will change, and in the tables design a candidate can be run on a batch that production has already coded, with exactly the same input, so every difference in the output is the candidate's. Section~\ref{sec:coding-evaluate} shows what that catches.
 
-The business skill of this case, regulatory risk, does not fit neatly into the expected-cost tables of earlier chapters. Why not? An enforcement action is rare, large and damaging to the bank's ability to grow. It is a tail risk, and averages understate it. How does the design respond? As the constraints above do: by keeping the decisions that could produce it in human hands, and by making every control testable.
+What does it cost? More engineering at the start: a snapshot job, eleven tables, and controls written as queries. Section~\ref{sec:coding-business} prices both sides. So the decision is the tables design, piloted at one hospital, with every claim decided by a coder.
+
+The business skill of this case is treating audit readiness as a cost that can be priced. An unexplainable claim is not a compliance abstraction: it is a refund that could have been defended, an investigation that took 11 days instead of an hour, and a model change whose effect on payments nobody can measure. Those costs are easy to ignore because none of them appears until someone asks a question. The tables design pays a known cost now, so that the answer to every future question costs almost nothing.

@@ -1,4 +1,4 @@
-"""Profile loading and the permission-aware search tool (Listing 5.3).
+"""Profile loading and the permission-aware search tool (Listing 5.4).
 
 This is the completed version of app/tools.py. Copy it over the skeleton
 with `python use_solution.py` if you get stuck.

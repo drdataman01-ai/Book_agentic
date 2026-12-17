@@ -1,4 +1,4 @@
-"""The onboarding analyst, simulated (steps 9 and 10 of Table 10.2).
+"""The onboarding analyst, simulated (steps 9 and 10 of Table 11.3).
 
 People decide every decline, every match clearance, every enhanced due
 diligence and every referral. The replay's analyst follows the bank's

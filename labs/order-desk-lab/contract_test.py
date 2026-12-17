@@ -3,7 +3,7 @@
     python contract_test.py
 
 Starts the allocation agent as its own A2A service and checks each clause of the
-contract (Section 12.1) against it:
+contract (Section 13.1) against it:
   1. discovery    the card at /.well-known/agent-card.json describes the skill
   2. identity     operations checks the caller and the rep on every request
   3. deadline     a slow allocation agent gets a fallback, not a promise; its result arrives later

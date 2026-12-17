@@ -86,7 +86,7 @@ Each lab's \texttt{.env.example} lists the variables it needs. Copy it to \textt
 
 \subsection{What the trial covers, and the adjustments the labs need}
 
-The trial credit pays for the services the labs use: Gemini models called through your Google Cloud project, Cloud Run, Agent Runtime, Agent Search, Pub/Sub, Eventarc, Cloud Scheduler, Secret Manager, Cloud Storage, Firestore and the observability services. Lab-sized use of Cloud Run, Pub/Sub, Cloud Storage, Cloud Build, Secret Manager and logging usually falls within Google Cloud's always-free monthly limits and does not touch the credit at all. Four restrictions of the trial matter for this course:
+The trial credit pays for the services the labs use: Gemini models called through your Google Cloud project, Cloud Run, Agent Runtime, Agent Search, Pub/Sub, Eventarc, Cloud Scheduler, Secret Manager, Cloud Storage, Firestore, BigQuery and the observability services. Lab-sized use of Cloud Run, Pub/Sub, Cloud Storage, Cloud Build, Secret Manager and logging usually falls within Google Cloud's always-free monthly limits and does not touch the credit at all. Four restrictions of the trial matter for this course:
 
 \begin{description}[leftmargin=1em,itemsep=3pt]
   \item[Gemini through your project, not through AI Studio.] The trial credit does not pay for the Gemini API when it is used with an AI Studio API key. The labs call Gemini through the course project (\texttt{GOOGLE\_GENAI\_USE\_VERTEXAI=True} with your project and region in \texttt{.env}), which is how the credit is used. After Lab~1, open the project's billing report and confirm that model usage appears against the credit.
@@ -109,12 +109,13 @@ Lab & Main services & On the free trial \\
 Lab & Main services & On the free trial \\
 \midrule
 \endhead
+4 & Cloud Run, Agent Runtime & Yes \\
 5 & Agent Search, Cloud Run, Eventarc & Yes \\
-6 & Cloud Run, Agent Runtime & Yes; throttle the 150 adversarial scripts \\
-7 & Pub/Sub, Cloud Run, IAP, Cloud Scheduler & Yes \\
-8 & Cloud Run, Cloud Trace, Cloud Monitoring & Yes \\
-9 & CPU model training, Cloud Run & Yes \\
-10 & Agent Runtime, Firestore & Yes, with the 500-passenger replay \\
+6 & Pub/Sub, Cloud Run, Cloud Scheduler & Yes \\
+7 & Cloud Run, Cloud Trace, Cloud Monitoring & Yes \\
+8 & CPU model training, Cloud Run & Yes \\
+9 & Agent Runtime, Firestore & Yes, with the 500-passenger replay \\
+10 & BigQuery & Yes; the BigQuery sandbox runs every step but the tamper test \\
 11 & Cloud Run, Secret Manager, Cloud Storage & Yes \\
 12 & Time-series model batch & Yes, on CPU \\
 13 & Agent Runtime, Cloud Run & Yes \\

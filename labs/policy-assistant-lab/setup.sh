@@ -17,7 +17,7 @@ if [ ! -d vendor/rag-agent-search ]; then
   echo "copied the pinned sample to vendor/rag-agent-search"
 fi
 
-# The library bucket, in a European region (Section 5.4, step 1).
+# The library bucket, in a European region (Section 5.6, step 1).
 LIBRARY_BUCKET="$PROJECT-af-policy-library"
 gcloud storage buckets create "gs://$LIBRARY_BUCKET" --project="$PROJECT" \
     --location="$REGION" --uniform-bucket-level-access 2>/dev/null || true

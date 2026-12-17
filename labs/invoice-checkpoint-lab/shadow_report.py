@@ -1,4 +1,4 @@
-"""Compute Table 6.5 and Table 6.7's metrics from the workflow's own logs (Lab step 4).
+"""Compute Table 6.4 and Table 6.6's metrics from the workflow's own logs (Lab step 4).
 
     python shadow_report.py                       # logs/shadow-audit.jsonl
     python shadow_report.py logs/cloud-audit.jsonl
@@ -56,7 +56,7 @@ def main(audit_path: Path):
         return invalid | bank | ~clean | (risk >= t)
 
     print(f"{n:,} invoices; {int((loss > 0).sum())} with a problem; exposure ${loss.sum():,.0f}")
-    print(f"\nReview policies on this month (Table 6.5 from your run)")
+    print(f"\nReview policies on this month (Table 6.4 from your run)")
     print(f"{'Policy':34s}{'Reviewed':>9s}{'Labor':>11s}{'Missed loss':>13s}{'Total':>11s}")
     grid = np.unique(np.round(risk, 3))
     best_design = min(grid, key=lambda t: sum(policy_cost(design(t), loss)))
@@ -72,7 +72,7 @@ def main(audit_path: Path):
           f"of invoices and treasury {bank.mean():.1%}. The design's rule also sends every failed "
           f"match and invalid extraction to a clerk, whatever the score.")
 
-    # Table 6.7: the thresholds the shadow run can measure.
+    # Table 6.6: the thresholds the shadow run can measure.
     pdf = [m for m in ids if truth[m]["channel"] == "pdf"]
     right = sum(abs(validated[m]["extracted_total"] - truth[m]["total"]) < 0.005 and
                 validated[m]["supplier_id"] == truth[m]["supplier_id"] for m in pdf)
@@ -87,7 +87,7 @@ def main(audit_path: Path):
     bank_hit = sum(bool(routes.get(m) and routes[m]["route"] == "TREASURY") for m in banks)
     cited = [f for e in evidence.values() for f in e["findings"]]
     supported = sum(bool(f.get("supported")) for f in cited)
-    print("\nEvaluation thresholds (Table 6.7) measured in shadow mode")
+    print("\nEvaluation thresholds (Table 6.6) measured in shadow mode")
     for label, value, target, ok in [
         ("Total and supplier extracted correctly (PDFs)", f"{right / len(pdf):.2%}", ">= 99.5%",
          right / len(pdf) >= 0.995),

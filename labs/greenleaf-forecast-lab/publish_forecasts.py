@@ -6,7 +6,7 @@
 Reads runs/decision.json for the winner and forecasts the next 14 days for all
 2,000 series. Before publishing, it compares the new forecasts with the
 previous night's for the same days: if more than 2% of series move by more than
-30% in the next three days, it refuses to publish and alerts the analytics team instead (Section 11.6),
+30% in the next three days, it refuses to publish and alerts the analytics team instead (Section 12.6),
 and get_forecast keeps serving the previous night.
 """
 import argparse

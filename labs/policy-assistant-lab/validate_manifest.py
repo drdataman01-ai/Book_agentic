@@ -1,6 +1,6 @@
 """Metadata lint: publishing is blocked until a policy's metadata validates.
 
-This is the change that came out of the failure walk-through (Table 5.8,
+This is the change that came out of the failure walk-through (Table 5.5,
 second row): a German policy tagged country = GLOBAL would be shown to
 everyone, so metadata is checked before anything is published.
 

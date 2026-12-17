@@ -1,4 +1,4 @@
-"""The citation guardrail as an after-model callback (Listing 5.4).
+"""The citation guardrail as an after-model callback (Listing 5.5).
 
 LAB STEP 4: complete citation_check, then run
     python -m pytest tests/test_guards.py -q

@@ -22,11 +22,11 @@ Each row of the book's Table 5.3 is carried out by one piece of code.
 
 The other files support the lab:
 
-- `make_data.py` generates the synthetic library (60 current policies for the UK, the US and Germany, plus old versions of the ten policies changed in the last month), the HR directory and the 240-question evaluation set of Table 5.9.
+- `make_data.py` generates the synthetic library (60 current policies for the UK, the US and Germany, plus old versions of the ten policies changed in the last month), the HR directory and the 240-question evaluation set described in Section 5.7.
 - `sample_design/agent.py` is the sample's agent with the sample's instruction, word for word. Its search is unfiltered, as in the sample, and is wrapped only so that the evaluation can see what it retrieved.
 - `app/local_index.py` is a local stand-in for Agent Search that accepts the same filter expressions, so that everything runs without a cloud account.
 - `offline_model.py` is a simple stand-in for the language model, so that the evaluation runs without an API key. Its numbers are a dry run; the real numbers come from step 6 with Gemini.
-- `run_eval.py`, `rag_metrics.py` (Listing 5.5) and `report.py` replay the questions and compute the metrics of Table 5.10. `agreement.py` checks the automatic judge against HR reviewers.
+- `run_eval.py`, `rag_metrics.py` (Listing 5.6) and `report.py` replay the questions and compute the metrics of Table 5.6. `agreement.py` checks the automatic judge against HR reviewers.
 - `freshness_probe.py` measures the time from publication to answerable.
 - `setup.sh`, `provision.sh`, `set_schema.py`, `wait_queryable.py`, `Dockerfile`, `importer/` and `cleanup.sh` are used in the Google Cloud steps.
 - `solution/` holds the completed `tools.py` and `guards.py`, for when you are stuck.
@@ -42,7 +42,7 @@ source .venv/bin/activate          # on Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-The packages are pinned to the versions used in the book: `google-adk` 2.16.1, `mcp` 2.3.0 and `pytest` 8.4.2. For the Google Cloud steps, also install `requirements-cloud.txt`, and install the [gcloud CLI](https://cloud.google.com/sdk/docs/install), [Terraform](https://developer.hashicorp.com/terraform/install) and [uv](https://docs.astral.sh/uv/), which the sample's Terraform uses. Then sign in and choose a European region, so that employees' questions stay in Europe (Section 5.4, step 1):
+The packages are pinned to the versions used in the book: `google-adk` 2.16.1, `mcp` 2.3.0 and `pytest` 8.4.2. For the Google Cloud steps, also install `requirements-cloud.txt`, and install the [gcloud CLI](https://cloud.google.com/sdk/docs/install), [Terraform](https://developer.hashicorp.com/terraform/install) and [uv](https://docs.astral.sh/uv/), which the sample's Terraform uses. Then sign in and choose a European region, so that employees' questions stay in Europe (Section 5.6, step 1):
 
 ```bash
 gcloud auth login && gcloud auth application-default login
@@ -118,7 +118,7 @@ The synthetic employees are `uk.`, `us.` and `de.` followed by `grade4@`, `grade
 
 ### Step 5: deploy the grounded design to Cloud Run
 
-Create a service account for each service, as Section 5.4 asks, and give each only what it needs:
+Create a service account for each service, as Section 5.6 asks, and give each only what it needs:
 
 ```bash
 for sa in policy-assistant hr-directory; do
@@ -142,7 +142,7 @@ gcloud run services add-iam-policy-binding af-hr-directory --region=$REGION --pr
     --member=serviceAccount:policy-assistant@$PROJECT.iam.gserviceaccount.com
 ```
 
-Then deploy the assistant with the command from Section 5.4, adding its settings, a pinned model and the flags that close public access and cap its cost:
+Then deploy the assistant with the command from Section 5.6, adding its settings, a pinned model and the flags that close public access and cap its cost:
 
 ```bash
 DIRECTORY_URL=$(gcloud run services describe af-hr-directory --region=$REGION \
@@ -189,7 +189,7 @@ python run_eval.py --design grounded --model gemini
 python report.py eval/records-sample-gemini.jsonl eval/records-grounded-gemini.jsonl --review 60
 ```
 
-Each run replays the 240 questions as the synthetic employees, in fresh sessions, and writes one evaluation record per question. `report.py` prints the metrics of Table 5.10 for both designs, with pass or fail against each threshold, and the correct answers by category. Look at the categories as well as the thresholds: they show which step is responsible for each failure. Use `-v` with `run_eval.py` to see every answer.
+Each run replays the 240 questions as the synthetic employees, in fresh sessions, and writes one evaluation record per question. `report.py` prints the metrics of Table 5.6 for both designs, with pass or fail against each threshold, and the correct answers by category. Look at the categories as well as the thresholds: they show which step is responsible for each failure. Use `-v` with `run_eval.py` to see every answer.
 
 The `--review 60` option writes 60 answered questions, without employee identities, to a CSV file. Play the HR reviewer: fill in `human_verdict` with `correct` or `wrong`, and run `python agreement.py eval/review-grounded-gemini.csv` to see whether the automatic judge agrees with you on at least 90% of them.
 

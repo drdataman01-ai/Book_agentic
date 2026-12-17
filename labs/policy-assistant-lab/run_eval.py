@@ -7,7 +7,7 @@
 Each question is asked as the synthetic employee named in the set, in a
 fresh session, through the real agent, tools and callbacks. The records go
 to eval/records-<design>-<model>.jsonl, and report.py turns them into the
-metrics of Table 5.10.
+metrics of Table 5.6.
 """
 import argparse
 import asyncio

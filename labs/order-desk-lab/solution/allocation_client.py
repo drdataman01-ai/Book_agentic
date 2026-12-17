@@ -1,4 +1,4 @@
-"""The order desk's side of the contract with the allocation agent (Section 12.1).
+"""The order desk's side of the contract with the allocation agent (Section 13.1).
 
 Every call starts an A2A task without waiting for it, follows its state, and
 stops at a deadline. Past the deadline the desk falls back: it reports what it

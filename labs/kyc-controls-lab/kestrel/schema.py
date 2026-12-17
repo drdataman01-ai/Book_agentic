@@ -1,4 +1,4 @@
-"""The strict schema the document agent must fill (step 2 of Table 10.2).
+"""The strict schema the document agent must fill (step 2 of Table 11.3).
 
 Every field is typed and constrained. There is no free-text field anywhere:
 nothing for an instruction hidden in a document to land in, and no field

@@ -1,4 +1,4 @@
-# Pinned for the Chapter 12 agents, the A2A service, the MCP servers and the tests.
+# Pinned for the Chapter 13 agents, the A2A service, the MCP servers and the tests.
 google-adk==2.16.1
 a2a-sdk[http-server]==1.4.1
 mcp==2.3.0

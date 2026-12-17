@@ -1,4 +1,4 @@
-"""Mock sanctions-screening vendor, as an MCP server (Chapter 10; owner: Compliance)."""
+"""Mock sanctions-screening vendor, as an MCP server (Chapter 11; owner: Compliance)."""
 import os
 import sys
 

@@ -14,49 +14,50 @@ A level-1 auxiliary file: ch09/ch09.aux
 A level-1 auxiliary file: ch10/ch10.aux
 A level-1 auxiliary file: ch11/ch11.aux
 A level-1 auxiliary file: ch12/ch12.aux
+A level-1 auxiliary file: ch13/ch13.aux
 A level-1 auxiliary file: appendix/appA.aux
 A level-1 auxiliary file: appendix/appB.aux
 A level-1 auxiliary file: appendix/appC.aux
 The style file: plainnat.bst
 Database file #1: common/refs.bib
-You've used 20 entries,
+You've used 23 entries,
             2773 wiz_defined-function locations,
-            706 strings with 8594 characters,
-and the built_in function-call counts, 8659 in all, are:
-= -- 690
-> -- 612
-< -- 11
-+ -- 209
-- -- 189
-* -- 669
-:= -- 1371
-add.period$ -- 62
-call.type$ -- 20
-change.case$ -- 119
-chr.to.int$ -- 20
-cite$ -- 40
-duplicate$ -- 389
-empty$ -- 704
-format.name$ -- 215
-if$ -- 1789
-int.to.chr$ -- 1
+            717 strings with 8971 characters,
+and the built_in function-call counts, 9543 in all, are:
+= -- 764
+> -- 642
+< -- 14
++ -- 222
+- -- 198
+* -- 714
+:= -- 1509
+add.period$ -- 71
+call.type$ -- 23
+change.case$ -- 130
+chr.to.int$ -- 22
+cite$ -- 46
+duplicate$ -- 439
+empty$ -- 800
+format.name$ -- 227
+if$ -- 1978
+int.to.chr$ -- 2
 int.to.str$ -- 1
-missing$ -- 18
-newline$ -- 110
-num.names$ -- 80
-pop$ -- 299
+missing$ -- 20
+newline$ -- 125
+num.names$ -- 92
+pop$ -- 335
 preamble$ -- 1
-purify$ -- 102
+purify$ -- 111
 quote$ -- 0
-skip$ -- 309
+skip$ -- 344
 stack$ -- 0
-substring$ -- 87
-swap$ -- 26
+substring$ -- 93
+swap$ -- 31
 text.length$ -- 1
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 195
+type$ -- 223
 warning$ -- 0
-while$ -- 64
+while$ -- 73
 width$ -- 0
-write$ -- 256
+write$ -- 292

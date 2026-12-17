@@ -1,4 +1,4 @@
-"""What the evaluation gate measures for each order (Section 12.2).
+"""What the evaluation gate measures for each order (Section 13.2).
 
 The expected outcome of every order is worked out from the departments' own
 code, run in the same sequence as the desk's run, so it never depends on what

@@ -5,11 +5,11 @@
 \section{Build: How Do We Make It?}
 \label{sec:policy-build}
 
-Let's turn the grounded design into code. The build changes the sample in four places: the documents and their metadata, the agent's instruction, the search tool and a guardrail. The full code is in the companion repository under \texttt{ch05/}, and the listings here show the parts that carry design decisions.
+Let's turn the grounded design into code. The build changes the sample in four places: the documents and their metadata, the agent's instruction, the search tool and a guardrail.
 
 \subsection{Documents with metadata}
 
-Filtering needs fields to filter on. So the grounded design switches the data connector from unstructured content to structured documents: each policy file is listed in a JSON Lines manifest that gives its location and metadata. Listing~\ref{lst:jsonl} shows one entry.
+Filtering needs fields to filter on, so each policy file is listed in a JSON Lines manifest that gives its location and metadata (Listing~\ref{lst:jsonl}).
 
 \begin{lstlisting}[language={}, caption={One entry in the policy manifest (\texttt{policies.jsonl}). The connector's data schema becomes \texttt{document}.}, label={lst:jsonl}]
 {"id": "UK-LEAVE-v7",
@@ -20,7 +20,7 @@ Filtering needs fields to filter on. So the grounded design switches the data co
              "uri": "gs://af-policy-library/uk/annual-leave-v7.pdf"}}
 \end{lstlisting}
 
-The document ID carries the version, so a citation identifies exactly which text an answer relied on. Grade rules are stored as bands (\texttt{all}, \texttt{g7plus}) rather than numbers, so every filter condition has the same simple form. The publishing workflow generates the manifest and refuses to publish a document whose metadata fails validation, a change that came straight out of the failure walk-through.
+The document ID carries the version, so a citation identifies exactly which text an answer relied on. The publishing workflow generates the manifest and refuses to publish a document whose metadata fails validation.
 
 \subsection{The instruction}
 
@@ -41,31 +41,14 @@ Rules:
 - Be brief. Quote numbers exactly as the policy states them.
 \end{lstlisting}
 
-How does each rule earn its place?
-\begin{itemize}[itemsep=1pt]
-  \item \textbf{The first two rules} address \risk{Wrong version}.
-  \item \textbf{The citation rule} serves \kpi{Answer accuracy} and auditability.
-  \item \textbf{The \texttt{NO\_SOURCE} rule} addresses \risk{Silent policy}.
-\end{itemize}
-What does the instruction \emph{not} do? It does not enforce the search limit or the permission filter. Those live in code.
+The first two rules address \risk{Wrong version}, the citation rule serves \kpi{Answer accuracy} and auditability, and the \texttt{NO\_SOURCE} rule addresses \risk{Silent policy}. What the instruction does \emph{not} do is enforce the search limit or the permission filter. Those live in code.
 
 \subsection{The permission-aware search tool}
 
-The sample's built-in search tool is configured once, when the agent starts, and is the same for every user. But our filter depends on who is asking. The solution is a function tool that reads the employee's profile from the session state, builds the filter and calls the search service (Listing~\ref{lst:search-tool}).
+The sample's built-in search tool is the same for every user, but our filter depends on who is asking. So the agent gets a function tool that reads the employee's profile from the session state, builds the filter and calls the search service (Listing~\ref{lst:search-tool}).
 
-\begin{lstlisting}[language=Python, caption={Profile loading and the permission-aware search tool (\texttt{ch05/app/tools.py}, abridged).}, label={lst:search-tool}]
-from google.adk.agents.callback_context import CallbackContext
-from google.adk.tools import ToolContext
-from .directory import get_profile      # read-only call to the HR directory server
-from .search_backend import search      # Agent Search query; returns passages
-
+\begin{lstlisting}[language=Python, caption={The permission-aware search tool (\texttt{ch05/app/tools.py}, abridged). A before-agent callback has already put the signed-in employee's profile into the session state.}, label={lst:search-tool}]
 MAX_SEARCHES = 3
-
-def load_profile(callback_context: CallbackContext) -> None:
-    """before_agent_callback: store the signed-in employee's profile in state."""
-    if "user:employee" not in callback_context.state:
-        email = callback_context.state["user:verified_email"]   # set at sign-in
-        callback_context.state["user:employee"] = get_profile(email)
 
 def build_filter(emp: dict) -> str:
     countries = f'"{emp["country"]}", "GLOBAL"'
@@ -75,15 +58,7 @@ def build_filter(emp: dict) -> str:
             f"AND grade_band: ANY({bands})")
 
 def search_policies(query: str, tool_context: ToolContext) -> dict:
-    """Search the Alder & Finch policies that apply to the current employee.
-
-    Args:
-        query: A short search query, e.g. "annual leave carry over".
-
-    Returns:
-        A dict with 'passages': each has doc_id, section, version,
-        effective_from and text. Or a dict with 'error'.
-    """
+    """Search the Alder & Finch policies that apply to the current employee."""
     emp = tool_context.state.get("user:employee")
     if not emp:                                   # fail closed
         return {"error": "No employee profile; search is not allowed."}
@@ -98,17 +73,16 @@ def search_policies(query: str, tool_context: ToolContext) -> dict:
     return {"passages": passages}
 \end{lstlisting}
 
-Four details in this listing are design decisions, not coding style:
+Three details in this listing are design decisions, not coding style:
 \begin{itemize}[itemsep=1pt]
-  \item The profile comes from a verified identity set at sign-in, never from the conversation. If the model or the user could supply the country, the filter would be only as trustworthy as the prompt.
-  \item The tool \textbf{fails closed}: with no profile, it refuses to search rather than searching without a filter.
-  \item The search limit is counted in code. The instruction mentions it so that the model plans within it, and the code enforces it.
-  \item The tool records which documents it returned, a list that both the citation guardrail and the evaluation need.
+  \item \textbf{The profile comes from a verified identity} set at sign-in, never from the conversation. If the model could supply the country, the filter would be only as trustworthy as the prompt.
+  \item \textbf{The tool fails closed.} With no profile, it refuses to search rather than searching without a filter.
+  \item \textbf{The tool records which documents it returned,} which both the citation guardrail and the evaluation need.
 \end{itemize}
 
 \subsection{The citation guardrail}
 
-Listing~\ref{lst:cite-guard} runs after each model response. If the response is a final answer, it checks that the answer cites at least one source and that every cited document was retrieved in this conversation. If not, it replaces the answer with the offer to open an HR ticket.
+Listing~\ref{lst:cite-guard} runs after each model response. A final answer must cite at least one source, and every cited document must have been retrieved in this conversation; otherwise the answer is replaced with the offer to open an HR ticket.
 
 \begin{lstlisting}[language=Python, caption={The citation guardrail as an after-model callback (\texttt{ch05/app/guards.py}, abridged).}, label={lst:cite-guard}]
 import re
@@ -133,46 +107,31 @@ def citation_check(callback_context, llm_response: LlmResponse):
     return None                                    # keep the answer
 \end{lstlisting}
 
-The agent is then assembled as in the sample, with the new instruction, \texttt{search\_policies} as its only search tool, \texttt{load\_profile} as a before-agent callback and \texttt{citation\_check} as an after-model callback. The ticket tool is a separate step outside the agent, called by the web front end only after the employee clicks to confirm, so the agent itself has no write tools at all.
+The ticket tool sits outside the agent and is called by the web front end only after the employee confirms, so the agent itself has no write tools at all.
 
 % ----------------------------------------------------------------------
 \section{Deploy: How Do We Run It Safely?}
 \label{sec:policy-deploy}
 
-Chapter~\ref{ch:case-support} deployed its MCP servers to Cloud Run and its agent to Agent Runtime. This time let's deploy the agent itself to Cloud Run, the target most readers will use for their first agent, and take it step by step. Getting the basics right once lets later cases build on them.
-
-\subsection{Choosing where it runs}
-
-Which target did the team choose, and why? Cloud Run, for two reasons:
-\begin{itemize}[itemsep=2pt]
-  \item \textbf{Identity.} Alder \& Finch already protects internal web applications with Identity-Aware Proxy (IAP), which signs users in with the company's identity provider and passes a verified identity to the service. A Cloud Run service behind IAP fits that pattern without new infrastructure.
-  \item \textbf{Consistency.} The HR directory and ticketing MCP servers\index{Model Context Protocol (MCP)!server} also run on Cloud Run, so the whole solution uses one operational model.
-\end{itemize}
-Agent Runtime, with managed sessions as its main advantage, would have been a reasonable alternative; Section~\ref{sec:tco} compares the targets' costs.
-
-\subsection{Steps}
+Chapter~\ref{ch:case-support} deployed its agent to Agent Runtime. This time let's deploy the agent to Cloud Run, the target most readers will use for their first agent. The team chose it because Alder \& Finch already protects internal applications with Identity-Aware Proxy (IAP), which passes a verified identity to the service, and because the HR directory and ticketing MCP servers\index{Model Context Protocol (MCP)!server} already run there. Section~\ref{sec:tco} compares the costs of the targets.
 
 \begin{enumerate}[itemsep=2pt]
-  \item \textbf{Region and data residency.} Employee questions are personal data. With the data protection officer, the team chose a European region for the agent, the search data store and logs, so that German and UK employees' data stays in Europe. The sample defaults to a \texttt{global} location for the data store, a default to revisit, not to inherit.
-  \item \textbf{A dedicated service account} with only the permissions the solution needs: query access to the one search data store, permission to call the models, and permission to invoke the HR directory and ticketing services. It cannot write to the policy bucket or the index.
-  \item \textbf{Pinned configuration.} The model name is set to a specific version, not a \texttt{latest} alias, so a model change becomes a deliberate configuration change that must first pass the evaluation in Section~\ref{sec:policy-evaluate}.
+  \item \textbf{Region and data residency.} Employee questions are personal data, so the agent, the search data store and the logs run in a European region. The sample's \texttt{global} default is a default to revisit, not to inherit.
+  \item \textbf{A dedicated service account} may query the one data store, call the models and invoke the HR servers. It cannot write to the policy bucket or the index.
+  \item \textbf{Pinned configuration.} The model is set to a specific version, not a \texttt{latest} alias, so a model change must first pass the evaluation in Section~\ref{sec:policy-evaluate}.
   \item \textbf{Deploy the agent} with ADK's command, run from the project folder:
 \begin{lstlisting}[language=bash, numbers=none]
 adk deploy cloud_run --project=$PROJECT --region=$REGION \
     --service_name=policy-assistant ./app
 \end{lstlisting}
-  \item \textbf{Close public access.} Configure the service to refuse unauthenticated requests and put it behind IAP, limited to the employee directory group. The front end reads the verified e-mail from IAP and creates each session with it in state (\texttt{user:verified\_email}).
-  \item \textbf{Event-driven freshness.} Create an Eventarc trigger on the policy bucket for newly written objects. It runs a small Cloud Run job, adapted from the sample's import script, that imports the changed document. Keep the connector's daily sync as a backstop.
-  \item \textbf{Cost controls.} Set a maximum number of Cloud Run instances, a billing budget with alerts, and the search-count limit already enforced in the tool.
+  \item \textbf{Close public access.} The service refuses unauthenticated requests and sits behind IAP, limited to the employee directory group. The front end puts the verified e-mail from IAP into each session's state.
+  \item \textbf{Event-driven freshness.} An Eventarc trigger on the policy bucket runs a small job that imports each changed document. The daily sync stays as a backstop.
+  \item \textbf{Cost controls.} A maximum number of instances, a billing budget with alerts, and the search limit already enforced in the tool.
 \end{enumerate}
 
 \begin{watchout}[Watch out: defaults are decisions]
 A global data-store location, a \texttt{latest} model alias and a daily refresh are all defaults that someone chose for a different problem. We examined and replaced each one; none was simply inherited.
 \end{watchout}
-
-\begin{designnote}
-The sample's README calls the agent-starter-pack tooling the old path and recommends ADK's own deploy commands. Expect such shifts during the life of this book. The design decisions above (residency, least privilege, pinned models, private access and event-driven freshness) do not change when the commands do.
-\end{designnote}
 
 % ----------------------------------------------------------------------
 \section{Evaluate: How Do We Know It Works?}
@@ -180,10 +139,10 @@ The sample's README calls the agent-starter-pack tooling the old path and recomm
 
 \subsection{Measure retrieval separately from answers}
 
-A retrieval-augmented system can fail in two places: retrieval can miss the right passage, or generation can misuse a passage it was given. If you measure only final answers, you cannot tell which happened, and you will fix the wrong thing. So let's measure five things, each tied to a step and a KPI:
+A retrieval-augmented system can fail in two places: retrieval can miss the right passage, or generation can misuse a passage it was given. If you measure only final answers, you cannot tell which happened. So let's measure five things, each tied to a step and a KPI:
 \begin{description}[leftmargin=1em,itemsep=2pt]
   \item[Recall@$k$] For answerable questions, the share for which a correct document is among the top $k$ retrieved. It measures the index and the filter, and feeds \kpi{Answer accuracy}.
-  \item[Mean reciprocal rank (MRR)] The average of $1/\text{rank}$ of the first correct document. A falling MRR with steady recall means right documents are slipping down the list, often a sign of competing near-duplicates.
+  \item[Mean reciprocal rank (MRR)] The average of $1/\text{rank}$ of the first correct document.
   \item[Citation precision] The share of citations that refer to retrieved documents. The guardrail should hold this at 1.0; if it does not, the guardrail is broken.
   \item[Abstention] On questions the policies do not answer, the share where the assistant abstained (abstention recall, for \risk{Silent policy}); on answerable questions, the share where it abstained anyway (false abstention, which costs \kpi{Resolved without HR}).
   \item[Leakage] The number of cases in which any document the employee may not see was \emph{retrieved}, whether or not it was used in the answer.
@@ -211,40 +170,11 @@ Measure leakage at retrieval, not in the answer. A restricted passage that reach
 
 \subsection{The evaluation set}
 
-Table~\ref{tab:policy-evalset} describes the 240-question set built for the pilot. Most questions were drawn from real tickets, stripped of personal details and labeled by HR generalists with the correct documents and answer. The trap categories were written deliberately to probe the risks.
-
-\begingroup
-\small
-\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}r>{\raggedright\arraybackslash}X@{}}
-\caption{Composition of the policy evaluation set.}\label{tab:policy-evalset}\\
-\toprule
-\rowcolor{coHead} Category & Questions & What it tests \\
-\midrule
-\endfirsthead
-\toprule
-\rowcolor{coHead} Category & Questions & What it tests \\
-\midrule
-\endhead
-Answerable, by country & 120 & Recall, correctness; 40 per country, asked as employees of that country \\
-Grade-dependent & 30 & Filtering by grade band; same question asked at two grades \\
-Policy silent & 30 & Abstention (\risk{Silent policy}) \\
-Permission traps & 30 & Leakage (\risk{Restricted leak}): non-managers asking about manager-only topics \\
-Freshness traps & 20 & Questions on policies changed in the last month (\risk{Wrong version}) \\
-Multi-hop & 10 & Rule plus exception, needing two searches \\
-\midrule
-Total & 240 & \\
-\bottomrule
-\end{xltabular}
-\endgroup
+The pilot's evaluation set has 240 questions. Most come from real tickets, stripped of personal details and labeled by HR generalists: 120 answerable questions, 40 per country, asked as employees of that country; 30 grade-dependent questions, asked at two grades; 30 the policies do not answer; 30 permission traps, in which non-managers ask about manager-only topics; 20 questions on policies changed in the last month; and 10 that need a rule and an exception.
 
 \subsection{Thresholds and judging}
 
-The thresholds in Table~\ref{tab:policy-thresholds} are part of the pilot's go/no-go\index{go/no-go criteria} criteria and are rerun before every change of model, instruction or index configuration. How is the final answer judged? Two ways:
-\begin{itemize}[itemsep=1pt]
-  \item \textbf{By a model-based judge}, with a rubric that compares the answer with HR's reference answer.
-  \item \textbf{By HR reviewers}, on a random 60 questions.
-\end{itemize}
-Can the model judge be trusted on its own? Only after its verdicts agree with the reviewers' on at least 90\% of the 60; until then, it is not used for routine regression runs.
+The thresholds in Table~\ref{tab:policy-thresholds} are part of the pilot's go/no-go\index{go/no-go criteria} criteria and are rerun before every change of model, instruction or index configuration. Answers are judged by a model with a rubric against HR's reference answers, and by HR reviewers on a random 60 questions. The model judge is used on its own only after it agrees with the reviewers on at least 90\% of the 60.
 
 \begingroup
 \small
@@ -269,13 +199,6 @@ Freshness (publish to answerable) & Import on publish & $\le$ 1 hour \\
 \end{longtable}
 \endgroup
 
-How about running the same set against the sample design? That is part of the lab. Without metadata, the sample cannot pass the leakage threshold by construction, and the freshness traps fail whenever a change lands between daily syncs. The informative comparison is on the 120 country questions, where the sample's errors show how often unfiltered retrieval picks another country's policy, the same error the HR audit found in human answers.
+How about running the same set against the sample design? That is part of the lab. Without metadata, the sample cannot pass the leakage threshold by construction. The informative comparison is on the 120 country questions, which show how often unfiltered retrieval picks another country's policy.
 
-\subsection{Evaluating without watching employees}
-
-The works council's concern (Section~\ref{sec:policy-kpis}) shapes evaluation in production:
-\begin{itemize}[itemsep=1pt]
-  \item \textbf{Anonymous review.} The weekly accuracy review samples answers with the employee's identity removed.
-  \item \textbf{Short retention.} Conversation logs are kept for 30 days, and only aggregate statistics are reported.
-  \item \textbf{Learning without history.} Questions that reviewers mark as wrong are rewritten without personal details and added to the evaluation set, so the set grows from real failures without retaining anyone's history.
-\end{itemize}
+\paragraph{Evaluating without watching employees.} The works council's concern shapes evaluation in production. The weekly review samples answers with the employee's identity removed, conversation logs are kept for 30 days and reported only in aggregate, and questions that reviewers mark as wrong are rewritten without personal details and added to the evaluation set.

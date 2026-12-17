@@ -7,9 +7,7 @@
 
 \subsection{The sample design: Google's sample as it stands}
 
-Let's start with Google's \texttt{rag-agent-search} sample, a starter retrieval agent that answers questions from documents indexed in Agent Search (Google's managed search service, built on what was called Discovery Engine). How does it work? Documents are placed in a Cloud Storage bucket, a data connector imports them into a search data store, and the agent queries the store through ADK's built-in search tool. Terraform scripts create the bucket, connector and search engine, and the sample ships with a two-file demonstration corpus about a fictional robot maker.\footnote{The sample replaced the older \texttt{RAG} sample, which used Vertex AI RAG Engine and was removed from the repository in July 2026. The pinned commit used here is \texttt{ede41c7}, the last change to the sample's folder as of this writing.}
-
-The core of the agent is only a few lines (abridged):
+Let's start with Google's \texttt{rag-agent-search} sample, a starter retrieval agent that answers questions from documents indexed in Agent Search, Google's managed search service. Documents are placed in a Cloud Storage bucket, a data connector imports them into a search data store, and the agent queries the store through ADK's built-in search tool. Terraform scripts create the infrastructure.\footnote{The sample replaced the older \texttt{RAG} sample, which used Vertex AI RAG Engine and was removed from the repository in July 2026. The pinned commit used here is \texttt{ede41c7}, the last change to the sample's folder as of this writing.} The core of the agent is only a few lines.
 
 \begin{lstlisting}[language=Python, caption={The agent in the \texttt{rag-agent-search} sample (abridged from \texttt{app/agent.py} at commit \texttt{ede41c7}).}, label={lst:sample-rag}]
 instruction = (
@@ -28,43 +26,29 @@ root_agent = Agent(
 )
 \end{lstlisting}
 
-What does the sample do well? A fair critique says so first:
-\begin{itemize}[itemsep=1pt]
-  \item \textbf{It is small.} You can read it in five minutes.
-  \item \textbf{Its infrastructure is code}, so the setup can be recreated in another project.
-  \item \textbf{Ingestion needs no custom pipeline}, and model calls retry on transient errors.
-  \item \textbf{Tests mock the search tool}, so the agent can be checked without a live index.
-  \item \textbf{It deploys} through ADK's own commands to Cloud Run or Agent Runtime.
-\end{itemize}
+A fair critique starts with what the sample does well. It is small enough to read in five minutes, its infrastructure is code, ingestion needs no custom pipeline, its tests mock the search tool, and it deploys through ADK's own commands.
 
-\begin{thinkabout}
-Before reading the critique, look again at Listing~\ref{lst:sample-rag}. If this agent were answering Alder \& Finch's employees tomorrow, what is the first thing that would go wrong?
-\end{thinkabout}
-
-Now let's measure it against Alder \& Finch's needs and the eight checks of Section~\ref{sec:checks}. It falls short in six places:
-
+Measured against Alder \& Finch's needs and the eight checks of Section~\ref{sec:checks}, it falls short in six places:
 \begin{enumerate}[itemsep=2pt]
-  \item \emph{It may answer from the model's own knowledge.} The last sentence of the instruction invites the model to skip retrieval when it thinks it knows the answer. Why is that the wrong default here? The model's general knowledge of ``annual leave'' is a blend of many countries and companies, and none of it is Alder \& Finch's policy. This directly invites \risk{Wrong version} and \risk{Silent policy}.
-  \item \emph{It does not require citations.} An employee cannot check an answer, and an auditor cannot see which document version it came from.
-  \item \emph{It does not know who is asking.} With no notion of the user's country, grade or role, it cannot choose the right version of a policy. For ``how much annual leave do I get?'', retrieval may return any of three countries' policies.
-  \item \emph{Everyone can retrieve everything.} The data connector imports files as unstructured content (\texttt{data\_schema = "content"} by default), so documents carry no fields such as country or audience to filter on, and a manager-only document is as retrievable as the holiday calendar. This violates the zero-tolerance constraint \risk{Restricted leak}, which removes the sample design before any scoring.
-  \item \emph{The index is refreshed daily.} The connector's default refresh interval is 86{,}400 seconds, so a policy changed in the morning can be answered in its old form until the next day. For policies that take effect on a stated date, the freshness target should be stated, not inherited.
-  \item \emph{Evaluation does not test what matters.} The bundled evaluation set has two cases, a greeting and ``What information do you have in your knowledge base?'', scored by a model-judged quality metric. There are no expected answers, no retrieval metrics and no tests for abstention or access control. The model is also named by a moving alias (\texttt{gemini-flash-latest}), so the model under the agent can change without any change to the code.
+  \item \textbf{It may answer from the model's own knowledge.} The last sentence of the instruction invites the model to skip retrieval, and the model's general knowledge of ``annual leave'' is not Alder \& Finch's policy. This invites \risk{Wrong version} and \risk{Silent policy}.
+  \item \textbf{It does not require citations,} so neither an employee nor an auditor can check which document version an answer came from.
+  \item \textbf{It does not know who is asking,} so for ``how much annual leave do I get?'' it may retrieve any of three countries' policies.
+  \item \textbf{Everyone can retrieve everything.} The connector imports files as unstructured content, so documents carry no fields to filter on, and a manager-only document is as retrievable as the holiday calendar. This violates the zero-tolerance constraint \risk{Restricted leak}.
+  \item \textbf{The index is refreshed daily,} so a policy changed in the morning can be answered in its old form until the next day.
+  \item \textbf{Evaluation does not test what matters.} The bundled set has two cases, a greeting and a question about the knowledge base, with no expected answers, no retrieval metrics and no tests of abstention or access control. The model is also named by a moving alias (\texttt{gemini-flash-latest}).
 \end{enumerate}
 
-Is any of this a bug? No. The sample's job is to show the shortest path from documents to a working agent, and it does that. Each item is a \emph{design decision left open} that a real deployment must close. Table~\ref{tab:policy-designs}, at the end of this section, sets the sample beside the two redesigns so that its gaps are visible at a glance.
+Is any of this a bug? No. The sample's job is to show the shortest path from documents to a working agent, and it does that. Each item is a \emph{design decision left open} that a real deployment must close.
 
 \subsection{The grounded design: permission-aware, cited and current}
 
 The grounded design keeps the sample's skeleton, one agent and one search service, and closes the six gaps. Let's write it down as a design table\index{design table} (Table~\ref{tab:policy-d2}).
-
 \begin{itemize}[itemsep=2pt]
-  \item \emph{Identity first.} The employee signs in through the company's identity provider. A code step looks up the employee's country, grade and manager status from the HR directory, through a read-only MCP\index{Model Context Protocol (MCP)} tool, and stores them in the session state\index{memory!session state}. The model never chooses these values.
-  \item \emph{Metadata and filtered retrieval.} Each policy is re-imported as a structured document with fields \texttt{country} (or \texttt{GLOBAL}), \texttt{min\_grade}, \texttt{audience} (\texttt{all} or \texttt{managers}), \texttt{version} and \texttt{effective\_from}. The agent's only search tool is a code wrapper that adds a filter built from the employee's profile, so restricted documents are filtered out \emph{before} retrieval, not after generation.
-  \item \emph{Grounding and citations.} The instruction forbids answers not supported by retrieved passages and requires a citation for each claim: document ID, section and version.
-  \item \emph{A citation guardrail\index{guardrail}.} Code checks that every citation refers to a document retrieved in this turn. If any does not, or there are none, the answer is replaced with an abstention.
-  \item \emph{Abstain and hand off.} When the policies do not answer the question, the assistant says so and offers to open an HR ticket containing the question and what it found. The employee confirms before the ticket is created.
-  \item \emph{Event-driven freshness.} Publishing a policy writes it to a bucket, and the write triggers an immediate import. The freshness target is one hour from publication to answerable.
+  \item \textbf{Identity first.} The employee signs in through the company's identity provider, and a code step looks up the employee's country, grade and manager status from the HR directory through a read-only MCP\index{Model Context Protocol (MCP)} tool. The model never chooses these values.
+  \item \textbf{Metadata and filtered retrieval.} Each policy is re-imported as a structured document with fields such as \texttt{country}, \texttt{audience} and \texttt{version}. The agent's only search tool is a code wrapper that adds a filter built from the employee's profile, so restricted documents are filtered out \emph{before} retrieval.
+  \item \textbf{Citations, checked.} The instruction requires a citation for each claim, and a guardrail\index{guardrail} in code checks that every cited document was retrieved in this turn. If not, the answer becomes an abstention.
+  \item \textbf{Abstain and hand off.} When the policies do not answer the question, the assistant says so and offers to open an HR ticket, which is created only after the employee confirms.
+  \item \textbf{Event-driven freshness.} Publishing a policy triggers an immediate import, so a new version is answerable within an hour.
 \end{itemize}
 
 \begingroup
@@ -91,54 +75,17 @@ The grounded design keeps the sample's skeleton, one agent and one search servic
 \end{xltabular}
 \endgroup
 
-Two choices in the grounded design deserve a comment:
-\begin{itemize}[itemsep=2pt]
-  \item \textbf{Why is the agent Level~4 rather than Level~1?} Because good policy answers often need two searches, one for the general rule and one for an exception (``Can I carry over leave?'' needs the leave policy and the year-end memo). The limit of three searches and an explicit stop condition keep that autonomy bounded.
-  \item \textbf{Why is the ticket created only after the employee confirms?} It satisfies the protected-writes check for the design's one write action, and it respects the employee. Not everyone who asks about the disciplinary procedure wants a ticket opened automatically.
-\end{itemize}
+Why is the agent Level~4 rather than Level~1? Because good policy answers often need two searches, one for the general rule and one for an exception: ``Can I carry over leave?'' needs the leave policy and the year-end memo. The limit of three searches keeps that autonomy bounded.
 
 \subsection{The curated design: approved answers first}
 
-The curated design adds a layer in front of the grounded design. HR writes and approves answers to the most frequent questions, one per country where the answer differs: about 150 questions and 330 answers. How does a question reach a curated answer? Code compares each incoming question with the curated ones. If the similarity exceeds a threshold and a curated answer exists for the employee's country, that answer is returned with its policy citation; otherwise the question takes the grounded path. Table~\ref{tab:policy-designs} compares all three designs.
-
-What does the curated layer bring, and what does it cost?
-\begin{itemize}[itemsep=1pt]
-  \item \textbf{The attraction is quality.} For the questions that make up most of the volume, the answer is one HR wrote and approved.
-  \item \textbf{The cost is maintenance.} Every policy change must be checked against every curated answer that cites it, and a curated answer left stale is a confident wrong answer with HR's name on it.
-\end{itemize}
-
-\begingroup
-\small
-\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
-\caption{The three designs for the policy assistant, side by side.}\label{tab:policy-designs}\\
-\toprule
-\rowcolor{coHead} & \cellcolor{coRedBg}Sample & Grounded & Curated \\
-\midrule
-\endfirsthead
-\toprule
-\rowcolor{coHead} & \cellcolor{coRedBg}Sample & Grounded & Curated \\
-\midrule
-\endhead
-Who is asking & Unknown & Verified at sign-in; profile from the HR directory & Same as grounded \\
-What it searches & Every document, unfiltered & Only documents for the employee's country, grade and role & Approved answers first, then as grounded \\
-Answers come from & Documents, or the model's own knowledge & Retrieved passages only & HR-approved answers, or retrieved passages \\
-Citations & None & Every claim, checked by a guardrail & Every answer \\
-When unsure & Answers anyway & Says so and offers an HR ticket & Same as grounded \\
-Freshness & Daily sync & Within one hour of publication & Within one hour; approved answers must be reviewed on every change \\
-Main extra cost & --- & Tagging and maintaining metadata & Also writing and maintaining 330 answers \\
-\bottomrule
-\end{xltabular}
-\endgroup
+The curated design adds a layer in front of the grounded design. HR writes and approves answers to the most frequent questions, one per country where the answer differs: about 150 questions and 330 answers. Code compares each incoming question with the curated ones and returns a curated answer when the match is close and one exists for the employee's country; otherwise the question takes the grounded path. The attraction is quality, because the most common answers are ones HR wrote. The cost is maintenance, because every policy change must be checked against every curated answer that cites it, and a stale curated answer is a confident wrong answer with HR's name on it.
 
 % ----------------------------------------------------------------------
 \section{Trade-offs: Which Design Should We Pilot?}
 \label{sec:policy-tradeoffs}
 
-\subsection{Constraint first, then scores}
-
-The constraint \risk{Restricted leak} removes the sample design before scoring, because nothing in it prevents a manager-only document from being retrieved for anyone. Why score it at all, then? Because the sponsor will ask why the quick version is not good enough, and the scores in Table~\ref{tab:policy-tradeoff} answer her in her terms.
-
-The weights reflect this case. Quality and security carry most of the weight, and speed carries little, because every design answers in seconds and the baseline is days. Maintainability and workload matter more than at Cymbal, because a policy library changes every week and its maintainers are the same HR generalists the project is meant to relieve.
+The constraint \risk{Restricted leak} removes the sample design before scoring, because nothing in it prevents a manager-only document from being retrieved for anyone. Table~\ref{tab:policy-tradeoff} scores it anyway, because the sponsor will ask why the quick version is not good enough. Quality and security carry most of the weight. Speed carries little, because every design answers in seconds and the baseline is days.
 
 \begingroup
 \small
@@ -168,19 +115,14 @@ Human workload & 0.15 & 3 & 4 & 3 \\
 
 \subsection{A near tie}
 
-The grounded and curated designs are separated by 0.05 points. Can the numbers decide between them? The sensitivity check, run on the two viable designs, finds the curated design ahead in about 65\% of perturbed weightings and the grounded design in about 35\%. That is not a decision the numbers can make. When a trade-off table\index{trade-off table} produces a near tie, I ask three further questions:
+The grounded and curated designs are separated by 0.05 points, and the sensitivity check finds the curated design ahead in only about 65\% of perturbed weightings. That is not a decision the numbers can make. When a trade-off table\index{trade-off table} produces a near tie, I ask three further questions:
 \begin{enumerate}[itemsep=1pt]
-  \item \emph{Is one option a superset of the other?} Here, yes: the curated design is the grounded design plus a front layer. Building the grounded design first loses nothing, and the layer can be added later without rework.
-  \item \emph{Which option teaches us more?} The curated design needs HR to choose 150 questions now, on guesses about which matter. The grounded design in pilot produces the data to make that choice: which questions are asked most and answered worst.
-  \item \emph{Which option is easier to reverse?} Withdrawing a curated layer after HR has invested weeks in it is organizationally harder than not building it yet.
+  \item \textbf{Is one option a superset of the other?} Yes: the curated design is the grounded design plus a front layer, which can be added later without rework.
+  \item \textbf{Which option teaches us more?} The grounded design's pilot shows which questions are asked most and answered worst, which is exactly what HR needs to know before curating.
+  \item \textbf{Which option is easier to reverse?} Not building a curated layer yet is easier than withdrawing one after HR has invested weeks in it.
 \end{enumerate}
 
-All three point the same way. Let's pilot the grounded design, instrumented to find the questions where a curated answer would help most, with the curated layer as a planned second phase if the pilot shows it is needed.
-
-\begin{quickcheck}
-The curated design scores 0.05 points higher. Why not simply build it?
-\answer{Because 0.05 points is well inside the noise of the estimates, and the curated design is the grounded design plus an extra layer. Building the grounded design first loses nothing, and its pilot data tells HR which answers are worth curating.}
-\end{quickcheck}
+All three point the same way. So let's pilot the grounded design, instrumented to find the questions where a curated answer would help most. The curated layer becomes a second phase, built if pilot accuracy on the 50 most frequent questions is below 97\%.
 
 \begin{principle}[Sequence near ties]
 When two designs score within the noise of the estimates and one extends the other, build the smaller one first and let its data decide whether the extension is worth building.
@@ -188,7 +130,7 @@ When two designs score within the noise of the estimates and one extends the oth
 
 \subsection{Failure walk-through}
 
-Let's walk through the grounded design for failures (Table~\ref{tab:policy-failwalk}). The most instructive row is the second: the filter can be correct and still fail if the \textbf{metadata} is wrong. A German policy tagged \texttt{country = GLOBAL} is shown to everyone. Metadata is now part of the system's correctness, so it needs an owner and a test.
+Let's walk through the grounded design for failures (Table~\ref{tab:policy-failwalk}). The most instructive row is the second: the filter can be correct and still fail if the \textbf{metadata} is wrong. A German policy tagged \texttt{country = GLOBAL} is shown to everyone. Metadata is now part of the system's correctness, so it needs an owner and a test, and publishing is blocked until it validates.
 
 \begingroup
 \scriptsize \setlength{\tabcolsep}{4pt}
@@ -202,26 +144,11 @@ Let's walk through the grounded design for failures (Table~\ref{tab:policy-failw
 \rowcolor{coHead} Step & Failure & Effect & Detection & Mitigation & S & L \\
 \midrule
 \endhead
-Resolve profile & Directory has stale grade after promotion & Wrong travel entitlement & Weekly reconciliation with payroll & Directory is system of record; answer states the grade used & 3 & 2 \\
 \rowcolor{coAmberBg} Policy index & Document mis-tagged (country or audience) & Wrong version or restricted doc shown (\risk{Wrong version}, \risk{Restricted leak}) & Metadata lint on publish; leakage tests in evaluation & \textbf{Change:} publishing blocked until metadata validates & 5 & 2 \\
 Search tool & Filter syntax error returns unfiltered results & Restricted docs reach model & Unit test: every query includes a filter & Fail closed: no filter, no search & 5 & 1 \\
-Policy agent & Answers beyond what passages say & Confident wrong answer (\risk{Silent policy}) & Sampled review; groundedness check & Instruction; citation guard & 4 & 3 \\
 Citation check & Cites a retrieved doc that does not support the claim & Wrong answer that looks cited & Sampled review only & Accept for pilot; measure; consider claim-level check & 3 & 3 \\
-Import on publish & Event lost; index stale & Old policy answered (\risk{Wrong version}) & Freshness probe: hourly test question per new version & Daily full sync as backstop & 3 & 2 \\
-HR ticketing & Ticket created twice & Duplicate work & Duplicate check & Idempotency key per conversation & 1 & 2 \\
 \bottomrule
 \end{xltabular}
 \endgroup
 
-The fifth row records a known limit rather than a fix. What does the citation check actually verify? That each cited document was retrieved, not that it supports the specific claim. A claim-level check, with a second model judging each sentence against its passage, is possible, but it adds cost, latency and errors of its own. The decision is to measure the problem in the pilot before paying for a solution.
-
-\subsection{Decision record}
-
-\begin{tcolorbox}[colback=white, colframe=black!45, boxrule=0.4pt, arc=1pt, fontupper=\small, title={DR-POL-001: Pilot the grounded design; curated layer as conditional phase 2}, fonttitle=\bfseries\small, coltitle=black, colbacktitle=codefill]
-\textbf{Context.} 2{,}600 policy tickets a month; 1.8-day median wait; 7\% wrong answers. Constraint \risk{Restricted leak}: zero exposure of restricted documents.\\
-\textbf{Options.} The sample design, Google's sample as is (fails \risk{Restricted leak}); the grounded design, filtered, cited and event-refreshed; the curated design, the grounded design plus curated answers.\\
-\textbf{Decision.} Pilot the grounded design, with metadata validation at publication added from the failure walk-through\index{failure walk-through}.\\
-\textbf{Reasons.} The grounded design and the curated design tie within estimate noise; the curated design extends the grounded design without rework; the grounded design's pilot data is needed to choose which answers to curate.\\
-\textbf{Consequences.} Policy team owns metadata as well as text; publishing is blocked on invalid metadata.\\
-\textbf{Reversal triggers\index{reversal trigger}.} Build the curated layer if, in the pilot, answer accuracy on the 50 most frequent questions is below 97\%, or if more than 30\% of volume falls on fewer than 50 questions. Revisit the citation guard if sampled review finds unsupported cited claims in more than 2\% of answers.
-\end{tcolorbox}
+The citation row records a known limit rather than a fix. The check verifies that each cited document was retrieved, not that it supports the specific claim. A claim-level check by a second model is possible, but it adds cost, latency and errors of its own, so the decision is to measure the problem in the pilot before paying for a solution.

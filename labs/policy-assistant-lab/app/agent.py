@@ -11,7 +11,7 @@ from .guards import citation_check
 from .tools import load_profile, search_policies
 
 # A pinned model version, never a "latest" alias: a model change must pass
-# the evaluation first (Section 5.5).
+# the evaluation first (Section 5.7).
 MODEL = os.environ.get("POLICY_MODEL", "gemini-3.6-flash")
 
 INSTRUCTION = """You answer questions from Alder & Finch employees about company policy.

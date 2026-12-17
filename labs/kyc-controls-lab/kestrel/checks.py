@@ -1,4 +1,4 @@
-"""Steps 3, 4, 6 and 7 of Table 10.2: controls written as code.
+"""Steps 3, 4, 6 and 7 of Table 11.3: controls written as code.
 
 Each function is a rule with a name and a version; the audit trail records
 both. Routing reads only typed fields and check results, never free text.

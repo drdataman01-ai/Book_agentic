@@ -1,8 +1,8 @@
-# Lab 12: Release the Order Desk Safely
+# Lab 13: Release the Order Desk Safely
 
-This repository is the lab for Chapter 12 of *Designing Agentic AI Solutions: Ten Business Cases with RAG, Agents, and MCP* by Chris Kuo (Innovation Press). It connects Harbor Supply's order desk to an allocation agent owned by another team, shows that the contract between them holds when the other agent is slow, and takes a change to the order desk through the release gate, shadow and canary stages of Section 12.4.
+This repository is the lab for Chapter 13 of *Designing Agentic AI Solutions: Ten Business Cases with RAG, Agents, and MCP* by Chris Kuo (Innovation Press). It connects Harbor Supply's order desk to an allocation agent owned by another team, shows that the contract between them holds when the other agent is slow, and takes a change to the order desk through the release gate, shadow and canary stages of Section 13.4.
 
-The design follows Section 12.1 of the book. Sales owns the order desk. Operations owns the allocation agent, which the desk reaches over A2A as a separate service. Finance's credit check and logistics' delivery options are MCP tools, and sales' quote workflow is a sub-agent inside the desk. The contract between the desk and the allocation agent has five clauses: discovery through the agent card, identity that travels but trust that does not, a deadline with a fallback, reservations that hold for four hours, and the calling department's cost center on every task.
+The design follows Section 13.1 of the book. Sales owns the order desk. Operations owns the allocation agent, which the desk reaches over A2A as a separate service. Finance's credit check and logistics' delivery options are MCP tools, and sales' quote workflow is a sub-agent inside the desk. The contract between the desk and the allocation agent has five clauses: discovery through the agent card, identity that travels but trust that does not, a deadline with a fallback, reservations that hold for four hours, and the calling department's cost center on every task.
 
 Everything runs on your own computer without an API key or a cloud account; stand-in models play the two agents. To run them on Gemini, you need a Gemini API key or your Google Cloud trial project. Step 7 deploys the allocation agent and the MCP servers to Cloud Run.
 

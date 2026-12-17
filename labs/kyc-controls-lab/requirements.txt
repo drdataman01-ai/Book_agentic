@@ -1,4 +1,4 @@
-# Pinned for the Chapter 10 agents, mock vendors, pipeline and tests.
+# Pinned for the Chapter 11 agents, mock vendors, pipeline and tests.
 google-adk==2.16.1
 mcp==2.3.0
 pytest==8.4.2

@@ -1,4 +1,4 @@
-"""The release gate (Listing 12.x) and the checks behind its inputs (step 5)."""
+"""The release gate (Listing 13.x) and the checks behind its inputs (step 5)."""
 from release_gate import gate
 
 from harbor.checks import check, online

@@ -1,4 +1,4 @@
-"""The decision rule of Section 11.6, written before the backtest is run.
+"""The decision rule of Section 12.6, written before the backtest is run.
 
 The foundation model is adopted if it improves simulated profit on fresh items
 by at least 2% over the statistical design's models, with no product category

@@ -1,4 +1,4 @@
-"""The backtest's metrics (Section 11.6): the quantile that will be ordered, and what ordering it earns.
+"""The backtest's metrics (Section 12.6): the quantile that will be ordered, and what ordering it earns.
 
 Orders use each product's critical ratio, so the main metric is the pinball
 loss of exactly that quantile. The most direct metric is simulated profit:

@@ -383,10 +383,10 @@ A complete \keyterm{audit trail}\index{audit trail|textbf} for an agentic soluti
 \end{itemize}
 How do you follow one request through six systems without searching each by hand? A single \keyterm{trace identifier}\index{trace identifier|textbf} links the pieces. The record must also be protected in two directions: stored so that it cannot be edited quietly after the fact, and with personal data masked before it is written, so that the audit trail does not become a privacy problem of its own. The trade-off table measured auditability as the share of outcomes with a full record; this list says what ``full'' means.
 
-\begin{keyidea}[Where you build it: Chapter~\ref{ch:case-kyc}]
-Where can you see a complete audit trail? Chapter~\ref{ch:case-kyc} is the book's reference implementation, and its lab is where you build one yourself. Kestrel Bank's onboarding design writes one entry for every action, names each actor down to the agent, prompt or rule version, and refers to evidence by identifier and hash instead of copying it.
+\begin{keyidea}[Where you build it: Chapter~\ref{ch:case-coding}]
+Where can you see a complete audit trail? Chapter~\ref{ch:case-coding} is the book's reference implementation, and its lab is where you build one yourself, in BigQuery. Larkspur Health's coding design freezes everything its agent reads into \emph{input tables} before the agent runs, and writes everything the agent proposes, every tool call, every check and every person's decision into \emph{output tables}, one row per decision. A question such as ``which claims did prompt version 1 code this way, and what did the chart say at the time?'' then becomes a query rather than an investigation.
 
-How can anyone prove that nothing was changed? Each entry also carries the hash of the entry before it, so anyone holding a copy can check the chain. The lab then hands an internal auditor a test of the trail itself: verify the chain and reconcile every entry with the final case outcome. Whatever case you study, use Chapter~\ref{ch:case-kyc} as the model for your own audit trail.
+How can anyone prove that nothing was changed? Each frozen chart and each output row carries a hash, and each run's manifest carries a hash of everything the run wrote, so an internal auditor can recompute them and find any edit. Chapter~\ref{ch:case-kyc} adds the other half: a hash-chained log of every action, in which each entry carries the hash of the one before it. Whatever case you study, use these two chapters as the model for your own audit trail.
 \end{keyidea}
 
 \subsection{Accountability: owners, limits and a way back}
@@ -470,7 +470,8 @@ Chapter~\ref{ch:case-support}, returns desk & MCP tools that enforce policy them
 Chapter~\ref{ch:case-invoice}, invoice to payment & Approval gates, segregation of duties, and a write-once log of every routing, control and approval decision & Approval; audit trail \\
 Chapter~\ref{ch:case-incident}, incident response & Traces, decision logs and service-level objectives for the agent itself & Evaluation; incidents \\
 Chapter~\ref{ch:case-fraud}, fraud review & An evaluation that a model risk manager would accept & Evaluation \\
-\rowcolor{coAmberBg} Chapter~\ref{ch:case-kyc}, KYC and AML onboarding & A threat model, a permission matrix, a tamper-evident audit trail and controls with tests, all built in the lab & \textbf{Audit trail}; authority; security \\
+\rowcolor{coAmberBg} Chapter~\ref{ch:case-coding}, hospital coding & Input and output tables in BigQuery, a run manifest with hashes, and seven controls written as queries, all built in the lab & \textbf{Audit trail}; evaluation \\
+Chapter~\ref{ch:case-kyc}, KYC and AML onboarding & A threat model, a permission matrix, a tamper-evident log of every action and controls with tests & Audit trail; authority; security \\
 Chapter~\ref{ch:capstone}, many agents & An agent registry, risk tiers, rollback and an operating model with named owners & Owners; stop and undo \\
 \bottomrule
 \end{xltabular}

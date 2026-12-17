@@ -6,13 +6,7 @@
 \section{Business Case: Is It Worth It?}
 \label{sec:policy-business}
 
-\subsection{The value case}
-
-Let's build the value case\index{value case} with the method of Chapter~\ref{ch:business}, marking every input as measured or assumed in \texttt{ch05/value\_ch04.py}. Its base result (Table~\ref{tab:policy-value}) is modest, and it is worth understanding why.
-
-\begin{thinkabout}
-The floor case\index{floor case} pays back in about 18 months. For an HR tool, is that good or bad? What else would you want to know before answering?
-\end{thinkabout}
+Let's build the value case\index{value case} with the method of Chapter~\ref{ch:business}, marking every input as measured or assumed. Its floor case\index{floor case} (Table~\ref{tab:policy-value}) is modest, and it is worth understanding why.
 
 \begingroup
 \small
@@ -37,45 +31,12 @@ Run cost & $-94{,}000$ & 48{,}000 questions at \$0.02; platform; 0.3 engineer; 0
 
 Three features of the case are typical of information products:
 \begin{itemize}[itemsep=2pt]
-  \item \emph{Most of the cost is people, not models.} Of the \$94{,}000 run cost, under \$1{,}000 is search and model calls. The rest is the engineer who keeps the system healthy and the HR curator who keeps metadata right. A team that budgets only for compute will be surprised.
-  \item \emph{The case swings on one assumed rate.} At a 30\% resolution rate the net value is about \$9{,}700 a year, and at 70\% it is about \$148{,}000. The pilot must measure this rate honestly, using the seven-day rule.
-  \item \emph{The largest benefit is not in the floor.} Employees spend about 12 minutes searching and filing each ticket before any waiting begins. If half of those tickets are no longer needed, about \$225{,}000 a year of engineers' time is freed, more than the whole floor case. It stays out of the floor because it is diffuse and hard to redeploy, but it belongs in the memo as upside, along with the reduced legal exposure from wrong answers about pay and leave.
+  \item \textbf{Most of the cost is people, not models.} Of the \$94{,}000 run cost, under \$1{,}000 is search and model calls; the rest is the engineer and the HR curator who keep the system and its metadata right.
+  \item \textbf{The case swings on one assumed rate.} At a 30\% resolution rate the net value is about \$9{,}700 a year, and at 70\% about \$148{,}000, so the pilot must measure the rate honestly, with the seven-day rule.
+  \item \textbf{The largest benefit is not in the floor.} If half of today's tickets are no longer needed, about \$225{,}000 a year of engineers' searching and filing time is freed. It stays out of the floor because it is diffuse, but it belongs in the memo as upside.
 \end{itemize}
 
-Is an 18-month payback good enough? With significant upside and a strong risk argument, the sponsor has a reasonable decision to make. A sponsor shown only the upside would have been misled.
-
-\subsection{Pilot plan}
-
-\begin{itemize}[itemsep=1pt]
-  \item \emph{Scope:} the UK office (700 employees), six weeks; all policies, all grades.
-  \item \emph{Comparison:} policy tickets per 100 employees in the US and German offices over the same weeks, and in the UK office over the six weeks before launch.
-  \item \emph{Owner:} Director of People Operations.
-  \item \emph{Stop rules\index{stop rule}:} any confirmed leakage of a restricted document; any answer applying another country's pay or leave rules that reaches an employee and is acted on.
-\end{itemize}
-
-\begingroup
-\small
-\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{3.2cm}@{}}
-\caption{Go/no-go criteria for the UK pilot.}\label{tab:policy-gonogo}\\
-\toprule
-\rowcolor{coHead} Criterion & Baseline & Go if \\
-\midrule
-\endfirsthead
-\toprule
-\rowcolor{coHead} Criterion & Baseline & Go if \\
-\midrule
-\endhead
-\kpi{Resolved without HR} UK policy tickets per 100 employees, vs.\ comparison offices & --- & $\ge$ 40\% lower \\
-\kpi{Answer accuracy} Answer accuracy, weekly sampled review & 93\% (HR) & $\ge$ 97\% \\
-\kpi{Time to answer} Median time to answer, questions passed to HR & 1.8 days & $\le$ 1 day \\
-\risk{Restricted leak} Leakage (evaluation and production) & --- & 0 (stop rule) \\
-Abstention recall on evaluation set & --- & $\ge$ 0.90 \\
-Share of UK employees who used it at least twice & --- & $\ge$ 40\% \\
-\bottomrule
-\end{xltabular}
-\endgroup
-
-\subsection{The memo}
+The pilot runs for six weeks in the UK office, with policy tickets per 100 employees in the US and German offices as the comparison. The director of People Operations owns it, and any confirmed leak of a restricted document stops it.
 
 \begin{tcolorbox}[colback=white, colframe=black!60, boxrule=0.6pt, arc=1pt, left=10pt, right=10pt, top=8pt, bottom=8pt, fontupper=\small]
 \textbf{To:} Director, People Operations \hfill \textbf{From:} Policy Assistant Team\\
@@ -85,15 +46,13 @@ Share of UK employees who used it at least twice & --- & $\ge$ 40\% \\
 
 \textbf{Recommendation.} Approve a six-week pilot in the UK office; build cost \$120{,}000; run cost about \$94{,}000 a year, mostly staff.
 
-\textbf{The problem.} 2{,}600 policy tickets a month wait a median of 1.8 days. 7\% of answers are wrong, mostly because the wrong country's or an outdated policy was applied. Generalists spend most of their week on repeat questions.
+\textbf{The problem.} 2{,}600 policy tickets a month wait a median of 1.8 days, and 7\% of answers are wrong, mostly because the wrong country's or an outdated policy was applied.
 
-\textbf{What changes.} Employees ask in the intranet and get an answer drawn only from the policies that apply to them, with a link to the exact section and version. When the policies do not answer the question, the assistant says so and offers to send it to HR. Manager-only documents are never searched for other employees. A published policy is answerable within an hour.
+\textbf{What changes.} Employees get an answer drawn only from the policies that apply to them, with a link to the exact section and version. When the policies do not answer the question, the assistant says so and offers to send it to HR. Manager-only documents are never searched for other employees.
 
-\textbf{Value.} \emph{Floor case:} about \$79{,}000 a year from HR time and fewer wrong answers; payback about 18 months. \emph{Upside:} about \$225{,}000 a year of employees' time no longer spent searching and filing tickets; lower exposure from wrong pay and leave answers.
+\textbf{Value.} \emph{Floor case:} about \$79{,}000 a year; payback about 18 months. \emph{Upside:} about \$225{,}000 a year of employees' time, and lower exposure from wrong pay and leave answers.
 
-\textbf{Risks and safeguards.} Exposure of restricted documents is prevented by filtering before search, tested on every release; any occurrence stops the pilot. Logs are kept 30 days and reported in aggregate only, as agreed with the works council's representatives.
-
-\textbf{Decision at six weeks.} Go if UK tickets fall at least 40\% against other offices, sampled accuracy is at least 97\%, and leakage is zero. The pilot will also show whether curated answers for the most common questions are worth adding.
+\textbf{Decision at six weeks.} Go if UK tickets fall at least 40\% against the other offices, sampled accuracy is at least 97\%, and leakage is zero.
 
 \textbf{What we need from you.} The policy team's time to tag 340 documents (about two weeks); agreement that generalists' freed time goes to manager support.
 \end{tcolorbox}
@@ -102,12 +61,12 @@ Share of UK employees who used it at least twice & --- & $\ge$ 40\% \\
 \section{Changed Requirement: What If the World Changes?}
 \label{sec:policy-changed}
 
-How about testing the design against a changing world? Choose one of the following changes. Redo the design table, the trade-off table, the failure walk-through and the memo, and state which earlier decisions survive unchanged and which do not.
+How about testing the design against a changing world? Choose one change, redo the design table, the trade-off table and the memo, and state which earlier decisions survive.
 
 \begin{enumerate}[itemsep=3pt]
-  \item \textbf{A new constraint from the works council.} The German works council requires that no question text from German employees be stored at all, even for 30 days, and that no evaluation use real German questions. How do you keep measuring \kpi{Answer accuracy} for German employees? Does this change the deployment, the evaluation, or the design itself?
-  \item \textbf{Ten times the users.} Alder \& Finch acquires a firm with 28{,}000 employees in nine more countries. Policies now differ across twelve countries and four collective agreements, and the library grows to 2{,}500 documents. Which parts of the grounded design scale unchanged? Does the case for the curated design's curated layer get stronger or weaker? What happens to the metadata burden?
-  \item \textbf{Half the budget.} The sponsor approves the pilot but only \$50{,}000 a year to run it. The engineer and curator lines dominate the run cost. What do you cut, what risk does each cut raise, and what would you tell the sponsor?
+  \item \textbf{A new constraint from the works council.} No question text from German employees may be stored at all, and no evaluation may use real German questions. How do you keep measuring \kpi{Answer accuracy} for German employees?
+  \item \textbf{Ten times the users.} An acquisition adds 28{,}000 employees in nine more countries, and the library grows to 2{,}500 documents. Which parts of the grounded design scale unchanged, and does the case for the curated layer get stronger or weaker?
+  \item \textbf{Half the budget.} The sponsor approves only \$50{,}000 a year to run the pilot. What do you cut, and what risk does each cut raise?
 \end{enumerate}
 
 % ----------------------------------------------------------------------
@@ -120,7 +79,6 @@ Let's look back at what this case taught.
   \item For information products, deflection is a trap unless it counts only resolved questions and is paired with sampled accuracy.
   \item Access control in retrieval belongs before search, in code, driven by verified identity and document metadata. Metadata becomes part of the system's correctness and needs an owner and validation.
   \item When designs tie within the noise and one extends the other, build the smaller first and let the pilot's data decide on the extension.
-  \item A first deployment should settle residency, least privilege, pinned model versions, private access and event-driven freshness.
   \item Measure retrieval separately from answers. Leakage is measured at retrieval, because a restricted passage that reaches the model has already crossed its boundary.
   \item Information products often have modest hard-dollar cases whose costs are mostly people. Lead with the floor, and present diffuse time savings and risk reduction as upside.
 \end{itemize}
@@ -132,7 +90,6 @@ Let's look back at what this case taught.
   \item Why is the seven-day rule in the definition of \kpi{Resolved without HR} necessary? What failure would deflection alone hide?
   \item Why does the grounded design filter before retrieval rather than check the answer after generation?
   \item In Listing~\ref{lst:search-tool}, what would go wrong if the employee's country were a parameter of \texttt{search\_policies} chosen by the model?
-  \item Most of the run cost is staff. What does that imply for how the team should present the cost to the sponsor?
 \end{enumerate}
 
 \section*{Exercises}
@@ -141,16 +98,14 @@ Let's look back at what this case taught.
 \paragraph{Design track}
 \begin{enumerate}[itemsep=2pt]
   \item \textbf{KPI tree.} Draw the KPI tree described in Section~\ref{sec:policy-kpis}, with leaves taken from Table~\ref{tab:policy-thresholds}.
-  \item \textbf{Effective dates.} Policies are often published before they take effect. Extend the grounded design so that employees get the policy in force today by default but can ask about an upcoming change. Which steps change?
-  \item \textbf{Component cards.} Write component cards for \texttt{search\_policies} and the citation check.
+  \item \textbf{Effective dates.} Policies are often published before they take effect. Extend the grounded design so that employees get the policy in force today by default but can ask about an upcoming change.
   \item \textbf{Changed requirement.} Complete one of the three changes in Section~\ref{sec:policy-changed}.
 \end{enumerate}
 
 \paragraph{Build track}
 \begin{enumerate}[resume, itemsep=2pt]
   \item \textbf{Fail closed.} Write unit tests for \texttt{build\_filter} and \texttt{search\_policies}, including a test that proves no search runs without a profile.
-  \item \textbf{Claim-level grounding.} Implement a check that asks a second model whether each cited passage supports the sentence that cites it. Measure its agreement with human reviewers and its added latency and cost on the evaluation set, and recommend whether to adopt it.
-  \item \textbf{Freshness probe.} Implement the hourly freshness probe from the failure walk-through and alert when a newly published version is not retrievable within an hour.
+  \item \textbf{Claim-level grounding.} Implement a check that asks a second model whether each cited passage supports the sentence that cites it, and measure its agreement with human reviewers, its latency and its cost.
 \end{enumerate}
 
 % ----------------------------------------------------------------------
@@ -163,9 +118,8 @@ Let's look back at what this case taught.
 
 \paragraph{Steps.}
 \begin{enumerate}[itemsep=2pt]
-  \item In \texttt{ch05/}, run the setup script. It copies the pinned sample, creates a Cloud Storage bucket, and loads a synthetic Alder \& Finch library of 60 policies for three countries, with manifests for both the unstructured schema of the sample design and the structured schema of the grounded design.
-  \item Provision two search data stores with the sample's Terraform, one per schema. Note the time each takes to become queryable.
-  \item Run the sample design locally with \texttt{adk web} and ask three questions from the evaluation set as a UK, a US and a German employee would. Record what changes and what does not.
+  \item In \texttt{ch05/}, run the setup script. It copies the pinned sample, creates a bucket, and loads a synthetic library of 60 policies for three countries, with manifests for both designs. Provision one search data store per schema with the sample's Terraform.
+  \item Run the sample design with \texttt{adk web}, and ask three questions as a UK, a US and a German employee would.
   \item Build the grounded design from the provided skeleton by completing \texttt{build\_filter}, \texttt{search\_policies} and \texttt{citation\_check}. Run the unit tests.
   \item Deploy the grounded design to Cloud Run with the command in Section~\ref{sec:policy-deploy}. Confirm that an unauthenticated request is refused.
   \item Run \texttt{python run\_eval.py --design sample} and \texttt{--design grounded}. The script replays the 240 questions with synthetic employee profiles and writes evaluation records; \texttt{rag\_metrics.py} turns them into Table~\ref{tab:policy-thresholds}'s metrics.

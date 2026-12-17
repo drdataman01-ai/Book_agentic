@@ -1,4 +1,4 @@
-"""Ordering perishables from a probabilistic forecast, and where compute goes (Chapter 11)."""
+"""Ordering perishables from a probabilistic forecast, and where compute goes (Chapter 12)."""
 import numpy as np
 
 rng = np.random.default_rng(11)

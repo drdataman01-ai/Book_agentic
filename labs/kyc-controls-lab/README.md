@@ -1,14 +1,14 @@
-# Lab 10: Controls You Can Show an Examiner
+# Lab 11: Controls You Can Show an Examiner
 
-This repository is the lab for Chapter 10 of *Designing Agentic AI Solutions: Ten Business Cases with RAG, Agents, and MCP* by Chris Kuo (Innovation Press). It builds Kestrel Bank's controls-as-code onboarding design for business accounts: a document agent that reads untrusted uploads into a strict schema, reconciliation and routing written as code, mock identity and sanctions vendors reached over MCP, and an audit trail that records every action. The lab runs 300 synthetic applications and produces the evidence an examiner would ask for.
+This repository is the lab for Chapter 11 of *Designing Agentic AI Solutions: Ten Business Cases with RAG, Agents, and MCP* by Chris Kuo (Innovation Press). It builds Kestrel Bank's controls-as-code onboarding design for business accounts: a document agent that reads untrusted uploads into a strict schema, reconciliation and routing written as code, mock identity and sanctions vendors reached over MCP, and an audit trail that records every action. The lab runs 300 synthetic applications and produces the evidence an examiner would ask for.
 
-The design follows Table 10.2 of the book. Agents prepare the work, and code and people make the decisions. The document agent has no tools and can only fill the schema. The screening agent analyses possible matches but never clears one. The file agent writes the KYC memo under two guardrails, a completeness check and a filter against tipping off. Routing reads typed fields and check results only, never text, so an instruction hidden in a document has nowhere to go. Every action is written to Listing 10.1's hash-chained audit trail with the actor's name and version and the evidence it used, by ID and hash.
+The design follows Table 11.3 of the book. Agents prepare the work, and code and people make the decisions. The document agent has no tools and can only fill the schema. The screening agent analyses possible matches but never clears one. The file agent writes the KYC memo under two guardrails, a completeness check and a filter against tipping off. Routing reads typed fields and check results only, never text, so an instruction hidden in a document has nowhere to go. Every action is written to Listing 11.1's hash-chained audit trail with the actor's name and version and the evidence it used, by ID and hash.
 
 Everything runs on your own computer without an API key or a cloud account. To run the agents on Gemini, you need a Gemini API key or your Google Cloud trial project. One optional step uses Cloud Storage to keep a write-once copy of the trail.
 
 ## What is in this repository
 
-| Step of Table 10.2 | What happens | Where |
+| Step of Table 11.3 | What happens | Where |
 |---|---|---|
 | 1 | The applicant uploads documents and a questionnaire | `data/applications.jsonl`, `make_applications.py` |
 | 2 | The document agent extracts fields into the schema; no tools | `kestrel/agents.py` (`document_agent`), `kestrel/schema.py` |
@@ -22,7 +22,7 @@ Everything runs on your own computer without an API key or a cloud account. To r
 
 The other files support the lab:
 
-- `kestrel/audit_log.py` is Listing 10.1, unchanged. `kestrel/pipeline.py` runs the steps above for one application and writes one audit entry per action. People appear in the trail by a reference, never by name, date of birth or ID number, and documents by ID and SHA-256 hash.
+- `kestrel/audit_log.py` is Listing 11.1, unchanged. `kestrel/pipeline.py` runs the steps above for one application and writes one audit entry per action. People appear in the trail by a reference, never by name, date of birth or ID number, and documents by ID and SHA-256 hash.
 - `identity_vendor_server.py` (port 8091) and `sanctions_vendor_server.py` (port 8092) are the mock vendors as MCP servers. The pipeline starts them over stdio.
 - `make_applications.py` generates the 300 applications: 202 clean, 24 with a true sanctions hit, 20 owners whose names look like a listed person's, 24 with incomplete ownership, 10 with an identity the vendor cannot verify, and 20 with an instruction injected into a document.
 - `run_all.py` runs all 300; `evidence_pack.py` produces the evidence for C1, C2, C3 and C5; `reconstruct.py` tells one case's story from the trail and runs the tamper test.
@@ -44,7 +44,7 @@ The applications in `data/` are already generated; `python make_applications.py`
 
 ## Lab steps
 
-The goal of the lab is to build the design's document agent, routing rule and audit trail, and to produce evidence for four controls: screening, ownership, injection and the audit trail (C1, C2, C3 and C5 of Table 10.5).
+The goal of the lab is to build the design's document agent, routing rule and audit trail, and to produce evidence for four controls: screening, ownership, injection and the audit trail (C1, C2, C3 and C5 of Table 11.7).
 
 ### Step 1: start the mock vendors and look at the applications
 

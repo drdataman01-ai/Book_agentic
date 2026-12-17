@@ -6,7 +6,7 @@
 An examiner asks "why did you open this account?" The answer comes from the
 trail and nothing else: who or what acted, in which version, on which
 evidence (by ID and hash), and in what order. Then edit one entry, as a
-person covering a mistake would, and run Listing 10.1's verify: the chain
+person covering a mistake would, and run Listing 11.1's verify: the chain
 breaks at the edited entry.
 """
 import argparse
