@@ -1,2 +1,0 @@
-# What a deployed HR MCP server needs (the agent and tests need requirements.txt).
-mcp==2.3.0

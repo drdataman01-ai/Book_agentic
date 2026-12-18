@@ -1,3 +1,0 @@
-# Only for the Google Cloud steps (2, 5, 6 with Agent Search, and 7).
-google-cloud-discoveryengine==0.20.9
-google-cloud-storage==3.18.1

@@ -1,5 +1,0 @@
-# Pinned for the Chapter 9 agents, servers, replay and tests.
-google-adk==2.16.1
-mcp==2.3.0
-pytest==8.4.2
-python-dotenv

@@ -1,7 +1,0 @@
-.git
-.venv/
-venv/
-runs/
-reports/
-tests/
-__pycache__/

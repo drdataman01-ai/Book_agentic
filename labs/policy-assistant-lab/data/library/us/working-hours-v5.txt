@@ -1,7 +1,0 @@
-Working Hours and Overtime (United States)
-Document US-HOURS-v5. Version 5, effective 2026-01-01.
-
-1 Purpose. This policy covers working hours, overtime and rest breaks.
-2.1 The standard working week is 40 hours.
-3.1 Overtime is paid at 1.5 times the hourly rate.
-4.1 Employees must take a rest break of at least 30 minutes when working more than six hours.

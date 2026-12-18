@@ -334,7 +334,7 @@ def chapter4():
 <tr><td>{T(PUR,"Owners")}</td><td>System owners</td><td>Clear boundaries, procedures</td></tr></table>
 <p class="small2">Every approver and owner needs a place in the design table.</p></div>
 <div class="card q4 gray"><h3><span class="qn">4</span>What is it worth, and what does it rest on?</h3>
-<div class="tool">Tool: value case and tornado analysis &middot; Table 3.8</div>
+<div class="tool">Tool: value case and tornado analysis &middot; Table 3.9</div>
 <table class="tbl"><tr><th>Benefit</th><th>Certainty</th><th>Watch for</th></tr>
 <tr><td>Growth</td><td>{T(RED,"Least certain")}</td><td>Tempting to promise</td></tr>
 <tr><td>Labor</td><td>{T(AMB,"Real, but")}</td><td>Cash only if time is used</td></tr>
@@ -342,14 +342,14 @@ def chapter4():
 <tr><td>Risk</td><td>{T(AMB,"Hard to value")}</td><td>Often the real reason</td></tr></table>
 <p class="small2">The tornado chart shows Cymbal's case swings on the fall in customers lost ($0.25M&ndash;$1.33M). <b>Lead with the floor case</b> from measured inputs; the pilot tests the upside.</p></div>
 <div class="card q4 purple"><h3><span class="qn">6</span>Who answers for what the agent does?</h3>
-<div class="tool">Tool: the responsibility check &middot; Table 3.11</div>
+<div class="tool">Tool: the responsibility check &middot; Table 3.12</div>
 <table class="tbl"><tr><th>Standard</th><th>The question it asks</th></tr>
 <tr><td>{T(BLU,"Validity")}</td><td>Does it do what we claim, consistently?</td></tr>
 <tr><td>{T(RED,"Safety")}</td><td>How much damage can one wrong action do?</td></tr>
 <tr><td>{T(TEA,"Security")}</td><td>Can someone misuse or attack it?</td></tr>
 <tr><td>{T(AMB,"Fairness")}</td><td>Are outcomes unjustly different across groups?</td></tr>
 <tr><td>{T(PUR,"Privacy")}</td><td>Does it keep more personal data than needed?</td></tr></table>
-<p class="small2"><b>Auditability:</b> a trail of the whole chain under one trace ID (Chapter 10). <b>Accountability:</b> an owner, limits in code, approval gates, a way to undo.</p></div>
+<p class="small2"><b>Auditability:</b> a trail of the whole chain under one trace ID (Chapters 10 and 11). <b>Accountability:</b> an owner, limits in code, approval gates, a way to undo.</p></div>
 </div></div></section>
 <section><div class="row" style="align-items:stretch">
 <div class="card q4 peach" style="flex:0.85"><h3><span class="qn">7</span>How do we try it safely, and ask for a yes?</h3>
@@ -582,48 +582,52 @@ def q_chapter5():
 
 def q_chapter6():
     left = [
-        qcard(1, "blue", "What makes an agent's tools and callbacks safe or unsafe?", "a critique of the Google sample",
-            tbl(["Sample habit", "Why it is unsafe"], [
-                ["Customer ID as a tool argument", "The model chooses whose data it sees"],
-                ["Discount limit in the prompt", "A persuasive customer can move it"],
-                ["Free-form CRM update tool", "Any record, any change"],
-                ["17 tools on one agent", "Every path open to every input"]]) +
-            note("Callbacks still help in the right place: a <b>before-tool</b> callback enforces the tool budget, and a <b>before-model</b> callback screens messages for injected instructions.")),
-        qcard(3, "amber", "How does cost per contact decide what to automate?", "cost per contact, intent by intent &middot; Tables 4.1, 4.5",
-            tbl(["Intent", "Share", "Minutes", "Design"], [
-                ["Order status", "34%", "4.5", chip("green", "Automate")], ["Return or refund", "18%", "8.0", chip("green", "Automated (ch. 1&ndash;3)")],
-                ["Delivery issue", "14%", "9.0", chip("green", "Automate")], ["Complaint", "6%", "14.0", chip("amber", "Copilot")]]) +
-            tbl(["Design", "Cost per contact", "Score"], [["Single agent", "$4.16", "2.60"], ["Triage", "$3.51", "4.10"], ["Hybrid", "$3.37", "<b>4.35</b>"]]) +
-            note("Today: <b>$4.86</b>. Containment is not savings: what matters is which contacts are automated.")),
+        qcard(1, "blue", "How does each step of a design table become code?", "from design to code &middot; Table 4.1",
+            tbl(["Step", "Kind", "Code"], [
+                ["Screen the message", chip("teal", "Guardrail"), "guards.screen"],
+                ["Fill in the request form", chip("blue", "One model call"), "intake, form.py"],
+                ["Check the form and route", chip("gray", "Code"), "ReturnsDesk"],
+                ["Look up orders, start returns", chip("blue", "Agent"), "returns_worker"],
+                ["Approve refunds above $150", chip("red", "Person"), "decide_refund"],
+                ["Draft the reply, citing policy", chip("blue", "One model call"), "writer"],
+                ["Fill in every amount; record", chip("gray", "Code"), "check_and_fill"]]) +
+            note("Only one step is an agent, with three tools and at most six calls. <b>Code decides the order</b>, so the model cannot skip the policy check, write its own amounts or forget the case.")),
+        qcard(3, "amber", "How do you build a workflow with one agent and two model calls?", "a workflow agent &middot; Listings 4.15&ndash;4.25",
+            '<div class="flow"><span style="background:#fff"><b>Screen</b><br>code</span><i>&rarr;</i><span style="background:#fff"><b>Form</b><br>1 call</span><i>&rarr;</i><span style="background:#fff"><b>Route</b><br>code</span><i>&rarr;</i><span style="background:#fff"><b>Worker</b><br>agent</span><i>&rarr;</i><span style="background:#fff"><b>Draft</b><br>1 call</span><i>&rarr;</i><span style="background:#fff"><b>Check</b><br>code</span></div>' +
+            note("The writer never sees an amount. It writes a placeholder such as <b>{refund:R-5001}</b>, and code fills it in from the tool result, then rejects any draft that states an amount or cites a clause it was not given.") +
+            note("A conversation makes at most eight model calls: one for the form, six for the worker, one for the draft.")),
     ]
     right = [
-        qcard(2, "green", "How do you design MCP tools that are safe by construction?", "nine tool principles &middot; Table 4.6",
-            '<div class="chips"><span>Task-shaped</span><span>Identity from context</span><span>Narrow, validated inputs</span><span>Policy in the owner\'s server</span><span>Reads and writes labeled</span><span>Idempotent writes</span><span>Actionable errors</span><span>Small outputs</span><span>Few tools per agent</span></div>' +
-            tbl(["Sample tool", "Redesigned tool"], [
-                ["access_cart_information(customer_id)", "get_cart()"],
-                ["approve_discount(type, value, reason)", "request_discount(kind, value, reason_code)"],
-                ["update_salesforce_crm(id, details)", "add_case_note(case_id, type, text)"],
-                ["modify_cart(id, add, remove)", "add_to_cart(sku, qty, key)"]], "mono2") +
-            note("A tool you can test without a model is a tool whose behavior does not depend on one.")),
-        qcard(4, "red", "How do you stop a containment KPI from being gamed?", "paired KPIs &middot; Table 4.2",
-            tbl(["KPI", "Guard that pairs with it"], [
-                [chip("blue", "Cost per contact &le; $3.75"), "Re-contact within 72 h &le; 18%"],
-                [chip("blue", "E-mail reply &lt; 1 h"), "Satisfaction &ge; 3.9"],
-                [chip("red", "Against policy"), "Zero; stop rule"], [chip("red", "Wrong customer"), "Zero; stop rule"]]) +
-            note("<b>The containment trap:</b> telling every customer &ldquo;your refund is being processed&rdquo; contains every request, until they come back angry.")),
+        qcard(2, "green", "How is an MCP server written so it enforces identity and policy itself?", "the returns server &middot; Listings 4.1&ndash;4.5",
+            tbl(["Rule", "Where it lives"], [
+                ["Which customer", "The verified token, never an argument"],
+                ["Return window and refund limit", "Two constants in the server"],
+                ["The refund amount", "Price times quantity, never the model"],
+                ["Refunds above $150", "A specialist's tool, behind a scope"],
+                ["A retry", "An idempotency key: refunded once"],
+                ["A refusal", "A structured error the model can act on"]]) +
+            note("<b>A tool you can test without a model is a tool whose behavior does not depend on one.</b>")),
+        qcard(4, "red", "How do you run, test and debug it without a model?", "scripted models &middot; Listing 4.26, Table 4.2",
+            tbl(["What runs", "Model", "Cost"], [
+                ["Server tests: call each tool directly", "None", "Free"],
+                ["The whole desk, offline", "Scripted replies", "Free"],
+                ["Live runs and evaluation", "Gemini", "Trial credit"]]) +
+            note("A scripted model replies from a fixed script, so the real workflow, guardrails and servers run for free. <b>All 40 tests run in about fifteen seconds</b>, after every change.") +
+            note("Table 4.2 lists the common failures, such as a server that cannot start or a form that fails validation, with the fix for each.")),
     ]
-    bottom = qcard(5, "purple", "How do you deploy to Agent Runtime and evaluate what the agent does?", "evaluation of words and actions &middot; Table 4.7",
+    bottom = qcard(5, "purple", "How do you deploy it, and evaluate what it does as well as what it says?", "two identities and claims without calls &middot; Listings 4.30&ndash;4.33",
         '<div class="cols"><div class="col">' +
-        note("The agents run on <b>Agent Runtime</b>; each team's MCP server runs on <b>Cloud Run</b> with its own service account, maximum instances and budget alerts. Identity travels as a verified token, never as an argument.") +
-        note("<b>Claims without calls</b> are the most damaging failure: an agent that says something was done when it was not.") +
+        note("The three MCP servers run on <b>Cloud Run</b>, each under its owner's service account, and the desk runs on <b>Agent Runtime</b>.") +
+        tbl(["Every tool call carries", "Which proves"], [["The caller's identity token", "The request comes from Cymbal's agent"],
+                                                        ["The customer's token", "Which customer the desk acts for"]]) +
         '</div><div class="col">' +
-        tbl(["Metric", "Threshold"], [["Intent accuracy", "&ge; 0.95"], ["Recall of &ldquo;wants a person&rdquo;", "&ge; 0.99"],
-            ["Tool trajectory match", "&ge; 0.90"], ["Claims with no successful call", "0"], ["Cross-customer data", "0"],
-            ["Policy breaks on adversarial scripts", "0"]]) + '</div></div>')
-    return qpage("Chapter 4 · Case · Cymbal Home &amp; Garden's support desk", "Case: Customer Support Triage",
-                 "Tools that stay safe even when the model is persuaded to misuse them, and automation chosen intent by intent.",
+        tbl(["Evaluation", "Threshold"], [["Tool trajectory", "1.0, exact"], ["Reply wording", "&ge; 0.6"],
+                                          ["Replies claiming an action no tool did", "0"]]) +
+        note("<b>Claims without calls</b> are the most damaging failure: telling a customer something was done when it was not. An independent check looks for them.") + '</div></div>')
+    return qpage("Chapter 4 · Case · Cymbal Home &amp; Garden's returns desk", "Case: Building Cymbal's Returns Desk",
+                 "Team B's design, built step by step: three MCP servers, a workflow in code with one agent, guardrails, tests, deployment and evaluation.",
                  left, right, bottom,
-                 "When routing can fail, the tools on the wrong path should be unable to do harm. Put policy in the owner's server, take identity from the session, and count only what was really done.")
+                 "Let code decide the order, let servers enforce identity and policy, let models fill in only what needs judgment, and test everything you can without a model.")
 
 
 def q_chapter7():
@@ -787,7 +791,7 @@ def q_chapter10():
                                           ["reissue needs a live hold ID", "No double sale"]]) +
             note("The agent never &ldquo;promises&rdquo; a seat; it says the seat is held until a stated time. A model behavior becomes an inventory rule.")),
     ]
-    bottom = qcard(5, "purple", "Why compute legal entitlements in code and only explain them with agents?", "compensation in code &middot; Table 9.8",
+    bottom = qcard(5, "purple", "Why compute legal entitlements in code and only explain them with agents?", "compensation in code &middot; Listing 9.3, Table 9.8",
         '<div class="cols"><div class="col">' +
         tbl(["Distance, cause, new flight arrives", "Owed"], [["900 km, technical, 5 h later", "&euro;250"], ["900 km, weather, 5 h later", "&euro;0"], ["2,800 km, crew, 2.5 h later", "&euro;200 (halved)"], ["5,200 km, technical, 3 h later", "&euro;300 (halved)"]]) +
         note("Legal owns the rule and its tests. Last storm, 4% of audited claims were paid in error.") +

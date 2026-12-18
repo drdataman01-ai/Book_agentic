@@ -1,6 +1,0 @@
-Performance Calibration (managers only)
-Document GLOBAL-CALIBRATE-v1. Version 1, effective 2026-01-01.
-
-1 Purpose. This policy covers performance calibration.
-2.1 Performance ratings are calibrated in a meeting of all managers in a department each November.
-2.2 No more than 15% of a team may receive the top performance rating.

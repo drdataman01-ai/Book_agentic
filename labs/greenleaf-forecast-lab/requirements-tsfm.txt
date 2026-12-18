@@ -1,5 +1,0 @@
-# Only for the pinned foundation model (--tsfm chronos). The offline stand-in needs none of this.
--r requirements.txt
-chronos-forecasting==3.0.0
-torch>=2.7,<3
-huggingface_hub

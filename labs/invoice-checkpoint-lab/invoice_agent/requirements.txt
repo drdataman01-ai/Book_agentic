@@ -1,2 +1,0 @@
-# Installed into the Cloud Run image by `adk deploy cloud_run`.
-google-adk==2.16.1
