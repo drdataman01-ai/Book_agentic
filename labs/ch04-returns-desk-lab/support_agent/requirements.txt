@@ -1,0 +1,3 @@
+# What the deployed desk needs on Agent Runtime (adk deploy agent_engine reads this file).
+google-adk==2.16.1
+mcp==2.3.0

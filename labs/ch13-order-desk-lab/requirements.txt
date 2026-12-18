@@ -1,0 +1,9 @@
+# Pinned for the Chapter 13 agents, the A2A service, the MCP servers and the tests.
+google-adk==2.16.1
+a2a-sdk[http-server]==1.4.1
+mcp==2.3.0
+uvicorn==0.54.0
+httpx==0.29.0
+google-auth==2.63.5
+python-dotenv==1.2.3
+pytest==8.4.2

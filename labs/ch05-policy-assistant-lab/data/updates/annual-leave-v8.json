@@ -1,0 +1,14 @@
+{
+  "id": "UK-LEAVE-v8",
+  "replaces": "UK-LEAVE-v7",
+  "folder": "uk",
+  "structData": {
+    "title": "Annual Leave (United Kingdom)",
+    "country": "UK",
+    "audience": "all",
+    "grade_band": "all",
+    "version": 8,
+    "effective_from": "2027-01-01",
+    "owner": "people-policy"
+  }
+}

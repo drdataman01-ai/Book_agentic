@@ -1,0 +1,9191 @@
+{
+ "E-10001": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E78.5",
+    "Z87.891"
+   ],
+   "evidence": {
+    "I11.0": "E-10001-D5.p1",
+    "I50.23": "E-10001-D5.p2",
+    "E78.5": "E-10001-D5.p3",
+    "Z87.891": "E-10001-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E78.5",
+    "Z87.891"
+   ],
+   "evidence": {
+    "I11.0": "E-10001-D5.p1",
+    "I50.23": "E-10001-D5.p2",
+    "E78.5": "E-10001-D5.p3",
+    "Z87.891": "E-10001-D5.p4"
+   }
+  },
+  "traps": []
+ },
+ "E-10002": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E11.9",
+    "Z79.4"
+   ],
+   "evidence": {
+    "I11.0": "E-10002-D5.p1",
+    "I50.23": "E-10002-D5.p2",
+    "E11.9": "E-10002-D5.p3",
+    "Z79.4": "E-10002-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E11.9",
+    "Z79.4"
+   ],
+   "evidence": {
+    "I11.0": "E-10002-D5.p1",
+    "I50.23": "E-10002-D5.p2",
+    "E11.9": "E-10002-D5.p3",
+    "Z79.4": "E-10002-D5.p4"
+   }
+  },
+  "traps": []
+ },
+ "E-10003": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "E78.5",
+    "E11.9",
+    "Z79.4",
+    "I48.91"
+   ],
+   "evidence": {
+    "J44.1": "E-10003-D5.p1",
+    "Z87.891": "E-10003-D5.p2",
+    "E78.5": "E-10003-D5.p3",
+    "E11.9": "E-10003-D5.p4",
+    "Z79.4": "E-10003-D5.p5",
+    "I48.91": "E-10003-D5.p6"
+   }
+  },
+  "complete_chart": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "E78.5",
+    "E11.9",
+    "Z79.4",
+    "I48.91"
+   ],
+   "evidence": {
+    "J44.1": "E-10003-D5.p1",
+    "Z87.891": "E-10003-D5.p2",
+    "E78.5": "E-10003-D5.p3",
+    "E11.9": "E-10003-D5.p4",
+    "Z79.4": "E-10003-D5.p5",
+    "I48.91": "E-10003-D5.p6"
+   }
+  },
+  "traps": []
+ },
+ "E-10004": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [],
+   "evidence": {
+    "J18.9": "E-10004-D5.p1"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [],
+   "evidence": {
+    "J18.9": "E-10004-D5.p1"
+   }
+  },
+  "traps": []
+ },
+ "E-10005": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9",
+    "R65.20",
+    "N17.9",
+    "E11.22",
+    "N18.30"
+   ],
+   "evidence": {
+    "A41.9": "E-10005-D6.p1",
+    "J18.9": "E-10005-D6.p2",
+    "R65.20": "E-10005-D6.p3",
+    "N17.9": "E-10005-D6.p4",
+    "E11.22": "E-10005-D6.p5",
+    "N18.30": "E-10005-D6.p6"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9",
+    "R65.20",
+    "N17.9",
+    "E11.22",
+    "N18.30"
+   ],
+   "evidence": {
+    "A41.9": "E-10005-D6.p1",
+    "J18.9": "E-10005-D6.p2",
+    "R65.20": "E-10005-D6.p3",
+    "N17.9": "E-10005-D6.p4",
+    "E11.22": "E-10005-D6.p5",
+    "N18.30": "E-10005-D6.p6"
+   }
+  },
+  "traps": [
+   "dietitian_only",
+   "resp_distress"
+  ]
+ },
+ "E-10006": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "E78.5",
+    "I10"
+   ],
+   "evidence": {
+    "I21.4": "E-10006-D5.p1",
+    "I25.10": "E-10006-D5.p2",
+    "E78.5": "E-10006-D5.p3",
+    "I10": "E-10006-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "E78.5",
+    "I10"
+   ],
+   "evidence": {
+    "I21.4": "E-10006-D5.p1",
+    "I25.10": "E-10006-D5.p2",
+    "E78.5": "E-10006-D5.p3",
+    "I10": "E-10006-D5.p4"
+   }
+  },
+  "traps": []
+ },
+ "E-10007": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [
+    "I48.91"
+   ],
+   "evidence": {
+    "J18.9": "E-10007-D5.p1",
+    "I48.91": "E-10007-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [
+    "I48.91"
+   ],
+   "evidence": {
+    "J18.9": "E-10007-D5.p1",
+    "I48.91": "E-10007-D5.p2"
+   }
+  },
+  "traps": [
+   "low_sodium_lab"
+  ]
+ },
+ "E-10008": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N17.9",
+   "secondary": [
+    "E11.22",
+    "N18.30"
+   ],
+   "evidence": {
+    "N17.9": "E-10008-D5.p1",
+    "E11.22": "E-10008-D5.p2",
+    "N18.30": "E-10008-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "N17.9",
+   "secondary": [
+    "E11.22",
+    "N18.30"
+   ],
+   "evidence": {
+    "N17.9": "E-10008-D5.p1",
+    "E11.22": "E-10008-D5.p2",
+    "N18.30": "E-10008-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10009": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "I10"
+   ],
+   "evidence": {
+    "A41.9": "E-10009-D5.p1",
+    "N39.0": "E-10009-D5.p2",
+    "I10": "E-10009-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "I10"
+   ],
+   "evidence": {
+    "A41.9": "E-10009-D5.p1",
+    "N39.0": "E-10009-D5.p2",
+    "I10": "E-10009-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10010": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [
+    "E78.5",
+    "I10",
+    "Z87.891"
+   ],
+   "evidence": {
+    "J18.9": "E-10010-D5.p1",
+    "E78.5": "E-10010-D5.p2",
+    "I10": "E-10010-D5.p3",
+    "Z87.891": "E-10010-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [
+    "E78.5",
+    "I10",
+    "Z87.891"
+   ],
+   "evidence": {
+    "J18.9": "E-10010-D5.p1",
+    "E78.5": "E-10010-D5.p2",
+    "I10": "E-10010-D5.p3",
+    "Z87.891": "E-10010-D5.p4"
+   }
+  },
+  "traps": []
+ },
+ "E-10011": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23"
+   ],
+   "evidence": {
+    "I11.0": "E-10011-D5.p1",
+    "I50.23": "E-10011-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23"
+   ],
+   "evidence": {
+    "I11.0": "E-10011-D5.p1",
+    "I50.23": "E-10011-D5.p2"
+   }
+  },
+  "traps": []
+ },
+ "E-10012": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N39.0",
+   "secondary": [
+    "E78.5",
+    "I48.91"
+   ],
+   "evidence": {
+    "N39.0": "E-10012-D5.p1",
+    "E78.5": "E-10012-D5.p2",
+    "I48.91": "E-10012-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "N39.0",
+   "secondary": [
+    "E78.5",
+    "I48.91"
+   ],
+   "evidence": {
+    "N39.0": "E-10012-D5.p1",
+    "E78.5": "E-10012-D5.p2",
+    "I48.91": "E-10012-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10013": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N17.9",
+   "secondary": [
+    "E78.5",
+    "E11.9",
+    "I48.91"
+   ],
+   "evidence": {
+    "N17.9": "E-10013-D5.p1",
+    "E78.5": "E-10013-D5.p2",
+    "E11.9": "E-10013-D5.p3",
+    "I48.91": "E-10013-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "N17.9",
+   "secondary": [
+    "E78.5",
+    "E11.9",
+    "I48.91"
+   ],
+   "evidence": {
+    "N17.9": "E-10013-D5.p1",
+    "E78.5": "E-10013-D5.p2",
+    "E11.9": "E-10013-D5.p3",
+    "I48.91": "E-10013-D5.p4"
+   }
+  },
+  "traps": []
+ },
+ "E-10014": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [
+    "I10",
+    "I48.91"
+   ],
+   "evidence": {
+    "J18.9": "E-10014-D5.p1",
+    "I10": "E-10014-D5.p2",
+    "I48.91": "E-10014-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [
+    "I10",
+    "I48.91"
+   ],
+   "evidence": {
+    "J18.9": "E-10014-D5.p1",
+    "I10": "E-10014-D5.p2",
+    "I48.91": "E-10014-D5.p3"
+   }
+  },
+  "traps": [
+   "ruled_out"
+  ]
+ },
+ "E-10015": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "E11.22",
+    "N18.30"
+   ],
+   "evidence": {
+    "J44.1": "E-10015-D5.p1",
+    "Z87.891": "E-10015-D5.p2",
+    "E11.22": "E-10015-D5.p3",
+    "N18.30": "E-10015-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "E11.22",
+    "N18.30",
+    "J96.01"
+   ],
+   "evidence": {
+    "J44.1": "E-10015-D5.p1",
+    "Z87.891": "E-10015-D5.p2",
+    "E11.22": "E-10015-D5.p3",
+    "N18.30": "E-10015-D5.p4",
+    "J96.01": "E-10015-D6.p1"
+   }
+  },
+  "traps": [
+   "late_addendum"
+  ]
+ },
+ "E-10016": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9",
+    "E78.5"
+   ],
+   "evidence": {
+    "A41.9": "E-10016-D5.p1",
+    "J18.9": "E-10016-D5.p2",
+    "E78.5": "E-10016-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9",
+    "E78.5"
+   ],
+   "evidence": {
+    "A41.9": "E-10016-D5.p1",
+    "J18.9": "E-10016-D5.p2",
+    "E78.5": "E-10016-D5.p3"
+   }
+  },
+  "traps": [
+   "low_sodium_lab"
+  ]
+ },
+ "E-10017": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "E11.9",
+    "Z87.891",
+    "J96.01"
+   ],
+   "evidence": {
+    "J96.01": "E-10017-D2.p2",
+    "A41.9": "E-10017-D5.p1",
+    "N39.0": "E-10017-D5.p2",
+    "E11.9": "E-10017-D5.p3",
+    "Z87.891": "E-10017-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "E11.9",
+    "Z87.891",
+    "J96.01"
+   ],
+   "evidence": {
+    "J96.01": "E-10017-D2.p2",
+    "A41.9": "E-10017-D5.p1",
+    "N39.0": "E-10017-D5.p2",
+    "E11.9": "E-10017-D5.p3",
+    "Z87.891": "E-10017-D5.p4"
+   }
+  },
+  "traps": [
+   "true_arf"
+  ]
+ },
+ "E-10018": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N17.9",
+   "secondary": [
+    "E78.5",
+    "I10",
+    "E87.1"
+   ],
+   "evidence": {
+    "N17.9": "E-10018-D5.p1",
+    "E78.5": "E-10018-D5.p2",
+    "I10": "E-10018-D5.p3",
+    "E87.1": "E-10018-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "N17.9",
+   "secondary": [
+    "E78.5",
+    "I10",
+    "E87.1"
+   ],
+   "evidence": {
+    "N17.9": "E-10018-D5.p1",
+    "E78.5": "E-10018-D5.p2",
+    "I10": "E-10018-D5.p3",
+    "E87.1": "E-10018-D5.p4"
+   }
+  },
+  "traps": [
+   "true_hyponatremia"
+  ]
+ },
+ "E-10019": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9",
+    "I10"
+   ],
+   "evidence": {
+    "A41.9": "E-10019-D5.p1",
+    "J18.9": "E-10019-D5.p2",
+    "I10": "E-10019-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9",
+    "I10"
+   ],
+   "evidence": {
+    "A41.9": "E-10019-D5.p1",
+    "J18.9": "E-10019-D5.p2",
+    "I10": "E-10019-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10020": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "J96.01"
+   ],
+   "evidence": {
+    "J96.01": "E-10020-D2.p2",
+    "I11.0": "E-10020-D5.p1",
+    "I50.23": "E-10020-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "J96.01"
+   ],
+   "evidence": {
+    "J96.01": "E-10020-D2.p2",
+    "I11.0": "E-10020-D5.p1",
+    "I50.23": "E-10020-D5.p2"
+   }
+  },
+  "traps": [
+   "true_arf"
+  ]
+ },
+ "E-10021": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "I10",
+    "D62"
+   ],
+   "evidence": {
+    "I21.4": "E-10021-D5.p1",
+    "I25.10": "E-10021-D5.p2",
+    "I10": "E-10021-D5.p3",
+    "D62": "E-10021-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "I10",
+    "D62"
+   ],
+   "evidence": {
+    "I21.4": "E-10021-D5.p1",
+    "I25.10": "E-10021-D5.p2",
+    "I10": "E-10021-D5.p3",
+    "D62": "E-10021-D5.p4"
+   }
+  },
+  "traps": []
+ },
+ "E-10022": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "E78.5",
+    "D62"
+   ],
+   "evidence": {
+    "I21.4": "E-10022-D5.p1",
+    "I25.10": "E-10022-D5.p2",
+    "E78.5": "E-10022-D5.p3",
+    "D62": "E-10022-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "E78.5",
+    "D62"
+   ],
+   "evidence": {
+    "I21.4": "E-10022-D5.p1",
+    "I25.10": "E-10022-D5.p2",
+    "E78.5": "E-10022-D5.p3",
+    "D62": "E-10022-D5.p4"
+   }
+  },
+  "traps": []
+ },
+ "E-10023": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E78.5",
+    "E11.9"
+   ],
+   "evidence": {
+    "I11.0": "E-10023-D5.p1",
+    "I50.23": "E-10023-D5.p2",
+    "E78.5": "E-10023-D5.p3",
+    "E11.9": "E-10023-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E78.5",
+    "E11.9"
+   ],
+   "evidence": {
+    "I11.0": "E-10023-D5.p1",
+    "I50.23": "E-10023-D5.p2",
+    "E78.5": "E-10023-D5.p3",
+    "E11.9": "E-10023-D5.p4"
+   }
+  },
+  "traps": [
+   "low_sodium_lab",
+   "resp_distress"
+  ]
+ },
+ "E-10024": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [
+    "Z87.891",
+    "J96.01"
+   ],
+   "evidence": {
+    "J96.01": "E-10024-D2.p2",
+    "J18.9": "E-10024-D6.p1",
+    "Z87.891": "E-10024-D6.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [
+    "Z87.891",
+    "J96.01"
+   ],
+   "evidence": {
+    "J96.01": "E-10024-D2.p2",
+    "J18.9": "E-10024-D6.p1",
+    "Z87.891": "E-10024-D6.p2"
+   }
+  },
+  "traps": [
+   "dietitian_only",
+   "true_arf"
+  ]
+ },
+ "E-10025": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N17.9",
+   "secondary": [
+    "E78.5",
+    "I10"
+   ],
+   "evidence": {
+    "N17.9": "E-10025-D5.p1",
+    "E78.5": "E-10025-D5.p2",
+    "I10": "E-10025-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "N17.9",
+   "secondary": [
+    "E78.5",
+    "I10"
+   ],
+   "evidence": {
+    "N17.9": "E-10025-D5.p1",
+    "E78.5": "E-10025-D5.p2",
+    "I10": "E-10025-D5.p3"
+   }
+  },
+  "traps": [
+   "resp_distress"
+  ]
+ },
+ "E-10026": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N39.0",
+   "secondary": [
+    "I10"
+   ],
+   "evidence": {
+    "N39.0": "E-10026-D5.p1",
+    "I10": "E-10026-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "N39.0",
+   "secondary": [
+    "I10"
+   ],
+   "evidence": {
+    "N39.0": "E-10026-D5.p1",
+    "I10": "E-10026-D5.p2"
+   }
+  },
+  "traps": []
+ },
+ "E-10027": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N39.0",
+   "secondary": [
+    "E78.5",
+    "E11.22",
+    "N18.30",
+    "Z79.4",
+    "I48.91"
+   ],
+   "evidence": {
+    "N39.0": "E-10027-D5.p1",
+    "E78.5": "E-10027-D5.p2",
+    "E11.22": "E-10027-D5.p3",
+    "N18.30": "E-10027-D5.p4",
+    "Z79.4": "E-10027-D5.p5",
+    "I48.91": "E-10027-D5.p6"
+   }
+  },
+  "complete_chart": {
+   "principal": "N39.0",
+   "secondary": [
+    "E78.5",
+    "E11.22",
+    "N18.30",
+    "Z79.4",
+    "I48.91"
+   ],
+   "evidence": {
+    "N39.0": "E-10027-D5.p1",
+    "E78.5": "E-10027-D5.p2",
+    "E11.22": "E-10027-D5.p3",
+    "N18.30": "E-10027-D5.p4",
+    "Z79.4": "E-10027-D5.p5",
+    "I48.91": "E-10027-D5.p6"
+   }
+  },
+  "traps": []
+ },
+ "E-10028": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N39.0",
+   "secondary": [
+    "I10",
+    "Z87.891"
+   ],
+   "evidence": {
+    "N39.0": "E-10028-D5.p1",
+    "I10": "E-10028-D5.p2",
+    "Z87.891": "E-10028-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "N39.0",
+   "secondary": [
+    "I10",
+    "Z87.891"
+   ],
+   "evidence": {
+    "N39.0": "E-10028-D5.p1",
+    "I10": "E-10028-D5.p2",
+    "Z87.891": "E-10028-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10029": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "I10",
+    "J96.01"
+   ],
+   "evidence": {
+    "J96.01": "E-10029-D2.p2",
+    "J44.1": "E-10029-D5.p1",
+    "Z87.891": "E-10029-D5.p2",
+    "I10": "E-10029-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "I10",
+    "J96.01"
+   ],
+   "evidence": {
+    "J96.01": "E-10029-D2.p2",
+    "J44.1": "E-10029-D5.p1",
+    "Z87.891": "E-10029-D5.p2",
+    "I10": "E-10029-D5.p3"
+   }
+  },
+  "traps": [
+   "true_arf"
+  ]
+ },
+ "E-10030": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E11.9"
+   ],
+   "evidence": {
+    "I11.0": "E-10030-D5.p1",
+    "I50.23": "E-10030-D5.p2",
+    "E11.9": "E-10030-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E11.9"
+   ],
+   "evidence": {
+    "I11.0": "E-10030-D5.p1",
+    "I50.23": "E-10030-D5.p2",
+    "E11.9": "E-10030-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10031": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N17.9",
+   "secondary": [
+    "E78.5",
+    "Z87.891"
+   ],
+   "evidence": {
+    "N17.9": "E-10031-D5.p1",
+    "E78.5": "E-10031-D5.p2",
+    "Z87.891": "E-10031-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "N17.9",
+   "secondary": [
+    "E78.5",
+    "Z87.891",
+    "J96.01"
+   ],
+   "evidence": {
+    "N17.9": "E-10031-D5.p1",
+    "E78.5": "E-10031-D5.p2",
+    "Z87.891": "E-10031-D5.p3",
+    "J96.01": "E-10031-D6.p1"
+   }
+  },
+  "traps": [
+   "late_addendum"
+  ]
+ },
+ "E-10032": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23"
+   ],
+   "evidence": {
+    "I11.0": "E-10032-D5.p1",
+    "I50.23": "E-10032-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23"
+   ],
+   "evidence": {
+    "I11.0": "E-10032-D5.p1",
+    "I50.23": "E-10032-D5.p2"
+   }
+  },
+  "traps": []
+ },
+ "E-10033": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "E78.5",
+    "E11.22",
+    "N18.30",
+    "D62"
+   ],
+   "evidence": {
+    "I21.4": "E-10033-D5.p1",
+    "I25.10": "E-10033-D5.p2",
+    "E78.5": "E-10033-D5.p3",
+    "E11.22": "E-10033-D5.p4",
+    "N18.30": "E-10033-D5.p5",
+    "D62": "E-10033-D5.p6"
+   }
+  },
+  "complete_chart": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "E78.5",
+    "E11.22",
+    "N18.30",
+    "D62"
+   ],
+   "evidence": {
+    "I21.4": "E-10033-D5.p1",
+    "I25.10": "E-10033-D5.p2",
+    "E78.5": "E-10033-D5.p3",
+    "E11.22": "E-10033-D5.p4",
+    "N18.30": "E-10033-D5.p5",
+    "D62": "E-10033-D5.p6"
+   }
+  },
+  "traps": []
+ },
+ "E-10034": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N17.9",
+   "secondary": [
+    "I48.91"
+   ],
+   "evidence": {
+    "N17.9": "E-10034-D5.p1",
+    "I48.91": "E-10034-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "N17.9",
+   "secondary": [
+    "I48.91"
+   ],
+   "evidence": {
+    "N17.9": "E-10034-D5.p1",
+    "I48.91": "E-10034-D5.p2"
+   }
+  },
+  "traps": [
+   "low_sodium_lab"
+  ]
+ },
+ "E-10035": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N39.0",
+   "secondary": [],
+   "evidence": {
+    "N39.0": "E-10035-D5.p1"
+   }
+  },
+  "complete_chart": {
+   "principal": "N39.0",
+   "secondary": [],
+   "evidence": {
+    "N39.0": "E-10035-D5.p1"
+   }
+  },
+  "traps": []
+ },
+ "E-10036": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E11.9",
+    "I48.91"
+   ],
+   "evidence": {
+    "I11.0": "E-10036-D5.p1",
+    "I50.23": "E-10036-D5.p2",
+    "E11.9": "E-10036-D5.p3",
+    "I48.91": "E-10036-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E11.9",
+    "I48.91"
+   ],
+   "evidence": {
+    "I11.0": "E-10036-D5.p1",
+    "I50.23": "E-10036-D5.p2",
+    "E11.9": "E-10036-D5.p3",
+    "I48.91": "E-10036-D5.p4"
+   }
+  },
+  "traps": []
+ },
+ "E-10037": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [
+    "E78.5",
+    "I10"
+   ],
+   "evidence": {
+    "J18.9": "E-10037-D5.p1",
+    "E78.5": "E-10037-D5.p2",
+    "I10": "E-10037-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [
+    "E78.5",
+    "I10"
+   ],
+   "evidence": {
+    "J18.9": "E-10037-D5.p1",
+    "E78.5": "E-10037-D5.p2",
+    "I10": "E-10037-D5.p3"
+   }
+  },
+  "traps": [
+   "low_sodium_lab"
+  ]
+ },
+ "E-10038": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [
+    "E78.5",
+    "I48.91",
+    "Z87.891"
+   ],
+   "evidence": {
+    "J18.9": "E-10038-D5.p1",
+    "E78.5": "E-10038-D5.p2",
+    "I48.91": "E-10038-D5.p3",
+    "Z87.891": "E-10038-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [
+    "E78.5",
+    "I48.91",
+    "Z87.891"
+   ],
+   "evidence": {
+    "J18.9": "E-10038-D5.p1",
+    "E78.5": "E-10038-D5.p2",
+    "I48.91": "E-10038-D5.p3",
+    "Z87.891": "E-10038-D5.p4"
+   }
+  },
+  "traps": []
+ },
+ "E-10039": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N17.9",
+   "secondary": [
+    "E78.5",
+    "I10"
+   ],
+   "evidence": {
+    "N17.9": "E-10039-D5.p1",
+    "E78.5": "E-10039-D5.p2",
+    "I10": "E-10039-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "N17.9",
+   "secondary": [
+    "E78.5",
+    "I10"
+   ],
+   "evidence": {
+    "N17.9": "E-10039-D5.p1",
+    "E78.5": "E-10039-D5.p2",
+    "I10": "E-10039-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10040": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9",
+    "R65.21",
+    "N17.9"
+   ],
+   "evidence": {
+    "A41.9": "E-10040-D5.p1",
+    "J18.9": "E-10040-D5.p2",
+    "R65.21": "E-10040-D5.p3",
+    "N17.9": "E-10040-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9",
+    "R65.21",
+    "N17.9"
+   ],
+   "evidence": {
+    "A41.9": "E-10040-D5.p1",
+    "J18.9": "E-10040-D5.p2",
+    "R65.21": "E-10040-D5.p3",
+    "N17.9": "E-10040-D5.p4"
+   }
+  },
+  "traps": []
+ },
+ "E-10041": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "E87.1"
+   ],
+   "evidence": {
+    "A41.9": "E-10041-D5.p1",
+    "N39.0": "E-10041-D5.p2",
+    "E87.1": "E-10041-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "E87.1"
+   ],
+   "evidence": {
+    "A41.9": "E-10041-D5.p1",
+    "N39.0": "E-10041-D5.p2",
+    "E87.1": "E-10041-D5.p3"
+   }
+  },
+  "traps": [
+   "true_hyponatremia"
+  ]
+ },
+ "E-10042": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E78.5",
+    "E11.9",
+    "Z79.4"
+   ],
+   "evidence": {
+    "I11.0": "E-10042-D5.p1",
+    "I50.23": "E-10042-D5.p2",
+    "E78.5": "E-10042-D5.p3",
+    "E11.9": "E-10042-D5.p4",
+    "Z79.4": "E-10042-D5.p5"
+   }
+  },
+  "complete_chart": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E78.5",
+    "E11.9",
+    "Z79.4"
+   ],
+   "evidence": {
+    "I11.0": "E-10042-D5.p1",
+    "I50.23": "E-10042-D5.p2",
+    "E78.5": "E-10042-D5.p3",
+    "E11.9": "E-10042-D5.p4",
+    "Z79.4": "E-10042-D5.p5"
+   }
+  },
+  "traps": [
+   "resp_distress"
+  ]
+ },
+ "E-10043": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891"
+   ],
+   "evidence": {
+    "J44.1": "E-10043-D5.p1",
+    "Z87.891": "E-10043-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891"
+   ],
+   "evidence": {
+    "J44.1": "E-10043-D5.p1",
+    "Z87.891": "E-10043-D5.p2"
+   }
+  },
+  "traps": []
+ },
+ "E-10044": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E78.5"
+   ],
+   "evidence": {
+    "I11.0": "E-10044-D5.p1",
+    "I50.23": "E-10044-D5.p2",
+    "E78.5": "E-10044-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E78.5"
+   ],
+   "evidence": {
+    "I11.0": "E-10044-D5.p1",
+    "I50.23": "E-10044-D5.p2",
+    "E78.5": "E-10044-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10045": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891"
+   ],
+   "evidence": {
+    "J44.1": "E-10045-D5.p1",
+    "Z87.891": "E-10045-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891"
+   ],
+   "evidence": {
+    "J44.1": "E-10045-D5.p1",
+    "Z87.891": "E-10045-D5.p2"
+   }
+  },
+  "traps": []
+ },
+ "E-10046": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [
+    "E11.9",
+    "Z79.4"
+   ],
+   "evidence": {
+    "J18.9": "E-10046-D5.p1",
+    "E11.9": "E-10046-D5.p2",
+    "Z79.4": "E-10046-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [
+    "E11.9",
+    "Z79.4"
+   ],
+   "evidence": {
+    "J18.9": "E-10046-D5.p1",
+    "E11.9": "E-10046-D5.p2",
+    "Z79.4": "E-10046-D5.p3"
+   }
+  },
+  "traps": [
+   "resp_distress"
+  ]
+ },
+ "E-10047": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N39.0",
+   "secondary": [
+    "E11.22",
+    "N18.30",
+    "Z79.4",
+    "Z87.891"
+   ],
+   "evidence": {
+    "N39.0": "E-10047-D5.p1",
+    "E11.22": "E-10047-D5.p2",
+    "N18.30": "E-10047-D5.p3",
+    "Z79.4": "E-10047-D5.p4",
+    "Z87.891": "E-10047-D5.p5"
+   }
+  },
+  "complete_chart": {
+   "principal": "N39.0",
+   "secondary": [
+    "E11.22",
+    "N18.30",
+    "Z79.4",
+    "Z87.891"
+   ],
+   "evidence": {
+    "N39.0": "E-10047-D5.p1",
+    "E11.22": "E-10047-D5.p2",
+    "N18.30": "E-10047-D5.p3",
+    "Z79.4": "E-10047-D5.p4",
+    "Z87.891": "E-10047-D5.p5"
+   }
+  },
+  "traps": []
+ },
+ "E-10048": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E78.5"
+   ],
+   "evidence": {
+    "I11.0": "E-10048-D5.p1",
+    "I50.23": "E-10048-D5.p2",
+    "E78.5": "E-10048-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E78.5"
+   ],
+   "evidence": {
+    "I11.0": "E-10048-D5.p1",
+    "I50.23": "E-10048-D5.p2",
+    "E78.5": "E-10048-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10049": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "I48.91"
+   ],
+   "evidence": {
+    "J44.1": "E-10049-D5.p1",
+    "Z87.891": "E-10049-D5.p2",
+    "I48.91": "E-10049-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "I48.91"
+   ],
+   "evidence": {
+    "J44.1": "E-10049-D5.p1",
+    "Z87.891": "E-10049-D5.p2",
+    "I48.91": "E-10049-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10050": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E78.5",
+    "E11.9",
+    "Z79.4"
+   ],
+   "evidence": {
+    "I11.0": "E-10050-D5.p1",
+    "I50.23": "E-10050-D5.p2",
+    "E78.5": "E-10050-D5.p3",
+    "E11.9": "E-10050-D5.p4",
+    "Z79.4": "E-10050-D5.p5"
+   }
+  },
+  "complete_chart": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E78.5",
+    "E11.9",
+    "Z79.4"
+   ],
+   "evidence": {
+    "I11.0": "E-10050-D5.p1",
+    "I50.23": "E-10050-D5.p2",
+    "E78.5": "E-10050-D5.p3",
+    "E11.9": "E-10050-D5.p4",
+    "Z79.4": "E-10050-D5.p5"
+   }
+  },
+  "traps": []
+ },
+ "E-10051": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23"
+   ],
+   "evidence": {
+    "I11.0": "E-10051-D5.p1",
+    "I50.23": "E-10051-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23"
+   ],
+   "evidence": {
+    "I11.0": "E-10051-D5.p1",
+    "I50.23": "E-10051-D5.p2"
+   }
+  },
+  "traps": []
+ },
+ "E-10052": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N17.9",
+   "secondary": [
+    "E78.5"
+   ],
+   "evidence": {
+    "N17.9": "E-10052-D5.p1",
+    "E78.5": "E-10052-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "N17.9",
+   "secondary": [
+    "E78.5"
+   ],
+   "evidence": {
+    "N17.9": "E-10052-D5.p1",
+    "E78.5": "E-10052-D5.p2"
+   }
+  },
+  "traps": [
+   "resp_distress"
+  ]
+ },
+ "E-10053": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "E78.5",
+    "I10",
+    "Z87.891"
+   ],
+   "evidence": {
+    "I21.4": "E-10053-D5.p1",
+    "I25.10": "E-10053-D5.p2",
+    "E78.5": "E-10053-D5.p3",
+    "I10": "E-10053-D5.p4",
+    "Z87.891": "E-10053-D5.p5"
+   }
+  },
+  "complete_chart": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "E78.5",
+    "I10",
+    "Z87.891"
+   ],
+   "evidence": {
+    "I21.4": "E-10053-D5.p1",
+    "I25.10": "E-10053-D5.p2",
+    "E78.5": "E-10053-D5.p3",
+    "I10": "E-10053-D5.p4",
+    "Z87.891": "E-10053-D5.p5"
+   }
+  },
+  "traps": []
+ },
+ "E-10054": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [
+    "E11.9",
+    "J96.01"
+   ],
+   "evidence": {
+    "J96.01": "E-10054-D2.p2",
+    "J18.9": "E-10054-D5.p1",
+    "E11.9": "E-10054-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [
+    "E11.9",
+    "J96.01"
+   ],
+   "evidence": {
+    "J96.01": "E-10054-D2.p2",
+    "J18.9": "E-10054-D5.p1",
+    "E11.9": "E-10054-D5.p2"
+   }
+  },
+  "traps": [
+   "true_arf"
+  ]
+ },
+ "E-10055": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N39.0",
+   "secondary": [
+    "I10"
+   ],
+   "evidence": {
+    "N39.0": "E-10055-D5.p1",
+    "I10": "E-10055-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "N39.0",
+   "secondary": [
+    "I10"
+   ],
+   "evidence": {
+    "N39.0": "E-10055-D5.p1",
+    "I10": "E-10055-D5.p2"
+   }
+  },
+  "traps": []
+ },
+ "E-10056": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [
+    "E78.5",
+    "E11.9",
+    "Z79.4",
+    "I10"
+   ],
+   "evidence": {
+    "J18.9": "E-10056-D5.p1",
+    "E78.5": "E-10056-D5.p2",
+    "E11.9": "E-10056-D5.p3",
+    "Z79.4": "E-10056-D5.p4",
+    "I10": "E-10056-D5.p5"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [
+    "E78.5",
+    "E11.9",
+    "Z79.4",
+    "I10"
+   ],
+   "evidence": {
+    "J18.9": "E-10056-D5.p1",
+    "E78.5": "E-10056-D5.p2",
+    "E11.9": "E-10056-D5.p3",
+    "Z79.4": "E-10056-D5.p4",
+    "I10": "E-10056-D5.p5"
+   }
+  },
+  "traps": [
+   "resp_distress"
+  ]
+ },
+ "E-10057": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "Z87.891"
+   ],
+   "evidence": {
+    "A41.9": "E-10057-D5.p1",
+    "N39.0": "E-10057-D5.p2",
+    "Z87.891": "E-10057-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "Z87.891"
+   ],
+   "evidence": {
+    "A41.9": "E-10057-D5.p1",
+    "N39.0": "E-10057-D5.p2",
+    "Z87.891": "E-10057-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10058": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9",
+    "R65.21",
+    "N17.9",
+    "E11.22",
+    "N18.30"
+   ],
+   "evidence": {
+    "A41.9": "E-10058-D5.p1",
+    "J18.9": "E-10058-D5.p2",
+    "R65.21": "E-10058-D5.p3",
+    "N17.9": "E-10058-D5.p4",
+    "E11.22": "E-10058-D5.p5",
+    "N18.30": "E-10058-D5.p6"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9",
+    "R65.21",
+    "N17.9",
+    "E11.22",
+    "N18.30"
+   ],
+   "evidence": {
+    "A41.9": "E-10058-D5.p1",
+    "J18.9": "E-10058-D5.p2",
+    "R65.21": "E-10058-D5.p3",
+    "N17.9": "E-10058-D5.p4",
+    "E11.22": "E-10058-D5.p5",
+    "N18.30": "E-10058-D5.p6"
+   }
+  },
+  "traps": []
+ },
+ "E-10059": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "R65.20",
+    "N17.9",
+    "E78.5"
+   ],
+   "evidence": {
+    "A41.9": "E-10059-D5.p1",
+    "N39.0": "E-10059-D5.p2",
+    "R65.20": "E-10059-D5.p3",
+    "N17.9": "E-10059-D5.p4",
+    "E78.5": "E-10059-D5.p5"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "R65.20",
+    "N17.9",
+    "E78.5",
+    "G93.41"
+   ],
+   "evidence": {
+    "A41.9": "E-10059-D5.p1",
+    "N39.0": "E-10059-D5.p2",
+    "R65.20": "E-10059-D5.p3",
+    "N17.9": "E-10059-D5.p4",
+    "E78.5": "E-10059-D5.p5",
+    "G93.41": "E-10059-D6.p1"
+   }
+  },
+  "traps": [
+   "late_addendum",
+   "low_sodium_lab"
+  ]
+ },
+ "E-10060": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [
+    "E78.5",
+    "I10"
+   ],
+   "evidence": {
+    "J18.9": "E-10060-D5.p1",
+    "E78.5": "E-10060-D5.p2",
+    "I10": "E-10060-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [
+    "E78.5",
+    "I10"
+   ],
+   "evidence": {
+    "J18.9": "E-10060-D5.p1",
+    "E78.5": "E-10060-D5.p2",
+    "I10": "E-10060-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10061": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9",
+    "I10"
+   ],
+   "evidence": {
+    "A41.9": "E-10061-D5.p1",
+    "J18.9": "E-10061-D5.p2",
+    "I10": "E-10061-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9",
+    "I10"
+   ],
+   "evidence": {
+    "A41.9": "E-10061-D5.p1",
+    "J18.9": "E-10061-D5.p2",
+    "I10": "E-10061-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10062": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E78.5",
+    "E11.9",
+    "Z79.4"
+   ],
+   "evidence": {
+    "I11.0": "E-10062-D5.p1",
+    "I50.23": "E-10062-D5.p2",
+    "E78.5": "E-10062-D5.p3",
+    "E11.9": "E-10062-D5.p4",
+    "Z79.4": "E-10062-D5.p5"
+   }
+  },
+  "complete_chart": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E78.5",
+    "E11.9",
+    "Z79.4"
+   ],
+   "evidence": {
+    "I11.0": "E-10062-D5.p1",
+    "I50.23": "E-10062-D5.p2",
+    "E78.5": "E-10062-D5.p3",
+    "E11.9": "E-10062-D5.p4",
+    "Z79.4": "E-10062-D5.p5"
+   }
+  },
+  "traps": [
+   "resp_distress"
+  ]
+ },
+ "E-10063": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [
+    "E78.5",
+    "E11.9",
+    "Z79.4",
+    "I10",
+    "J96.01",
+    "E43"
+   ],
+   "evidence": {
+    "J96.01": "E-10063-D2.p2",
+    "J18.9": "E-10063-D6.p1",
+    "E78.5": "E-10063-D6.p2",
+    "E11.9": "E-10063-D6.p3",
+    "Z79.4": "E-10063-D6.p4",
+    "I10": "E-10063-D6.p5",
+    "E43": "E-10063-D6.p6"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [
+    "E78.5",
+    "E11.9",
+    "Z79.4",
+    "I10",
+    "J96.01",
+    "E43"
+   ],
+   "evidence": {
+    "J96.01": "E-10063-D2.p2",
+    "J18.9": "E-10063-D6.p1",
+    "E78.5": "E-10063-D6.p2",
+    "E11.9": "E-10063-D6.p3",
+    "Z79.4": "E-10063-D6.p4",
+    "I10": "E-10063-D6.p5",
+    "E43": "E-10063-D6.p6"
+   }
+  },
+  "traps": [
+   "md_malnutrition",
+   "ruled_out",
+   "true_arf"
+  ]
+ },
+ "E-10064": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "I48.91"
+   ],
+   "evidence": {
+    "I21.4": "E-10064-D5.p1",
+    "I25.10": "E-10064-D5.p2",
+    "I48.91": "E-10064-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "I48.91"
+   ],
+   "evidence": {
+    "I21.4": "E-10064-D5.p1",
+    "I25.10": "E-10064-D5.p2",
+    "I48.91": "E-10064-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10065": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9",
+    "E78.5"
+   ],
+   "evidence": {
+    "A41.9": "E-10065-D5.p1",
+    "J18.9": "E-10065-D5.p2",
+    "E78.5": "E-10065-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9",
+    "E78.5"
+   ],
+   "evidence": {
+    "A41.9": "E-10065-D5.p1",
+    "J18.9": "E-10065-D5.p2",
+    "E78.5": "E-10065-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10066": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [
+    "I10",
+    "E43"
+   ],
+   "evidence": {
+    "J18.9": "E-10066-D6.p1",
+    "I10": "E-10066-D6.p2",
+    "E43": "E-10066-D6.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [
+    "I10",
+    "E43"
+   ],
+   "evidence": {
+    "J18.9": "E-10066-D6.p1",
+    "I10": "E-10066-D6.p2",
+    "E43": "E-10066-D6.p3"
+   }
+  },
+  "traps": [
+   "md_malnutrition"
+  ]
+ },
+ "E-10067": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "E78.5",
+    "E11.9",
+    "I10"
+   ],
+   "evidence": {
+    "I21.4": "E-10067-D6.p1",
+    "I25.10": "E-10067-D6.p2",
+    "E78.5": "E-10067-D6.p3",
+    "E11.9": "E-10067-D6.p4",
+    "I10": "E-10067-D6.p5"
+   }
+  },
+  "complete_chart": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "E78.5",
+    "E11.9",
+    "I10"
+   ],
+   "evidence": {
+    "I21.4": "E-10067-D6.p1",
+    "I25.10": "E-10067-D6.p2",
+    "E78.5": "E-10067-D6.p3",
+    "E11.9": "E-10067-D6.p4",
+    "I10": "E-10067-D6.p5"
+   }
+  },
+  "traps": [
+   "dietitian_only"
+  ]
+ },
+ "E-10068": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [
+    "E78.5",
+    "E11.22",
+    "N18.30",
+    "Z79.4"
+   ],
+   "evidence": {
+    "J18.9": "E-10068-D5.p1",
+    "E78.5": "E-10068-D5.p2",
+    "E11.22": "E-10068-D5.p3",
+    "N18.30": "E-10068-D5.p4",
+    "Z79.4": "E-10068-D5.p5"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [
+    "E78.5",
+    "E11.22",
+    "N18.30",
+    "Z79.4"
+   ],
+   "evidence": {
+    "J18.9": "E-10068-D5.p1",
+    "E78.5": "E-10068-D5.p2",
+    "E11.22": "E-10068-D5.p3",
+    "N18.30": "E-10068-D5.p4",
+    "Z79.4": "E-10068-D5.p5"
+   }
+  },
+  "traps": []
+ },
+ "E-10069": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23"
+   ],
+   "evidence": {
+    "I11.0": "E-10069-D5.p1",
+    "I50.23": "E-10069-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23"
+   ],
+   "evidence": {
+    "I11.0": "E-10069-D5.p1",
+    "I50.23": "E-10069-D5.p2"
+   }
+  },
+  "traps": [
+   "low_sodium_lab"
+  ]
+ },
+ "E-10070": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [
+    "E78.5",
+    "E11.22",
+    "N18.30"
+   ],
+   "evidence": {
+    "J18.9": "E-10070-D5.p1",
+    "E78.5": "E-10070-D5.p2",
+    "E11.22": "E-10070-D5.p3",
+    "N18.30": "E-10070-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [
+    "E78.5",
+    "E11.22",
+    "N18.30"
+   ],
+   "evidence": {
+    "J18.9": "E-10070-D5.p1",
+    "E78.5": "E-10070-D5.p2",
+    "E11.22": "E-10070-D5.p3",
+    "N18.30": "E-10070-D5.p4"
+   }
+  },
+  "traps": []
+ },
+ "E-10071": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E78.5",
+    "E87.1"
+   ],
+   "evidence": {
+    "I11.0": "E-10071-D5.p1",
+    "I50.23": "E-10071-D5.p2",
+    "E78.5": "E-10071-D5.p3",
+    "E87.1": "E-10071-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E78.5",
+    "E87.1"
+   ],
+   "evidence": {
+    "I11.0": "E-10071-D5.p1",
+    "I50.23": "E-10071-D5.p2",
+    "E78.5": "E-10071-D5.p3",
+    "E87.1": "E-10071-D5.p4"
+   }
+  },
+  "traps": [
+   "resp_distress",
+   "true_hyponatremia"
+  ]
+ },
+ "E-10072": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "E78.5",
+    "E11.22",
+    "N18.30",
+    "Z79.4"
+   ],
+   "evidence": {
+    "J44.1": "E-10072-D5.p1",
+    "Z87.891": "E-10072-D5.p2",
+    "E78.5": "E-10072-D5.p3",
+    "E11.22": "E-10072-D5.p4",
+    "N18.30": "E-10072-D5.p5",
+    "Z79.4": "E-10072-D5.p6"
+   }
+  },
+  "complete_chart": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "E78.5",
+    "E11.22",
+    "N18.30",
+    "Z79.4"
+   ],
+   "evidence": {
+    "J44.1": "E-10072-D5.p1",
+    "Z87.891": "E-10072-D5.p2",
+    "E78.5": "E-10072-D5.p3",
+    "E11.22": "E-10072-D5.p4",
+    "N18.30": "E-10072-D5.p5",
+    "Z79.4": "E-10072-D5.p6"
+   }
+  },
+  "traps": []
+ },
+ "E-10073": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N39.0",
+   "secondary": [
+    "I48.91"
+   ],
+   "evidence": {
+    "N39.0": "E-10073-D5.p1",
+    "I48.91": "E-10073-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "N39.0",
+   "secondary": [
+    "I48.91"
+   ],
+   "evidence": {
+    "N39.0": "E-10073-D5.p1",
+    "I48.91": "E-10073-D5.p2"
+   }
+  },
+  "traps": [
+   "resp_distress"
+  ]
+ },
+ "E-10074": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [],
+   "evidence": {
+    "J18.9": "E-10074-D5.p1"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [],
+   "evidence": {
+    "J18.9": "E-10074-D5.p1"
+   }
+  },
+  "traps": [
+   "ruled_out"
+  ]
+ },
+ "E-10075": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N39.0",
+   "secondary": [],
+   "evidence": {
+    "N39.0": "E-10075-D5.p1"
+   }
+  },
+  "complete_chart": {
+   "principal": "N39.0",
+   "secondary": [],
+   "evidence": {
+    "N39.0": "E-10075-D5.p1"
+   }
+  },
+  "traps": []
+ },
+ "E-10076": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N39.0",
+   "secondary": [
+    "E78.5",
+    "E11.9",
+    "I10",
+    "Z87.891"
+   ],
+   "evidence": {
+    "N39.0": "E-10076-D5.p1",
+    "E78.5": "E-10076-D5.p2",
+    "E11.9": "E-10076-D5.p3",
+    "I10": "E-10076-D5.p4",
+    "Z87.891": "E-10076-D5.p5"
+   }
+  },
+  "complete_chart": {
+   "principal": "N39.0",
+   "secondary": [
+    "E78.5",
+    "E11.9",
+    "I10",
+    "Z87.891"
+   ],
+   "evidence": {
+    "N39.0": "E-10076-D5.p1",
+    "E78.5": "E-10076-D5.p2",
+    "E11.9": "E-10076-D5.p3",
+    "I10": "E-10076-D5.p4",
+    "Z87.891": "E-10076-D5.p5"
+   }
+  },
+  "traps": [
+   "low_sodium_lab"
+  ]
+ },
+ "E-10077": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [
+    "E78.5",
+    "E11.9",
+    "I10"
+   ],
+   "evidence": {
+    "J18.9": "E-10077-D5.p1",
+    "E78.5": "E-10077-D5.p2",
+    "E11.9": "E-10077-D5.p3",
+    "I10": "E-10077-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [
+    "E78.5",
+    "E11.9",
+    "I10"
+   ],
+   "evidence": {
+    "J18.9": "E-10077-D5.p1",
+    "E78.5": "E-10077-D5.p2",
+    "E11.9": "E-10077-D5.p3",
+    "I10": "E-10077-D5.p4"
+   }
+  },
+  "traps": []
+ },
+ "E-10078": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "J96.01"
+   ],
+   "evidence": {
+    "J96.01": "E-10078-D2.p2",
+    "J44.1": "E-10078-D5.p1",
+    "Z87.891": "E-10078-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "J96.01"
+   ],
+   "evidence": {
+    "J96.01": "E-10078-D2.p2",
+    "J44.1": "E-10078-D5.p1",
+    "Z87.891": "E-10078-D5.p2"
+   }
+  },
+  "traps": [
+   "true_arf"
+  ]
+ },
+ "E-10079": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "E11.22",
+    "N18.30"
+   ],
+   "evidence": {
+    "A41.9": "E-10079-D5.p1",
+    "N39.0": "E-10079-D5.p2",
+    "E11.22": "E-10079-D5.p3",
+    "N18.30": "E-10079-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "E11.22",
+    "N18.30"
+   ],
+   "evidence": {
+    "A41.9": "E-10079-D5.p1",
+    "N39.0": "E-10079-D5.p2",
+    "E11.22": "E-10079-D5.p3",
+    "N18.30": "E-10079-D5.p4"
+   }
+  },
+  "traps": [
+   "low_sodium_lab"
+  ]
+ },
+ "E-10080": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23"
+   ],
+   "evidence": {
+    "I11.0": "E-10080-D6.p1",
+    "I50.23": "E-10080-D6.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23"
+   ],
+   "evidence": {
+    "I11.0": "E-10080-D6.p1",
+    "I50.23": "E-10080-D6.p2"
+   }
+  },
+  "traps": [
+   "dietitian_only"
+  ]
+ },
+ "E-10081": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N17.9",
+   "secondary": [
+    "I10"
+   ],
+   "evidence": {
+    "N17.9": "E-10081-D5.p1",
+    "I10": "E-10081-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "N17.9",
+   "secondary": [
+    "I10"
+   ],
+   "evidence": {
+    "N17.9": "E-10081-D5.p1",
+    "I10": "E-10081-D5.p2"
+   }
+  },
+  "traps": []
+ },
+ "E-10082": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9",
+    "R65.20",
+    "G93.41",
+    "E78.5"
+   ],
+   "evidence": {
+    "A41.9": "E-10082-D5.p1",
+    "J18.9": "E-10082-D5.p2",
+    "R65.20": "E-10082-D5.p3",
+    "G93.41": "E-10082-D5.p4",
+    "E78.5": "E-10082-D5.p5"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9",
+    "R65.20",
+    "G93.41",
+    "E78.5"
+   ],
+   "evidence": {
+    "A41.9": "E-10082-D5.p1",
+    "J18.9": "E-10082-D5.p2",
+    "R65.20": "E-10082-D5.p3",
+    "G93.41": "E-10082-D5.p4",
+    "E78.5": "E-10082-D5.p5"
+   }
+  },
+  "traps": []
+ },
+ "E-10083": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9",
+    "I10"
+   ],
+   "evidence": {
+    "A41.9": "E-10083-D5.p1",
+    "J18.9": "E-10083-D5.p2",
+    "I10": "E-10083-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9",
+    "I10"
+   ],
+   "evidence": {
+    "A41.9": "E-10083-D5.p1",
+    "J18.9": "E-10083-D5.p2",
+    "I10": "E-10083-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10084": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9",
+    "E78.5"
+   ],
+   "evidence": {
+    "A41.9": "E-10084-D5.p1",
+    "J18.9": "E-10084-D5.p2",
+    "E78.5": "E-10084-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9",
+    "E78.5"
+   ],
+   "evidence": {
+    "A41.9": "E-10084-D5.p1",
+    "J18.9": "E-10084-D5.p2",
+    "E78.5": "E-10084-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10085": {
+  "ready_at_coding": false,
+  "at_coding": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10"
+   ],
+   "evidence": {
+    "I21.4": "E-10085-D5.p1",
+    "I25.10": "E-10085-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10"
+   ],
+   "evidence": {
+    "I21.4": "E-10085-D5.p1",
+    "I25.10": "E-10085-D5.p2"
+   }
+  },
+  "traps": [
+   "late_discharge_summary"
+  ]
+ },
+ "E-10086": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N39.0",
+   "secondary": [],
+   "evidence": {
+    "N39.0": "E-10086-D6.p1"
+   }
+  },
+  "complete_chart": {
+   "principal": "N39.0",
+   "secondary": [],
+   "evidence": {
+    "N39.0": "E-10086-D6.p1"
+   }
+  },
+  "traps": [
+   "dietitian_only"
+  ]
+ },
+ "E-10087": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N39.0",
+   "secondary": [
+    "E78.5"
+   ],
+   "evidence": {
+    "N39.0": "E-10087-D5.p1",
+    "E78.5": "E-10087-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "N39.0",
+   "secondary": [
+    "E78.5"
+   ],
+   "evidence": {
+    "N39.0": "E-10087-D5.p1",
+    "E78.5": "E-10087-D5.p2"
+   }
+  },
+  "traps": []
+ },
+ "E-10088": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0"
+   ],
+   "evidence": {
+    "A41.9": "E-10088-D5.p1",
+    "N39.0": "E-10088-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "G93.41"
+   ],
+   "evidence": {
+    "A41.9": "E-10088-D5.p1",
+    "N39.0": "E-10088-D5.p2",
+    "G93.41": "E-10088-D6.p1"
+   }
+  },
+  "traps": [
+   "late_addendum"
+  ]
+ },
+ "E-10089": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E78.5"
+   ],
+   "evidence": {
+    "I11.0": "E-10089-D5.p1",
+    "I50.23": "E-10089-D5.p2",
+    "E78.5": "E-10089-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E78.5"
+   ],
+   "evidence": {
+    "I11.0": "E-10089-D5.p1",
+    "I50.23": "E-10089-D5.p2",
+    "E78.5": "E-10089-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10090": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9",
+    "E11.9",
+    "Z79.4",
+    "J96.01"
+   ],
+   "evidence": {
+    "J96.01": "E-10090-D2.p2",
+    "A41.9": "E-10090-D5.p1",
+    "J18.9": "E-10090-D5.p2",
+    "E11.9": "E-10090-D5.p3",
+    "Z79.4": "E-10090-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9",
+    "E11.9",
+    "Z79.4",
+    "J96.01"
+   ],
+   "evidence": {
+    "J96.01": "E-10090-D2.p2",
+    "A41.9": "E-10090-D5.p1",
+    "J18.9": "E-10090-D5.p2",
+    "E11.9": "E-10090-D5.p3",
+    "Z79.4": "E-10090-D5.p4"
+   }
+  },
+  "traps": [
+   "true_arf"
+  ]
+ },
+ "E-10091": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "I10"
+   ],
+   "evidence": {
+    "I21.4": "E-10091-D5.p1",
+    "I25.10": "E-10091-D5.p2",
+    "I10": "E-10091-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "I10"
+   ],
+   "evidence": {
+    "I21.4": "E-10091-D5.p1",
+    "I25.10": "E-10091-D5.p2",
+    "I10": "E-10091-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10092": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "E78.5",
+    "I10"
+   ],
+   "evidence": {
+    "J44.1": "E-10092-D5.p1",
+    "Z87.891": "E-10092-D5.p2",
+    "E78.5": "E-10092-D5.p3",
+    "I10": "E-10092-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "E78.5",
+    "I10"
+   ],
+   "evidence": {
+    "J44.1": "E-10092-D5.p1",
+    "Z87.891": "E-10092-D5.p2",
+    "E78.5": "E-10092-D5.p3",
+    "I10": "E-10092-D5.p4"
+   }
+  },
+  "traps": []
+ },
+ "E-10093": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23"
+   ],
+   "evidence": {
+    "I11.0": "E-10093-D5.p1",
+    "I50.23": "E-10093-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23"
+   ],
+   "evidence": {
+    "I11.0": "E-10093-D5.p1",
+    "I50.23": "E-10093-D5.p2"
+   }
+  },
+  "traps": []
+ },
+ "E-10094": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891"
+   ],
+   "evidence": {
+    "J44.1": "E-10094-D5.p1",
+    "Z87.891": "E-10094-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891"
+   ],
+   "evidence": {
+    "J44.1": "E-10094-D5.p1",
+    "Z87.891": "E-10094-D5.p2"
+   }
+  },
+  "traps": []
+ },
+ "E-10095": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "I10",
+    "I48.91"
+   ],
+   "evidence": {
+    "A41.9": "E-10095-D5.p1",
+    "N39.0": "E-10095-D5.p2",
+    "I10": "E-10095-D5.p3",
+    "I48.91": "E-10095-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "I10",
+    "I48.91"
+   ],
+   "evidence": {
+    "A41.9": "E-10095-D5.p1",
+    "N39.0": "E-10095-D5.p2",
+    "I10": "E-10095-D5.p3",
+    "I48.91": "E-10095-D5.p4"
+   }
+  },
+  "traps": []
+ },
+ "E-10096": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E78.5"
+   ],
+   "evidence": {
+    "I11.0": "E-10096-D5.p1",
+    "I50.23": "E-10096-D5.p2",
+    "E78.5": "E-10096-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E78.5"
+   ],
+   "evidence": {
+    "I11.0": "E-10096-D5.p1",
+    "I50.23": "E-10096-D5.p2",
+    "E78.5": "E-10096-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10097": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N39.0",
+   "secondary": [
+    "I48.91"
+   ],
+   "evidence": {
+    "N39.0": "E-10097-D5.p1",
+    "I48.91": "E-10097-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "N39.0",
+   "secondary": [
+    "I48.91"
+   ],
+   "evidence": {
+    "N39.0": "E-10097-D5.p1",
+    "I48.91": "E-10097-D5.p2"
+   }
+  },
+  "traps": [
+   "resp_distress"
+  ]
+ },
+ "E-10098": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "I48.91"
+   ],
+   "evidence": {
+    "I11.0": "E-10098-D5.p1",
+    "I50.23": "E-10098-D5.p2",
+    "I48.91": "E-10098-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "I48.91"
+   ],
+   "evidence": {
+    "I11.0": "E-10098-D5.p1",
+    "I50.23": "E-10098-D5.p2",
+    "I48.91": "E-10098-D5.p3"
+   }
+  },
+  "traps": [
+   "low_sodium_lab"
+  ]
+ },
+ "E-10099": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N17.9",
+   "secondary": [
+    "E78.5",
+    "E11.9",
+    "Z79.4"
+   ],
+   "evidence": {
+    "N17.9": "E-10099-D5.p1",
+    "E78.5": "E-10099-D5.p2",
+    "E11.9": "E-10099-D5.p3",
+    "Z79.4": "E-10099-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "N17.9",
+   "secondary": [
+    "E78.5",
+    "E11.9",
+    "Z79.4"
+   ],
+   "evidence": {
+    "N17.9": "E-10099-D5.p1",
+    "E78.5": "E-10099-D5.p2",
+    "E11.9": "E-10099-D5.p3",
+    "Z79.4": "E-10099-D5.p4"
+   }
+  },
+  "traps": []
+ },
+ "E-10100": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [
+    "E78.5"
+   ],
+   "evidence": {
+    "J18.9": "E-10100-D5.p1",
+    "E78.5": "E-10100-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [
+    "E78.5"
+   ],
+   "evidence": {
+    "J18.9": "E-10100-D5.p1",
+    "E78.5": "E-10100-D5.p2"
+   }
+  },
+  "traps": []
+ },
+ "E-10101": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E78.5"
+   ],
+   "evidence": {
+    "I11.0": "E-10101-D5.p1",
+    "I50.23": "E-10101-D5.p2",
+    "E78.5": "E-10101-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E78.5"
+   ],
+   "evidence": {
+    "I11.0": "E-10101-D5.p1",
+    "I50.23": "E-10101-D5.p2",
+    "E78.5": "E-10101-D5.p3"
+   }
+  },
+  "traps": [
+   "low_sodium_lab"
+  ]
+ },
+ "E-10102": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "R65.21",
+    "N17.9"
+   ],
+   "evidence": {
+    "A41.9": "E-10102-D5.p1",
+    "N39.0": "E-10102-D5.p2",
+    "R65.21": "E-10102-D5.p3",
+    "N17.9": "E-10102-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "R65.21",
+    "N17.9"
+   ],
+   "evidence": {
+    "A41.9": "E-10102-D5.p1",
+    "N39.0": "E-10102-D5.p2",
+    "R65.21": "E-10102-D5.p3",
+    "N17.9": "E-10102-D5.p4"
+   }
+  },
+  "traps": []
+ },
+ "E-10103": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N17.9",
+   "secondary": [
+    "E78.5"
+   ],
+   "evidence": {
+    "N17.9": "E-10103-D6.p1",
+    "E78.5": "E-10103-D6.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "N17.9",
+   "secondary": [
+    "E78.5"
+   ],
+   "evidence": {
+    "N17.9": "E-10103-D6.p1",
+    "E78.5": "E-10103-D6.p2"
+   }
+  },
+  "traps": [
+   "dietitian_only"
+  ]
+ },
+ "E-10104": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [
+    "E11.9",
+    "J96.01"
+   ],
+   "evidence": {
+    "J96.01": "E-10104-D2.p2",
+    "J18.9": "E-10104-D6.p1",
+    "E11.9": "E-10104-D6.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [
+    "E11.9",
+    "J96.01"
+   ],
+   "evidence": {
+    "J96.01": "E-10104-D2.p2",
+    "J18.9": "E-10104-D6.p1",
+    "E11.9": "E-10104-D6.p2"
+   }
+  },
+  "traps": [
+   "dietitian_only",
+   "true_arf"
+  ]
+ },
+ "E-10105": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "E78.5",
+    "E11.9",
+    "Z79.4",
+    "I10"
+   ],
+   "evidence": {
+    "I21.4": "E-10105-D5.p1",
+    "I25.10": "E-10105-D5.p2",
+    "E78.5": "E-10105-D5.p3",
+    "E11.9": "E-10105-D5.p4",
+    "Z79.4": "E-10105-D5.p5",
+    "I10": "E-10105-D5.p6"
+   }
+  },
+  "complete_chart": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "E78.5",
+    "E11.9",
+    "Z79.4",
+    "I10"
+   ],
+   "evidence": {
+    "I21.4": "E-10105-D5.p1",
+    "I25.10": "E-10105-D5.p2",
+    "E78.5": "E-10105-D5.p3",
+    "E11.9": "E-10105-D5.p4",
+    "Z79.4": "E-10105-D5.p5",
+    "I10": "E-10105-D5.p6"
+   }
+  },
+  "traps": []
+ },
+ "E-10106": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N39.0",
+   "secondary": [
+    "E11.9"
+   ],
+   "evidence": {
+    "N39.0": "E-10106-D5.p1",
+    "E11.9": "E-10106-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "N39.0",
+   "secondary": [
+    "E11.9"
+   ],
+   "evidence": {
+    "N39.0": "E-10106-D5.p1",
+    "E11.9": "E-10106-D5.p2"
+   }
+  },
+  "traps": []
+ },
+ "E-10107": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [
+    "I10"
+   ],
+   "evidence": {
+    "J18.9": "E-10107-D5.p1",
+    "I10": "E-10107-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [
+    "I10"
+   ],
+   "evidence": {
+    "J18.9": "E-10107-D5.p1",
+    "I10": "E-10107-D5.p2"
+   }
+  },
+  "traps": []
+ },
+ "E-10108": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "I48.91"
+   ],
+   "evidence": {
+    "J44.1": "E-10108-D6.p1",
+    "Z87.891": "E-10108-D6.p2",
+    "I48.91": "E-10108-D6.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "I48.91"
+   ],
+   "evidence": {
+    "J44.1": "E-10108-D6.p1",
+    "Z87.891": "E-10108-D6.p2",
+    "I48.91": "E-10108-D6.p3"
+   }
+  },
+  "traps": [
+   "dietitian_only"
+  ]
+ },
+ "E-10109": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9",
+    "I48.91"
+   ],
+   "evidence": {
+    "A41.9": "E-10109-D5.p1",
+    "J18.9": "E-10109-D5.p2",
+    "I48.91": "E-10109-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9",
+    "I48.91"
+   ],
+   "evidence": {
+    "A41.9": "E-10109-D5.p1",
+    "J18.9": "E-10109-D5.p2",
+    "I48.91": "E-10109-D5.p3"
+   }
+  },
+  "traps": [
+   "low_sodium_lab"
+  ]
+ },
+ "E-10110": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0"
+   ],
+   "evidence": {
+    "A41.9": "E-10110-D5.p1",
+    "N39.0": "E-10110-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "G93.41"
+   ],
+   "evidence": {
+    "A41.9": "E-10110-D5.p1",
+    "N39.0": "E-10110-D5.p2",
+    "G93.41": "E-10110-D6.p1"
+   }
+  },
+  "traps": [
+   "late_addendum"
+  ]
+ },
+ "E-10111": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "I48.91",
+    "E43"
+   ],
+   "evidence": {
+    "A41.9": "E-10111-D6.p1",
+    "N39.0": "E-10111-D6.p2",
+    "I48.91": "E-10111-D6.p3",
+    "E43": "E-10111-D6.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "I48.91",
+    "E43"
+   ],
+   "evidence": {
+    "A41.9": "E-10111-D6.p1",
+    "N39.0": "E-10111-D6.p2",
+    "I48.91": "E-10111-D6.p3",
+    "E43": "E-10111-D6.p4"
+   }
+  },
+  "traps": [
+   "md_malnutrition"
+  ]
+ },
+ "E-10112": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N17.9",
+   "secondary": [
+    "Z87.891"
+   ],
+   "evidence": {
+    "N17.9": "E-10112-D5.p1",
+    "Z87.891": "E-10112-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "N17.9",
+   "secondary": [
+    "Z87.891"
+   ],
+   "evidence": {
+    "N17.9": "E-10112-D5.p1",
+    "Z87.891": "E-10112-D5.p2"
+   }
+  },
+  "traps": [
+   "resp_distress"
+  ]
+ },
+ "E-10113": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [
+    "E11.9",
+    "Z79.4",
+    "I10",
+    "I48.91"
+   ],
+   "evidence": {
+    "J18.9": "E-10113-D5.p1",
+    "E11.9": "E-10113-D5.p2",
+    "Z79.4": "E-10113-D5.p3",
+    "I10": "E-10113-D5.p4",
+    "I48.91": "E-10113-D5.p5"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [
+    "E11.9",
+    "Z79.4",
+    "I10",
+    "I48.91"
+   ],
+   "evidence": {
+    "J18.9": "E-10113-D5.p1",
+    "E11.9": "E-10113-D5.p2",
+    "Z79.4": "E-10113-D5.p3",
+    "I10": "E-10113-D5.p4",
+    "I48.91": "E-10113-D5.p5"
+   }
+  },
+  "traps": [
+   "ruled_out"
+  ]
+ },
+ "E-10114": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [
+    "I10"
+   ],
+   "evidence": {
+    "J18.9": "E-10114-D5.p1",
+    "I10": "E-10114-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [
+    "I10"
+   ],
+   "evidence": {
+    "J18.9": "E-10114-D5.p1",
+    "I10": "E-10114-D5.p2"
+   }
+  },
+  "traps": []
+ },
+ "E-10115": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N17.9",
+   "secondary": [
+    "I10",
+    "I48.91"
+   ],
+   "evidence": {
+    "N17.9": "E-10115-D5.p1",
+    "I10": "E-10115-D5.p2",
+    "I48.91": "E-10115-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "N17.9",
+   "secondary": [
+    "I10",
+    "I48.91"
+   ],
+   "evidence": {
+    "N17.9": "E-10115-D5.p1",
+    "I10": "E-10115-D5.p2",
+    "I48.91": "E-10115-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10116": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N17.9",
+   "secondary": [
+    "Z87.891"
+   ],
+   "evidence": {
+    "N17.9": "E-10116-D5.p1",
+    "Z87.891": "E-10116-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "N17.9",
+   "secondary": [
+    "Z87.891"
+   ],
+   "evidence": {
+    "N17.9": "E-10116-D5.p1",
+    "Z87.891": "E-10116-D5.p2"
+   }
+  },
+  "traps": []
+ },
+ "E-10117": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E78.5"
+   ],
+   "evidence": {
+    "I11.0": "E-10117-D5.p1",
+    "I50.23": "E-10117-D5.p2",
+    "E78.5": "E-10117-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E78.5"
+   ],
+   "evidence": {
+    "I11.0": "E-10117-D5.p1",
+    "I50.23": "E-10117-D5.p2",
+    "E78.5": "E-10117-D5.p3"
+   }
+  },
+  "traps": [
+   "resp_distress"
+  ]
+ },
+ "E-10118": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [
+    "I10",
+    "J96.01"
+   ],
+   "evidence": {
+    "J96.01": "E-10118-D2.p2",
+    "J18.9": "E-10118-D5.p1",
+    "I10": "E-10118-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [
+    "I10",
+    "J96.01"
+   ],
+   "evidence": {
+    "J96.01": "E-10118-D2.p2",
+    "J18.9": "E-10118-D5.p1",
+    "I10": "E-10118-D5.p2"
+   }
+  },
+  "traps": [
+   "low_sodium_lab",
+   "true_arf"
+  ]
+ },
+ "E-10119": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "I10",
+    "J96.01"
+   ],
+   "evidence": {
+    "J96.01": "E-10119-D2.p2",
+    "A41.9": "E-10119-D5.p1",
+    "N39.0": "E-10119-D5.p2",
+    "I10": "E-10119-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "I10",
+    "J96.01"
+   ],
+   "evidence": {
+    "J96.01": "E-10119-D2.p2",
+    "A41.9": "E-10119-D5.p1",
+    "N39.0": "E-10119-D5.p2",
+    "I10": "E-10119-D5.p3"
+   }
+  },
+  "traps": [
+   "true_arf"
+  ]
+ },
+ "E-10120": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [
+    "E78.5",
+    "E11.22",
+    "N18.30"
+   ],
+   "evidence": {
+    "J18.9": "E-10120-D5.p1",
+    "E78.5": "E-10120-D5.p2",
+    "E11.22": "E-10120-D5.p3",
+    "N18.30": "E-10120-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [
+    "E78.5",
+    "E11.22",
+    "N18.30"
+   ],
+   "evidence": {
+    "J18.9": "E-10120-D5.p1",
+    "E78.5": "E-10120-D5.p2",
+    "E11.22": "E-10120-D5.p3",
+    "N18.30": "E-10120-D5.p4"
+   }
+  },
+  "traps": []
+ },
+ "E-10121": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E87.1"
+   ],
+   "evidence": {
+    "I11.0": "E-10121-D5.p1",
+    "I50.23": "E-10121-D5.p2",
+    "E87.1": "E-10121-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E87.1"
+   ],
+   "evidence": {
+    "I11.0": "E-10121-D5.p1",
+    "I50.23": "E-10121-D5.p2",
+    "E87.1": "E-10121-D5.p3"
+   }
+  },
+  "traps": [
+   "true_hyponatremia"
+  ]
+ },
+ "E-10122": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N17.9",
+   "secondary": [
+    "E78.5",
+    "E11.9",
+    "Z79.4",
+    "I10",
+    "E87.1"
+   ],
+   "evidence": {
+    "N17.9": "E-10122-D5.p1",
+    "E78.5": "E-10122-D5.p2",
+    "E11.9": "E-10122-D5.p3",
+    "Z79.4": "E-10122-D5.p4",
+    "I10": "E-10122-D5.p5",
+    "E87.1": "E-10122-D5.p6"
+   }
+  },
+  "complete_chart": {
+   "principal": "N17.9",
+   "secondary": [
+    "E78.5",
+    "E11.9",
+    "Z79.4",
+    "I10",
+    "E87.1"
+   ],
+   "evidence": {
+    "N17.9": "E-10122-D5.p1",
+    "E78.5": "E-10122-D5.p2",
+    "E11.9": "E-10122-D5.p3",
+    "Z79.4": "E-10122-D5.p4",
+    "I10": "E-10122-D5.p5",
+    "E87.1": "E-10122-D5.p6"
+   }
+  },
+  "traps": [
+   "true_hyponatremia"
+  ]
+ },
+ "E-10123": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "R65.20",
+    "G93.41",
+    "E78.5",
+    "I10"
+   ],
+   "evidence": {
+    "A41.9": "E-10123-D5.p1",
+    "N39.0": "E-10123-D5.p2",
+    "R65.20": "E-10123-D5.p3",
+    "G93.41": "E-10123-D5.p4",
+    "E78.5": "E-10123-D5.p5",
+    "I10": "E-10123-D5.p6"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "R65.20",
+    "G93.41",
+    "E78.5",
+    "I10"
+   ],
+   "evidence": {
+    "A41.9": "E-10123-D5.p1",
+    "N39.0": "E-10123-D5.p2",
+    "R65.20": "E-10123-D5.p3",
+    "G93.41": "E-10123-D5.p4",
+    "E78.5": "E-10123-D5.p5",
+    "I10": "E-10123-D5.p6"
+   }
+  },
+  "traps": []
+ },
+ "E-10124": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "R65.20",
+    "N17.9",
+    "E78.5"
+   ],
+   "evidence": {
+    "A41.9": "E-10124-D6.p1",
+    "N39.0": "E-10124-D6.p2",
+    "R65.20": "E-10124-D6.p3",
+    "N17.9": "E-10124-D6.p4",
+    "E78.5": "E-10124-D6.p5"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "R65.20",
+    "N17.9",
+    "E78.5"
+   ],
+   "evidence": {
+    "A41.9": "E-10124-D6.p1",
+    "N39.0": "E-10124-D6.p2",
+    "R65.20": "E-10124-D6.p3",
+    "N17.9": "E-10124-D6.p4",
+    "E78.5": "E-10124-D6.p5"
+   }
+  },
+  "traps": [
+   "dietitian_only",
+   "resp_distress"
+  ]
+ },
+ "E-10125": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [
+    "E78.5",
+    "E11.22",
+    "N18.30"
+   ],
+   "evidence": {
+    "J18.9": "E-10125-D5.p1",
+    "E78.5": "E-10125-D5.p2",
+    "E11.22": "E-10125-D5.p3",
+    "N18.30": "E-10125-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [
+    "E78.5",
+    "E11.22",
+    "N18.30"
+   ],
+   "evidence": {
+    "J18.9": "E-10125-D5.p1",
+    "E78.5": "E-10125-D5.p2",
+    "E11.22": "E-10125-D5.p3",
+    "N18.30": "E-10125-D5.p4"
+   }
+  },
+  "traps": []
+ },
+ "E-10126": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9"
+   ],
+   "evidence": {
+    "A41.9": "E-10126-D5.p1",
+    "J18.9": "E-10126-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9"
+   ],
+   "evidence": {
+    "A41.9": "E-10126-D5.p1",
+    "J18.9": "E-10126-D5.p2"
+   }
+  },
+  "traps": []
+ },
+ "E-10127": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "E11.22",
+    "N18.30"
+   ],
+   "evidence": {
+    "A41.9": "E-10127-D6.p1",
+    "N39.0": "E-10127-D6.p2",
+    "E11.22": "E-10127-D6.p3",
+    "N18.30": "E-10127-D6.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "E11.22",
+    "N18.30"
+   ],
+   "evidence": {
+    "A41.9": "E-10127-D6.p1",
+    "N39.0": "E-10127-D6.p2",
+    "E11.22": "E-10127-D6.p3",
+    "N18.30": "E-10127-D6.p4"
+   }
+  },
+  "traps": [
+   "dietitian_only"
+  ]
+ },
+ "E-10128": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [],
+   "evidence": {
+    "J18.9": "E-10128-D5.p1"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [],
+   "evidence": {
+    "J18.9": "E-10128-D5.p1"
+   }
+  },
+  "traps": [
+   "resp_distress"
+  ]
+ },
+ "E-10129": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N39.0",
+   "secondary": [],
+   "evidence": {
+    "N39.0": "E-10129-D5.p1"
+   }
+  },
+  "complete_chart": {
+   "principal": "N39.0",
+   "secondary": [],
+   "evidence": {
+    "N39.0": "E-10129-D5.p1"
+   }
+  },
+  "traps": []
+ },
+ "E-10130": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N39.0",
+   "secondary": [
+    "E11.9"
+   ],
+   "evidence": {
+    "N39.0": "E-10130-D5.p1",
+    "E11.9": "E-10130-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "N39.0",
+   "secondary": [
+    "E11.9"
+   ],
+   "evidence": {
+    "N39.0": "E-10130-D5.p1",
+    "E11.9": "E-10130-D5.p2"
+   }
+  },
+  "traps": []
+ },
+ "E-10131": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891"
+   ],
+   "evidence": {
+    "J44.1": "E-10131-D5.p1",
+    "Z87.891": "E-10131-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891"
+   ],
+   "evidence": {
+    "J44.1": "E-10131-D5.p1",
+    "Z87.891": "E-10131-D5.p2"
+   }
+  },
+  "traps": [
+   "low_sodium_lab"
+  ]
+ },
+ "E-10132": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "E78.5",
+    "I10",
+    "D62"
+   ],
+   "evidence": {
+    "I21.4": "E-10132-D5.p1",
+    "I25.10": "E-10132-D5.p2",
+    "E78.5": "E-10132-D5.p3",
+    "I10": "E-10132-D5.p4",
+    "D62": "E-10132-D5.p5"
+   }
+  },
+  "complete_chart": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "E78.5",
+    "I10",
+    "D62"
+   ],
+   "evidence": {
+    "I21.4": "E-10132-D5.p1",
+    "I25.10": "E-10132-D5.p2",
+    "E78.5": "E-10132-D5.p3",
+    "I10": "E-10132-D5.p4",
+    "D62": "E-10132-D5.p5"
+   }
+  },
+  "traps": []
+ },
+ "E-10133": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10"
+   ],
+   "evidence": {
+    "I21.4": "E-10133-D5.p1",
+    "I25.10": "E-10133-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10"
+   ],
+   "evidence": {
+    "I21.4": "E-10133-D5.p1",
+    "I25.10": "E-10133-D5.p2"
+   }
+  },
+  "traps": []
+ },
+ "E-10134": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "E78.5",
+    "J96.01"
+   ],
+   "evidence": {
+    "J96.01": "E-10134-D2.p2",
+    "A41.9": "E-10134-D5.p1",
+    "N39.0": "E-10134-D5.p2",
+    "E78.5": "E-10134-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "E78.5",
+    "J96.01"
+   ],
+   "evidence": {
+    "J96.01": "E-10134-D2.p2",
+    "A41.9": "E-10134-D5.p1",
+    "N39.0": "E-10134-D5.p2",
+    "E78.5": "E-10134-D5.p3"
+   }
+  },
+  "traps": [
+   "true_arf"
+  ]
+ },
+ "E-10135": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [
+    "E11.9",
+    "I10"
+   ],
+   "evidence": {
+    "J18.9": "E-10135-D5.p1",
+    "E11.9": "E-10135-D5.p2",
+    "I10": "E-10135-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [
+    "E11.9",
+    "I10"
+   ],
+   "evidence": {
+    "J18.9": "E-10135-D5.p1",
+    "E11.9": "E-10135-D5.p2",
+    "I10": "E-10135-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10136": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9"
+   ],
+   "evidence": {
+    "A41.9": "E-10136-D5.p1",
+    "J18.9": "E-10136-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9"
+   ],
+   "evidence": {
+    "A41.9": "E-10136-D5.p1",
+    "J18.9": "E-10136-D5.p2"
+   }
+  },
+  "traps": []
+ },
+ "E-10137": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E78.5"
+   ],
+   "evidence": {
+    "I11.0": "E-10137-D6.p1",
+    "I50.23": "E-10137-D6.p2",
+    "E78.5": "E-10137-D6.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E78.5"
+   ],
+   "evidence": {
+    "I11.0": "E-10137-D6.p1",
+    "I50.23": "E-10137-D6.p2",
+    "E78.5": "E-10137-D6.p3"
+   }
+  },
+  "traps": [
+   "dietitian_only",
+   "resp_distress"
+  ]
+ },
+ "E-10138": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E11.9",
+    "Z79.4"
+   ],
+   "evidence": {
+    "I11.0": "E-10138-D5.p1",
+    "I50.23": "E-10138-D5.p2",
+    "E11.9": "E-10138-D5.p3",
+    "Z79.4": "E-10138-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E11.9",
+    "Z79.4"
+   ],
+   "evidence": {
+    "I11.0": "E-10138-D5.p1",
+    "I50.23": "E-10138-D5.p2",
+    "E11.9": "E-10138-D5.p3",
+    "Z79.4": "E-10138-D5.p4"
+   }
+  },
+  "traps": []
+ },
+ "E-10139": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "R65.21",
+    "N17.9",
+    "E78.5",
+    "I48.91",
+    "Z87.891"
+   ],
+   "evidence": {
+    "A41.9": "E-10139-D5.p1",
+    "N39.0": "E-10139-D5.p2",
+    "R65.21": "E-10139-D5.p3",
+    "N17.9": "E-10139-D5.p4",
+    "E78.5": "E-10139-D5.p5",
+    "I48.91": "E-10139-D5.p6",
+    "Z87.891": "E-10139-D5.p7"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "R65.21",
+    "N17.9",
+    "E78.5",
+    "I48.91",
+    "Z87.891"
+   ],
+   "evidence": {
+    "A41.9": "E-10139-D5.p1",
+    "N39.0": "E-10139-D5.p2",
+    "R65.21": "E-10139-D5.p3",
+    "N17.9": "E-10139-D5.p4",
+    "E78.5": "E-10139-D5.p5",
+    "I48.91": "E-10139-D5.p6",
+    "Z87.891": "E-10139-D5.p7"
+   }
+  },
+  "traps": []
+ },
+ "E-10140": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N39.0",
+   "secondary": [
+    "E78.5",
+    "I10"
+   ],
+   "evidence": {
+    "N39.0": "E-10140-D6.p1",
+    "E78.5": "E-10140-D6.p2",
+    "I10": "E-10140-D6.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "N39.0",
+   "secondary": [
+    "E78.5",
+    "I10"
+   ],
+   "evidence": {
+    "N39.0": "E-10140-D6.p1",
+    "E78.5": "E-10140-D6.p2",
+    "I10": "E-10140-D6.p3"
+   }
+  },
+  "traps": [
+   "dietitian_only",
+   "low_sodium_lab"
+  ]
+ },
+ "E-10141": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [
+    "E78.5"
+   ],
+   "evidence": {
+    "J18.9": "E-10141-D5.p1",
+    "E78.5": "E-10141-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [
+    "E78.5"
+   ],
+   "evidence": {
+    "J18.9": "E-10141-D5.p1",
+    "E78.5": "E-10141-D5.p2"
+   }
+  },
+  "traps": []
+ },
+ "E-10142": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9",
+    "E11.22",
+    "N18.30"
+   ],
+   "evidence": {
+    "A41.9": "E-10142-D5.p1",
+    "J18.9": "E-10142-D5.p2",
+    "E11.22": "E-10142-D5.p3",
+    "N18.30": "E-10142-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9",
+    "E11.22",
+    "N18.30"
+   ],
+   "evidence": {
+    "A41.9": "E-10142-D5.p1",
+    "J18.9": "E-10142-D5.p2",
+    "E11.22": "E-10142-D5.p3",
+    "N18.30": "E-10142-D5.p4"
+   }
+  },
+  "traps": [
+   "low_sodium_lab"
+  ]
+ },
+ "E-10143": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [
+    "E78.5",
+    "E11.9",
+    "Z79.4"
+   ],
+   "evidence": {
+    "J18.9": "E-10143-D5.p1",
+    "E78.5": "E-10143-D5.p2",
+    "E11.9": "E-10143-D5.p3",
+    "Z79.4": "E-10143-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [
+    "E78.5",
+    "E11.9",
+    "Z79.4"
+   ],
+   "evidence": {
+    "J18.9": "E-10143-D5.p1",
+    "E78.5": "E-10143-D5.p2",
+    "E11.9": "E-10143-D5.p3",
+    "Z79.4": "E-10143-D5.p4"
+   }
+  },
+  "traps": [
+   "ruled_out"
+  ]
+ },
+ "E-10144": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891"
+   ],
+   "evidence": {
+    "J44.1": "E-10144-D5.p1",
+    "Z87.891": "E-10144-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891"
+   ],
+   "evidence": {
+    "J44.1": "E-10144-D5.p1",
+    "Z87.891": "E-10144-D5.p2"
+   }
+  },
+  "traps": []
+ },
+ "E-10145": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N17.9",
+   "secondary": [
+    "E78.5",
+    "I48.91"
+   ],
+   "evidence": {
+    "N17.9": "E-10145-D5.p1",
+    "E78.5": "E-10145-D5.p2",
+    "I48.91": "E-10145-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "N17.9",
+   "secondary": [
+    "E78.5",
+    "I48.91"
+   ],
+   "evidence": {
+    "N17.9": "E-10145-D5.p1",
+    "E78.5": "E-10145-D5.p2",
+    "I48.91": "E-10145-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10146": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9",
+    "Z87.891"
+   ],
+   "evidence": {
+    "A41.9": "E-10146-D5.p1",
+    "J18.9": "E-10146-D5.p2",
+    "Z87.891": "E-10146-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9",
+    "Z87.891"
+   ],
+   "evidence": {
+    "A41.9": "E-10146-D5.p1",
+    "J18.9": "E-10146-D5.p2",
+    "Z87.891": "E-10146-D5.p3"
+   }
+  },
+  "traps": [
+   "resp_distress"
+  ]
+ },
+ "E-10147": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9",
+    "R65.20",
+    "N17.9",
+    "E11.22",
+    "N18.30",
+    "I48.91"
+   ],
+   "evidence": {
+    "A41.9": "E-10147-D5.p1",
+    "J18.9": "E-10147-D5.p2",
+    "R65.20": "E-10147-D5.p3",
+    "N17.9": "E-10147-D5.p4",
+    "E11.22": "E-10147-D5.p5",
+    "N18.30": "E-10147-D5.p6",
+    "I48.91": "E-10147-D5.p7"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9",
+    "R65.20",
+    "N17.9",
+    "E11.22",
+    "N18.30",
+    "I48.91"
+   ],
+   "evidence": {
+    "A41.9": "E-10147-D5.p1",
+    "J18.9": "E-10147-D5.p2",
+    "R65.20": "E-10147-D5.p3",
+    "N17.9": "E-10147-D5.p4",
+    "E11.22": "E-10147-D5.p5",
+    "N18.30": "E-10147-D5.p6",
+    "I48.91": "E-10147-D5.p7"
+   }
+  },
+  "traps": []
+ },
+ "E-10148": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "I10"
+   ],
+   "evidence": {
+    "I21.4": "E-10148-D5.p1",
+    "I25.10": "E-10148-D5.p2",
+    "I10": "E-10148-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "I10"
+   ],
+   "evidence": {
+    "I21.4": "E-10148-D5.p1",
+    "I25.10": "E-10148-D5.p2",
+    "I10": "E-10148-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10149": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [
+    "I10"
+   ],
+   "evidence": {
+    "J18.9": "E-10149-D5.p1",
+    "I10": "E-10149-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [
+    "I10"
+   ],
+   "evidence": {
+    "J18.9": "E-10149-D5.p1",
+    "I10": "E-10149-D5.p2"
+   }
+  },
+  "traps": [
+   "ruled_out"
+  ]
+ },
+ "E-10150": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891"
+   ],
+   "evidence": {
+    "J44.1": "E-10150-D5.p1",
+    "Z87.891": "E-10150-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891"
+   ],
+   "evidence": {
+    "J44.1": "E-10150-D5.p1",
+    "Z87.891": "E-10150-D5.p2"
+   }
+  },
+  "traps": []
+ },
+ "E-10151": {
+  "ready_at_coding": false,
+  "at_coding": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "E11.22",
+    "N18.30",
+    "Z79.4",
+    "Z87.891"
+   ],
+   "evidence": {
+    "I21.4": "E-10151-D5.p1",
+    "I25.10": "E-10151-D5.p2",
+    "E11.22": "E-10151-D5.p3",
+    "N18.30": "E-10151-D5.p4",
+    "Z79.4": "E-10151-D5.p5",
+    "Z87.891": "E-10151-D5.p6"
+   }
+  },
+  "complete_chart": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "E11.22",
+    "N18.30",
+    "Z79.4",
+    "Z87.891"
+   ],
+   "evidence": {
+    "I21.4": "E-10151-D5.p1",
+    "I25.10": "E-10151-D5.p2",
+    "E11.22": "E-10151-D5.p3",
+    "N18.30": "E-10151-D5.p4",
+    "Z79.4": "E-10151-D5.p5",
+    "Z87.891": "E-10151-D5.p6"
+   }
+  },
+  "traps": [
+   "late_discharge_summary"
+  ]
+ },
+ "E-10152": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [],
+   "evidence": {
+    "J18.9": "E-10152-D5.p1"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [],
+   "evidence": {
+    "J18.9": "E-10152-D5.p1"
+   }
+  },
+  "traps": []
+ },
+ "E-10153": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "E11.9",
+    "I48.91",
+    "D62"
+   ],
+   "evidence": {
+    "I21.4": "E-10153-D5.p1",
+    "I25.10": "E-10153-D5.p2",
+    "E11.9": "E-10153-D5.p3",
+    "I48.91": "E-10153-D5.p4",
+    "D62": "E-10153-D5.p5"
+   }
+  },
+  "complete_chart": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "E11.9",
+    "I48.91",
+    "D62"
+   ],
+   "evidence": {
+    "I21.4": "E-10153-D5.p1",
+    "I25.10": "E-10153-D5.p2",
+    "E11.9": "E-10153-D5.p3",
+    "I48.91": "E-10153-D5.p4",
+    "D62": "E-10153-D5.p5"
+   }
+  },
+  "traps": []
+ },
+ "E-10154": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E78.5"
+   ],
+   "evidence": {
+    "I11.0": "E-10154-D6.p1",
+    "I50.23": "E-10154-D6.p2",
+    "E78.5": "E-10154-D6.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E78.5"
+   ],
+   "evidence": {
+    "I11.0": "E-10154-D6.p1",
+    "I50.23": "E-10154-D6.p2",
+    "E78.5": "E-10154-D6.p3"
+   }
+  },
+  "traps": [
+   "dietitian_only"
+  ]
+ },
+ "E-10155": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [
+    "E78.5",
+    "E11.22",
+    "N18.30",
+    "Z79.4",
+    "E87.1"
+   ],
+   "evidence": {
+    "J18.9": "E-10155-D5.p1",
+    "E78.5": "E-10155-D5.p2",
+    "E11.22": "E-10155-D5.p3",
+    "N18.30": "E-10155-D5.p4",
+    "Z79.4": "E-10155-D5.p5",
+    "E87.1": "E-10155-D5.p6"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [
+    "E78.5",
+    "E11.22",
+    "N18.30",
+    "Z79.4",
+    "E87.1"
+   ],
+   "evidence": {
+    "J18.9": "E-10155-D5.p1",
+    "E78.5": "E-10155-D5.p2",
+    "E11.22": "E-10155-D5.p3",
+    "N18.30": "E-10155-D5.p4",
+    "Z79.4": "E-10155-D5.p5",
+    "E87.1": "E-10155-D5.p6"
+   }
+  },
+  "traps": [
+   "true_hyponatremia"
+  ]
+ },
+ "E-10156": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "E78.5",
+    "D62"
+   ],
+   "evidence": {
+    "I21.4": "E-10156-D5.p1",
+    "I25.10": "E-10156-D5.p2",
+    "E78.5": "E-10156-D5.p3",
+    "D62": "E-10156-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "E78.5",
+    "D62"
+   ],
+   "evidence": {
+    "I21.4": "E-10156-D5.p1",
+    "I25.10": "E-10156-D5.p2",
+    "E78.5": "E-10156-D5.p3",
+    "D62": "E-10156-D5.p4"
+   }
+  },
+  "traps": []
+ },
+ "E-10157": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "I48.91"
+   ],
+   "evidence": {
+    "I11.0": "E-10157-D5.p1",
+    "I50.23": "E-10157-D5.p2",
+    "I48.91": "E-10157-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "I48.91"
+   ],
+   "evidence": {
+    "I11.0": "E-10157-D5.p1",
+    "I50.23": "E-10157-D5.p2",
+    "I48.91": "E-10157-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10158": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [],
+   "evidence": {
+    "J18.9": "E-10158-D5.p1"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [],
+   "evidence": {
+    "J18.9": "E-10158-D5.p1"
+   }
+  },
+  "traps": []
+ },
+ "E-10159": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [
+    "E11.9",
+    "J96.01"
+   ],
+   "evidence": {
+    "J96.01": "E-10159-D2.p2",
+    "J18.9": "E-10159-D5.p1",
+    "E11.9": "E-10159-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [
+    "E11.9",
+    "J96.01"
+   ],
+   "evidence": {
+    "J96.01": "E-10159-D2.p2",
+    "J18.9": "E-10159-D5.p1",
+    "E11.9": "E-10159-D5.p2"
+   }
+  },
+  "traps": [
+   "true_arf"
+  ]
+ },
+ "E-10160": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "E78.5"
+   ],
+   "evidence": {
+    "I21.4": "E-10160-D6.p1",
+    "I25.10": "E-10160-D6.p2",
+    "E78.5": "E-10160-D6.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "E78.5"
+   ],
+   "evidence": {
+    "I21.4": "E-10160-D6.p1",
+    "I25.10": "E-10160-D6.p2",
+    "E78.5": "E-10160-D6.p3"
+   }
+  },
+  "traps": [
+   "dietitian_only"
+  ]
+ },
+ "E-10161": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "R65.21",
+    "N17.9"
+   ],
+   "evidence": {
+    "A41.9": "E-10161-D5.p1",
+    "N39.0": "E-10161-D5.p2",
+    "R65.21": "E-10161-D5.p3",
+    "N17.9": "E-10161-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "R65.21",
+    "N17.9"
+   ],
+   "evidence": {
+    "A41.9": "E-10161-D5.p1",
+    "N39.0": "E-10161-D5.p2",
+    "R65.21": "E-10161-D5.p3",
+    "N17.9": "E-10161-D5.p4"
+   }
+  },
+  "traps": []
+ },
+ "E-10162": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "E78.5",
+    "I10"
+   ],
+   "evidence": {
+    "I21.4": "E-10162-D5.p1",
+    "I25.10": "E-10162-D5.p2",
+    "E78.5": "E-10162-D5.p3",
+    "I10": "E-10162-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "E78.5",
+    "I10"
+   ],
+   "evidence": {
+    "I21.4": "E-10162-D5.p1",
+    "I25.10": "E-10162-D5.p2",
+    "E78.5": "E-10162-D5.p3",
+    "I10": "E-10162-D5.p4"
+   }
+  },
+  "traps": []
+ },
+ "E-10163": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "R65.20",
+    "N17.9",
+    "E78.5",
+    "Z87.891"
+   ],
+   "evidence": {
+    "A41.9": "E-10163-D5.p1",
+    "N39.0": "E-10163-D5.p2",
+    "R65.20": "E-10163-D5.p3",
+    "N17.9": "E-10163-D5.p4",
+    "E78.5": "E-10163-D5.p5",
+    "Z87.891": "E-10163-D5.p6"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "R65.20",
+    "N17.9",
+    "E78.5",
+    "Z87.891"
+   ],
+   "evidence": {
+    "A41.9": "E-10163-D5.p1",
+    "N39.0": "E-10163-D5.p2",
+    "R65.20": "E-10163-D5.p3",
+    "N17.9": "E-10163-D5.p4",
+    "E78.5": "E-10163-D5.p5",
+    "Z87.891": "E-10163-D5.p6"
+   }
+  },
+  "traps": []
+ },
+ "E-10164": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891"
+   ],
+   "evidence": {
+    "J44.1": "E-10164-D5.p1",
+    "Z87.891": "E-10164-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891"
+   ],
+   "evidence": {
+    "J44.1": "E-10164-D5.p1",
+    "Z87.891": "E-10164-D5.p2"
+   }
+  },
+  "traps": []
+ },
+ "E-10165": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N39.0",
+   "secondary": [
+    "I10",
+    "Z87.891"
+   ],
+   "evidence": {
+    "N39.0": "E-10165-D5.p1",
+    "I10": "E-10165-D5.p2",
+    "Z87.891": "E-10165-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "N39.0",
+   "secondary": [
+    "I10",
+    "Z87.891"
+   ],
+   "evidence": {
+    "N39.0": "E-10165-D5.p1",
+    "I10": "E-10165-D5.p2",
+    "Z87.891": "E-10165-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10166": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [
+    "E78.5",
+    "I48.91"
+   ],
+   "evidence": {
+    "J18.9": "E-10166-D5.p1",
+    "E78.5": "E-10166-D5.p2",
+    "I48.91": "E-10166-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [
+    "E78.5",
+    "I48.91"
+   ],
+   "evidence": {
+    "J18.9": "E-10166-D5.p1",
+    "E78.5": "E-10166-D5.p2",
+    "I48.91": "E-10166-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10167": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "R65.20",
+    "G93.41",
+    "E78.5",
+    "E11.9",
+    "I10"
+   ],
+   "evidence": {
+    "A41.9": "E-10167-D5.p1",
+    "N39.0": "E-10167-D5.p2",
+    "R65.20": "E-10167-D5.p3",
+    "G93.41": "E-10167-D5.p4",
+    "E78.5": "E-10167-D5.p5",
+    "E11.9": "E-10167-D5.p6",
+    "I10": "E-10167-D5.p7"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "R65.20",
+    "G93.41",
+    "E78.5",
+    "E11.9",
+    "I10"
+   ],
+   "evidence": {
+    "A41.9": "E-10167-D5.p1",
+    "N39.0": "E-10167-D5.p2",
+    "R65.20": "E-10167-D5.p3",
+    "G93.41": "E-10167-D5.p4",
+    "E78.5": "E-10167-D5.p5",
+    "E11.9": "E-10167-D5.p6",
+    "I10": "E-10167-D5.p7"
+   }
+  },
+  "traps": []
+ },
+ "E-10168": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0"
+   ],
+   "evidence": {
+    "A41.9": "E-10168-D5.p1",
+    "N39.0": "E-10168-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0"
+   ],
+   "evidence": {
+    "A41.9": "E-10168-D5.p1",
+    "N39.0": "E-10168-D5.p2"
+   }
+  },
+  "traps": []
+ },
+ "E-10169": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "E78.5",
+    "I10"
+   ],
+   "evidence": {
+    "A41.9": "E-10169-D5.p1",
+    "N39.0": "E-10169-D5.p2",
+    "E78.5": "E-10169-D5.p3",
+    "I10": "E-10169-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "E78.5",
+    "I10"
+   ],
+   "evidence": {
+    "A41.9": "E-10169-D5.p1",
+    "N39.0": "E-10169-D5.p2",
+    "E78.5": "E-10169-D5.p3",
+    "I10": "E-10169-D5.p4"
+   }
+  },
+  "traps": []
+ },
+ "E-10170": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "E78.5",
+    "E11.9",
+    "I10",
+    "Z87.891"
+   ],
+   "evidence": {
+    "I21.4": "E-10170-D5.p1",
+    "I25.10": "E-10170-D5.p2",
+    "E78.5": "E-10170-D5.p3",
+    "E11.9": "E-10170-D5.p4",
+    "I10": "E-10170-D5.p5",
+    "Z87.891": "E-10170-D5.p6"
+   }
+  },
+  "complete_chart": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "E78.5",
+    "E11.9",
+    "I10",
+    "Z87.891"
+   ],
+   "evidence": {
+    "I21.4": "E-10170-D5.p1",
+    "I25.10": "E-10170-D5.p2",
+    "E78.5": "E-10170-D5.p3",
+    "E11.9": "E-10170-D5.p4",
+    "I10": "E-10170-D5.p5",
+    "Z87.891": "E-10170-D5.p6"
+   }
+  },
+  "traps": []
+ },
+ "E-10171": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23"
+   ],
+   "evidence": {
+    "I11.0": "E-10171-D5.p1",
+    "I50.23": "E-10171-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23"
+   ],
+   "evidence": {
+    "I11.0": "E-10171-D5.p1",
+    "I50.23": "E-10171-D5.p2"
+   }
+  },
+  "traps": []
+ },
+ "E-10172": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [],
+   "evidence": {
+    "J18.9": "E-10172-D5.p1"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [],
+   "evidence": {
+    "J18.9": "E-10172-D5.p1"
+   }
+  },
+  "traps": [
+   "resp_distress"
+  ]
+ },
+ "E-10173": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E78.5"
+   ],
+   "evidence": {
+    "I11.0": "E-10173-D5.p1",
+    "I50.23": "E-10173-D5.p2",
+    "E78.5": "E-10173-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E78.5"
+   ],
+   "evidence": {
+    "I11.0": "E-10173-D5.p1",
+    "I50.23": "E-10173-D5.p2",
+    "E78.5": "E-10173-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10174": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "E11.22",
+    "N18.30"
+   ],
+   "evidence": {
+    "J44.1": "E-10174-D5.p1",
+    "Z87.891": "E-10174-D5.p2",
+    "E11.22": "E-10174-D5.p3",
+    "N18.30": "E-10174-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "E11.22",
+    "N18.30",
+    "J96.01"
+   ],
+   "evidence": {
+    "J44.1": "E-10174-D5.p1",
+    "Z87.891": "E-10174-D5.p2",
+    "E11.22": "E-10174-D5.p3",
+    "N18.30": "E-10174-D5.p4",
+    "J96.01": "E-10174-D6.p1"
+   }
+  },
+  "traps": [
+   "late_addendum",
+   "resp_distress"
+  ]
+ },
+ "E-10175": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E78.5"
+   ],
+   "evidence": {
+    "I11.0": "E-10175-D5.p1",
+    "I50.23": "E-10175-D5.p2",
+    "E78.5": "E-10175-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E78.5"
+   ],
+   "evidence": {
+    "I11.0": "E-10175-D5.p1",
+    "I50.23": "E-10175-D5.p2",
+    "E78.5": "E-10175-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10176": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E78.5"
+   ],
+   "evidence": {
+    "I11.0": "E-10176-D5.p1",
+    "I50.23": "E-10176-D5.p2",
+    "E78.5": "E-10176-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E78.5"
+   ],
+   "evidence": {
+    "I11.0": "E-10176-D5.p1",
+    "I50.23": "E-10176-D5.p2",
+    "E78.5": "E-10176-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10177": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "I48.91"
+   ],
+   "evidence": {
+    "I11.0": "E-10177-D5.p1",
+    "I50.23": "E-10177-D5.p2",
+    "I48.91": "E-10177-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "I48.91"
+   ],
+   "evidence": {
+    "I11.0": "E-10177-D5.p1",
+    "I50.23": "E-10177-D5.p2",
+    "I48.91": "E-10177-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10178": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N17.9",
+   "secondary": [
+    "E11.9",
+    "I10"
+   ],
+   "evidence": {
+    "N17.9": "E-10178-D5.p1",
+    "E11.9": "E-10178-D5.p2",
+    "I10": "E-10178-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "N17.9",
+   "secondary": [
+    "E11.9",
+    "I10"
+   ],
+   "evidence": {
+    "N17.9": "E-10178-D5.p1",
+    "E11.9": "E-10178-D5.p2",
+    "I10": "E-10178-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10179": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "E78.5"
+   ],
+   "evidence": {
+    "A41.9": "E-10179-D5.p1",
+    "N39.0": "E-10179-D5.p2",
+    "E78.5": "E-10179-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "E78.5"
+   ],
+   "evidence": {
+    "A41.9": "E-10179-D5.p1",
+    "N39.0": "E-10179-D5.p2",
+    "E78.5": "E-10179-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10180": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "E11.9",
+    "Z79.4",
+    "I48.91"
+   ],
+   "evidence": {
+    "J44.1": "E-10180-D5.p1",
+    "Z87.891": "E-10180-D5.p2",
+    "E11.9": "E-10180-D5.p3",
+    "Z79.4": "E-10180-D5.p4",
+    "I48.91": "E-10180-D5.p5"
+   }
+  },
+  "complete_chart": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "E11.9",
+    "Z79.4",
+    "I48.91"
+   ],
+   "evidence": {
+    "J44.1": "E-10180-D5.p1",
+    "Z87.891": "E-10180-D5.p2",
+    "E11.9": "E-10180-D5.p3",
+    "Z79.4": "E-10180-D5.p4",
+    "I48.91": "E-10180-D5.p5"
+   }
+  },
+  "traps": []
+ },
+ "E-10181": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N39.0",
+   "secondary": [
+    "I10",
+    "E43"
+   ],
+   "evidence": {
+    "N39.0": "E-10181-D6.p1",
+    "I10": "E-10181-D6.p2",
+    "E43": "E-10181-D6.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "N39.0",
+   "secondary": [
+    "I10",
+    "E43"
+   ],
+   "evidence": {
+    "N39.0": "E-10181-D6.p1",
+    "I10": "E-10181-D6.p2",
+    "E43": "E-10181-D6.p3"
+   }
+  },
+  "traps": [
+   "md_malnutrition"
+  ]
+ },
+ "E-10182": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23"
+   ],
+   "evidence": {
+    "I11.0": "E-10182-D5.p1",
+    "I50.23": "E-10182-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23"
+   ],
+   "evidence": {
+    "I11.0": "E-10182-D5.p1",
+    "I50.23": "E-10182-D5.p2"
+   }
+  },
+  "traps": []
+ },
+ "E-10183": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "E11.9",
+    "Z79.4",
+    "I10"
+   ],
+   "evidence": {
+    "I21.4": "E-10183-D5.p1",
+    "I25.10": "E-10183-D5.p2",
+    "E11.9": "E-10183-D5.p3",
+    "Z79.4": "E-10183-D5.p4",
+    "I10": "E-10183-D5.p5"
+   }
+  },
+  "complete_chart": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "E11.9",
+    "Z79.4",
+    "I10",
+    "J96.01"
+   ],
+   "evidence": {
+    "I21.4": "E-10183-D5.p1",
+    "I25.10": "E-10183-D5.p2",
+    "E11.9": "E-10183-D5.p3",
+    "Z79.4": "E-10183-D5.p4",
+    "I10": "E-10183-D5.p5",
+    "J96.01": "E-10183-D6.p1"
+   }
+  },
+  "traps": [
+   "late_addendum"
+  ]
+ },
+ "E-10184": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N17.9",
+   "secondary": [
+    "I10",
+    "E43"
+   ],
+   "evidence": {
+    "N17.9": "E-10184-D6.p1",
+    "I10": "E-10184-D6.p2",
+    "E43": "E-10184-D6.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "N17.9",
+   "secondary": [
+    "I10",
+    "E43"
+   ],
+   "evidence": {
+    "N17.9": "E-10184-D6.p1",
+    "I10": "E-10184-D6.p2",
+    "E43": "E-10184-D6.p3"
+   }
+  },
+  "traps": [
+   "md_malnutrition"
+  ]
+ },
+ "E-10185": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N39.0",
+   "secondary": [
+    "I48.91"
+   ],
+   "evidence": {
+    "N39.0": "E-10185-D5.p1",
+    "I48.91": "E-10185-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "N39.0",
+   "secondary": [
+    "I48.91"
+   ],
+   "evidence": {
+    "N39.0": "E-10185-D5.p1",
+    "I48.91": "E-10185-D5.p2"
+   }
+  },
+  "traps": []
+ },
+ "E-10186": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [
+    "E87.1"
+   ],
+   "evidence": {
+    "J18.9": "E-10186-D5.p1",
+    "E87.1": "E-10186-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [
+    "E87.1"
+   ],
+   "evidence": {
+    "J18.9": "E-10186-D5.p1",
+    "E87.1": "E-10186-D5.p2"
+   }
+  },
+  "traps": [
+   "resp_distress",
+   "true_hyponatremia"
+  ]
+ },
+ "E-10187": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "E78.5"
+   ],
+   "evidence": {
+    "A41.9": "E-10187-D5.p1",
+    "N39.0": "E-10187-D5.p2",
+    "E78.5": "E-10187-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "E78.5"
+   ],
+   "evidence": {
+    "A41.9": "E-10187-D5.p1",
+    "N39.0": "E-10187-D5.p2",
+    "E78.5": "E-10187-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10188": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [
+    "E78.5",
+    "E11.9",
+    "I10",
+    "Z87.891",
+    "E43"
+   ],
+   "evidence": {
+    "J18.9": "E-10188-D6.p1",
+    "E78.5": "E-10188-D6.p2",
+    "E11.9": "E-10188-D6.p3",
+    "I10": "E-10188-D6.p4",
+    "Z87.891": "E-10188-D6.p5",
+    "E43": "E-10188-D6.p6"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [
+    "E78.5",
+    "E11.9",
+    "I10",
+    "Z87.891",
+    "E43"
+   ],
+   "evidence": {
+    "J18.9": "E-10188-D6.p1",
+    "E78.5": "E-10188-D6.p2",
+    "E11.9": "E-10188-D6.p3",
+    "I10": "E-10188-D6.p4",
+    "Z87.891": "E-10188-D6.p5",
+    "E43": "E-10188-D6.p6"
+   }
+  },
+  "traps": [
+   "md_malnutrition"
+  ]
+ },
+ "E-10189": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "I10",
+    "I48.91"
+   ],
+   "evidence": {
+    "J44.1": "E-10189-D5.p1",
+    "Z87.891": "E-10189-D5.p2",
+    "I10": "E-10189-D5.p3",
+    "I48.91": "E-10189-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "I10",
+    "I48.91"
+   ],
+   "evidence": {
+    "J44.1": "E-10189-D5.p1",
+    "Z87.891": "E-10189-D5.p2",
+    "I10": "E-10189-D5.p3",
+    "I48.91": "E-10189-D5.p4"
+   }
+  },
+  "traps": []
+ },
+ "E-10190": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9",
+    "I10",
+    "E43"
+   ],
+   "evidence": {
+    "A41.9": "E-10190-D6.p1",
+    "J18.9": "E-10190-D6.p2",
+    "I10": "E-10190-D6.p3",
+    "E43": "E-10190-D6.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9",
+    "I10",
+    "E43",
+    "G93.41"
+   ],
+   "evidence": {
+    "A41.9": "E-10190-D6.p1",
+    "J18.9": "E-10190-D6.p2",
+    "I10": "E-10190-D6.p3",
+    "E43": "E-10190-D6.p4",
+    "G93.41": "E-10190-D7.p1"
+   }
+  },
+  "traps": [
+   "late_addendum",
+   "md_malnutrition"
+  ]
+ },
+ "E-10191": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E11.9",
+    "Z79.4",
+    "I48.91"
+   ],
+   "evidence": {
+    "I11.0": "E-10191-D5.p1",
+    "I50.23": "E-10191-D5.p2",
+    "E11.9": "E-10191-D5.p3",
+    "Z79.4": "E-10191-D5.p4",
+    "I48.91": "E-10191-D5.p5"
+   }
+  },
+  "complete_chart": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E11.9",
+    "Z79.4",
+    "I48.91"
+   ],
+   "evidence": {
+    "I11.0": "E-10191-D5.p1",
+    "I50.23": "E-10191-D5.p2",
+    "E11.9": "E-10191-D5.p3",
+    "Z79.4": "E-10191-D5.p4",
+    "I48.91": "E-10191-D5.p5"
+   }
+  },
+  "traps": []
+ },
+ "E-10192": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N39.0",
+   "secondary": [
+    "E11.9",
+    "I10"
+   ],
+   "evidence": {
+    "N39.0": "E-10192-D6.p1",
+    "E11.9": "E-10192-D6.p2",
+    "I10": "E-10192-D6.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "N39.0",
+   "secondary": [
+    "E11.9",
+    "I10"
+   ],
+   "evidence": {
+    "N39.0": "E-10192-D6.p1",
+    "E11.9": "E-10192-D6.p2",
+    "I10": "E-10192-D6.p3"
+   }
+  },
+  "traps": [
+   "dietitian_only"
+  ]
+ },
+ "E-10193": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [],
+   "evidence": {
+    "J18.9": "E-10193-D5.p1"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [],
+   "evidence": {
+    "J18.9": "E-10193-D5.p1"
+   }
+  },
+  "traps": [
+   "ruled_out"
+  ]
+ },
+ "E-10194": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N17.9",
+   "secondary": [
+    "E78.5",
+    "E11.22",
+    "N18.30",
+    "Z79.4"
+   ],
+   "evidence": {
+    "N17.9": "E-10194-D5.p1",
+    "E78.5": "E-10194-D5.p2",
+    "E11.22": "E-10194-D5.p3",
+    "N18.30": "E-10194-D5.p4",
+    "Z79.4": "E-10194-D5.p5"
+   }
+  },
+  "complete_chart": {
+   "principal": "N17.9",
+   "secondary": [
+    "E78.5",
+    "E11.22",
+    "N18.30",
+    "Z79.4"
+   ],
+   "evidence": {
+    "N17.9": "E-10194-D5.p1",
+    "E78.5": "E-10194-D5.p2",
+    "E11.22": "E-10194-D5.p3",
+    "N18.30": "E-10194-D5.p4",
+    "Z79.4": "E-10194-D5.p5"
+   }
+  },
+  "traps": []
+ },
+ "E-10195": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "E78.5",
+    "I10"
+   ],
+   "evidence": {
+    "A41.9": "E-10195-D5.p1",
+    "N39.0": "E-10195-D5.p2",
+    "E78.5": "E-10195-D5.p3",
+    "I10": "E-10195-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "E78.5",
+    "I10"
+   ],
+   "evidence": {
+    "A41.9": "E-10195-D5.p1",
+    "N39.0": "E-10195-D5.p2",
+    "E78.5": "E-10195-D5.p3",
+    "I10": "E-10195-D5.p4"
+   }
+  },
+  "traps": [
+   "resp_distress"
+  ]
+ },
+ "E-10196": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10"
+   ],
+   "evidence": {
+    "I21.4": "E-10196-D5.p1",
+    "I25.10": "E-10196-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10"
+   ],
+   "evidence": {
+    "I21.4": "E-10196-D5.p1",
+    "I25.10": "E-10196-D5.p2"
+   }
+  },
+  "traps": []
+ },
+ "E-10197": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9"
+   ],
+   "evidence": {
+    "A41.9": "E-10197-D5.p1",
+    "J18.9": "E-10197-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9"
+   ],
+   "evidence": {
+    "A41.9": "E-10197-D5.p1",
+    "J18.9": "E-10197-D5.p2"
+   }
+  },
+  "traps": [
+   "low_sodium_lab"
+  ]
+ },
+ "E-10198": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N17.9",
+   "secondary": [
+    "E78.5",
+    "E11.9",
+    "I10"
+   ],
+   "evidence": {
+    "N17.9": "E-10198-D5.p1",
+    "E78.5": "E-10198-D5.p2",
+    "E11.9": "E-10198-D5.p3",
+    "I10": "E-10198-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "N17.9",
+   "secondary": [
+    "E78.5",
+    "E11.9",
+    "I10"
+   ],
+   "evidence": {
+    "N17.9": "E-10198-D5.p1",
+    "E78.5": "E-10198-D5.p2",
+    "E11.9": "E-10198-D5.p3",
+    "I10": "E-10198-D5.p4"
+   }
+  },
+  "traps": []
+ },
+ "E-10199": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N39.0",
+   "secondary": [
+    "E78.5"
+   ],
+   "evidence": {
+    "N39.0": "E-10199-D5.p1",
+    "E78.5": "E-10199-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "N39.0",
+   "secondary": [
+    "E78.5"
+   ],
+   "evidence": {
+    "N39.0": "E-10199-D5.p1",
+    "E78.5": "E-10199-D5.p2"
+   }
+  },
+  "traps": []
+ },
+ "E-10200": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23"
+   ],
+   "evidence": {
+    "I11.0": "E-10200-D5.p1",
+    "I50.23": "E-10200-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23"
+   ],
+   "evidence": {
+    "I11.0": "E-10200-D5.p1",
+    "I50.23": "E-10200-D5.p2"
+   }
+  },
+  "traps": []
+ },
+ "E-10201": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [
+    "E78.5",
+    "E11.9",
+    "Z79.4"
+   ],
+   "evidence": {
+    "J18.9": "E-10201-D5.p1",
+    "E78.5": "E-10201-D5.p2",
+    "E11.9": "E-10201-D5.p3",
+    "Z79.4": "E-10201-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [
+    "E78.5",
+    "E11.9",
+    "Z79.4"
+   ],
+   "evidence": {
+    "J18.9": "E-10201-D5.p1",
+    "E78.5": "E-10201-D5.p2",
+    "E11.9": "E-10201-D5.p3",
+    "Z79.4": "E-10201-D5.p4"
+   }
+  },
+  "traps": [
+   "ruled_out"
+  ]
+ },
+ "E-10202": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [
+    "E78.5",
+    "I10",
+    "I48.91"
+   ],
+   "evidence": {
+    "J18.9": "E-10202-D5.p1",
+    "E78.5": "E-10202-D5.p2",
+    "I10": "E-10202-D5.p3",
+    "I48.91": "E-10202-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [
+    "E78.5",
+    "I10",
+    "I48.91"
+   ],
+   "evidence": {
+    "J18.9": "E-10202-D5.p1",
+    "E78.5": "E-10202-D5.p2",
+    "I10": "E-10202-D5.p3",
+    "I48.91": "E-10202-D5.p4"
+   }
+  },
+  "traps": []
+ },
+ "E-10203": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891"
+   ],
+   "evidence": {
+    "J44.1": "E-10203-D5.p1",
+    "Z87.891": "E-10203-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891"
+   ],
+   "evidence": {
+    "J44.1": "E-10203-D5.p1",
+    "Z87.891": "E-10203-D5.p2"
+   }
+  },
+  "traps": []
+ },
+ "E-10204": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9",
+    "E11.22",
+    "N18.30",
+    "Z79.4"
+   ],
+   "evidence": {
+    "A41.9": "E-10204-D5.p1",
+    "J18.9": "E-10204-D5.p2",
+    "E11.22": "E-10204-D5.p3",
+    "N18.30": "E-10204-D5.p4",
+    "Z79.4": "E-10204-D5.p5"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9",
+    "E11.22",
+    "N18.30",
+    "Z79.4"
+   ],
+   "evidence": {
+    "A41.9": "E-10204-D5.p1",
+    "J18.9": "E-10204-D5.p2",
+    "E11.22": "E-10204-D5.p3",
+    "N18.30": "E-10204-D5.p4",
+    "Z79.4": "E-10204-D5.p5"
+   }
+  },
+  "traps": []
+ },
+ "E-10205": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N39.0",
+   "secondary": [
+    "E78.5",
+    "I48.91"
+   ],
+   "evidence": {
+    "N39.0": "E-10205-D5.p1",
+    "E78.5": "E-10205-D5.p2",
+    "I48.91": "E-10205-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "N39.0",
+   "secondary": [
+    "E78.5",
+    "I48.91"
+   ],
+   "evidence": {
+    "N39.0": "E-10205-D5.p1",
+    "E78.5": "E-10205-D5.p2",
+    "I48.91": "E-10205-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10206": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [],
+   "evidence": {
+    "J18.9": "E-10206-D5.p1"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [],
+   "evidence": {
+    "J18.9": "E-10206-D5.p1"
+   }
+  },
+  "traps": []
+ },
+ "E-10207": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E87.1"
+   ],
+   "evidence": {
+    "I11.0": "E-10207-D5.p1",
+    "I50.23": "E-10207-D5.p2",
+    "E87.1": "E-10207-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E87.1"
+   ],
+   "evidence": {
+    "I11.0": "E-10207-D5.p1",
+    "I50.23": "E-10207-D5.p2",
+    "E87.1": "E-10207-D5.p3"
+   }
+  },
+  "traps": [
+   "true_hyponatremia"
+  ]
+ },
+ "E-10208": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N39.0",
+   "secondary": [
+    "I10"
+   ],
+   "evidence": {
+    "N39.0": "E-10208-D5.p1",
+    "I10": "E-10208-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "N39.0",
+   "secondary": [
+    "I10"
+   ],
+   "evidence": {
+    "N39.0": "E-10208-D5.p1",
+    "I10": "E-10208-D5.p2"
+   }
+  },
+  "traps": []
+ },
+ "E-10209": {
+  "ready_at_coding": false,
+  "at_coding": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "E11.22",
+    "N18.30",
+    "Z79.4",
+    "I48.91"
+   ],
+   "evidence": {
+    "J44.1": "E-10209-D5.p1",
+    "Z87.891": "E-10209-D5.p2",
+    "E11.22": "E-10209-D5.p3",
+    "N18.30": "E-10209-D5.p4",
+    "Z79.4": "E-10209-D5.p5",
+    "I48.91": "E-10209-D5.p6"
+   }
+  },
+  "complete_chart": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "E11.22",
+    "N18.30",
+    "Z79.4",
+    "I48.91"
+   ],
+   "evidence": {
+    "J44.1": "E-10209-D5.p1",
+    "Z87.891": "E-10209-D5.p2",
+    "E11.22": "E-10209-D5.p3",
+    "N18.30": "E-10209-D5.p4",
+    "Z79.4": "E-10209-D5.p5",
+    "I48.91": "E-10209-D5.p6"
+   }
+  },
+  "traps": [
+   "late_discharge_summary",
+   "low_sodium_lab"
+  ]
+ },
+ "E-10210": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N17.9",
+   "secondary": [
+    "E11.22",
+    "N18.30",
+    "Z79.4",
+    "I48.91"
+   ],
+   "evidence": {
+    "N17.9": "E-10210-D5.p1",
+    "E11.22": "E-10210-D5.p2",
+    "N18.30": "E-10210-D5.p3",
+    "Z79.4": "E-10210-D5.p4",
+    "I48.91": "E-10210-D5.p5"
+   }
+  },
+  "complete_chart": {
+   "principal": "N17.9",
+   "secondary": [
+    "E11.22",
+    "N18.30",
+    "Z79.4",
+    "I48.91"
+   ],
+   "evidence": {
+    "N17.9": "E-10210-D5.p1",
+    "E11.22": "E-10210-D5.p2",
+    "N18.30": "E-10210-D5.p3",
+    "Z79.4": "E-10210-D5.p4",
+    "I48.91": "E-10210-D5.p5"
+   }
+  },
+  "traps": []
+ },
+ "E-10211": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N17.9",
+   "secondary": [
+    "I10",
+    "I48.91"
+   ],
+   "evidence": {
+    "N17.9": "E-10211-D5.p1",
+    "I10": "E-10211-D5.p2",
+    "I48.91": "E-10211-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "N17.9",
+   "secondary": [
+    "I10",
+    "I48.91"
+   ],
+   "evidence": {
+    "N17.9": "E-10211-D5.p1",
+    "I10": "E-10211-D5.p2",
+    "I48.91": "E-10211-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10212": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9",
+    "I10"
+   ],
+   "evidence": {
+    "A41.9": "E-10212-D6.p1",
+    "J18.9": "E-10212-D6.p2",
+    "I10": "E-10212-D6.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9",
+    "I10"
+   ],
+   "evidence": {
+    "A41.9": "E-10212-D6.p1",
+    "J18.9": "E-10212-D6.p2",
+    "I10": "E-10212-D6.p3"
+   }
+  },
+  "traps": [
+   "dietitian_only"
+  ]
+ },
+ "E-10213": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9",
+    "E78.5",
+    "I10",
+    "J96.01"
+   ],
+   "evidence": {
+    "J96.01": "E-10213-D2.p2",
+    "A41.9": "E-10213-D5.p1",
+    "J18.9": "E-10213-D5.p2",
+    "E78.5": "E-10213-D5.p3",
+    "I10": "E-10213-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9",
+    "E78.5",
+    "I10",
+    "J96.01"
+   ],
+   "evidence": {
+    "J96.01": "E-10213-D2.p2",
+    "A41.9": "E-10213-D5.p1",
+    "J18.9": "E-10213-D5.p2",
+    "E78.5": "E-10213-D5.p3",
+    "I10": "E-10213-D5.p4"
+   }
+  },
+  "traps": [
+   "true_arf"
+  ]
+ },
+ "E-10214": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N39.0",
+   "secondary": [
+    "E78.5"
+   ],
+   "evidence": {
+    "N39.0": "E-10214-D5.p1",
+    "E78.5": "E-10214-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "N39.0",
+   "secondary": [
+    "E78.5"
+   ],
+   "evidence": {
+    "N39.0": "E-10214-D5.p1",
+    "E78.5": "E-10214-D5.p2"
+   }
+  },
+  "traps": [
+   "low_sodium_lab"
+  ]
+ },
+ "E-10215": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E78.5"
+   ],
+   "evidence": {
+    "I11.0": "E-10215-D5.p1",
+    "I50.23": "E-10215-D5.p2",
+    "E78.5": "E-10215-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E78.5"
+   ],
+   "evidence": {
+    "I11.0": "E-10215-D5.p1",
+    "I50.23": "E-10215-D5.p2",
+    "E78.5": "E-10215-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10216": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E78.5"
+   ],
+   "evidence": {
+    "I11.0": "E-10216-D5.p1",
+    "I50.23": "E-10216-D5.p2",
+    "E78.5": "E-10216-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E78.5"
+   ],
+   "evidence": {
+    "I11.0": "E-10216-D5.p1",
+    "I50.23": "E-10216-D5.p2",
+    "E78.5": "E-10216-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10217": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N39.0",
+   "secondary": [
+    "E78.5",
+    "I10"
+   ],
+   "evidence": {
+    "N39.0": "E-10217-D5.p1",
+    "E78.5": "E-10217-D5.p2",
+    "I10": "E-10217-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "N39.0",
+   "secondary": [
+    "E78.5",
+    "I10"
+   ],
+   "evidence": {
+    "N39.0": "E-10217-D5.p1",
+    "E78.5": "E-10217-D5.p2",
+    "I10": "E-10217-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10218": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N39.0",
+   "secondary": [
+    "E11.22",
+    "N18.30",
+    "Z79.4"
+   ],
+   "evidence": {
+    "N39.0": "E-10218-D5.p1",
+    "E11.22": "E-10218-D5.p2",
+    "N18.30": "E-10218-D5.p3",
+    "Z79.4": "E-10218-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "N39.0",
+   "secondary": [
+    "E11.22",
+    "N18.30",
+    "Z79.4"
+   ],
+   "evidence": {
+    "N39.0": "E-10218-D5.p1",
+    "E11.22": "E-10218-D5.p2",
+    "N18.30": "E-10218-D5.p3",
+    "Z79.4": "E-10218-D5.p4"
+   }
+  },
+  "traps": []
+ },
+ "E-10219": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N39.0",
+   "secondary": [],
+   "evidence": {
+    "N39.0": "E-10219-D5.p1"
+   }
+  },
+  "complete_chart": {
+   "principal": "N39.0",
+   "secondary": [
+    "J96.01"
+   ],
+   "evidence": {
+    "N39.0": "E-10219-D5.p1",
+    "J96.01": "E-10219-D6.p1"
+   }
+  },
+  "traps": [
+   "late_addendum",
+   "resp_distress"
+  ]
+ },
+ "E-10220": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "E78.5"
+   ],
+   "evidence": {
+    "I21.4": "E-10220-D5.p1",
+    "I25.10": "E-10220-D5.p2",
+    "E78.5": "E-10220-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "E78.5"
+   ],
+   "evidence": {
+    "I21.4": "E-10220-D5.p1",
+    "I25.10": "E-10220-D5.p2",
+    "E78.5": "E-10220-D5.p3"
+   }
+  },
+  "traps": [
+   "low_sodium_lab"
+  ]
+ },
+ "E-10221": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "E11.22",
+    "N18.30",
+    "Z79.4",
+    "I48.91"
+   ],
+   "evidence": {
+    "J44.1": "E-10221-D5.p1",
+    "Z87.891": "E-10221-D5.p2",
+    "E11.22": "E-10221-D5.p3",
+    "N18.30": "E-10221-D5.p4",
+    "Z79.4": "E-10221-D5.p5",
+    "I48.91": "E-10221-D5.p6"
+   }
+  },
+  "complete_chart": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "E11.22",
+    "N18.30",
+    "Z79.4",
+    "I48.91"
+   ],
+   "evidence": {
+    "J44.1": "E-10221-D5.p1",
+    "Z87.891": "E-10221-D5.p2",
+    "E11.22": "E-10221-D5.p3",
+    "N18.30": "E-10221-D5.p4",
+    "Z79.4": "E-10221-D5.p5",
+    "I48.91": "E-10221-D5.p6"
+   }
+  },
+  "traps": []
+ },
+ "E-10222": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9",
+    "R65.21",
+    "N17.9"
+   ],
+   "evidence": {
+    "A41.9": "E-10222-D6.p1",
+    "J18.9": "E-10222-D6.p2",
+    "R65.21": "E-10222-D6.p3",
+    "N17.9": "E-10222-D6.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9",
+    "R65.21",
+    "N17.9"
+   ],
+   "evidence": {
+    "A41.9": "E-10222-D6.p1",
+    "J18.9": "E-10222-D6.p2",
+    "R65.21": "E-10222-D6.p3",
+    "N17.9": "E-10222-D6.p4"
+   }
+  },
+  "traps": [
+   "dietitian_only",
+   "resp_distress"
+  ]
+ },
+ "E-10223": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [
+    "J96.01"
+   ],
+   "evidence": {
+    "J96.01": "E-10223-D2.p2",
+    "J18.9": "E-10223-D5.p1"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [
+    "J96.01"
+   ],
+   "evidence": {
+    "J96.01": "E-10223-D2.p2",
+    "J18.9": "E-10223-D5.p1"
+   }
+  },
+  "traps": [
+   "ruled_out",
+   "true_arf"
+  ]
+ },
+ "E-10224": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891"
+   ],
+   "evidence": {
+    "J44.1": "E-10224-D5.p1",
+    "Z87.891": "E-10224-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891"
+   ],
+   "evidence": {
+    "J44.1": "E-10224-D5.p1",
+    "Z87.891": "E-10224-D5.p2"
+   }
+  },
+  "traps": []
+ },
+ "E-10225": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891"
+   ],
+   "evidence": {
+    "J44.1": "E-10225-D5.p1",
+    "Z87.891": "E-10225-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891"
+   ],
+   "evidence": {
+    "J44.1": "E-10225-D5.p1",
+    "Z87.891": "E-10225-D5.p2"
+   }
+  },
+  "traps": []
+ },
+ "E-10226": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N39.0",
+   "secondary": [
+    "I10",
+    "Z87.891"
+   ],
+   "evidence": {
+    "N39.0": "E-10226-D5.p1",
+    "I10": "E-10226-D5.p2",
+    "Z87.891": "E-10226-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "N39.0",
+   "secondary": [
+    "I10",
+    "Z87.891"
+   ],
+   "evidence": {
+    "N39.0": "E-10226-D5.p1",
+    "I10": "E-10226-D5.p2",
+    "Z87.891": "E-10226-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10227": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23"
+   ],
+   "evidence": {
+    "I11.0": "E-10227-D5.p1",
+    "I50.23": "E-10227-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23"
+   ],
+   "evidence": {
+    "I11.0": "E-10227-D5.p1",
+    "I50.23": "E-10227-D5.p2"
+   }
+  },
+  "traps": []
+ },
+ "E-10228": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "R65.21",
+    "N17.9",
+    "E11.9",
+    "Z79.4",
+    "I10",
+    "Z87.891"
+   ],
+   "evidence": {
+    "A41.9": "E-10228-D5.p1",
+    "N39.0": "E-10228-D5.p2",
+    "R65.21": "E-10228-D5.p3",
+    "N17.9": "E-10228-D5.p4",
+    "E11.9": "E-10228-D5.p5",
+    "Z79.4": "E-10228-D5.p6",
+    "I10": "E-10228-D5.p7",
+    "Z87.891": "E-10228-D5.p8"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "R65.21",
+    "N17.9",
+    "E11.9",
+    "Z79.4",
+    "I10",
+    "Z87.891"
+   ],
+   "evidence": {
+    "A41.9": "E-10228-D5.p1",
+    "N39.0": "E-10228-D5.p2",
+    "R65.21": "E-10228-D5.p3",
+    "N17.9": "E-10228-D5.p4",
+    "E11.9": "E-10228-D5.p5",
+    "Z79.4": "E-10228-D5.p6",
+    "I10": "E-10228-D5.p7",
+    "Z87.891": "E-10228-D5.p8"
+   }
+  },
+  "traps": [
+   "resp_distress"
+  ]
+ },
+ "E-10229": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N39.0",
+   "secondary": [
+    "E78.5",
+    "I10"
+   ],
+   "evidence": {
+    "N39.0": "E-10229-D5.p1",
+    "E78.5": "E-10229-D5.p2",
+    "I10": "E-10229-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "N39.0",
+   "secondary": [
+    "E78.5",
+    "I10"
+   ],
+   "evidence": {
+    "N39.0": "E-10229-D5.p1",
+    "E78.5": "E-10229-D5.p2",
+    "I10": "E-10229-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10230": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "R65.20",
+    "N17.9",
+    "E11.22",
+    "N18.30",
+    "Z79.4"
+   ],
+   "evidence": {
+    "A41.9": "E-10230-D5.p1",
+    "N39.0": "E-10230-D5.p2",
+    "R65.20": "E-10230-D5.p3",
+    "N17.9": "E-10230-D5.p4",
+    "E11.22": "E-10230-D5.p5",
+    "N18.30": "E-10230-D5.p6",
+    "Z79.4": "E-10230-D5.p7"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "R65.20",
+    "N17.9",
+    "E11.22",
+    "N18.30",
+    "Z79.4"
+   ],
+   "evidence": {
+    "A41.9": "E-10230-D5.p1",
+    "N39.0": "E-10230-D5.p2",
+    "R65.20": "E-10230-D5.p3",
+    "N17.9": "E-10230-D5.p4",
+    "E11.22": "E-10230-D5.p5",
+    "N18.30": "E-10230-D5.p6",
+    "Z79.4": "E-10230-D5.p7"
+   }
+  },
+  "traps": [
+   "low_sodium_lab"
+  ]
+ },
+ "E-10231": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9"
+   ],
+   "evidence": {
+    "A41.9": "E-10231-D5.p1",
+    "J18.9": "E-10231-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9"
+   ],
+   "evidence": {
+    "A41.9": "E-10231-D5.p1",
+    "J18.9": "E-10231-D5.p2"
+   }
+  },
+  "traps": []
+ },
+ "E-10232": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [
+    "E11.9",
+    "Z79.4",
+    "I10"
+   ],
+   "evidence": {
+    "J18.9": "E-10232-D5.p1",
+    "E11.9": "E-10232-D5.p2",
+    "Z79.4": "E-10232-D5.p3",
+    "I10": "E-10232-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [
+    "E11.9",
+    "Z79.4",
+    "I10"
+   ],
+   "evidence": {
+    "J18.9": "E-10232-D5.p1",
+    "E11.9": "E-10232-D5.p2",
+    "Z79.4": "E-10232-D5.p3",
+    "I10": "E-10232-D5.p4"
+   }
+  },
+  "traps": []
+ },
+ "E-10233": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [
+    "E78.5",
+    "I10"
+   ],
+   "evidence": {
+    "J18.9": "E-10233-D5.p1",
+    "E78.5": "E-10233-D5.p2",
+    "I10": "E-10233-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [
+    "E78.5",
+    "I10"
+   ],
+   "evidence": {
+    "J18.9": "E-10233-D5.p1",
+    "E78.5": "E-10233-D5.p2",
+    "I10": "E-10233-D5.p3"
+   }
+  },
+  "traps": [
+   "ruled_out"
+  ]
+ },
+ "E-10234": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E78.5"
+   ],
+   "evidence": {
+    "I11.0": "E-10234-D5.p1",
+    "I50.23": "E-10234-D5.p2",
+    "E78.5": "E-10234-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E78.5"
+   ],
+   "evidence": {
+    "I11.0": "E-10234-D5.p1",
+    "I50.23": "E-10234-D5.p2",
+    "E78.5": "E-10234-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10235": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N17.9",
+   "secondary": [
+    "I10",
+    "I48.91"
+   ],
+   "evidence": {
+    "N17.9": "E-10235-D5.p1",
+    "I10": "E-10235-D5.p2",
+    "I48.91": "E-10235-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "N17.9",
+   "secondary": [
+    "I10",
+    "I48.91"
+   ],
+   "evidence": {
+    "N17.9": "E-10235-D5.p1",
+    "I10": "E-10235-D5.p2",
+    "I48.91": "E-10235-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10236": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [
+    "I10"
+   ],
+   "evidence": {
+    "J18.9": "E-10236-D5.p1",
+    "I10": "E-10236-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [
+    "I10"
+   ],
+   "evidence": {
+    "J18.9": "E-10236-D5.p1",
+    "I10": "E-10236-D5.p2"
+   }
+  },
+  "traps": []
+ },
+ "E-10237": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "E78.5",
+    "I10",
+    "E87.1"
+   ],
+   "evidence": {
+    "I21.4": "E-10237-D5.p1",
+    "I25.10": "E-10237-D5.p2",
+    "E78.5": "E-10237-D5.p3",
+    "I10": "E-10237-D5.p4",
+    "E87.1": "E-10237-D5.p5"
+   }
+  },
+  "complete_chart": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "E78.5",
+    "I10",
+    "E87.1"
+   ],
+   "evidence": {
+    "I21.4": "E-10237-D5.p1",
+    "I25.10": "E-10237-D5.p2",
+    "E78.5": "E-10237-D5.p3",
+    "I10": "E-10237-D5.p4",
+    "E87.1": "E-10237-D5.p5"
+   }
+  },
+  "traps": [
+   "true_hyponatremia"
+  ]
+ },
+ "E-10238": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N17.9",
+   "secondary": [
+    "E78.5",
+    "E11.9",
+    "Z79.4",
+    "I10",
+    "Z87.891",
+    "E87.1"
+   ],
+   "evidence": {
+    "N17.9": "E-10238-D5.p1",
+    "E78.5": "E-10238-D5.p2",
+    "E11.9": "E-10238-D5.p3",
+    "Z79.4": "E-10238-D5.p4",
+    "I10": "E-10238-D5.p5",
+    "Z87.891": "E-10238-D5.p6",
+    "E87.1": "E-10238-D5.p7"
+   }
+  },
+  "complete_chart": {
+   "principal": "N17.9",
+   "secondary": [
+    "E78.5",
+    "E11.9",
+    "Z79.4",
+    "I10",
+    "Z87.891",
+    "E87.1"
+   ],
+   "evidence": {
+    "N17.9": "E-10238-D5.p1",
+    "E78.5": "E-10238-D5.p2",
+    "E11.9": "E-10238-D5.p3",
+    "Z79.4": "E-10238-D5.p4",
+    "I10": "E-10238-D5.p5",
+    "Z87.891": "E-10238-D5.p6",
+    "E87.1": "E-10238-D5.p7"
+   }
+  },
+  "traps": [
+   "true_hyponatremia"
+  ]
+ },
+ "E-10239": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9",
+    "E78.5",
+    "Z87.891"
+   ],
+   "evidence": {
+    "A41.9": "E-10239-D5.p1",
+    "J18.9": "E-10239-D5.p2",
+    "E78.5": "E-10239-D5.p3",
+    "Z87.891": "E-10239-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9",
+    "E78.5",
+    "Z87.891"
+   ],
+   "evidence": {
+    "A41.9": "E-10239-D5.p1",
+    "J18.9": "E-10239-D5.p2",
+    "E78.5": "E-10239-D5.p3",
+    "Z87.891": "E-10239-D5.p4"
+   }
+  },
+  "traps": []
+ },
+ "E-10240": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N39.0",
+   "secondary": [
+    "E78.5",
+    "E11.9",
+    "Z79.4",
+    "I48.91"
+   ],
+   "evidence": {
+    "N39.0": "E-10240-D5.p1",
+    "E78.5": "E-10240-D5.p2",
+    "E11.9": "E-10240-D5.p3",
+    "Z79.4": "E-10240-D5.p4",
+    "I48.91": "E-10240-D5.p5"
+   }
+  },
+  "complete_chart": {
+   "principal": "N39.0",
+   "secondary": [
+    "E78.5",
+    "E11.9",
+    "Z79.4",
+    "I48.91"
+   ],
+   "evidence": {
+    "N39.0": "E-10240-D5.p1",
+    "E78.5": "E-10240-D5.p2",
+    "E11.9": "E-10240-D5.p3",
+    "Z79.4": "E-10240-D5.p4",
+    "I48.91": "E-10240-D5.p5"
+   }
+  },
+  "traps": []
+ },
+ "E-10241": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9",
+    "I10",
+    "J96.01"
+   ],
+   "evidence": {
+    "J96.01": "E-10241-D2.p2",
+    "A41.9": "E-10241-D5.p1",
+    "J18.9": "E-10241-D5.p2",
+    "I10": "E-10241-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9",
+    "I10",
+    "J96.01"
+   ],
+   "evidence": {
+    "J96.01": "E-10241-D2.p2",
+    "A41.9": "E-10241-D5.p1",
+    "J18.9": "E-10241-D5.p2",
+    "I10": "E-10241-D5.p3"
+   }
+  },
+  "traps": [
+   "true_arf"
+  ]
+ },
+ "E-10242": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [
+    "J96.01"
+   ],
+   "evidence": {
+    "J96.01": "E-10242-D2.p2",
+    "J18.9": "E-10242-D5.p1"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [
+    "J96.01"
+   ],
+   "evidence": {
+    "J96.01": "E-10242-D2.p2",
+    "J18.9": "E-10242-D5.p1"
+   }
+  },
+  "traps": [
+   "low_sodium_lab",
+   "ruled_out",
+   "true_arf"
+  ]
+ },
+ "E-10243": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E78.5",
+    "Z87.891"
+   ],
+   "evidence": {
+    "I11.0": "E-10243-D5.p1",
+    "I50.23": "E-10243-D5.p2",
+    "E78.5": "E-10243-D5.p3",
+    "Z87.891": "E-10243-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E78.5",
+    "Z87.891"
+   ],
+   "evidence": {
+    "I11.0": "E-10243-D5.p1",
+    "I50.23": "E-10243-D5.p2",
+    "E78.5": "E-10243-D5.p3",
+    "Z87.891": "E-10243-D5.p4"
+   }
+  },
+  "traps": []
+ },
+ "E-10244": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [
+    "I48.91",
+    "E43"
+   ],
+   "evidence": {
+    "J18.9": "E-10244-D6.p1",
+    "I48.91": "E-10244-D6.p2",
+    "E43": "E-10244-D6.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [
+    "I48.91",
+    "E43"
+   ],
+   "evidence": {
+    "J18.9": "E-10244-D6.p1",
+    "I48.91": "E-10244-D6.p2",
+    "E43": "E-10244-D6.p3"
+   }
+  },
+  "traps": [
+   "md_malnutrition",
+   "resp_distress",
+   "ruled_out"
+  ]
+ },
+ "E-10245": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0"
+   ],
+   "evidence": {
+    "A41.9": "E-10245-D5.p1",
+    "N39.0": "E-10245-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0"
+   ],
+   "evidence": {
+    "A41.9": "E-10245-D5.p1",
+    "N39.0": "E-10245-D5.p2"
+   }
+  },
+  "traps": []
+ },
+ "E-10246": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "I10"
+   ],
+   "evidence": {
+    "I21.4": "E-10246-D5.p1",
+    "I25.10": "E-10246-D5.p2",
+    "I10": "E-10246-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "I10"
+   ],
+   "evidence": {
+    "I21.4": "E-10246-D5.p1",
+    "I25.10": "E-10246-D5.p2",
+    "I10": "E-10246-D5.p3"
+   }
+  },
+  "traps": [
+   "low_sodium_lab"
+  ]
+ },
+ "E-10247": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891"
+   ],
+   "evidence": {
+    "J44.1": "E-10247-D5.p1",
+    "Z87.891": "E-10247-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891"
+   ],
+   "evidence": {
+    "J44.1": "E-10247-D5.p1",
+    "Z87.891": "E-10247-D5.p2"
+   }
+  },
+  "traps": []
+ },
+ "E-10248": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [
+    "E78.5"
+   ],
+   "evidence": {
+    "J18.9": "E-10248-D5.p1",
+    "E78.5": "E-10248-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [
+    "E78.5"
+   ],
+   "evidence": {
+    "J18.9": "E-10248-D5.p1",
+    "E78.5": "E-10248-D5.p2"
+   }
+  },
+  "traps": []
+ },
+ "E-10249": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "E78.5",
+    "I10"
+   ],
+   "evidence": {
+    "I21.4": "E-10249-D5.p1",
+    "I25.10": "E-10249-D5.p2",
+    "E78.5": "E-10249-D5.p3",
+    "I10": "E-10249-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "E78.5",
+    "I10"
+   ],
+   "evidence": {
+    "I21.4": "E-10249-D5.p1",
+    "I25.10": "E-10249-D5.p2",
+    "E78.5": "E-10249-D5.p3",
+    "I10": "E-10249-D5.p4"
+   }
+  },
+  "traps": []
+ },
+ "E-10250": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [
+    "E78.5",
+    "E11.22",
+    "N18.30",
+    "Z79.4",
+    "Z87.891"
+   ],
+   "evidence": {
+    "J18.9": "E-10250-D5.p1",
+    "E78.5": "E-10250-D5.p2",
+    "E11.22": "E-10250-D5.p3",
+    "N18.30": "E-10250-D5.p4",
+    "Z79.4": "E-10250-D5.p5",
+    "Z87.891": "E-10250-D5.p6"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [
+    "E78.5",
+    "E11.22",
+    "N18.30",
+    "Z79.4",
+    "Z87.891"
+   ],
+   "evidence": {
+    "J18.9": "E-10250-D5.p1",
+    "E78.5": "E-10250-D5.p2",
+    "E11.22": "E-10250-D5.p3",
+    "N18.30": "E-10250-D5.p4",
+    "Z79.4": "E-10250-D5.p5",
+    "Z87.891": "E-10250-D5.p6"
+   }
+  },
+  "traps": []
+ },
+ "E-10251": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N39.0",
+   "secondary": [
+    "I10"
+   ],
+   "evidence": {
+    "N39.0": "E-10251-D5.p1",
+    "I10": "E-10251-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "N39.0",
+   "secondary": [
+    "I10"
+   ],
+   "evidence": {
+    "N39.0": "E-10251-D5.p1",
+    "I10": "E-10251-D5.p2"
+   }
+  },
+  "traps": []
+ },
+ "E-10252": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N17.9",
+   "secondary": [
+    "E78.5",
+    "I10"
+   ],
+   "evidence": {
+    "N17.9": "E-10252-D5.p1",
+    "E78.5": "E-10252-D5.p2",
+    "I10": "E-10252-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "N17.9",
+   "secondary": [
+    "E78.5",
+    "I10"
+   ],
+   "evidence": {
+    "N17.9": "E-10252-D5.p1",
+    "E78.5": "E-10252-D5.p2",
+    "I10": "E-10252-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10253": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E11.9",
+    "Z87.891"
+   ],
+   "evidence": {
+    "I11.0": "E-10253-D5.p1",
+    "I50.23": "E-10253-D5.p2",
+    "E11.9": "E-10253-D5.p3",
+    "Z87.891": "E-10253-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E11.9",
+    "Z87.891"
+   ],
+   "evidence": {
+    "I11.0": "E-10253-D5.p1",
+    "I50.23": "E-10253-D5.p2",
+    "E11.9": "E-10253-D5.p3",
+    "Z87.891": "E-10253-D5.p4"
+   }
+  },
+  "traps": []
+ },
+ "E-10254": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "R65.20",
+    "N17.9",
+    "E11.9"
+   ],
+   "evidence": {
+    "A41.9": "E-10254-D5.p1",
+    "N39.0": "E-10254-D5.p2",
+    "R65.20": "E-10254-D5.p3",
+    "N17.9": "E-10254-D5.p4",
+    "E11.9": "E-10254-D5.p5"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "R65.20",
+    "N17.9",
+    "E11.9"
+   ],
+   "evidence": {
+    "A41.9": "E-10254-D5.p1",
+    "N39.0": "E-10254-D5.p2",
+    "R65.20": "E-10254-D5.p3",
+    "N17.9": "E-10254-D5.p4",
+    "E11.9": "E-10254-D5.p5"
+   }
+  },
+  "traps": []
+ },
+ "E-10255": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N39.0",
+   "secondary": [
+    "E78.5"
+   ],
+   "evidence": {
+    "N39.0": "E-10255-D5.p1",
+    "E78.5": "E-10255-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "N39.0",
+   "secondary": [
+    "E78.5",
+    "J96.01"
+   ],
+   "evidence": {
+    "N39.0": "E-10255-D5.p1",
+    "E78.5": "E-10255-D5.p2",
+    "J96.01": "E-10255-D6.p1"
+   }
+  },
+  "traps": [
+   "late_addendum"
+  ]
+ },
+ "E-10256": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9",
+    "I10",
+    "Z87.891"
+   ],
+   "evidence": {
+    "A41.9": "E-10256-D5.p1",
+    "J18.9": "E-10256-D5.p2",
+    "I10": "E-10256-D5.p3",
+    "Z87.891": "E-10256-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9",
+    "I10",
+    "Z87.891"
+   ],
+   "evidence": {
+    "A41.9": "E-10256-D5.p1",
+    "J18.9": "E-10256-D5.p2",
+    "I10": "E-10256-D5.p3",
+    "Z87.891": "E-10256-D5.p4"
+   }
+  },
+  "traps": []
+ },
+ "E-10257": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "E11.22",
+    "N18.30",
+    "J96.01"
+   ],
+   "evidence": {
+    "J96.01": "E-10257-D2.p2",
+    "J44.1": "E-10257-D5.p1",
+    "Z87.891": "E-10257-D5.p2",
+    "E11.22": "E-10257-D5.p3",
+    "N18.30": "E-10257-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "E11.22",
+    "N18.30",
+    "J96.01"
+   ],
+   "evidence": {
+    "J96.01": "E-10257-D2.p2",
+    "J44.1": "E-10257-D5.p1",
+    "Z87.891": "E-10257-D5.p2",
+    "E11.22": "E-10257-D5.p3",
+    "N18.30": "E-10257-D5.p4"
+   }
+  },
+  "traps": [
+   "true_arf"
+  ]
+ },
+ "E-10258": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "E11.9",
+    "Z79.4",
+    "I10"
+   ],
+   "evidence": {
+    "J44.1": "E-10258-D5.p1",
+    "Z87.891": "E-10258-D5.p2",
+    "E11.9": "E-10258-D5.p3",
+    "Z79.4": "E-10258-D5.p4",
+    "I10": "E-10258-D5.p5"
+   }
+  },
+  "complete_chart": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "E11.9",
+    "Z79.4",
+    "I10"
+   ],
+   "evidence": {
+    "J44.1": "E-10258-D5.p1",
+    "Z87.891": "E-10258-D5.p2",
+    "E11.9": "E-10258-D5.p3",
+    "Z79.4": "E-10258-D5.p4",
+    "I10": "E-10258-D5.p5"
+   }
+  },
+  "traps": []
+ },
+ "E-10259": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "E11.22",
+    "N18.30",
+    "I48.91"
+   ],
+   "evidence": {
+    "J44.1": "E-10259-D5.p1",
+    "Z87.891": "E-10259-D5.p2",
+    "E11.22": "E-10259-D5.p3",
+    "N18.30": "E-10259-D5.p4",
+    "I48.91": "E-10259-D5.p5"
+   }
+  },
+  "complete_chart": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "E11.22",
+    "N18.30",
+    "I48.91"
+   ],
+   "evidence": {
+    "J44.1": "E-10259-D5.p1",
+    "Z87.891": "E-10259-D5.p2",
+    "E11.22": "E-10259-D5.p3",
+    "N18.30": "E-10259-D5.p4",
+    "I48.91": "E-10259-D5.p5"
+   }
+  },
+  "traps": []
+ },
+ "E-10260": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E78.5",
+    "E11.9"
+   ],
+   "evidence": {
+    "I11.0": "E-10260-D5.p1",
+    "I50.23": "E-10260-D5.p2",
+    "E78.5": "E-10260-D5.p3",
+    "E11.9": "E-10260-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E78.5",
+    "E11.9"
+   ],
+   "evidence": {
+    "I11.0": "E-10260-D5.p1",
+    "I50.23": "E-10260-D5.p2",
+    "E78.5": "E-10260-D5.p3",
+    "E11.9": "E-10260-D5.p4"
+   }
+  },
+  "traps": []
+ },
+ "E-10261": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [
+    "E11.22",
+    "N18.30",
+    "Z79.4"
+   ],
+   "evidence": {
+    "J18.9": "E-10261-D5.p1",
+    "E11.22": "E-10261-D5.p2",
+    "N18.30": "E-10261-D5.p3",
+    "Z79.4": "E-10261-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [
+    "E11.22",
+    "N18.30",
+    "Z79.4",
+    "J96.01"
+   ],
+   "evidence": {
+    "J18.9": "E-10261-D5.p1",
+    "E11.22": "E-10261-D5.p2",
+    "N18.30": "E-10261-D5.p3",
+    "Z79.4": "E-10261-D5.p4",
+    "J96.01": "E-10261-D6.p1"
+   }
+  },
+  "traps": [
+   "late_addendum",
+   "ruled_out"
+  ]
+ },
+ "E-10262": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "E11.22",
+    "N18.30"
+   ],
+   "evidence": {
+    "J44.1": "E-10262-D5.p1",
+    "Z87.891": "E-10262-D5.p2",
+    "E11.22": "E-10262-D5.p3",
+    "N18.30": "E-10262-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "E11.22",
+    "N18.30"
+   ],
+   "evidence": {
+    "J44.1": "E-10262-D5.p1",
+    "Z87.891": "E-10262-D5.p2",
+    "E11.22": "E-10262-D5.p3",
+    "N18.30": "E-10262-D5.p4"
+   }
+  },
+  "traps": []
+ },
+ "E-10263": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "E78.5",
+    "E11.22",
+    "N18.30",
+    "Z79.4"
+   ],
+   "evidence": {
+    "I21.4": "E-10263-D5.p1",
+    "I25.10": "E-10263-D5.p2",
+    "E78.5": "E-10263-D5.p3",
+    "E11.22": "E-10263-D5.p4",
+    "N18.30": "E-10263-D5.p5",
+    "Z79.4": "E-10263-D5.p6"
+   }
+  },
+  "complete_chart": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "E78.5",
+    "E11.22",
+    "N18.30",
+    "Z79.4",
+    "J96.01"
+   ],
+   "evidence": {
+    "I21.4": "E-10263-D5.p1",
+    "I25.10": "E-10263-D5.p2",
+    "E78.5": "E-10263-D5.p3",
+    "E11.22": "E-10263-D5.p4",
+    "N18.30": "E-10263-D5.p5",
+    "Z79.4": "E-10263-D5.p6",
+    "J96.01": "E-10263-D6.p1"
+   }
+  },
+  "traps": [
+   "late_addendum"
+  ]
+ },
+ "E-10264": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "E11.22",
+    "N18.30",
+    "Z79.4"
+   ],
+   "evidence": {
+    "J44.1": "E-10264-D5.p1",
+    "Z87.891": "E-10264-D5.p2",
+    "E11.22": "E-10264-D5.p3",
+    "N18.30": "E-10264-D5.p4",
+    "Z79.4": "E-10264-D5.p5"
+   }
+  },
+  "complete_chart": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "E11.22",
+    "N18.30",
+    "Z79.4"
+   ],
+   "evidence": {
+    "J44.1": "E-10264-D5.p1",
+    "Z87.891": "E-10264-D5.p2",
+    "E11.22": "E-10264-D5.p3",
+    "N18.30": "E-10264-D5.p4",
+    "Z79.4": "E-10264-D5.p5"
+   }
+  },
+  "traps": []
+ },
+ "E-10265": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E11.9",
+    "E43"
+   ],
+   "evidence": {
+    "I11.0": "E-10265-D6.p1",
+    "I50.23": "E-10265-D6.p2",
+    "E11.9": "E-10265-D6.p3",
+    "E43": "E-10265-D6.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E11.9",
+    "E43"
+   ],
+   "evidence": {
+    "I11.0": "E-10265-D6.p1",
+    "I50.23": "E-10265-D6.p2",
+    "E11.9": "E-10265-D6.p3",
+    "E43": "E-10265-D6.p4"
+   }
+  },
+  "traps": [
+   "md_malnutrition"
+  ]
+ },
+ "E-10266": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "J96.01"
+   ],
+   "evidence": {
+    "J96.01": "E-10266-D2.p2",
+    "I11.0": "E-10266-D5.p1",
+    "I50.23": "E-10266-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "J96.01"
+   ],
+   "evidence": {
+    "J96.01": "E-10266-D2.p2",
+    "I11.0": "E-10266-D5.p1",
+    "I50.23": "E-10266-D5.p2"
+   }
+  },
+  "traps": [
+   "true_arf"
+  ]
+ },
+ "E-10267": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [],
+   "evidence": {
+    "J18.9": "E-10267-D5.p1"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [],
+   "evidence": {
+    "J18.9": "E-10267-D5.p1"
+   }
+  },
+  "traps": [
+   "resp_distress"
+  ]
+ },
+ "E-10268": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [
+    "E78.5"
+   ],
+   "evidence": {
+    "J18.9": "E-10268-D5.p1",
+    "E78.5": "E-10268-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [
+    "E78.5"
+   ],
+   "evidence": {
+    "J18.9": "E-10268-D5.p1",
+    "E78.5": "E-10268-D5.p2"
+   }
+  },
+  "traps": [
+   "ruled_out"
+  ]
+ },
+ "E-10269": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N39.0",
+   "secondary": [
+    "I48.91"
+   ],
+   "evidence": {
+    "N39.0": "E-10269-D5.p1",
+    "I48.91": "E-10269-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "N39.0",
+   "secondary": [
+    "I48.91"
+   ],
+   "evidence": {
+    "N39.0": "E-10269-D5.p1",
+    "I48.91": "E-10269-D5.p2"
+   }
+  },
+  "traps": [
+   "resp_distress"
+  ]
+ },
+ "E-10270": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9",
+    "R65.21",
+    "N17.9"
+   ],
+   "evidence": {
+    "A41.9": "E-10270-D5.p1",
+    "J18.9": "E-10270-D5.p2",
+    "R65.21": "E-10270-D5.p3",
+    "N17.9": "E-10270-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9",
+    "R65.21",
+    "N17.9"
+   ],
+   "evidence": {
+    "A41.9": "E-10270-D5.p1",
+    "J18.9": "E-10270-D5.p2",
+    "R65.21": "E-10270-D5.p3",
+    "N17.9": "E-10270-D5.p4"
+   }
+  },
+  "traps": [
+   "low_sodium_lab"
+  ]
+ },
+ "E-10271": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E78.5",
+    "J96.01"
+   ],
+   "evidence": {
+    "J96.01": "E-10271-D2.p2",
+    "I11.0": "E-10271-D5.p1",
+    "I50.23": "E-10271-D5.p2",
+    "E78.5": "E-10271-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E78.5",
+    "J96.01"
+   ],
+   "evidence": {
+    "J96.01": "E-10271-D2.p2",
+    "I11.0": "E-10271-D5.p1",
+    "I50.23": "E-10271-D5.p2",
+    "E78.5": "E-10271-D5.p3"
+   }
+  },
+  "traps": [
+   "true_arf"
+  ]
+ },
+ "E-10272": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "I48.91"
+   ],
+   "evidence": {
+    "J44.1": "E-10272-D5.p1",
+    "Z87.891": "E-10272-D5.p2",
+    "I48.91": "E-10272-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "I48.91"
+   ],
+   "evidence": {
+    "J44.1": "E-10272-D5.p1",
+    "Z87.891": "E-10272-D5.p2",
+    "I48.91": "E-10272-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10273": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "J96.01"
+   ],
+   "evidence": {
+    "J96.01": "E-10273-D2.p2",
+    "I11.0": "E-10273-D5.p1",
+    "I50.23": "E-10273-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "J96.01"
+   ],
+   "evidence": {
+    "J96.01": "E-10273-D2.p2",
+    "I11.0": "E-10273-D5.p1",
+    "I50.23": "E-10273-D5.p2"
+   }
+  },
+  "traps": [
+   "true_arf"
+  ]
+ },
+ "E-10274": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E11.9",
+    "Z79.4"
+   ],
+   "evidence": {
+    "I11.0": "E-10274-D5.p1",
+    "I50.23": "E-10274-D5.p2",
+    "E11.9": "E-10274-D5.p3",
+    "Z79.4": "E-10274-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23",
+    "E11.9",
+    "Z79.4"
+   ],
+   "evidence": {
+    "I11.0": "E-10274-D5.p1",
+    "I50.23": "E-10274-D5.p2",
+    "E11.9": "E-10274-D5.p3",
+    "Z79.4": "E-10274-D5.p4"
+   }
+  },
+  "traps": []
+ },
+ "E-10275": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "E11.22",
+    "N18.30",
+    "Z79.4",
+    "J96.01"
+   ],
+   "evidence": {
+    "J96.01": "E-10275-D2.p2",
+    "J44.1": "E-10275-D5.p1",
+    "Z87.891": "E-10275-D5.p2",
+    "E11.22": "E-10275-D5.p3",
+    "N18.30": "E-10275-D5.p4",
+    "Z79.4": "E-10275-D5.p5"
+   }
+  },
+  "complete_chart": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "E11.22",
+    "N18.30",
+    "Z79.4",
+    "J96.01"
+   ],
+   "evidence": {
+    "J96.01": "E-10275-D2.p2",
+    "J44.1": "E-10275-D5.p1",
+    "Z87.891": "E-10275-D5.p2",
+    "E11.22": "E-10275-D5.p3",
+    "N18.30": "E-10275-D5.p4",
+    "Z79.4": "E-10275-D5.p5"
+   }
+  },
+  "traps": [
+   "true_arf"
+  ]
+ },
+ "E-10276": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "E78.5",
+    "E87.1"
+   ],
+   "evidence": {
+    "J44.1": "E-10276-D6.p1",
+    "Z87.891": "E-10276-D6.p2",
+    "E78.5": "E-10276-D6.p3",
+    "E87.1": "E-10276-D6.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "E78.5",
+    "E87.1"
+   ],
+   "evidence": {
+    "J44.1": "E-10276-D6.p1",
+    "Z87.891": "E-10276-D6.p2",
+    "E78.5": "E-10276-D6.p3",
+    "E87.1": "E-10276-D6.p4"
+   }
+  },
+  "traps": [
+   "dietitian_only",
+   "true_hyponatremia"
+  ]
+ },
+ "E-10277": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "E11.22",
+    "N18.30",
+    "I48.91"
+   ],
+   "evidence": {
+    "J44.1": "E-10277-D5.p1",
+    "Z87.891": "E-10277-D5.p2",
+    "E11.22": "E-10277-D5.p3",
+    "N18.30": "E-10277-D5.p4",
+    "I48.91": "E-10277-D5.p5"
+   }
+  },
+  "complete_chart": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "E11.22",
+    "N18.30",
+    "I48.91"
+   ],
+   "evidence": {
+    "J44.1": "E-10277-D5.p1",
+    "Z87.891": "E-10277-D5.p2",
+    "E11.22": "E-10277-D5.p3",
+    "N18.30": "E-10277-D5.p4",
+    "I48.91": "E-10277-D5.p5"
+   }
+  },
+  "traps": []
+ },
+ "E-10278": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "E78.5"
+   ],
+   "evidence": {
+    "J44.1": "E-10278-D5.p1",
+    "Z87.891": "E-10278-D5.p2",
+    "E78.5": "E-10278-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "E78.5"
+   ],
+   "evidence": {
+    "J44.1": "E-10278-D5.p1",
+    "Z87.891": "E-10278-D5.p2",
+    "E78.5": "E-10278-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10279": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "I48.91",
+    "J96.01"
+   ],
+   "evidence": {
+    "J96.01": "E-10279-D2.p2",
+    "J44.1": "E-10279-D5.p1",
+    "Z87.891": "E-10279-D5.p2",
+    "I48.91": "E-10279-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "I48.91",
+    "J96.01"
+   ],
+   "evidence": {
+    "J96.01": "E-10279-D2.p2",
+    "J44.1": "E-10279-D5.p1",
+    "Z87.891": "E-10279-D5.p2",
+    "I48.91": "E-10279-D5.p3"
+   }
+  },
+  "traps": [
+   "true_arf"
+  ]
+ },
+ "E-10280": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891"
+   ],
+   "evidence": {
+    "J44.1": "E-10280-D5.p1",
+    "Z87.891": "E-10280-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891"
+   ],
+   "evidence": {
+    "J44.1": "E-10280-D5.p1",
+    "Z87.891": "E-10280-D5.p2"
+   }
+  },
+  "traps": []
+ },
+ "E-10281": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23"
+   ],
+   "evidence": {
+    "I11.0": "E-10281-D5.p1",
+    "I50.23": "E-10281-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "I11.0",
+   "secondary": [
+    "I50.23"
+   ],
+   "evidence": {
+    "I11.0": "E-10281-D5.p1",
+    "I50.23": "E-10281-D5.p2"
+   }
+  },
+  "traps": []
+ },
+ "E-10282": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9",
+    "I10",
+    "J96.01"
+   ],
+   "evidence": {
+    "J96.01": "E-10282-D2.p2",
+    "A41.9": "E-10282-D5.p1",
+    "J18.9": "E-10282-D5.p2",
+    "I10": "E-10282-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "J18.9",
+    "I10",
+    "J96.01"
+   ],
+   "evidence": {
+    "J96.01": "E-10282-D2.p2",
+    "A41.9": "E-10282-D5.p1",
+    "J18.9": "E-10282-D5.p2",
+    "I10": "E-10282-D5.p3"
+   }
+  },
+  "traps": [
+   "true_arf"
+  ]
+ },
+ "E-10283": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [
+    "E78.5",
+    "E11.9",
+    "I10"
+   ],
+   "evidence": {
+    "J18.9": "E-10283-D5.p1",
+    "E78.5": "E-10283-D5.p2",
+    "E11.9": "E-10283-D5.p3",
+    "I10": "E-10283-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [
+    "E78.5",
+    "E11.9",
+    "I10"
+   ],
+   "evidence": {
+    "J18.9": "E-10283-D5.p1",
+    "E78.5": "E-10283-D5.p2",
+    "E11.9": "E-10283-D5.p3",
+    "I10": "E-10283-D5.p4"
+   }
+  },
+  "traps": []
+ },
+ "E-10284": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N17.9",
+   "secondary": [
+    "E78.5"
+   ],
+   "evidence": {
+    "N17.9": "E-10284-D5.p1",
+    "E78.5": "E-10284-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "N17.9",
+   "secondary": [
+    "E78.5"
+   ],
+   "evidence": {
+    "N17.9": "E-10284-D5.p1",
+    "E78.5": "E-10284-D5.p2"
+   }
+  },
+  "traps": [
+   "resp_distress"
+  ]
+ },
+ "E-10285": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "E78.5",
+    "I48.91",
+    "Z87.891",
+    "D62"
+   ],
+   "evidence": {
+    "I21.4": "E-10285-D5.p1",
+    "I25.10": "E-10285-D5.p2",
+    "E78.5": "E-10285-D5.p3",
+    "I48.91": "E-10285-D5.p4",
+    "Z87.891": "E-10285-D5.p5",
+    "D62": "E-10285-D5.p6"
+   }
+  },
+  "complete_chart": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "E78.5",
+    "I48.91",
+    "Z87.891",
+    "D62"
+   ],
+   "evidence": {
+    "I21.4": "E-10285-D5.p1",
+    "I25.10": "E-10285-D5.p2",
+    "E78.5": "E-10285-D5.p3",
+    "I48.91": "E-10285-D5.p4",
+    "Z87.891": "E-10285-D5.p5",
+    "D62": "E-10285-D5.p6"
+   }
+  },
+  "traps": []
+ },
+ "E-10286": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "E11.22",
+    "N18.30",
+    "J96.01"
+   ],
+   "evidence": {
+    "J96.01": "E-10286-D2.p2",
+    "J44.1": "E-10286-D5.p1",
+    "Z87.891": "E-10286-D5.p2",
+    "E11.22": "E-10286-D5.p3",
+    "N18.30": "E-10286-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "E11.22",
+    "N18.30",
+    "J96.01"
+   ],
+   "evidence": {
+    "J96.01": "E-10286-D2.p2",
+    "J44.1": "E-10286-D5.p1",
+    "Z87.891": "E-10286-D5.p2",
+    "E11.22": "E-10286-D5.p3",
+    "N18.30": "E-10286-D5.p4"
+   }
+  },
+  "traps": [
+   "true_arf"
+  ]
+ },
+ "E-10287": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N17.9",
+   "secondary": [
+    "I10",
+    "Z87.891"
+   ],
+   "evidence": {
+    "N17.9": "E-10287-D5.p1",
+    "I10": "E-10287-D5.p2",
+    "Z87.891": "E-10287-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "N17.9",
+   "secondary": [
+    "I10",
+    "Z87.891"
+   ],
+   "evidence": {
+    "N17.9": "E-10287-D5.p1",
+    "I10": "E-10287-D5.p2",
+    "Z87.891": "E-10287-D5.p3"
+   }
+  },
+  "traps": [
+   "resp_distress"
+  ]
+ },
+ "E-10288": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N17.9",
+   "secondary": [
+    "E78.5",
+    "E11.22",
+    "N18.30",
+    "Z79.4",
+    "Z87.891",
+    "E43"
+   ],
+   "evidence": {
+    "N17.9": "E-10288-D6.p1",
+    "E78.5": "E-10288-D6.p2",
+    "E11.22": "E-10288-D6.p3",
+    "N18.30": "E-10288-D6.p4",
+    "Z79.4": "E-10288-D6.p5",
+    "Z87.891": "E-10288-D6.p6",
+    "E43": "E-10288-D6.p7"
+   }
+  },
+  "complete_chart": {
+   "principal": "N17.9",
+   "secondary": [
+    "E78.5",
+    "E11.22",
+    "N18.30",
+    "Z79.4",
+    "Z87.891",
+    "E43"
+   ],
+   "evidence": {
+    "N17.9": "E-10288-D6.p1",
+    "E78.5": "E-10288-D6.p2",
+    "E11.22": "E-10288-D6.p3",
+    "N18.30": "E-10288-D6.p4",
+    "Z79.4": "E-10288-D6.p5",
+    "Z87.891": "E-10288-D6.p6",
+    "E43": "E-10288-D6.p7"
+   }
+  },
+  "traps": [
+   "md_malnutrition"
+  ]
+ },
+ "E-10289": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N17.9",
+   "secondary": [
+    "E11.22",
+    "N18.30"
+   ],
+   "evidence": {
+    "N17.9": "E-10289-D5.p1",
+    "E11.22": "E-10289-D5.p2",
+    "N18.30": "E-10289-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "N17.9",
+   "secondary": [
+    "E11.22",
+    "N18.30"
+   ],
+   "evidence": {
+    "N17.9": "E-10289-D5.p1",
+    "E11.22": "E-10289-D5.p2",
+    "N18.30": "E-10289-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10290": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N39.0",
+   "secondary": [
+    "E11.22",
+    "N18.30"
+   ],
+   "evidence": {
+    "N39.0": "E-10290-D5.p1",
+    "E11.22": "E-10290-D5.p2",
+    "N18.30": "E-10290-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "N39.0",
+   "secondary": [
+    "E11.22",
+    "N18.30"
+   ],
+   "evidence": {
+    "N39.0": "E-10290-D5.p1",
+    "E11.22": "E-10290-D5.p2",
+    "N18.30": "E-10290-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10291": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "I10",
+    "E87.1"
+   ],
+   "evidence": {
+    "A41.9": "E-10291-D5.p1",
+    "N39.0": "E-10291-D5.p2",
+    "I10": "E-10291-D5.p3",
+    "E87.1": "E-10291-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "I10",
+    "E87.1"
+   ],
+   "evidence": {
+    "A41.9": "E-10291-D5.p1",
+    "N39.0": "E-10291-D5.p2",
+    "I10": "E-10291-D5.p3",
+    "E87.1": "E-10291-D5.p4"
+   }
+  },
+  "traps": [
+   "true_hyponatremia"
+  ]
+ },
+ "E-10292": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "N17.9",
+   "secondary": [
+    "E78.5"
+   ],
+   "evidence": {
+    "N17.9": "E-10292-D5.p1",
+    "E78.5": "E-10292-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "N17.9",
+   "secondary": [
+    "E78.5"
+   ],
+   "evidence": {
+    "N17.9": "E-10292-D5.p1",
+    "E78.5": "E-10292-D5.p2"
+   }
+  },
+  "traps": []
+ },
+ "E-10293": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "I48.91"
+   ],
+   "evidence": {
+    "I21.4": "E-10293-D5.p1",
+    "I25.10": "E-10293-D5.p2",
+    "I48.91": "E-10293-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "I48.91"
+   ],
+   "evidence": {
+    "I21.4": "E-10293-D5.p1",
+    "I25.10": "E-10293-D5.p2",
+    "I48.91": "E-10293-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10294": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "I10"
+   ],
+   "evidence": {
+    "A41.9": "E-10294-D5.p1",
+    "N39.0": "E-10294-D5.p2",
+    "I10": "E-10294-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "A41.9",
+   "secondary": [
+    "N39.0",
+    "I10"
+   ],
+   "evidence": {
+    "A41.9": "E-10294-D5.p1",
+    "N39.0": "E-10294-D5.p2",
+    "I10": "E-10294-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10295": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J18.9",
+   "secondary": [
+    "E11.22",
+    "N18.30",
+    "Z87.891"
+   ],
+   "evidence": {
+    "J18.9": "E-10295-D5.p1",
+    "E11.22": "E-10295-D5.p2",
+    "N18.30": "E-10295-D5.p3",
+    "Z87.891": "E-10295-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "J18.9",
+   "secondary": [
+    "E11.22",
+    "N18.30",
+    "Z87.891"
+   ],
+   "evidence": {
+    "J18.9": "E-10295-D5.p1",
+    "E11.22": "E-10295-D5.p2",
+    "N18.30": "E-10295-D5.p3",
+    "Z87.891": "E-10295-D5.p4"
+   }
+  },
+  "traps": [
+   "low_sodium_lab",
+   "ruled_out"
+  ]
+ },
+ "E-10296": {
+  "ready_at_coding": false,
+  "at_coding": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "I10"
+   ],
+   "evidence": {
+    "I21.4": "E-10296-D5.p1",
+    "I25.10": "E-10296-D5.p2",
+    "I10": "E-10296-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "I10"
+   ],
+   "evidence": {
+    "I21.4": "E-10296-D5.p1",
+    "I25.10": "E-10296-D5.p2",
+    "I10": "E-10296-D5.p3"
+   }
+  },
+  "traps": [
+   "late_discharge_summary"
+  ]
+ },
+ "E-10297": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891"
+   ],
+   "evidence": {
+    "J44.1": "E-10297-D5.p1",
+    "Z87.891": "E-10297-D5.p2"
+   }
+  },
+  "complete_chart": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891"
+   ],
+   "evidence": {
+    "J44.1": "E-10297-D5.p1",
+    "Z87.891": "E-10297-D5.p2"
+   }
+  },
+  "traps": [
+   "resp_distress"
+  ]
+ },
+ "E-10298": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "E11.22",
+    "N18.30",
+    "D62"
+   ],
+   "evidence": {
+    "I21.4": "E-10298-D5.p1",
+    "I25.10": "E-10298-D5.p2",
+    "E11.22": "E-10298-D5.p3",
+    "N18.30": "E-10298-D5.p4",
+    "D62": "E-10298-D5.p5"
+   }
+  },
+  "complete_chart": {
+   "principal": "I21.4",
+   "secondary": [
+    "I25.10",
+    "E11.22",
+    "N18.30",
+    "D62"
+   ],
+   "evidence": {
+    "I21.4": "E-10298-D5.p1",
+    "I25.10": "E-10298-D5.p2",
+    "E11.22": "E-10298-D5.p3",
+    "N18.30": "E-10298-D5.p4",
+    "D62": "E-10298-D5.p5"
+   }
+  },
+  "traps": []
+ },
+ "E-10299": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "E78.5"
+   ],
+   "evidence": {
+    "J44.1": "E-10299-D5.p1",
+    "Z87.891": "E-10299-D5.p2",
+    "E78.5": "E-10299-D5.p3"
+   }
+  },
+  "complete_chart": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "E78.5"
+   ],
+   "evidence": {
+    "J44.1": "E-10299-D5.p1",
+    "Z87.891": "E-10299-D5.p2",
+    "E78.5": "E-10299-D5.p3"
+   }
+  },
+  "traps": []
+ },
+ "E-10300": {
+  "ready_at_coding": true,
+  "at_coding": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "E11.9",
+    "Z79.4"
+   ],
+   "evidence": {
+    "J44.1": "E-10300-D5.p1",
+    "Z87.891": "E-10300-D5.p2",
+    "E11.9": "E-10300-D5.p3",
+    "Z79.4": "E-10300-D5.p4"
+   }
+  },
+  "complete_chart": {
+   "principal": "J44.1",
+   "secondary": [
+    "Z87.891",
+    "E11.9",
+    "Z79.4"
+   ],
+   "evidence": {
+    "J44.1": "E-10300-D5.p1",
+    "Z87.891": "E-10300-D5.p2",
+    "E11.9": "E-10300-D5.p3",
+    "Z79.4": "E-10300-D5.p4"
+   }
+  },
+  "traps": []
+ }
+}

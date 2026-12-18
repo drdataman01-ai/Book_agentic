@@ -1,0 +1,7 @@
+# Pinned for the Chapter 6 workflow, servers, simulation and tests.
+google-adk==2.16.1
+mcp==2.3.0
+pytest==8.4.2
+numpy==2.5.3
+scikit-learn==1.9.1
+python-dotenv

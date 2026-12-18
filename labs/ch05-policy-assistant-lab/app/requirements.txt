@@ -1,0 +1,4 @@
+# Installed into the Cloud Run image by `adk deploy cloud_run` (Lab step 5).
+google-adk==2.16.1
+mcp==2.3.0
+google-cloud-discoveryengine==0.20.9

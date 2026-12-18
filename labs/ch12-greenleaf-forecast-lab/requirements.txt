@@ -1,0 +1,6 @@
+# Pinned for the Chapter 12 backtest, the offline stand-in, the forecast server and the tests.
+numpy==2.5.3
+scipy==1.18.1
+lightgbm==4.7.0
+mcp==2.3.0
+pytest==8.4.2

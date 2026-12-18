@@ -1,0 +1,4 @@
+{"note": "ASSUMED prices and speeds for estimating cost and latency from token counts. Replace them with your own.",
+ "models": {"gemini-3.6-flash": {"usd_per_mtok_in": 0.30, "usd_per_mtok_out": 2.50, "s_per_call": 0.55, "out_tok_per_s": 180},
+            "gemini-3.7-flash": {"usd_per_mtok_in": 0.30, "usd_per_mtok_out": 2.50, "s_per_call": 0.45, "out_tok_per_s": 230}},
+ "tools_s": {"check_credit": 0.15, "request_increase": 0.25, "delivery_options": 0.2, "build_quote": 0.3}}

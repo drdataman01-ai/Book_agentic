@@ -1,4 +1,4 @@
-\begin{thebibliography}{23}
+\begin{thebibliography}{20}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -33,13 +33,6 @@ Richard~J. Bolton and David~J. Hand.
 \newblock Statistical fraud detection: A review.
 \newblock \emph{Statistical Science}, 17\penalty0 (3):\penalty0 235--255, 2002.
 
-\bibitem[{Centers for Medicare \& Medicaid Services and National Center for
-  Health Statistics}(2026)]{nchs2026icd10cm}
-{Centers for Medicare \& Medicaid Services and National Center for Health
-  Statistics}.
-\newblock {ICD-10-CM} official guidelines for coding and reporting, {FY} 2027.
-\newblock National Center for Health Statistics, 2026.
-
 \bibitem[Das et~al.(2024)Das, Kong, Sen, and Zhou]{das2024timesfm}
 Abhimanyu Das, Weihao Kong, Rajat Sen, and Yichen Zhou.
 \newblock A decoder-only foundation model for time-series forecasting.
@@ -64,16 +57,11 @@ Noah Gans, Ger Koole, and Avishai Mandelbaum.
 \newblock Agent development kit documentation, 2026.
 \newblock URL \url{https://google.github.io/adk-docs/}.
 
-\bibitem[{Google Cloud}(2026{\natexlab{a}})]{gcpnames2026}
+\bibitem[{Google Cloud}(2026)]{gcpnames2026}
 {Google Cloud}.
 \newblock Gemini enterprise agent platform: product names and documentation,
-  2026{\natexlab{a}}.
+  2026.
 \newblock TODO: add the exact URL of the April 2026 renaming announcement.
-
-\bibitem[{Google Cloud}(2026{\natexlab{b}})]{google2026bqtimetravel}
-{Google Cloud}.
-\newblock Data retention with time travel and fail-safe.
-\newblock BigQuery documentation, 2026{\natexlab{b}}.
 
 \bibitem[Greshake et~al.(2023)Greshake, Abdelnabi, Mishra, Endres, Holz, and
   Fritz]{greshake2023injection}
@@ -83,11 +71,6 @@ Kai Greshake, Sahar Abdelnabi, Shailesh Mishra, Christoph Endres, Thorsten
   {LLM}-integrated applications with indirect prompt injection.
 \newblock In \emph{Proceedings of the 16th ACM Workshop on Artificial
   Intelligence and Security}, 2023.
-
-\bibitem[Kleppmann(2017)]{kleppmann2017ddia}
-Martin Kleppmann.
-\newblock \emph{Designing Data-Intensive Applications}.
-\newblock O'Reilly Media, 2017.
 
 \bibitem[Kohavi et~al.(2020)Kohavi, Tang, and Xu]{kohavi2020trustworthy}
 Ron Kohavi, Diane Tang, and Ya~Xu.

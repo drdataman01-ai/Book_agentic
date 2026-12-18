@@ -95,31 +95,31 @@ The trial credit pays for the services the labs use: Gemini models called throug
   \item[No quota increases.] Trial projects keep their default quotas, including model request rates. These are sufficient for every lab as written. For the larger evaluation runs---Chapter~\ref{ch:case-support}'s evaluation with five runs per case, Chapter~\ref{ch:case-airline}'s storm replay---use the repository scripts' \texttt{--rate} option to throttle requests, or the smaller samples the labs specify.
 \end{description}
 
-Table~\ref{tab:trial-labs} summarizes the labs.
+Table~\ref{tab:trial-labs} summarizes the labs. Each lab is in its own folder of the companion repository, and each folder name starts with the chapter number.
 
 \begingroup
 \small
-\begin{xltabular}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.4cm}@{}}
+\begin{xltabular}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.4cm}@{}}
 \caption{The labs on the free trial.}\label{tab:trial-labs}\\
 \toprule
-Lab & Main services & On the free trial \\
+Lab & Folder & Main services & On the free trial \\
 \midrule
 \endfirsthead
 \toprule
-Lab & Main services & On the free trial \\
+Lab & Folder & Main services & On the free trial \\
 \midrule
 \endhead
-4 & Cloud Run, Agent Runtime & Yes \\
-5 & Agent Search, Cloud Run, Eventarc & Yes \\
-6 & Pub/Sub, Cloud Run, Cloud Scheduler & Yes \\
-7 & Cloud Run, Cloud Trace, Cloud Monitoring & Yes \\
-8 & CPU model training, Cloud Run & Yes \\
-9 & Agent Runtime, Firestore & Yes, with the 500-passenger replay \\
-10 & BigQuery & Yes; the BigQuery sandbox runs every step but the tamper test \\
-11 & Cloud Run, Secret Manager, Cloud Storage & Yes \\
-12 & Time-series model batch & Yes, on CPU \\
-13 & Agent Runtime, Cloud Run & Yes \\
-Course project & Varies & Yes, on Gemini and without GPUs \\
+4 & \texttt{ch04-returns-desk-lab} & Cloud Run, Agent Runtime & Yes \\
+5 & \texttt{ch05-policy-assistant-lab} & Agent Search, Cloud Run, Eventarc & Yes \\
+6 & \texttt{ch06-invoice-checkpoint-lab} & Pub/Sub, Cloud Run, Cloud Scheduler & Yes \\
+7 & \texttt{ch07-incident-triage-lab} & Cloud Run, Cloud Trace, Cloud Monitoring & Yes \\
+8 & \texttt{ch08-fraud-review-lab} & CPU model training, Cloud Run & Yes \\
+9 & \texttt{ch09-storm-rebooking-lab} & Agent Runtime, Firestore & Yes, with the 500-passenger replay \\
+10 & \texttt{ch10-coding-audit-lab} & BigQuery & Yes; the BigQuery sandbox runs every step but the tamper test \\
+11 & \texttt{ch11-kyc-controls-lab} & Cloud Run, Secret Manager, Cloud Storage & Yes \\
+12 & \texttt{ch12-greenleaf-forecast-lab} & Time-series model batch & Yes, on CPU \\
+13 & \texttt{ch13-order-desk-lab} & Agent Runtime, Cloud Run & Yes \\
+Course project & Your own & Varies & Yes, on Gemini and without GPUs \\
 \bottomrule
 \end{xltabular}
 \endgroup
